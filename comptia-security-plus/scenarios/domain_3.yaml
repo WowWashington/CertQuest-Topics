@@ -1,0 +1,363 @@
+domain: 3
+domain_name: "Security Architecture"
+
+scenarios:
+  - id: "d3_network_segmentation"
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Security Architecture - Network Segmentation"
+    themes:
+      standard:
+        title: "ISOLATING CRITICAL ASSETS IN A FLAT NETWORK"
+        narrative: |
+          You are a security architect at a mid-size healthcare organization that recently suffered a lateral movement attack. An attacker compromised a workstation in the billing department and was able to freely traverse the network to reach servers containing electronic health records (EHR). The post-incident review revealed that the entire organization operates on a single flat network with no internal boundaries between departments or between user workstations and critical servers.
+
+          The CISO has tasked you with redesigning the network to prevent lateral movement and limit blast radius in the event of a future compromise. The organization has a mix of on-premises servers, employee workstations across five departments, IoT medical devices, and a guest wireless network. Budget is available for new infrastructure, and the team is prepared for a phased rollout.
+
+          You need to recommend an approach that provides granular traffic control between departments and enforces least-privilege network access down to the individual workload level, while still allowing necessary clinical workflows to function.
+
+          What is the BEST approach to achieve the CISO's objectives?
+        choices:
+          - text: "Deploy a network-based intrusion detection system at the perimeter to monitor all east-west traffic and alert on suspicious lateral movement attempts."
+          - text: "Implement VLANs for each department with a single shared firewall rule set that permits all inter-VLAN traffic by default and blocks known-malicious signatures."
+          - text: "Implement micro-segmentation using a software-defined networking solution that enforces granular, identity-aware access policies between individual workloads and network zones."
+          - text: "Replace all network switches with managed switches and enable port security with MAC address filtering to prevent unauthorized devices from connecting."
+        success_text: |
+          Excellent work. Micro-segmentation using a software-defined networking (SDN) approach is the most effective strategy for preventing lateral movement and limiting blast radius. Unlike traditional VLANs, micro-segmentation can enforce security policies at the individual workload level, creating fine-grained trust zones that follow the principle of least privilege.
+
+          This approach allows you to define policies based on workload identity rather than just IP addresses, meaning that even if an attacker compromises one system, they cannot freely communicate with other systems in the same subnet. For a healthcare environment with EHR data, this level of granularity is critical for both security and regulatory compliance with HIPAA.
+
+          Micro-segmentation also provides visibility into east-west traffic patterns, making it easier to detect anomalous communication between systems that should not normally interact. Combined with a phased rollout, you can implement the solution without disrupting clinical workflows.
+        failure_texts:
+          0: |
+            While an IDS at the perimeter provides visibility into network traffic, it is a detective control rather than a preventive one. It would alert on suspicious activity but would not actually prevent lateral movement. Additionally, a perimeter IDS focuses on north-south traffic and may have limited visibility into east-west traffic between internal systems. The CISO's objective requires a preventive architecture change, not just enhanced monitoring.
+          1: |
+            VLANs provide basic network segmentation at Layer 2, but a rule set that permits all inter-VLAN traffic by default defeats the purpose of segmentation. This approach creates logical boundaries without actually restricting communication between zones. True segmentation requires deny-by-default policies with explicit allow rules for necessary traffic flows. VLANs alone also lack the workload-level granularity needed to prevent lateral movement within a department.
+          3: |
+            Port security with MAC address filtering is a Layer 2 access control mechanism that prevents unauthorized devices from connecting to switch ports. While useful for network access control, it does nothing to prevent lateral movement between authorized devices. An attacker who compromises a legitimate workstation would still be able to traverse the network freely because their traffic originates from an authorized MAC address on an authorized port.
+
+  - id: "d3_firewall_types"
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Security Architecture - Firewall Types and Configurations"
+    themes:
+      standard:
+        title: "SELECTING THE RIGHT FIREWALL FOR APPLICATION PROTECTION"
+        narrative: |
+          Your organization has deployed a customer-facing web application that processes online orders and handles sensitive payment card data. The application recently passed a PCI DSS assessment, but the assessor noted that the current firewall infrastructure only performs stateful packet inspection at Layers 3 and 4. The assessor recommended deploying a solution that can inspect and filter traffic at the application layer to protect against common web-based attacks.
+
+          The development team has reported an increase in automated attacks targeting the application, including SQL injection attempts, cross-site scripting payloads embedded in form submissions, and credential stuffing attacks against the login page. The current stateful firewall is not detecting these attacks because the malicious payloads are contained within legitimate HTTP connections.
+
+          You have been asked to recommend a firewall technology that can inspect HTTP/HTTPS traffic at Layer 7, understand the structure of web application protocols, and enforce rules based on application-level content rather than just packet headers.
+
+          What is the BEST firewall technology to recommend?
+        choices:
+          - text: "Deploy a next-generation firewall (NGFW) at the network perimeter configured with deep packet inspection and application identification features."
+          - text: "Deploy a web application firewall (WAF) in front of the web application to inspect HTTP/HTTPS traffic and enforce application-specific security rules."
+          - text: "Upgrade the existing stateful firewall to support Layer 4 load balancing and configure it to distribute traffic across multiple application servers."
+          - text: "Deploy a unified threat management (UTM) appliance that combines antivirus, anti-spam, and basic firewall capabilities in a single device."
+        success_text: |
+          Correct. A web application firewall (WAF) is specifically designed to protect web applications by inspecting HTTP/HTTPS traffic at Layer 7. WAFs understand the structure of web protocols and can detect and block application-layer attacks such as SQL injection, cross-site scripting (XSS), and credential stuffing that bypass traditional network firewalls.
+
+          WAFs operate by analyzing request and response content, enforcing rules based on known attack signatures, anomaly detection, and positive security models that define what legitimate traffic looks like. For PCI DSS compliance, Requirement 6.6 specifically calls for either a WAF or regular application security assessments for public-facing web applications.
+
+          A WAF can be deployed as a reverse proxy in front of the application, providing both inspection capabilities and the ability to terminate SSL/TLS connections for encrypted traffic inspection. This directly addresses the assessor's recommendation and the specific attack patterns the development team has observed.
+        failure_texts:
+          0: |
+            While NGFWs provide deep packet inspection and application identification, they are designed as general-purpose network security appliances. They excel at identifying and controlling application traffic flows across a network but lack the specialized HTTP protocol analysis and web attack detection capabilities of a WAF. An NGFW can identify that traffic is HTTP but cannot deeply analyze the content of form submissions for SQL injection payloads or XSS vectors with the same precision as a purpose-built WAF.
+          2: |
+            Upgrading to support Layer 4 load balancing addresses availability and performance but does not provide any application-layer security inspection. Load balancing distributes traffic across servers but does not inspect the content of that traffic for malicious payloads. This recommendation does not address the assessor's finding or protect against the web application attacks described.
+          3: |
+            A UTM appliance combines multiple security functions into a single device, which is useful for small to mid-size network perimeter defense. However, UTMs provide broad but shallow coverage across many security functions. They typically lack the deep, specialized web application protocol analysis needed to detect sophisticated SQL injection, XSS, and credential stuffing attacks. The scenario calls for a purpose-built solution for web application protection.
+
+  - id: "d3_ids_ips_implementation"
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Security Architecture - IDS/IPS Implementation"
+    themes:
+      standard:
+        title: "DETECTING ADVANCED THREATS ON THE NETWORK"
+        narrative: |
+          You are a security engineer at a financial services firm that has experienced a series of sophisticated attacks over the past quarter. The threat intelligence team has identified that the attackers are using novel techniques that do not match any known attack signatures, including polymorphic malware and encrypted command-and-control channels that blend in with normal HTTPS traffic.
+
+          The current security infrastructure includes a signature-based network intrusion detection system (NIDS) deployed at the network perimeter. While this system effectively detects known attack patterns, it has failed to identify any of the recent advanced threats. The security operations team is overwhelmed with false positives from the existing system and has limited capacity to tune signature rules.
+
+          Management has approved budget for an upgraded intrusion detection capability that can identify previously unknown threats without relying solely on signature matching, while reducing the false positive rate. The solution must be able to detect anomalous behavior patterns even within encrypted traffic flows.
+
+          What is the BEST approach to meet these detection requirements?
+        choices:
+          - text: "Deploy an anomaly-based IDS that establishes behavioral baselines for normal network traffic and alerts on statistical deviations, supplemented with encrypted traffic analytics."
+          - text: "Update the existing signature-based IDS with the latest threat intelligence feeds and increase the frequency of signature database updates to daily."
+          - text: "Replace the IDS with an inline IPS configured in blocking mode using the existing signature rule set to automatically prevent all detected attacks."
+          - text: "Deploy a honeypot network at the perimeter to attract and analyze attacker techniques, then manually create custom signatures based on observed behavior."
+        success_text: |
+          Well done. An anomaly-based IDS addresses the core challenge by detecting threats based on deviations from established behavioral baselines rather than relying on known signatures. This approach can identify zero-day attacks, polymorphic malware, and novel techniques that have no existing signatures, which is exactly what the current signature-based system is missing.
+
+          Anomaly-based detection works by learning what normal network traffic patterns look like over time, including typical protocol usage, traffic volumes, connection patterns, and timing. When traffic deviates significantly from these baselines, an alert is generated. Combined with encrypted traffic analytics, which analyzes metadata, flow characteristics, and statistical properties of encrypted sessions without decrypting them, this approach can detect malicious encrypted C2 channels.
+
+          This solution directly addresses the three requirements: detecting unknown threats (anomaly-based approach), reducing false positives through proper baseline tuning, and analyzing encrypted traffic without relying on decryption. While anomaly-based systems require an initial learning period to establish accurate baselines, they provide the adaptive detection capability this environment needs.
+        failure_texts:
+          1: |
+            Updating signature feeds more frequently does not solve the fundamental limitation of signature-based detection. If the attackers are using novel techniques with no known signatures, no amount of signature updates will detect them. Signatures can only match known patterns, and the threat intelligence team has confirmed these are previously unseen techniques. This approach also does not address the encrypted traffic analysis requirement.
+          2: |
+            Replacing the IDS with an inline IPS in blocking mode using the existing signature rule set compounds the problem. The existing signatures are already failing to detect the advanced threats, so an IPS using those same signatures would be equally blind. Additionally, switching to blocking mode with a high false positive rate could cause denial of service for legitimate traffic. An IPS is only effective when its detection engine can accurately identify threats.
+          3: |
+            While honeypots are valuable threat intelligence tools for studying attacker behavior, they are a passive and slow approach to the immediate detection gap. Waiting for attackers to interact with honeypots and then manually creating custom signatures introduces significant delay and still results in signature-based detection. This does not provide the real-time anomaly detection or encrypted traffic analysis capabilities required.
+
+  - id: "d3_vpn_technologies"
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Security Architecture - VPN Technologies"
+    themes:
+      standard:
+        title: "CONNECTING A REMOTE WORKFORCE SECURELY"
+        narrative: |
+          A rapidly growing technology company has transitioned to a hybrid work model with 500 employees working remotely three days per week. Employees need secure access to internal applications, file servers, and development environments from their company-issued laptops. The current solution uses legacy PPTP VPN connections, and the IT security team has flagged critical vulnerabilities in this protocol, including weak encryption and known authentication bypass exploits.
+
+          The security team requires a replacement VPN solution that provides strong encryption, supports modern authentication methods including integration with the corporate identity provider for multi-factor authentication, and works reliably across various home network configurations including those behind NAT devices. The solution must also support split tunneling to reduce bandwidth load on the corporate VPN concentrator by routing only corporate-bound traffic through the tunnel.
+
+          Additionally, the network engineering team has noted that some remote employees are behind restrictive firewalls that block traditional VPN protocols. The replacement solution must be able to traverse these firewalls without requiring special configuration on the employee's home network.
+
+          What is the BEST VPN solution to deploy for the remote workforce?
+        choices:
+          - text: "Deploy IPsec VPN in tunnel mode using IKEv2 with certificate-based authentication and configure all employee traffic to route through the corporate network."
+          - text: "Implement L2TP/IPsec VPN connections with pre-shared keys and require employees to configure port forwarding on their home routers."
+          - text: "Deploy a site-to-site IPsec VPN tunnel between the corporate network and a cloud-hosted virtual desktop infrastructure to eliminate direct remote access."
+          - text: "Deploy SSL/TLS-based VPN using OpenVPN or a similar solution over TCP port 443, integrated with the corporate identity provider for MFA, and configured with split tunneling."
+        success_text: |
+          Excellent choice. An SSL/TLS-based VPN operating over TCP port 443 is the optimal solution for this scenario. Because it uses the same port as HTTPS web traffic, it can traverse virtually any firewall or NAT device without requiring special configuration on the employee's home network. This directly addresses the firewall traversal requirement.
+
+          SSL/TLS VPNs provide strong encryption using modern cipher suites and can easily integrate with corporate identity providers through SAML or RADIUS for multi-factor authentication. Solutions like OpenVPN support split tunneling natively, allowing administrators to define which traffic routes through the corporate tunnel and which traffic goes directly to the internet, reducing bandwidth load on the VPN concentrator.
+
+          This approach replaces the insecure PPTP protocol with a modern, well-audited encryption standard. SSL/TLS VPNs are also easier to deploy and manage at scale compared to IPsec solutions, as they do not require complex IKE negotiations and work reliably from any network that allows HTTPS traffic, which is essentially every network.
+        failure_texts:
+          0: |
+            While IPsec with IKEv2 provides strong encryption and modern authentication, it has two significant issues in this scenario. First, routing all employee traffic through the corporate network (full tunneling) contradicts the requirement for split tunneling to reduce bandwidth load. Second, IPsec uses UDP ports 500 and 4500 for IKE negotiation and NAT traversal, which may be blocked by restrictive home firewalls. This does not meet the firewall traversal requirement.
+          1: |
+            L2TP/IPsec with pre-shared keys has multiple problems. Pre-shared keys are less secure than certificate-based or identity-provider-integrated authentication, especially at scale with 500 users. Requiring employees to configure port forwarding on their home routers is operationally impractical, creates support burden, and may not be possible on all home networks. This approach also does not address the firewall traversal challenge.
+          2: |
+            A site-to-site VPN to cloud-hosted virtual desktop infrastructure changes the architecture entirely rather than providing direct remote access VPN. While VDI can be a valid approach, it introduces significant cost, complexity, and latency compared to a client-to-site VPN. It also does not meet the stated requirement for employees to access internal resources from their company-issued laptops, and a site-to-site tunnel does not solve the individual user authentication and MFA requirements.
+
+  - id: "d3_load_balancer_reverse_proxy"
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Security Architecture - Load Balancers and Reverse Proxies"
+    themes:
+      standard:
+        title: "PROTECTING WEB SERVERS FROM DIRECT EXPOSURE"
+        narrative: |
+          You are reviewing the architecture of a public-facing e-commerce platform that has experienced repeated DDoS attacks and direct exploitation attempts against its web servers. Currently, client browsers connect directly to a pool of backend web servers whose IP addresses are publicly visible in DNS records. The servers handle SSL/TLS termination individually, and there is no centralized point for traffic inspection or rate limiting.
+
+          The architecture review has identified several problems: backend server IP addresses are exposed, making them direct targets for attacks; SSL certificate management is duplicated across all servers; there is no centralized mechanism to detect and block abusive clients; and the system cannot gracefully handle server failures because clients connect directly.
+
+          The platform team wants to introduce an intermediary component that hides backend servers from direct client access, centralizes SSL/TLS termination, provides a single enforcement point for rate limiting and access controls, and distributes traffic across healthy backend servers.
+
+          What is the BEST architectural component to address these requirements?
+        choices:
+          - text: "Deploy a network-layer load balancer using DNS round-robin to distribute traffic across backend servers and configure each server with host-based firewall rules."
+          - text: "Deploy a reverse proxy with integrated load balancing that terminates SSL/TLS, hides backend server addresses, and provides centralized traffic management and rate limiting."
+          - text: "Implement a forward proxy server on the internal network to inspect all outbound traffic from backend servers and prevent data exfiltration."
+          - text: "Deploy an additional layer of web servers in the DMZ configured as caching servers to absorb attack traffic before it reaches the backend."
+        success_text: |
+          Correct. A reverse proxy with integrated load balancing is the ideal architectural component for this scenario. A reverse proxy sits between clients and backend servers, accepting all inbound connections on behalf of the backend infrastructure. Clients only see the reverse proxy's IP address, effectively hiding the backend servers from direct exposure.
+
+          By centralizing SSL/TLS termination at the reverse proxy, you eliminate the need to manage certificates on each individual backend server. The reverse proxy decrypts incoming traffic, inspects it, applies rate limiting and access control rules, and then forwards clean requests to healthy backend servers over the internal network. This provides a single enforcement point for all security policies.
+
+          The integrated load balancing capability monitors backend server health and distributes traffic only to servers that are functioning properly, providing graceful failover. If a server goes down, the reverse proxy automatically routes traffic to remaining healthy servers. This addresses every requirement identified in the architecture review: hiding servers, centralizing SSL, enabling rate limiting, and providing resilient traffic distribution.
+        failure_texts:
+          0: |
+            DNS round-robin distributes traffic by rotating IP addresses in DNS responses, but it does not hide backend server IPs. In fact, it exposes all server IP addresses in public DNS records, making the exposure problem worse. DNS round-robin also has no awareness of server health, so it will continue sending traffic to failed servers. Host-based firewalls on each server provide distributed rather than centralized security enforcement, which does not meet the centralization requirement.
+          2: |
+            A forward proxy handles outbound traffic from internal clients to external resources, not inbound traffic from external clients to internal servers. This is the opposite direction from what the scenario requires. While a forward proxy is useful for controlling and inspecting outbound connections, it does not address any of the stated requirements for protecting inbound access to the e-commerce platform.
+          3: |
+            Adding caching servers in the DMZ provides some level of indirection but does not address the core requirements. Caching servers do not provide centralized SSL/TLS termination, rate limiting, or intelligent load balancing with health checks. They also introduce complexity in cache invalidation and may serve stale content. This approach does not provide the centralized traffic management and security enforcement point that the architecture requires.
+
+  - id: "d3_cloud_security_models"
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Security Architecture - Cloud Security Models"
+    themes:
+      standard:
+        title: "UNDERSTANDING SHARED RESPONSIBILITY IN THE CLOUD"
+        narrative: |
+          A medium-sized retail company is migrating its on-premises infrastructure to the cloud. The CTO has decided to use a combination of cloud service models. The company's custom inventory management application will be deployed on virtual machines in an IaaS environment, the development team will build a new customer loyalty application using a PaaS offering, and the sales department will adopt a SaaS CRM platform.
+
+          During the migration planning meeting, a disagreement arises about security responsibilities. The IT manager believes that moving to the cloud transfers all security responsibilities to the cloud service provider. The security team lead argues that the company retains significant security obligations depending on the service model. The CTO asks you to clarify the shared responsibility model.
+
+          The security team needs to understand which security controls remain the company's responsibility in the IaaS deployment, where the company is running its custom inventory application on cloud-hosted virtual machines. This is the most critical workload because it handles sensitive supply chain and pricing data.
+
+          In the IaaS deployment for the inventory management application, which security responsibilities belong to the COMPANY rather than the cloud provider?
+        choices:
+          - text: "Operating system patching, application security, data encryption, identity and access management, and network security group configuration on the virtual machines."
+          - text: "Only data classification and user access management, since the cloud provider handles all infrastructure, operating system, and network security."
+          - text: "Physical data center security, hypervisor management, operating system patching, and storage hardware maintenance for the virtual machines."
+          - text: "All security responsibilities transfer to the cloud provider under the IaaS model, and the company is only responsible for paying the service fees."
+        success_text: |
+          Correct. In an IaaS shared responsibility model, the cloud provider is responsible for securing the underlying physical infrastructure, including the data center, physical network, hypervisor, and storage hardware. The customer (your company) is responsible for everything from the operating system upward, including OS patching and hardening, application security, data encryption at rest and in transit, identity and access management, and network security configurations such as security groups and network ACLs.
+
+          This is the most responsibility-heavy cloud model for the customer. When you deploy virtual machines in IaaS, you are essentially renting raw compute, storage, and networking resources. The cloud provider ensures those resources are available and the underlying infrastructure is secure, but how you configure and protect your workloads running on those resources is entirely your responsibility.
+
+          Understanding this delineation is critical for the inventory management application. The company must implement its own patch management program for the VM operating systems, configure firewall rules through security groups, encrypt sensitive supply chain data, and manage user authentication and authorization. Failing to do so creates security gaps that the cloud provider will not fill.
+        failure_texts:
+          1: |
+            This incorrectly minimizes the customer's responsibilities in an IaaS model. In IaaS, the customer is responsible for far more than just data classification and user access. The customer must manage the entire software stack from the operating system upward, including patching, configuration hardening, application security, and network security group rules. Confusing IaaS responsibilities with SaaS responsibilities, where the provider does handle more infrastructure security, is a common and dangerous mistake.
+          2: |
+            This incorrectly assigns cloud provider responsibilities to the customer. Physical data center security, hypervisor management, and storage hardware maintenance are all responsibilities of the cloud provider in every cloud service model (IaaS, PaaS, and SaaS). The customer never manages physical infrastructure in any cloud deployment. Operating system patching is a customer responsibility in IaaS, but it is listed here alongside provider responsibilities, making this answer incorrect overall.
+          3: |
+            This is completely incorrect and represents the dangerous misconception raised by the IT manager in the scenario. No cloud service model transfers all security responsibilities to the provider. Even in SaaS, the most provider-managed model, the customer retains responsibility for data governance, user access management, and client-side security. In IaaS, the customer has extensive security responsibilities covering the OS, applications, data, and network configuration.
+
+  - id: "d3_container_serverless_security"
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Security Architecture - Containerization and Serverless Security"
+    themes:
+      standard:
+        title: "SECURING A CONTAINERIZED MICROSERVICES PLATFORM"
+        narrative: |
+          Your organization has migrated its monolithic application to a containerized microservices architecture running on Kubernetes. The platform team has deployed 50 microservices across multiple namespaces, with containers built from various base images sourced from public registries. A recent security audit revealed several concerning findings.
+
+          The audit found that many containers are running as root, base images contain known critical vulnerabilities that have not been patched, there are no policies restricting which container images can be deployed, and containers within the cluster can communicate with any other container without restriction. The development teams have been focused on functionality and have not implemented security controls in the container build and deployment pipeline.
+
+          The CISO wants you to prioritize the remediation that will have the greatest impact on reducing the attack surface of the containerized environment. You need to recommend the single most impactful security measure to implement first, considering that the organization needs to address the root cause of insecure containers entering the production environment.
+
+          What is the BEST first step to secure the containerized platform?
+        choices:
+          - text: "Implement Kubernetes network policies to restrict pod-to-pod communication and enforce namespace isolation between microservices."
+          - text: "Configure all containers to run as non-root users and drop unnecessary Linux capabilities from every container's security context."
+          - text: "Implement an image scanning and admission control pipeline that blocks deployment of containers with critical vulnerabilities or that originate from unapproved base images."
+          - text: "Deploy a service mesh with mutual TLS to encrypt all inter-service communication and provide observability into microservice traffic patterns."
+        success_text: |
+          Excellent choice. Implementing image scanning with admission control addresses the root cause of the security problems identified in the audit. By scanning container images for vulnerabilities before they are deployed and enforcing policies about which base images are approved, you prevent insecure containers from ever entering the production environment.
+
+          An admission controller in Kubernetes acts as a gatekeeper, intercepting API requests to create or update pods and evaluating them against defined policies. Combined with image scanning in the CI/CD pipeline, this creates a shift-left security approach where vulnerabilities are caught early. Policies can enforce that only images from approved private registries are deployed, that images must pass vulnerability scanning with no critical findings, and that images must meet configuration standards.
+
+          This is the most impactful first step because it addresses the source of the problem rather than compensating for it after deployment. Once you prevent vulnerable and misconfigured images from entering production, the other remediation measures (network policies, non-root enforcement, service mesh) become easier to implement incrementally. Without admission control, you would be constantly remediating issues that keep being reintroduced with every new deployment.
+        failure_texts:
+          0: |
+            Network policies are important for restricting lateral movement between pods and are one of the audit findings. However, they are a compensating control that limits the impact of a compromised container rather than preventing insecure containers from being deployed in the first place. If vulnerable containers continue to be deployed without image scanning and admission control, network policies alone will not address the root cause of the security gaps.
+          1: |
+            Running containers as non-root and dropping unnecessary capabilities are important container hardening measures that reduce the impact of container escapes. However, this addresses only one of the audit findings and must be enforced on a per-container basis. Without admission control to enforce these requirements automatically, development teams could continue deploying privileged containers. This is a configuration that should be enforced through admission control policies, making admission control the higher-priority foundational capability.
+          3: |
+            A service mesh with mutual TLS provides encrypted inter-service communication and traffic observability, which are valuable capabilities. However, encrypting communication between containers that have known critical vulnerabilities does not reduce the attack surface meaningfully. If a container is compromised due to an unpatched vulnerability, the service mesh's mTLS certificates for that service could also be compromised. Addressing the vulnerable containers themselves must come before securing the communication between them.
+
+  - id: "d3_iac_security"
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Security Architecture - Infrastructure as Code Security"
+    themes:
+      standard:
+        title: "PREVENTING MISCONFIGURATIONS IN AUTOMATED DEPLOYMENTS"
+        narrative: |
+          A cloud engineering team at your company uses Terraform to manage all infrastructure deployments across three cloud environments: development, staging, and production. Last month, an engineer accidentally deployed a Terraform configuration to production that created an S3 bucket with public read access, exposing customer data for six hours before the misconfiguration was discovered. Investigation revealed that the engineer had copied a configuration from the development environment without modifying the access control settings.
+
+          The incident has raised concerns about the lack of security guardrails in the Infrastructure as Code pipeline. Currently, engineers write Terraform configurations, commit them to a Git repository, and a CI/CD pipeline automatically applies them to the target environment. There is no security review step in this process, and configurations are not validated against organizational security policies before deployment.
+
+          The security team needs to implement a preventive control that automatically detects and blocks insecure infrastructure configurations before they are applied to any environment, without significantly slowing down the deployment process.
+
+          What is the BEST approach to prevent insecure IaC configurations from being deployed?
+        choices:
+          - text: "Require manual security team review of all Terraform pull requests before they can be merged, with a service-level agreement of 24-hour review turnaround."
+          - text: "Implement cloud-native security monitoring tools that detect misconfigurations after deployment and automatically remediate them by reverting to the last known good state."
+          - text: "Restrict production deployment permissions to a single senior engineer who must manually verify all configuration settings before applying changes."
+          - text: "Integrate automated IaC scanning tools into the CI/CD pipeline that evaluate Terraform configurations against security policy rules and fail the pipeline if violations are detected."
+        success_text: |
+          Correct. Integrating automated IaC scanning tools directly into the CI/CD pipeline provides a preventive, scalable, and fast approach to catching misconfigurations before they reach any environment. Tools like Checkov, tfsec, or Terraform Sentinel evaluate infrastructure code against predefined security policies and can block deployments that violate rules such as public bucket access, unencrypted storage, or overly permissive security groups.
+
+          This approach embodies the security-as-code philosophy, where security policies are codified and enforced automatically as part of the development workflow. When an engineer submits a Terraform configuration that creates a publicly accessible S3 bucket, the scanner detects the violation, fails the pipeline, and provides the engineer with a clear explanation of the issue and how to fix it. This creates a fast feedback loop without requiring manual intervention.
+
+          By running these checks in the CI/CD pipeline, every configuration change is evaluated consistently against the same policy set, regardless of which engineer authored it or which environment it targets. This eliminates human error and ensures that security policies are enforced uniformly. The scanning adds minimal time to the pipeline, typically seconds to a few minutes, satisfying the requirement to avoid significantly slowing deployments.
+        failure_texts:
+          0: |
+            Manual security review of all pull requests introduces a significant bottleneck in the deployment process. With a 24-hour SLA, this would substantially slow down deployments and create a backlog as the team scales. Manual reviews are also prone to human error and inconsistency. Different reviewers may evaluate configurations differently, and fatigue can lead to missed issues. Automated scanning provides more consistent and immediate results.
+          1: |
+            Detect-and-remediate approaches are reactive rather than preventive. The incident already demonstrated the damage that can occur during the window between deployment and detection. Even with automatic remediation, the insecure configuration would be live for some period, potentially exposing data. The requirement specifically calls for a preventive control that blocks insecure configurations before deployment, not one that fixes them after the fact.
+          2: |
+            Creating a single point of human approval creates a bottleneck, a single point of failure, and does not scale. If the senior engineer is unavailable, deployments are blocked entirely. Additionally, a single person manually verifying all configuration settings is error-prone, especially under time pressure or with complex configurations. This approach also concentrates risk rather than distributing security responsibility across the pipeline with automated controls.
+
+  - id: "d3_embedded_iot_security"
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Security Architecture - Embedded and IoT Device Security"
+    themes:
+      standard:
+        title: "SECURING A SMART BUILDING MANAGEMENT SYSTEM"
+        narrative: |
+          Your company has moved into a new office building equipped with an IoT-based smart building management system. The system includes hundreds of devices: HVAC sensors and controllers, smart lighting, door access control panels, elevator monitoring systems, and environmental sensors. These devices communicate over a combination of Wi-Fi, Zigbee, and Ethernet connections and are managed through a central building management platform.
+
+          During a security assessment, you discover several alarming findings. Many IoT devices are running outdated firmware with known vulnerabilities, some devices use default credentials, the devices share the same network as corporate workstations, and several devices communicate with external cloud services using unencrypted protocols. The building management vendor states that some legacy devices cannot be updated and do not support modern encryption standards.
+
+          The CISO wants you to develop a security strategy that accounts for the inherent limitations of IoT devices, including constrained processing power, inability to run endpoint security agents, and the presence of legacy devices that cannot be patched or upgraded.
+
+          What is the BEST overall strategy to secure the IoT environment?
+        choices:
+          - text: "Replace all IoT devices that cannot support modern encryption and firmware updates with newer models that meet current security standards."
+          - text: "Isolate all IoT devices on a dedicated network segment with strict firewall rules, implement network-based monitoring for anomalous device behavior, and change all default credentials."
+          - text: "Install endpoint detection and response agents on all IoT devices to monitor for malicious activity and enable remote firmware management."
+          - text: "Disable all external cloud communication from IoT devices and require the building management platform to operate entirely on the local network without internet access."
+        success_text: |
+          Well done. This strategy addresses the unique security challenges of IoT devices by applying compensating controls that work around their inherent limitations. Network segmentation isolates IoT devices from the corporate network, preventing a compromised building sensor from becoming a pivot point to corporate assets. Strict firewall rules control which traffic flows are permitted to and from the IoT segment.
+
+          Network-based monitoring through a solution like a network detection and response (NDR) tool or IoT-specific security platform can establish behavioral baselines for each device type and detect anomalies without requiring agents on the devices themselves. This is critical because most IoT devices lack the processing power, memory, and operating system capabilities to run traditional endpoint security software. By monitoring at the network level, you can detect compromised devices, unauthorized communication attempts, and unusual traffic patterns.
+
+          Changing default credentials is a fundamental and immediately actionable step that closes one of the most commonly exploited IoT attack vectors. This comprehensive approach, combining segmentation, monitoring, and credential management, provides layered defense that accounts for devices that cannot be patched or upgraded, addressing the reality of managing legacy IoT equipment.
+        failure_texts:
+          0: |
+            While replacing legacy devices with modern, more secure models would be ideal from a security perspective, it is often impractical due to cost, contractual obligations with building management vendors, and the sheer number of devices involved. Some specialized building management devices may not have modern alternatives, and a wholesale replacement could disrupt building operations. The question asks for the best strategy given the constraints, including the presence of legacy devices that cannot be upgraded.
+          2: |
+            Most IoT devices cannot run endpoint detection and response agents. These devices typically use embedded operating systems with limited processing power, memory, and storage. They often run real-time operating systems (RTOS) or minimal Linux distributions that do not support standard software installation. EDR agents are designed for general-purpose computing devices like workstations and servers, not resource-constrained embedded systems. This approach is technically infeasible for the vast majority of IoT devices.
+          3: |
+            Disabling all external cloud communication could break critical functionality. Many modern IoT and building management systems rely on cloud services for firmware updates, remote monitoring, analytics, and vendor support. Completely air-gapping the building management platform may prevent the vendor from providing necessary updates and support. The better approach is to control and monitor external communications through firewall rules rather than blocking them entirely.
+
+  - id: "d3_high_availability_dr"
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Security Architecture - High Availability and Disaster Recovery"
+    themes:
+      standard:
+        title: "DESIGNING RESILIENCE FOR A CRITICAL PAYMENT SYSTEM"
+        narrative: |
+          You are the lead architect for a payment processing company that handles transactions for thousands of merchants. The platform must maintain 99.99% uptime, which allows for only about 52 minutes of downtime per year. A recent data center power outage caused a four-hour service disruption, resulting in significant financial losses for merchant clients and reputational damage to the company.
+
+          The executive team has mandated a redesign of the infrastructure to ensure that no single point of failure can cause a service outage. The system currently runs in a single data center with redundant servers but no geographic diversity. The recovery time objective (RTO) for the payment processing system is 15 minutes, and the recovery point objective (RPO) is zero, meaning no transaction data can be lost.
+
+          You need to design an architecture that can survive the complete loss of a data center while meeting the stated RTO and RPO requirements. The solution must also account for database consistency, as payment transactions require strong data integrity guarantees.
+
+          What is the BEST architecture to meet the uptime, RTO, and RPO requirements?
+        choices:
+          - text: "Deploy an active-active configuration across two geographically separated data centers with synchronous database replication and automated failover using global load balancing."
+          - text: "Deploy an active-passive configuration with an identical standby data center that receives hourly database backups and can be activated manually within the 15-minute RTO window."
+          - text: "Deploy the payment system across three availability zones within the same cloud region with asynchronous database replication and automated failover between zones."
+          - text: "Implement a cold standby site with weekly full backups stored offsite and a documented manual recovery procedure that the operations team can execute within four hours."
+        success_text: |
+          Excellent. An active-active configuration across geographically separated data centers is the correct architecture for these stringent requirements. With active-active, both data centers are processing transactions simultaneously, meaning there is no failover delay since both sites are always operational. If one data center fails completely, the other continues processing without interruption, easily meeting the 15-minute RTO by eliminating failover time entirely.
+
+          Synchronous database replication ensures that every transaction is committed to both data centers before being acknowledged to the client. This guarantees an RPO of zero because no committed transaction exists in only one location. While synchronous replication introduces some latency, for a payment processing system where data integrity is paramount, this tradeoff is necessary and expected.
+
+          Global load balancing distributes traffic across both data centers and provides health monitoring. When one site becomes unavailable, the load balancer automatically directs all traffic to the surviving site. This automated failover eliminates human intervention delays and ensures continuous service availability. The combination of active-active processing, synchronous replication, and automated failover provides the resilience needed for 99.99% uptime with zero data loss.
+        failure_texts:
+          1: |
+            An active-passive configuration with hourly backups has two critical failures. First, hourly backups mean the RPO is up to one hour, not zero. Any transactions processed since the last backup would be lost during a failover, violating the zero-RPO requirement. Second, manual activation introduces human delay and error potential. While the standby site may technically be able to start within 15 minutes, manual processes under pressure are unreliable and do not provide the availability guarantees needed for 99.99% uptime.
+          2: |
+            While deploying across three availability zones provides redundancy, keeping everything within the same cloud region does not protect against region-level outages, which do occur. More critically, asynchronous database replication means there is a lag between when a transaction is committed at the primary and when it is replicated to the secondary. During failover, any transactions not yet replicated would be lost, violating the zero-RPO requirement. Asynchronous replication cannot guarantee zero data loss.
+          3: |
+            A cold standby site with weekly backups is completely inadequate for these requirements. The RPO would be up to one week, meaning potentially days of transaction data could be lost. A four-hour recovery time exceeds the 15-minute RTO by a factor of 16. Cold standby sites require significant time to provision, configure, and bring online. This architecture is suited for non-critical systems with relaxed recovery requirements, not a payment processing platform demanding 99.99% uptime.

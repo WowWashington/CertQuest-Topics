@@ -1,0 +1,88 @@
+certification:
+  id: comptia-security-plus
+  name: "CompTIA Security+"
+  full_name: "CompTIA Security+ (SY0-701)"
+  organization: "CompTIA"
+
+domains:
+  count: 5
+  list:
+    - id: 1
+      name: "General Security Concepts"
+      short_name: "Security Concepts"
+      themes:
+        standard:
+          title: "GENERAL SECURITY CONCEPTS"
+          subtitle: "Foundational principles of information security"
+    - id: 2
+      name: "Threats, Vulnerabilities, and Mitigations"
+      short_name: "Threats & Vulns"
+      themes:
+        standard:
+          title: "THREATS, VULNERABILITIES, AND MITIGATIONS"
+          subtitle: "Identify and counter the threat landscape"
+    - id: 3
+      name: "Security Architecture"
+      short_name: "Sec Architecture"
+      themes:
+        standard:
+          title: "SECURITY ARCHITECTURE"
+          subtitle: "Design and implement secure infrastructure"
+    - id: 4
+      name: "Security Operations"
+      short_name: "Sec Operations"
+      themes:
+        standard:
+          title: "SECURITY OPERATIONS"
+          subtitle: "Apply operational security practices and procedures"
+    - id: 5
+      name: "Security Program Management and Oversight"
+      short_name: "Program Mgmt"
+      themes:
+        standard:
+          title: "SECURITY PROGRAM MANAGEMENT AND OVERSIGHT"
+          subtitle: "Govern, manage, and oversee security programs"
+
+presentation:
+  themes:
+    standard:
+      display_name: "CompTIA Security+ Training"
+      game_title: "Security+ Certification Training"
+      subtitle: "CompTIA SY0-701 Exam Preparation"
+      player_term: "Candidate"
+      domain_term: "Domain"
+      narrator: "SECURITY MENTOR"
+      victory_message: |
+        Congratulations, Candidate! You have demonstrated a strong command of
+        cybersecurity principles across all five domains of the CompTIA Security+
+        exam. Your knowledge of threats, architecture, operations, and governance
+        proves you are ready to protect organizations and advance your career.
+        Go forward with confidence — you have earned the title of Security+ Expert!
+
+scoring:
+  scenarios_per_domain: 10
+  xp_per_correct: 50
+  hp_penalty_wrong: 20
+  max_hp: 100
+  starting_hp: 100
+  titles:
+    - threshold: 0
+      standard: "Security Novice"
+    - threshold: 50
+      standard: "Security Apprentice"
+    - threshold: 100
+      standard: "Security Technician"
+    - threshold: 150
+      standard: "Security Analyst"
+    - threshold: 200
+      standard: "Security Specialist"
+    - threshold: 300
+      standard: "Security Professional"
+    - threshold: 400
+      standard: "Security Champion"
+    - threshold: 500
+      standard: "Security+ Expert"
+
+performance:
+  excellent: 85
+  passing: 70

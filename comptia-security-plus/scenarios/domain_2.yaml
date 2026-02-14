@@ -1,0 +1,731 @@
+domain: 2
+domain_name: "Threats, Vulnerabilities, and Mitigations"
+
+scenarios:
+  - id: "d2_malware_types_ransomware"
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Threats, Vulnerabilities, and Mitigations - Malware Types"
+    themes:
+      standard:
+        title: "ENCRYPTED FILES AND RANSOM DEMANDS ACROSS THE NETWORK"
+        narrative: |
+          You are a security analyst at a manufacturing company. On Monday morning, multiple
+          help desk tickets flood in simultaneously from employees across three departments
+          reporting that they cannot open their files. When you investigate, you discover that
+          files on shared network drives and local workstations have been renamed with a
+          .locked extension. Each affected directory contains a text file demanding payment
+          of 5 Bitcoin to a specified wallet address within 72 hours, threatening permanent
+          data destruction if the deadline passes.
+
+          Your initial forensic analysis reveals that the attack originated from a phishing
+          email opened by an accounts payable clerk on Friday afternoon. The malware used the
+          clerk's credentials to authenticate to network shares and systematically encrypted
+          files using a strong encryption algorithm. Backup systems were also targeted, with
+          the most recent backup snapshots being deleted before the file encryption began.
+
+          Based on the indicators observed, which type of malware has MOST likely compromised
+          the organization?
+        choices:
+          - text: "A trojan horse, because the malware was disguised as a legitimate email attachment to gain initial access"
+          - text: "Ransomware, because the malware encrypted files and demanded cryptocurrency payment for the decryption key"
+          - text: "A worm, because the malware spread laterally across multiple network segments without user interaction"
+          - text: "A rootkit, because the malware embedded itself deeply enough to delete backup snapshots"
+        success_text: |
+          Correct. This scenario describes a classic ransomware attack. Ransomware is a type
+          of malware specifically designed to deny access to data or systems, typically by
+          encrypting files with strong cryptographic algorithms, and then demanding payment
+          (usually in cryptocurrency) for the decryption key. The hallmarks present in this
+          scenario include mass file encryption, appended file extensions, ransom notes with
+          payment instructions and deadlines, and deliberate targeting of backup systems to
+          prevent recovery.
+
+          Modern ransomware campaigns often follow a multi-stage attack pattern: initial access
+          through phishing or exploitation, credential harvesting for lateral movement,
+          identification and destruction of backups, and finally the encryption payload. Some
+          advanced variants also exfiltrate data before encryption, enabling double extortion
+          where attackers threaten to publish stolen data if the ransom is not paid. Prevention
+          strategies include robust email filtering, network segmentation, immutable offline
+          backups, endpoint detection and response, and regular security awareness training.
+        failure_texts:
+          0: |
+            Incorrect. While the initial phishing email may have contained a trojan (malware
+            disguised as a legitimate file), the trojan would describe only the delivery
+            mechanism, not the primary malware classification. The defining behavior of this
+            malware is the encryption of files and demand for ransom payment, which is the
+            signature characteristic of ransomware. A trojan is a delivery method; ransomware
+            is the payload and the correct classification based on the observed impact.
+          2: |
+            Incorrect. A worm is malware that self-replicates and spreads across networks
+            without requiring user interaction. While the malware in this scenario did spread
+            across network segments, it did so by using stolen credentials to authenticate
+            to network shares, which is lateral movement, not self-replication. The defining
+            characteristic is the file encryption and ransom demand, not the propagation
+            method. Worms are classified by their self-replicating behavior, while ransomware
+            is classified by its encryption-and-extortion behavior.
+          3: |
+            Incorrect. A rootkit is malware designed to provide persistent, privileged access
+            to a system while hiding its presence from detection tools. While the malware
+            demonstrated advanced capabilities by deleting backup snapshots, this behavior
+            is characteristic of modern ransomware's anti-recovery tactics, not rootkit
+            functionality. Rootkits focus on stealth and persistence rather than on
+            encrypting files and demanding payment, which are the defining traits of
+            ransomware.
+
+  - id: "d2_phishing_social_engineering"
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Threats, Vulnerabilities, and Mitigations - Phishing and Social Engineering"
+    themes:
+      standard:
+        title: "TARGETED EMAIL CAMPAIGN AGAINST THE FINANCE DEPARTMENT"
+        narrative: |
+          As a security analyst, you are investigating a series of suspicious emails reported
+          by members of the finance department. Each email appears to come from a known vendor
+          and references specific invoice numbers and project codes that are accurate. The
+          emails contain links to what appears to be the vendor's invoice portal but the URLs,
+          upon close inspection, use a domain that is one character different from the
+          legitimate vendor domain.
+
+          The emails are addressed to specific individuals by name and title, and they reference
+          ongoing projects that only finance team members and the vendor would know about. Your
+          investigation reveals that the vendor's email system was compromised two weeks ago,
+          and the attacker likely harvested contact information, project details, and
+          communication patterns before launching this campaign.
+
+          Three finance team members clicked the link and entered their corporate credentials
+          on the fake portal before the attack was detected.
+
+          Which type of attack BEST describes this targeted email campaign?
+        choices:
+          - text: "Pharming, because the attacker redirected users to a fraudulent website that mimicked the legitimate vendor portal"
+          - text: "Watering hole attack, because the attacker compromised a website frequently visited by finance team members"
+          - text: "Whaling, because the attack targeted high-value individuals in the finance department"
+          - text: "Spear phishing, because the emails were specifically crafted using detailed information about the targets and their business relationships"
+        success_text: |
+          Correct. This is a spear phishing attack, which is a targeted form of phishing where
+          the attacker crafts highly personalized messages aimed at specific individuals or
+          groups. Unlike generic phishing that casts a wide net with mass emails, spear
+          phishing uses detailed reconnaissance to make the attack highly convincing. In this
+          scenario, the attacker leveraged information from the compromised vendor email
+          system to reference real invoice numbers, project codes, and individual names
+          and titles.
+
+          Spear phishing is one of the most effective initial access techniques because the
+          personalization significantly increases the likelihood that targets will trust the
+          communication. Defense strategies include security awareness training focused on
+          verifying unexpected requests through out-of-band communication, email
+          authentication protocols (SPF, DKIM, DMARC), URL filtering and sandboxing, and
+          multi-factor authentication to limit the impact of compromised credentials.
+        failure_texts:
+          0: |
+            Incorrect. Pharming involves redirecting users from a legitimate website to a
+            fraudulent one, typically through DNS poisoning or hosts file modification. In
+            pharming, the user types the correct URL but is silently redirected. In this
+            scenario, the attacker sent emails containing a lookalike URL that users
+            voluntarily clicked. The attack vector is the deceptive email with a fraudulent
+            link, not DNS manipulation, making this spear phishing rather than pharming.
+          1: |
+            Incorrect. A watering hole attack involves compromising a website that the
+            target group is known to visit regularly, then waiting for victims to visit the
+            infected site. While the attacker did compromise the vendor's systems, the
+            attack was delivered through targeted emails, not by infecting the vendor's
+            actual portal and waiting for finance users to visit it. The email-based
+            delivery with personalized content defines this as spear phishing.
+          2: |
+            Incorrect. Whaling is a specific type of phishing that targets C-level executives
+            or other senior leadership. While the finance department handles sensitive
+            operations, the scenario describes targeting finance team members broadly rather
+            than specifically targeting the CFO or other senior executives. The defining
+            characteristic of this attack is the detailed personalization based on
+            reconnaissance, which is the hallmark of spear phishing. Whaling would target
+            the most senior individuals specifically.
+
+  - id: "d2_application_attacks_sqli"
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Threats, Vulnerabilities, and Mitigations - Application Attacks"
+    themes:
+      standard:
+        title: "ANOMALOUS DATABASE QUERIES FROM THE WEB APPLICATION"
+        narrative: |
+          You are a security analyst monitoring the web application firewall (WAF) logs for
+          your company's customer-facing portal. You notice a series of unusual requests
+          targeting the login page. The HTTP POST requests contain input values such as
+          ' OR '1'='1' -- in the username field and test in the password field. The WAF
+          has blocked most of these attempts, but you observe that several slightly
+          different variations of the malicious input have bypassed the WAF rules.
+
+          Upon investigating the application logs, you find that one successful request
+          caused the database to return the entire contents of the users table, including
+          usernames, email addresses, and hashed passwords. The application's error handling
+          also exposed the database type and version in a verbose error message displayed
+          to the attacker.
+
+          Which type of application attack is being attempted against the login page?
+        choices:
+          - text: "SQL injection, because the attacker is inserting malicious SQL statements through the application's input fields to manipulate database queries"
+          - text: "Cross-site scripting (XSS), because the attacker is injecting code through the login form to execute in other users' browsers"
+          - text: "Cross-site request forgery (CSRF), because the attacker is tricking the application into executing unauthorized database commands"
+          - text: "Directory traversal, because the attacker is attempting to access the database files directly through manipulated input paths"
+        success_text: |
+          Correct. This is a SQL injection (SQLi) attack, one of the most prevalent and
+          dangerous web application vulnerabilities. The attacker is inserting malicious SQL
+          syntax into input fields that are incorporated directly into database queries
+          without proper sanitization. The classic payload ' OR '1'='1' -- attempts to
+          modify the WHERE clause of the authentication query so that it always evaluates
+          to true, bypassing authentication and potentially returning all records.
+
+          SQL injection prevention requires a multi-layered approach: parameterized queries
+          (prepared statements) that separate SQL logic from data, input validation that
+          rejects unexpected characters, the principle of least privilege for database
+          accounts used by the application, disabling verbose error messages in production,
+          and WAF rules as an additional defense layer. The Security+ exam covers SQLi as
+          a critical application vulnerability that can lead to data theft, data
+          manipulation, authentication bypass, and in severe cases, remote command
+          execution on the database server.
+        failure_texts:
+          1: |
+            Incorrect. Cross-site scripting (XSS) involves injecting malicious client-side
+            scripts (typically JavaScript) that execute in other users' web browsers. XSS
+            payloads typically contain HTML tags and JavaScript code such as <script>
+            elements. The payloads described in this scenario contain SQL syntax (OR, single
+            quotes, double dashes for SQL comments) designed to manipulate database queries,
+            not browser-side scripts. The target is the database backend, not other users'
+            browsers.
+          2: |
+            Incorrect. Cross-site request forgery (CSRF) tricks authenticated users into
+            unknowingly submitting requests to a web application where they are already
+            authenticated. CSRF exploits the trust that a site has in the user's browser.
+            In this scenario, the attacker is directly sending crafted input to manipulate
+            database queries, not tricking legitimate users into performing unintended
+            actions. The malicious SQL syntax in the input fields is a signature of SQL
+            injection, not CSRF.
+          3: |
+            Incorrect. Directory traversal (also called path traversal) involves manipulating
+            file paths in application input to access files outside the intended directory,
+            typically using sequences like ../../../etc/passwd. The attack described uses SQL
+            syntax in input fields to manipulate database queries, not file path manipulation
+            to access server files. The payloads contain SQL operators and comments, which
+            are specific to SQL injection attacks.
+
+  - id: "d2_network_attacks_ddos"
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Threats, Vulnerabilities, and Mitigations - Network Attacks"
+    themes:
+      standard:
+        title: "ONLINE RETAIL PLATFORM OVERWHELMED DURING PEAK SEASON"
+        narrative: |
+          You are the security operations center lead for a major online retailer. During the
+          annual holiday sale event, your monitoring dashboard shows that the company's web
+          servers are becoming unresponsive. Network traffic analysis reveals an enormous
+          volume of incoming traffic from tens of thousands of unique IP addresses across
+          multiple countries, far exceeding normal customer traffic patterns.
+
+          The traffic consists primarily of HTTP GET requests to the homepage and product
+          listing pages at a rate of over 500,000 requests per second. Your CDN provider
+          reports that their edge servers are also being saturated. The traffic sources appear
+          to be a mixture of residential and IoT device IP addresses, suggesting a botnet is
+          being used. Legitimate customers are reporting that the website is completely
+          inaccessible, and the company is losing approximately $50,000 per minute in sales.
+
+          Which type of network attack is MOST likely causing the disruption to the online
+          retail platform?
+        choices:
+          - text: "Man-in-the-middle attack, because the attacker is intercepting and disrupting traffic between customers and the web servers"
+          - text: "DNS poisoning, because the attacker has redirected the company's domain to overwhelm their servers with misdirected traffic"
+          - text: "Distributed denial-of-service (DDoS) attack, because a botnet of compromised devices is flooding the servers with traffic to exhaust their capacity"
+          - text: "ARP spoofing, because the attacker is manipulating network address resolution to redirect traffic and cause congestion"
+        success_text: |
+          Correct. This is a distributed denial-of-service (DDoS) attack, characterized by a
+          massive volume of traffic originating from thousands of unique IP addresses
+          (indicating a distributed attack from a botnet) with the goal of overwhelming the
+          target's capacity and making services unavailable to legitimate users. The use of
+          compromised residential and IoT devices as traffic sources is a hallmark of modern
+          DDoS botnets.
+
+          DDoS attacks can target different layers of the network stack. This scenario
+          describes an application-layer (Layer 7) DDoS attack since the traffic consists
+          of valid HTTP GET requests rather than raw packet floods. Application-layer attacks
+          are particularly challenging to mitigate because each individual request appears
+          legitimate. Defense strategies include DDoS mitigation services, rate limiting,
+          geographic IP filtering, web application firewalls, auto-scaling infrastructure,
+          content delivery networks, and challenge-based mechanisms like CAPTCHAs for
+          suspicious traffic patterns.
+        failure_texts:
+          0: |
+            Incorrect. A man-in-the-middle (MitM) attack involves an attacker positioning
+            themselves between two communicating parties to intercept, read, or modify
+            traffic. MitM attacks are about interception and manipulation of data in
+            transit, not about overwhelming servers with massive traffic volumes. The
+            scenario describes tens of thousands of unique source IP addresses sending
+            overwhelming volumes of traffic, which is the signature pattern of a DDoS
+            attack, not traffic interception.
+          1: |
+            Incorrect. DNS poisoning (or DNS cache poisoning) involves corrupting DNS
+            resolver caches to redirect users to fraudulent IP addresses. If DNS poisoning
+            had occurred, customers would be redirected to a different server entirely rather
+            than causing the legitimate servers to become overwhelmed. The scenario describes
+            massive traffic volumes from a botnet hitting the actual web servers, which
+            indicates a volumetric DDoS attack rather than DNS manipulation.
+          3: |
+            Incorrect. ARP spoofing is a local network attack where an attacker sends
+            falsified ARP messages to associate their MAC address with a legitimate IP
+            address on a local network segment. ARP spoofing operates at Layer 2 and affects
+            local network communication, not internet-facing web servers receiving traffic
+            from global IP addresses. The scenario involves tens of thousands of external
+            IP addresses flooding an internet-facing platform, which is far beyond the scope
+            of an ARP spoofing attack.
+
+  - id: "d2_vulnerability_scanning"
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Threats, Vulnerabilities, and Mitigations - Vulnerability Scanning"
+    themes:
+      standard:
+        title: "PRIORITIZING VULNERABILITY REMEDIATION WITH LIMITED RESOURCES"
+        narrative: |
+          You are a vulnerability management analyst at a financial services firm. Your
+          quarterly vulnerability scan has just completed, and the results show 2,847
+          vulnerabilities across the organization's infrastructure. The scan identified
+          findings ranging from critical remote code execution vulnerabilities on internet-
+          facing servers to low-severity information disclosure issues on internal
+          workstations. Your team has limited resources and cannot remediate all
+          vulnerabilities simultaneously.
+
+          The CISO has asked you to develop a prioritized remediation plan. She wants to
+          understand which vulnerabilities should be addressed first based on their actual
+          risk to the organization, not just their raw severity scores. She emphasizes that
+          context matters: a critical vulnerability on an isolated test server may be less
+          urgent than a high-severity vulnerability on a production server processing
+          customer transactions.
+
+          Which approach BEST supports the CISO's request for contextual vulnerability
+          prioritization?
+        choices:
+          - text: "Remediate all critical and high vulnerabilities first in alphabetical order by CVE identifier to ensure systematic coverage"
+          - text: "Focus exclusively on vulnerabilities that have known public exploits, ignoring all others regardless of severity"
+          - text: "Apply vendor patches for all vulnerabilities simultaneously using automated deployment to eliminate the backlog"
+          - text: "Combine CVSS severity scores with asset criticality, network exposure, exploit availability, and business context to calculate risk-based priority"
+        success_text: |
+          Correct. Risk-based vulnerability prioritization combines multiple factors to
+          determine the actual risk a vulnerability poses to the organization. This approach
+          goes beyond raw CVSS scores by incorporating asset criticality (how important the
+          affected system is to business operations), network exposure (whether the system
+          is internet-facing, in a DMZ, or on an isolated internal segment), exploit
+          availability (whether working exploits exist in the wild), and business context
+          (the data and processes the system supports).
+
+          This approach aligns with the CISO's requirement that context matters for
+          remediation prioritization. A critical vulnerability (CVSS 9.8) on an internet-
+          facing production server processing financial transactions would receive higher
+          priority than the same vulnerability on an isolated development server with no
+          sensitive data. Modern vulnerability management frameworks like SSVC (Stakeholder-
+          Specific Vulnerability Categorization) and EPSS (Exploit Prediction Scoring System)
+          support this risk-based approach by providing additional context beyond traditional
+          CVSS scores.
+        failure_texts:
+          0: |
+            Incorrect. Remediating vulnerabilities in alphabetical order by CVE identifier
+            does not consider the actual risk each vulnerability poses to the organization.
+            This approach is arbitrary and does not account for asset criticality, network
+            exposure, or exploit availability. A critical vulnerability on an internet-facing
+            production server could be deprioritized in favor of a critical vulnerability on
+            an isolated test system simply because of its CVE number. Risk-based
+            prioritization requires contextual analysis, not alphabetical sorting.
+          1: |
+            Incorrect. While exploit availability is an important factor in vulnerability
+            prioritization, focusing exclusively on vulnerabilities with known exploits
+            ignores other critical risk factors. A high-severity vulnerability on a critical
+            internet-facing system may warrant immediate attention even if no public exploit
+            exists yet, because exploit development can happen rapidly. Conversely, a
+            vulnerability with a known exploit on an isolated, non-critical system may be
+            lower priority. Effective prioritization requires considering multiple factors
+            in combination.
+          2: |
+            Incorrect. Applying all patches simultaneously through automated deployment is
+            not practical or safe for most organizations. Untested patches can cause system
+            outages, application compatibility issues, and service disruptions, especially
+            in production environments. Additionally, this approach does not address the
+            CISO's request for prioritization; it attempts to treat all vulnerabilities
+            equally. Proper vulnerability management requires risk-based prioritization,
+            testing of patches, and staged deployment with rollback plans.
+
+  - id: "d2_threat_intelligence"
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Threats, Vulnerabilities, and Mitigations - Threat Intelligence"
+    themes:
+      standard:
+        title: "INTEGRATING THREAT FEEDS INTO SECURITY OPERATIONS"
+        narrative: |
+          You are a threat intelligence analyst at a large healthcare organization. The security
+          operations center (SOC) has been experiencing alert fatigue due to the high volume of
+          alerts generated by the SIEM. The SOC manager asks you to integrate threat
+          intelligence feeds to improve alert quality and help analysts focus on the most
+          relevant threats to the healthcare sector.
+
+          You evaluate several threat intelligence sources: a commercial feed providing
+          indicators of compromise (IOCs) updated hourly, an open-source feed from an
+          industry-specific Information Sharing and Analysis Center (ISAC), government
+          advisories from CISA, and a dark web monitoring service. The SOC manager wants to
+          understand which type of threat intelligence will provide the most actionable,
+          real-time value when integrated directly into the SIEM for automated detection.
+
+          Which threat intelligence source would provide the MOST actionable data for
+          automated SIEM integration to improve real-time detection capabilities?
+        choices:
+          - text: "The commercial IOC feed with hourly updates, because it provides machine-readable indicators like IP addresses, domains, and file hashes that can be directly correlated with SIEM events"
+          - text: "The ISAC open-source feed, because it provides healthcare-specific strategic intelligence about emerging threat actor campaigns"
+          - text: "CISA government advisories, because they carry the highest authority and credibility for threat information"
+          - text: "The dark web monitoring service, because it provides early warning of attacks being planned against the organization"
+        success_text: |
+          Correct. The commercial IOC feed with hourly updates provides tactical threat
+          intelligence in machine-readable formats that can be directly integrated into the
+          SIEM for automated correlation. Indicators of compromise such as malicious IP
+          addresses, domain names, file hashes, and URLs can be automatically matched against
+          network traffic, DNS logs, endpoint telemetry, and other data sources to generate
+          high-fidelity alerts when a match is found.
+
+          Threat intelligence exists at three levels: strategic (high-level trends and
+          motivations, consumed by executives), operational (details about specific campaigns
+          and TTPs, consumed by security managers), and tactical (specific IOCs and detection
+          signatures, consumed by security tools and SOC analysts). For automated SIEM
+          integration, tactical intelligence in standardized formats like STIX/TAXII provides
+          the most immediate, actionable value. The other sources provide valuable context
+          but are better consumed by human analysts rather than automated detection systems.
+        failure_texts:
+          1: |
+            Incorrect. While the healthcare-specific ISAC feed provides valuable context
+            about threats targeting the sector, ISAC intelligence is typically operational
+            or strategic in nature, focusing on threat actor campaigns, tactics, techniques,
+            and procedures (TTPs), and emerging trends. This type of intelligence is best
+            consumed by human analysts to inform security strategy rather than directly
+            integrated into SIEM rules for automated detection. Automated SIEM integration
+            requires machine-readable tactical indicators like specific IOCs.
+          2: |
+            Incorrect. CISA advisories are authoritative and valuable sources of threat
+            information, but they are published as human-readable reports and advisories
+            rather than machine-readable feeds optimized for SIEM integration. CISA
+            advisories provide operational and strategic intelligence about vulnerabilities,
+            threat actors, and mitigation recommendations. While essential for security
+            awareness and planning, they are not designed for real-time automated detection
+            correlation in the way that tactical IOC feeds are.
+          3: |
+            Incorrect. Dark web monitoring provides valuable early warning intelligence about
+            potential threats, stolen credentials, or planned attacks. However, dark web
+            intelligence is typically unstructured, requires significant human analysis to
+            validate and contextualize, and does not provide the machine-readable indicator
+            formats needed for automated SIEM correlation. It serves as an important input
+            for threat intelligence programs but is not optimal for direct automated SIEM
+            integration.
+
+  - id: "d2_supply_chain_attacks"
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Threats, Vulnerabilities, and Mitigations - Supply Chain Attacks"
+    themes:
+      standard:
+        title: "MALICIOUS CODE DISCOVERED IN A TRUSTED SOFTWARE UPDATE"
+        narrative: |
+          Your organization uses a widely trusted network monitoring tool deployed on
+          thousands of servers across your infrastructure. During routine threat hunting,
+          your team discovers anomalous outbound communications from several servers running
+          the monitoring tool. The traffic is connecting to command-and-control infrastructure
+          that was not previously known.
+
+          After extensive analysis, your incident response team determines that a recent
+          software update from the monitoring tool vendor contained a malicious backdoor. The
+          vendor's build system was compromised by an advanced threat actor who injected
+          malicious code into the update before it was digitally signed and distributed to
+          all customers. Because the update was signed with the vendor's legitimate code
+          signing certificate and distributed through official channels, it bypassed all of
+          your organization's security controls.
+
+          Which type of attack vector BEST describes how the malicious code was introduced
+          into your organization's environment?
+        choices:
+          - text: "Zero-day exploit, because the malicious code exploited a previously unknown vulnerability in the monitoring tool"
+          - text: "Supply chain attack, because the threat actor compromised the vendor's build process to distribute malicious code through trusted update channels"
+          - text: "Watering hole attack, because the attacker compromised a resource commonly used by the target organization"
+          - text: "Trojan horse, because the malicious code was hidden inside a legitimate software update"
+        success_text: |
+          Correct. This is a supply chain attack, specifically a software supply chain
+          compromise. The threat actor targeted the vendor's build and distribution
+          infrastructure rather than attacking your organization directly. By injecting
+          malicious code into the vendor's build process before the update was signed and
+          distributed, the attacker was able to leverage the trust relationship between
+          your organization and the vendor to deliver malware through official, trusted
+          channels.
+
+          Supply chain attacks are particularly devastating because they exploit trust
+          relationships and bypass security controls designed to detect untrusted software.
+          When a legitimate vendor distributes a signed update containing malicious code,
+          traditional security controls like application whitelisting and code signature
+          verification provide no protection. Mitigation strategies include vendor security
+          assessments, software bill of materials (SBOM) analysis, behavioral monitoring of
+          trusted applications, network segmentation to limit blast radius, and zero trust
+          principles that verify behavior regardless of source reputation.
+        failure_texts:
+          0: |
+            Incorrect. A zero-day exploit targets a previously unknown vulnerability in
+            software. In this scenario, there was no vulnerability being exploited in the
+            traditional sense. Instead, the attacker deliberately inserted malicious code
+            into the vendor's build process. The monitoring tool was not vulnerable; it was
+            intentionally compromised at the source. The distinction is between exploiting
+            a flaw versus deliberately tainting the software supply chain.
+          2: |
+            Incorrect. A watering hole attack involves compromising a website or resource
+            that the target group frequently visits, then waiting for victims to access the
+            infected resource. While there is a superficial similarity in that a commonly
+            used resource was compromised, the attack vector is fundamentally different.
+            The malicious code was delivered through the vendor's software update mechanism,
+            not through a compromised website. Supply chain attacks specifically target the
+            development, build, or distribution process of software or hardware.
+          3: |
+            Incorrect. While a trojan horse describes malware disguised as legitimate
+            software, this classification does not capture the full nature of the attack.
+            The defining characteristic is not just that malicious code was hidden in a
+            legitimate update but that the vendor's own build and distribution infrastructure
+            was compromised to inject the code. A trojan describes the payload's disguise;
+            a supply chain attack describes the attack vector through which the compromised
+            software reached the organization through trusted channels.
+
+  - id: "d2_password_attacks"
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Threats, Vulnerabilities, and Mitigations - Password Attacks"
+    themes:
+      standard:
+        title: "MASS ACCOUNT COMPROMISES USING LEAKED CREDENTIALS"
+        narrative: |
+          You are the security operations lead for a large SaaS platform with over two
+          million registered users. Your monitoring systems detect a sudden spike in
+          successful login attempts from IP addresses across multiple countries, many of which
+          have never been associated with the accounts being accessed. Over a 24-hour period,
+          approximately 15,000 accounts are successfully accessed.
+
+          Your investigation reveals several key findings. The login attempts use valid
+          username and password combinations, so no brute force detection triggers fired. The
+          credentials being used match username-password pairs found in a recently published
+          database breach from an unrelated social media platform. The attackers are testing
+          each credential pair only once against your platform, and they are using residential
+          proxy networks to distribute attempts across thousands of IP addresses to avoid
+          rate-limiting.
+
+          Which type of password attack BEST describes the technique being used against your
+          platform?
+        choices:
+          - text: "Brute force attack, because the attackers are systematically trying credentials against every account"
+          - text: "Dictionary attack, because the attackers are using a list of known words and common passwords"
+          - text: "Credential stuffing, because the attackers are using username-password pairs stolen from a different platform's breach"
+          - text: "Password spraying, because the attackers are trying common passwords across many accounts to avoid lockouts"
+        success_text: |
+          Correct. This is a credential stuffing attack, which exploits the common practice
+          of password reuse across multiple services. Attackers obtain username-password
+          pairs from a data breach at one organization and systematically test those same
+          credentials against other platforms. Because many users reuse passwords, a
+          significant percentage of the stolen credentials work on other services.
+
+          Credential stuffing is distinct from other password attacks because the attacker
+          already has valid credentials from another source. Each credential pair is typically
+          tested only once per target platform, making it difficult to detect with traditional
+          brute force detection mechanisms that look for multiple failed attempts. Effective
+          defenses include requiring multi-factor authentication, implementing credential
+          screening against known breach databases (like Have I Been Pwned), using CAPTCHA
+          challenges for suspicious login patterns, device fingerprinting, and behavioral
+          analytics that detect login anomalies such as unusual geographic locations.
+        failure_texts:
+          0: |
+            Incorrect. A brute force attack systematically tries every possible combination
+            of characters until the correct password is found. In this scenario, the
+            attackers are not guessing passwords; they are using specific, known username-
+            password pairs from an external data breach. Each credential is tested only once,
+            which is the opposite of brute force's repeated guessing approach. The efficiency
+            and specificity of using stolen credential pairs distinguishes this as credential
+            stuffing.
+          1: |
+            Incorrect. A dictionary attack uses a precompiled list of common words, phrases,
+            and password patterns to guess passwords. While the attackers are using a list
+            of credentials, the list consists of actual username-password pairs stolen from
+            another platform's breach, not a generic dictionary of common passwords. The
+            distinguishing factor of credential stuffing is that the credentials are known
+            to be valid for at least one other service, making the attack far more effective
+            than a generic dictionary attack.
+          3: |
+            Incorrect. Password spraying involves trying a small number of commonly used
+            passwords (such as Password123 or Summer2024) across many accounts simultaneously
+            to avoid account lockout thresholds. In this scenario, the attacker is using
+            unique, specific password combinations for each account based on stolen data from
+            another breach. Password spraying uses generic common passwords; credential
+            stuffing uses specific stolen credentials that are known to be associated with
+            each particular username.
+
+  - id: "d2_insider_threats"
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Threats, Vulnerabilities, and Mitigations - Insider Threats"
+    themes:
+      standard:
+        title: "DATA EXFILTRATION BY A DEPARTING EMPLOYEE"
+        narrative: |
+          You are a security analyst at a pharmaceutical research company. The data loss
+          prevention (DLP) system generates an alert showing that a senior research scientist
+          has transferred approximately 4.7 GB of data to a personal cloud storage account
+          over the past two weeks. The data includes proprietary drug trial results,
+          formulation documents, and confidential research methodologies.
+
+          Your investigation reveals that the scientist submitted a resignation letter three
+          weeks ago and has accepted a position at a competing pharmaceutical company. The
+          data transfers occurred during normal working hours using the scientist's legitimate
+          credentials and authorized workstation. The scientist has proper access to all of
+          the transferred files as part of their normal job responsibilities, and no technical
+          security controls were violated in accessing the data.
+
+          HR confirms that no exit interview or access review was conducted when the
+          resignation was submitted. The scientist's access permissions have not been modified
+          since the resignation announcement.
+
+          Which type of threat BEST classifies this security incident?
+        choices:
+          - text: "Insider threat, because a trusted employee with legitimate access is misusing their authorized permissions to exfiltrate sensitive data"
+          - text: "Advanced persistent threat (APT), because the data exfiltration occurred gradually over an extended period to avoid detection"
+          - text: "Social engineering attack, because the scientist was likely manipulated by the competing company to steal proprietary data"
+          - text: "Privilege escalation attack, because the scientist accessed data beyond what their role should have permitted"
+        success_text: |
+          Correct. This is a classic insider threat scenario. An insider threat involves a
+          current or former employee, contractor, or business partner who has legitimate
+          access to organizational resources and misuses that access to harm the organization.
+          The scientist is a trusted insider with authorized access to the data who is
+          deliberately exfiltrating proprietary information before departing to a competitor.
+
+          Insider threats are particularly challenging to detect because the malicious
+          activity often mirrors normal authorized behavior. The scientist used legitimate
+          credentials, accessed files within their normal scope of access, and operated
+          during business hours. Prevention and detection strategies include user behavior
+          analytics (UBA) that establish baseline activity patterns and detect anomalies,
+          DLP systems that monitor for unusual data transfers, access reviews triggered by
+          employment status changes, mandatory exit procedures, and off-boarding processes
+          that promptly revoke or restrict access when employees give notice.
+        failure_texts:
+          1: |
+            Incorrect. An advanced persistent threat (APT) refers to a sophisticated,
+            typically state-sponsored or well-resourced external threat actor that maintains
+            prolonged, targeted access to a network. While the gradual data exfiltration
+            pattern shares some characteristics with APT techniques, this incident involves
+            an internal employee with legitimate access, not an external threat actor who
+            gained unauthorized access. The key distinction is that the threat originates
+            from within the organization by a trusted individual.
+          2: |
+            Incorrect. While it is possible that the competing company encouraged the
+            scientist to take proprietary data, the scenario does not describe social
+            engineering, which involves psychological manipulation to trick someone into
+            performing actions or divulging information. The scientist appears to be acting
+            deliberately and willfully rather than being deceived. The scientist knowingly
+            transferred proprietary research data before departing to a competitor, which
+            is a deliberate insider threat action, not a case of being manipulated by an
+            external party.
+          3: |
+            Incorrect. Privilege escalation occurs when an attacker gains higher-level
+            permissions than they are authorized to have. The scenario explicitly states
+            that the scientist had proper, authorized access to all of the transferred
+            files as part of their normal job responsibilities. No technical controls were
+            violated and no escalation of privileges occurred. The threat is that the
+            scientist is misusing their existing, legitimate access for unauthorized
+            purposes, which defines an insider threat.
+
+  - id: "d2_threat_actor_types"
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Threats, Vulnerabilities, and Mitigations - Threat Actor Types"
+    themes:
+      standard:
+        title: "ATTRIBUTING A SUSTAINED CAMPAIGN AGAINST DEFENSE CONTRACTORS"
+        narrative: |
+          You are a senior threat intelligence analyst at a cybersecurity firm that supports
+          several defense contractors. Over the past eighteen months, you have been tracking a
+          sophisticated campaign targeting multiple defense industrial base organizations. The
+          campaign uses custom-developed malware with no known public variants, leverages
+          multiple zero-day vulnerabilities that would require significant research investment
+          to discover, and employs operational security practices that indicate professional
+          intelligence tradecraft.
+
+          The attackers maintain persistent access for months before exfiltrating data, focus
+          exclusively on classified weapons system schematics and military communications
+          protocols, and operate during business hours corresponding to a specific country's
+          time zone. The campaign shows no financial motivation; no ransomware, no
+          cryptocurrency mining, and no data sold on underground markets. Intelligence
+          community partners confirm that the tactics, techniques, and procedures align with
+          a known government-affiliated cyber unit.
+
+          Which threat actor type MOST likely describes the group behind this campaign?
+        choices:
+          - text: "Organized crime syndicate, because the campaign demonstrates sophisticated capabilities and long-term operational planning"
+          - text: "Hacktivist group, because the campaign targets military organizations to make a political statement"
+          - text: "Advanced competitor, because the campaign focuses on stealing proprietary technology and defense secrets"
+          - text: "Nation-state actor, because the campaign demonstrates government-level resources, targets strategic military intelligence, and aligns with a known state-affiliated cyber unit"
+        success_text: |
+          Correct. This campaign exhibits all the hallmarks of a nation-state threat actor.
+          Nation-state actors are government-sponsored or government-affiliated groups that
+          conduct cyber operations in support of national strategic objectives. Key indicators
+          in this scenario include custom-developed malware (requiring significant development
+          resources), exploitation of multiple zero-day vulnerabilities (requiring substantial
+          research investment), professional intelligence tradecraft, a focus on military and
+          strategic intelligence rather than financial gain, long-term persistent access, and
+          confirmation from intelligence community partners linking the TTPs to a known
+          government cyber unit.
+
+          Nation-state actors are typically the most well-resourced and sophisticated threat
+          actor type. They are motivated by strategic intelligence collection, military
+          advantage, economic espionage, and geopolitical influence rather than direct financial
+          profit. The Security+ exam distinguishes between threat actor types based on
+          motivation, capability, resources, and sophistication. Nation-state actors represent
+          the highest level of capability and persistence, and their operations are aligned
+          with national strategic interests.
+        failure_texts:
+          0: |
+            Incorrect. While organized crime syndicates can be highly sophisticated and
+            capable of sustained campaigns, their primary motivation is financial profit.
+            They typically deploy ransomware, steal financial data, engage in fraud, or sell
+            stolen information on underground markets. The scenario explicitly states there
+            is no financial motivation, no data sold on underground markets, and the focus
+            is exclusively on classified military intelligence. These characteristics align
+            with state-sponsored espionage, not financially motivated organized crime.
+          1: |
+            Incorrect. Hacktivist groups are motivated by political or social causes and
+            typically aim to disrupt, embarrass, or draw attention to their cause through
+            public-facing attacks like website defacements, data leaks, and denial-of-
+            service attacks. The campaign described operates covertly, maintains persistent
+            access for months, focuses on classified military data, and shows no attempt at
+            public disclosure or political messaging. The stealth, sophistication, and
+            intelligence-collection focus are inconsistent with hacktivism.
+          2: |
+            Incorrect. While competitors may engage in corporate espionage, the level of
+            sophistication described, including custom malware, multiple zero-day exploits,
+            professional intelligence tradecraft, and confirmed links to a government cyber
+            unit, far exceeds the capabilities and motivations of a commercial competitor.
+            Corporate espionage typically targets business secrets and intellectual property
+            for competitive advantage, not classified weapons system schematics and military
+            communications protocols. The confirmed government affiliation makes nation-
+            state actor the most accurate classification.

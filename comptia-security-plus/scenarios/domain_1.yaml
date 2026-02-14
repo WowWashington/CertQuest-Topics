@@ -1,0 +1,683 @@
+domain: 1
+domain_name: "General Security Concepts"
+
+scenarios:
+  - id: "d1_security_controls_classification"
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: General Security Concepts - Security Controls"
+    themes:
+      standard:
+        title: "CLASSIFYING CONTROLS AFTER A DATA CENTER BREACH"
+        narrative: |
+          You are a security analyst at a mid-sized financial services company. After a recent
+          physical intrusion at one of your satellite data centers, the CISO has launched a
+          comprehensive review of all security controls. During the review meeting, the team
+          identifies that the organization currently relies on security guards at the front desk,
+          a written acceptable use policy, firewall rules blocking unauthorized traffic, and
+          mandatory security awareness training for all employees.
+
+          The CISO asks you to categorize each control by its type so the team can identify
+          gaps in coverage. She specifically wants to know which category the firewall rules
+          fall under, since the board has asked for a breakdown of technical versus
+          administrative safeguards.
+
+          Which type of security control BEST describes the firewall rules blocking
+          unauthorized network traffic?
+        choices:
+          - text: "Managerial control, because firewall rules are defined by management policies"
+          - text: "Operational control, because network administrators must maintain the rules daily"
+          - text: "Technical control, because the firewall enforces access restrictions through technology"
+          - text: "Physical control, because the firewall appliance is a tangible hardware device"
+        success_text: |
+          Correct. Firewall rules are classified as technical controls (also called logical
+          controls) because they use technology to enforce security policies. Technical controls
+          include hardware and software mechanisms such as firewalls, intrusion detection systems,
+          encryption, and access control lists that automatically enforce security requirements
+          without direct human intervention at the point of enforcement.
+
+          Understanding control classification is fundamental to Security+ Domain 1. Managerial
+          controls include policies, procedures, and governance frameworks. Operational controls
+          involve human-driven processes like security training and change management. Physical
+          controls protect tangible assets through locks, cameras, and guards. Correctly
+          categorizing controls helps organizations perform gap analysis and ensure defense in
+          depth across all control types.
+        failure_texts:
+          0: |
+            Incorrect. While management may approve or define the policies that firewall rules
+            implement, managerial controls refer to governance-level activities such as risk
+            assessments, security policies, and organizational procedures. The firewall itself
+            is a technology-based enforcement mechanism, making it a technical control. Managerial
+            controls guide what should be protected; technical controls enforce that guidance
+            through technology.
+          1: |
+            Incorrect. Operational controls are actions performed by people to implement security,
+            such as security awareness training, incident response procedures, and change
+            management processes. Although administrators configure and maintain firewalls, the
+            firewall rules themselves function as automated, technology-driven enforcement
+            mechanisms. The key distinction is that technical controls operate through technology
+            rather than through human processes.
+          3: |
+            Incorrect. Physical controls protect tangible assets and environments through
+            mechanisms such as locks, security cameras, fencing, mantraps, and security guards.
+            While a firewall appliance is indeed a physical device, the security function of its
+            rules is to control network traffic through logical enforcement. The control
+            classification refers to how the control provides security, not the physical form
+            factor of the device.
+
+  - id: "d1_cia_triad_integrity"
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: General Security Concepts - CIA Triad"
+    themes:
+      standard:
+        title: "SUSPICIOUS MODIFICATIONS TO PATIENT RECORDS"
+        narrative: |
+          You work as an information security analyst for a regional healthcare network. A
+          compliance officer contacts you after discovering that several patient medication
+          records in the electronic health record (EHR) system appear to have been altered
+          overnight. The changes are subtle, with dosage amounts modified by small increments,
+          but no corresponding change orders exist from any authorized physician. The audit
+          logs show the modifications were made using a service account that should only have
+          read-only access.
+
+          The compliance officer is alarmed because if these modifications go undetected, they
+          could result in incorrect medication dosages being administered to patients. She asks
+          you to classify which element of the CIA triad has been primarily compromised so the
+          incident response team can prioritize the correct remediation strategy.
+
+          Which element of the CIA triad has been PRIMARILY compromised in this scenario?
+        choices:
+          - text: "Confidentiality, because the service account accessed patient records without proper authorization"
+          - text: "Integrity, because the patient medication records were modified without authorization"
+          - text: "Availability, because the altered records could disrupt proper patient care workflows"
+          - text: "Non-repudiation, because the service account makes it difficult to attribute the changes to a specific individual"
+        success_text: |
+          Correct. Integrity is the element of the CIA triad that ensures data remains accurate,
+          consistent, and trustworthy, and that it has not been modified by unauthorized parties.
+          In this scenario, patient medication records were altered without proper authorization
+          or corresponding change orders, which is a direct violation of data integrity. The
+          unauthorized modification of data, regardless of whether it was read or made
+          unavailable, represents an integrity compromise.
+
+          Protecting integrity involves implementing controls such as hashing, digital
+          signatures, access controls that enforce least privilege, and comprehensive audit
+          logging. In healthcare environments, integrity is especially critical because
+          corrupted data can have life-threatening consequences. The Security+ exam frequently
+          tests the ability to distinguish between CIA triad elements in scenario-based
+          questions where multiple elements may seem relevant.
+        failure_texts:
+          0: |
+            Incorrect. Confidentiality refers to protecting information from unauthorized
+            disclosure or access. While the service account may have had inappropriate write
+            permissions, the primary issue described is not that someone viewed data they
+            should not have seen. The critical problem is that records were modified without
+            authorization. A confidentiality breach would involve patient records being
+            exposed or disclosed to unauthorized parties, not altered.
+          2: |
+            Incorrect. Availability ensures that information and systems are accessible to
+            authorized users when needed. While the altered records could indirectly affect
+            patient care, the records themselves remained accessible and the system continued
+            to function. The core issue is that the data was changed without authorization,
+            not that it became inaccessible. An availability compromise would involve systems
+            going offline, data being deleted, or denial-of-service conditions.
+          3: |
+            Incorrect. Non-repudiation is not one of the three elements of the CIA triad. It
+            is a separate security concept that ensures a party cannot deny having performed
+            an action. While the use of a service account does raise attribution concerns,
+            the question asks specifically about the CIA triad. The primary compromise
+            described, unauthorized modification of data, is a textbook integrity violation.
+
+  - id: "d1_aaa_framework_accounting"
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: General Security Concepts - AAA Framework"
+    themes:
+      standard:
+        title: "TRACKING ADMINISTRATOR ACTIVITY FOR COMPLIANCE"
+        narrative: |
+          Your organization has recently undergone a SOC 2 Type II audit, and one of the
+          findings noted a deficiency in tracking privileged user activity. The auditors
+          observed that while the company has strong mechanisms for verifying administrator
+          identities through multi-factor authentication and role-based access controls that
+          restrict what administrators can do, there is no centralized system recording what
+          administrators actually do once they are logged in.
+
+          The IT director has tasked you with recommending a solution to address this audit
+          finding. She explains that the auditors specifically want to see a record of which
+          administrators accessed which systems, what commands they executed, how long their
+          sessions lasted, and what resources they consumed. This information must be available
+          for post-incident forensic analysis and regulatory reporting.
+
+          Which component of the AAA framework is the organization MOST deficient in based
+          on the audit finding?
+        choices:
+          - text: "Authentication, because the organization needs stronger identity verification for administrators"
+          - text: "Authorization, because the role-based access controls need to be more granular"
+          - text: "Identification, because the organization cannot determine which administrator performed actions"
+          - text: "Accounting, because the organization lacks centralized logging and tracking of administrator activities"
+        success_text: |
+          Correct. Accounting (sometimes called auditing) is the third component of the AAA
+          framework, and it is responsible for tracking and recording user activities after
+          authentication and authorization have occurred. This includes logging session
+          durations, commands executed, resources accessed, and data transferred. The scenario
+          explicitly states that the organization has strong authentication (MFA) and
+          authorization (RBAC) but lacks the ability to record what administrators do once
+          they are logged in.
+
+          Accounting is critical for compliance frameworks like SOC 2, HIPAA, and PCI DSS,
+          which require organizations to maintain detailed audit trails. Common implementations
+          include RADIUS and TACACS+ servers that provide centralized accounting, SIEM
+          platforms that aggregate logs, and session recording tools for privileged access
+          management. Without proper accounting, organizations cannot perform forensic
+          analysis or demonstrate compliance to auditors.
+        failure_texts:
+          0: |
+            Incorrect. Authentication is the process of verifying a user's identity, typically
+            through credentials such as passwords, biometrics, or multi-factor authentication.
+            The scenario explicitly states that the organization already has strong MFA in
+            place for administrator identity verification. The audit finding is not about
+            identity verification but about the lack of activity tracking after administrators
+            have already been authenticated.
+          1: |
+            Incorrect. Authorization determines what an authenticated user is permitted to do
+            within a system, typically implemented through role-based access control, access
+            control lists, or permission sets. The scenario states that the organization
+            already has role-based access controls restricting administrator capabilities.
+            The deficiency is not in controlling what administrators can do but in recording
+            what they actually do.
+          2: |
+            Incorrect. Identification is the process by which a user claims an identity,
+            typically by providing a username or account identifier. While identification is
+            a precursor to authentication, it is not one of the three core components of the
+            AAA framework (Authentication, Authorization, and Accounting). The scenario
+            describes a logging and activity tracking deficiency, which falls squarely under
+            the accounting component.
+
+  - id: "d1_zero_trust_architecture"
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: General Security Concepts - Zero Trust"
+    themes:
+      standard:
+        title: "MIGRATING TO A ZERO TRUST NETWORK MODEL"
+        narrative: |
+          You are a senior security engineer at a multinational corporation that is
+          transitioning from a traditional perimeter-based security model to a zero trust
+          architecture. The company has offices in twelve countries, a large remote workforce,
+          and significant cloud infrastructure across multiple providers. The legacy model
+          relied on VPN connections to grant employees full access to the internal network
+          once authenticated at the perimeter.
+
+          During the architecture design meeting, the network team proposes keeping the VPN
+          infrastructure and simply adding multi-factor authentication to all VPN connections.
+          They argue this approach satisfies zero trust requirements because every user must
+          strongly authenticate before gaining network access. The CISO asks for your
+          assessment of whether this proposal truly aligns with zero trust principles.
+
+          What is the PRIMARY reason the proposed VPN-with-MFA approach does NOT fully
+          satisfy zero trust architecture requirements?
+        choices:
+          - text: "Zero trust requires continuous verification and least-privilege access for every resource request, not just strong authentication at the network perimeter"
+          - text: "Zero trust prohibits the use of VPN technology entirely and requires all traffic to traverse the public internet"
+          - text: "Zero trust mandates that all employees must work from corporate-owned devices and cannot use personal equipment"
+          - text: "Zero trust requires all applications to be migrated to cloud infrastructure before the model can be implemented"
+        success_text: |
+          Correct. The fundamental principle of zero trust is "never trust, always verify."
+          This means that every access request must be continuously evaluated regardless of
+          the user's network location. Simply adding MFA to a VPN still follows the
+          traditional perimeter model where users are trusted once they pass the gateway.
+          Zero trust requires that each individual resource request is authenticated,
+          authorized, and validated based on multiple signals including user identity, device
+          health, location, and behavior patterns.
+
+          Key tenets of zero trust architecture include least-privilege access, micro-
+          segmentation, continuous monitoring and validation, and the assumption that the
+          network is always hostile. A VPN with MFA only strengthens the perimeter gate but
+          still grants broad network access once inside. True zero trust implements policy
+          enforcement points at every resource, ensuring that a compromised credential or
+          device cannot move laterally through the network.
+        failure_texts:
+          1: |
+            Incorrect. Zero trust does not prohibit VPN technology outright. While many zero
+            trust implementations reduce or eliminate VPN dependency in favor of software-
+            defined perimeters and identity-aware proxies, VPNs can still be used as one
+            component of a broader architecture. The issue with the proposal is not the
+            presence of VPN technology but the assumption that perimeter authentication alone
+            is sufficient, which violates the core zero trust principle of continuous
+            verification for every resource request.
+          2: |
+            Incorrect. Zero trust does not mandate corporate-owned devices. Many zero trust
+            frameworks include provisions for BYOD (Bring Your Own Device) scenarios, using
+            device posture assessments and conditional access policies to evaluate the
+            trustworthiness of any device, whether corporate-owned or personal. The key
+            requirement is that device health and compliance are continuously assessed as
+            part of access decisions, not that only specific device types are permitted.
+          3: |
+            Incorrect. Zero trust architecture is not dependent on cloud migration. Zero
+            trust principles can be applied to on-premises infrastructure, cloud
+            environments, and hybrid architectures alike. The model focuses on removing
+            implicit trust from any network location and enforcing verification at every
+            access point, regardless of where resources are hosted. Organizations can
+            implement zero trust incrementally across existing infrastructure.
+
+  - id: "d1_gap_analysis_assessment"
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: General Security Concepts - Gap Analysis"
+    themes:
+      standard:
+        title: "EVALUATING SECURITY POSTURE AGAINST A NEW FRAMEWORK"
+        narrative: |
+          Your company, a SaaS provider handling sensitive customer data, has decided to pursue
+          SOC 2 Type II certification to meet growing customer demands for third-party security
+          assurance. The CISO has asked you to lead the initial phase of this initiative by
+          determining where the organization currently stands relative to the SOC 2 Trust
+          Services Criteria and identifying specific areas that need improvement before the
+          formal audit.
+
+          You have access to the organization's existing security policies, technical
+          configurations, and process documentation. The CISO wants a structured deliverable
+          that maps current controls to the required criteria, highlights deficiencies, and
+          provides a prioritized remediation roadmap with estimated timelines and resource
+          requirements.
+
+          Which activity BEST describes what the CISO is asking you to perform?
+        choices:
+          - text: "Penetration test to identify exploitable vulnerabilities in the infrastructure"
+          - text: "Gap analysis to compare the current security posture against the target framework requirements"
+          - text: "Risk assessment to quantify the financial impact of potential security incidents"
+          - text: "Vulnerability scan to enumerate technical weaknesses across all network assets"
+        success_text: |
+          Correct. A gap analysis is a structured evaluation that compares an organization's
+          current state against a desired target state, such as a compliance framework,
+          industry standard, or best practice benchmark. In this scenario, the CISO wants
+          to understand where the organization currently stands relative to SOC 2 requirements
+          and identify the specific gaps that must be closed before the formal audit.
+
+          Gap analysis is a critical component of security program management covered in
+          Security+ Domain 1. The output typically includes a mapping of existing controls
+          to framework requirements, identification of missing or inadequate controls, a
+          prioritized remediation plan, and resource estimates. This differs from penetration
+          testing (which tests exploitability), risk assessment (which quantifies risk
+          impact and likelihood), and vulnerability scanning (which identifies technical
+          weaknesses).
+        failure_texts:
+          0: |
+            Incorrect. A penetration test is an authorized simulated attack designed to
+            identify and exploit vulnerabilities in systems, networks, or applications.
+            While valuable for assessing security, penetration testing focuses on finding
+            exploitable weaknesses rather than systematically comparing an organization's
+            controls against a compliance framework. The CISO is asking for a structured
+            comparison against SOC 2 criteria, not an attempt to breach the infrastructure.
+          2: |
+            Incorrect. A risk assessment evaluates threats, vulnerabilities, and their
+            potential impact to determine the level of risk to an organization. While risk
+            assessment is an important security activity, it focuses on quantifying risk
+            rather than mapping current controls to a specific framework's requirements.
+            The CISO wants to know exactly which SOC 2 criteria are met and which are not,
+            which is the purpose of a gap analysis.
+          3: |
+            Incorrect. A vulnerability scan is an automated process that identifies known
+            technical weaknesses in systems, applications, and network devices. Vulnerability
+            scanning is a technical activity focused on finding specific flaws like missing
+            patches or misconfigurations. It does not provide the comprehensive policy,
+            process, and control mapping against a compliance framework that the CISO has
+            requested.
+
+  - id: "d1_defense_in_depth"
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: General Security Concepts - Defense in Depth"
+    themes:
+      standard:
+        title: "LAYERED SECURITY AFTER A PERIMETER FIREWALL BYPASS"
+        narrative: |
+          You are the lead security engineer for an e-commerce company that recently experienced
+          a security incident. An attacker exploited a vulnerability in a public-facing web
+          application to bypass the perimeter firewall and gain initial access to the DMZ. From
+          there, the attacker was able to pivot to an internal database server and exfiltrate
+          customer records. The post-incident review revealed that the organization had invested
+          heavily in its perimeter firewall but had minimal security controls on internal
+          network segments.
+
+          The incident response team has concluded that the breach would have been prevented or
+          significantly limited if additional security layers had been in place beyond the
+          perimeter. The CISO has asked you to propose a security architecture redesign based
+          on a principle that ensures no single point of failure can lead to a complete
+          compromise.
+
+          Which security principle BEST addresses the architectural weakness identified in the
+          post-incident review?
+        choices:
+          - text: "Least privilege, by restricting user and service account permissions to the minimum necessary"
+          - text: "Zero trust, by requiring all users to authenticate with biometric verification before accessing any resource"
+          - text: "Defense in depth, by implementing multiple overlapping security layers so that failure of one control does not result in full compromise"
+          - text: "Separation of duties, by requiring multiple administrators to approve any changes to firewall rules"
+        success_text: |
+          Correct. Defense in depth is the security principle of implementing multiple layers
+          of security controls so that if one layer fails, subsequent layers continue to
+          provide protection. In this scenario, the organization relied almost exclusively on
+          its perimeter firewall, creating a single point of failure. When that control was
+          bypassed, there were no additional barriers to prevent lateral movement and data
+          exfiltration.
+
+          A defense-in-depth architecture for this scenario would include a web application
+          firewall (WAF) in front of the web application, network segmentation and micro-
+          segmentation between the DMZ and internal networks, host-based intrusion detection
+          on the database server, database activity monitoring, data loss prevention (DLP)
+          controls, and encryption of sensitive data at rest. Each layer independently reduces
+          the attacker's ability to progress toward their objective, even if other layers
+          are compromised.
+        failure_texts:
+          0: |
+            Incorrect. While least privilege is an important security principle that limits
+            user and service account permissions, it does not directly address the
+            architectural weakness described. The core problem was not excessive permissions
+            but rather the absence of multiple security layers between the perimeter and the
+            database. Least privilege would be one component of a broader defense-in-depth
+            strategy, but it alone would not prevent the single-point-of-failure problem
+            identified in the post-incident review.
+          1: |
+            Incorrect. While zero trust is a valuable security model, this answer
+            mischaracterizes it by reducing it to biometric authentication. Additionally,
+            the specific weakness identified in the incident was the lack of multiple
+            overlapping security layers, not the absence of a zero trust model. The
+            principle that directly addresses the need for redundant, layered security
+            controls to prevent single-point-of-failure scenarios is defense in depth.
+          3: |
+            Incorrect. Separation of duties is a principle that requires multiple individuals
+            to complete a critical process, preventing any single person from having enough
+            access to commit fraud or cause damage undetected. While valuable for
+            operational security, it does not address the architectural weakness of relying
+            on a single perimeter control. The incident occurred because there were no
+            additional security layers beyond the firewall, not because a single
+            administrator had too much control.
+
+  - id: "d1_separation_of_duties"
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: General Security Concepts - Separation of Duties"
+    themes:
+      standard:
+        title: "PREVENTING FRAUD IN THE PAYMENT PROCESSING PIPELINE"
+        narrative: |
+          You are a security consultant hired by a growing fintech startup to review their
+          internal controls. During your assessment, you discover that a single developer on
+          the payments team has the ability to write code for the payment processing module,
+          approve his own code for deployment to production, and directly access the production
+          database containing customer financial records. The developer is trusted and has been
+          with the company since its founding.
+
+          You flag this arrangement to the CTO, who responds that the developer is highly
+          trusted and that adding oversight would slow down their agile development process.
+          You need to explain why this configuration represents a significant security risk
+          regardless of the individual's trustworthiness and recommend the appropriate
+          security principle to remediate it.
+
+          Which security principle is being violated by allowing a single developer to write,
+          approve, and deploy payment processing code with direct database access?
+        choices:
+          - text: "Least privilege, because the developer has more access than needed for any single task"
+          - text: "Defense in depth, because there is only one layer of control over the payment pipeline"
+          - text: "Due diligence, because the organization has not performed a background check on the developer"
+          - text: "Separation of duties, because a single individual can complete the entire critical process without independent oversight"
+        success_text: |
+          Correct. Separation of duties (also known as segregation of duties) is a security
+          principle that divides critical functions among multiple individuals so that no
+          single person can complete a high-risk process from start to finish without
+          independent oversight. In this scenario, allowing one developer to write, approve,
+          deploy, and access production data for payment processing creates the opportunity
+          for fraud or undetected errors, regardless of the individual's trustworthiness.
+
+          The key insight tested here is that separation of duties is about controls and
+          processes, not about trust in individuals. Even trusted employees can make mistakes,
+          be coerced, or act maliciously under certain circumstances. Proper separation of
+          duties for this scenario would require different individuals for code development,
+          code review and approval, deployment authorization, and production database access.
+          This principle is fundamental to compliance frameworks like SOX, PCI DSS, and
+          SOC 2.
+        failure_texts:
+          0: |
+            Incorrect. While least privilege may also be relevant since the developer likely
+            has more permissions than needed for any single function, the core issue is that
+            one person can execute an entire critical process end-to-end. Least privilege
+            focuses on limiting access to the minimum necessary for a specific role, while
+            separation of duties specifically addresses the risk of a single individual
+            controlling an entire critical workflow. The scenario emphasizes the combination
+            of capabilities, not just excess access.
+          1: |
+            Incorrect. Defense in depth addresses the need for multiple layers of security
+            controls to protect against threats. While there is arguably a lack of layered
+            controls, the specific risk highlighted is that a single individual has
+            unchecked control over a critical financial process. The principle that directly
+            addresses the need for dividing critical functions among multiple people to
+            prevent fraud and errors is separation of duties, not defense in depth.
+          2: |
+            Incorrect. Due diligence refers to the reasonable steps an organization takes
+            to investigate and understand risks, including background checks on employees.
+            The scenario does not suggest that the developer has not been vetted; rather,
+            it emphasizes that even a trusted, long-tenured employee should not have
+            unchecked control over critical processes. The principle being violated is about
+            process controls and oversight, not about investigative thoroughness.
+
+  - id: "d1_change_management_security"
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: General Security Concepts - Change Management"
+    themes:
+      standard:
+        title: "EMERGENCY PATCH DEPLOYMENT CAUSES OUTAGE"
+        narrative: |
+          You are a security operations manager at a healthcare technology company. On Friday
+          evening, your vulnerability management team discovers a critical zero-day
+          vulnerability affecting your patient portal web server. The team lead, concerned about
+          the severity, immediately downloads and applies the vendor patch to the production
+          server without following the standard change management process. The patch resolves
+          the vulnerability but introduces a compatibility issue that crashes the patient portal
+          for eight hours over the weekend.
+
+          On Monday, the CISO calls a meeting to discuss what went wrong. While she acknowledges
+          the urgency of the vulnerability, she is concerned that the uncontrolled change caused
+          a significant availability incident. She asks you to identify the most critical change
+          management step that was missed and that could have prevented the outage while still
+          addressing the vulnerability urgently.
+
+          Which change management step, if followed, would have MOST likely prevented the
+          outage while still allowing urgent vulnerability remediation?
+        choices:
+          - text: "Testing the patch in a staging environment before deploying to production to identify compatibility issues"
+          - text: "Submitting a change request to the Change Advisory Board and waiting for their next scheduled meeting"
+          - text: "Documenting the vulnerability in the risk register and accepting the risk until a maintenance window"
+          - text: "Rolling back the production server to the previous version and leaving the vulnerability unpatched"
+        success_text: |
+          Correct. Testing changes in a staging or pre-production environment before applying
+          them to production is one of the most critical steps in change management, even
+          during emergency changes. A well-designed change management process includes
+          provisions for emergency changes that allow accelerated approvals while still
+          requiring fundamental safety steps like testing. If the team had tested the patch
+          in a staging environment that mirrored production, they would have discovered the
+          compatibility issue before it affected live patient services.
+
+          The Security+ exam emphasizes that change management is a security control, not
+          just an operational process. Uncontrolled changes are one of the leading causes of
+          security incidents and outages. Even emergency changes should follow a streamlined
+          but structured process that includes impact assessment, testing, approval by a
+          designated authority, implementation with a rollback plan, and post-implementation
+          review. Skipping these steps, even with good intentions, introduces risk.
+        failure_texts:
+          1: |
+            Incorrect. While Change Advisory Board (CAB) review is an important part of
+            standard change management, waiting for a scheduled meeting is not appropriate
+            for a critical zero-day vulnerability. Most mature change management processes
+            include an emergency change procedure that allows expedited approval without
+            waiting for regular CAB meetings. The key missing step was testing, not formal
+            committee approval, which can be streamlined for emergencies.
+          2: |
+            Incorrect. Documenting a critical zero-day vulnerability in the risk register
+            and accepting the risk is not an appropriate response when the vulnerability is
+            actively exploitable and affects a patient-facing system. This approach would
+            leave the organization exposed to exploitation. The goal is to remediate the
+            vulnerability urgently while still following essential safety steps like testing
+            to prevent unintended consequences.
+          3: |
+            Incorrect. Rolling back the server and leaving the vulnerability unpatched would
+            restore availability but create an unacceptable security risk, especially for a
+            healthcare system processing patient data. This is not a solution but rather a
+            trade-off that sacrifices security for availability. The correct approach is to
+            test the patch properly and then deploy it with confidence, maintaining both
+            security and availability.
+
+  - id: "d1_cryptographic_concepts"
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: General Security Concepts - Cryptographic Concepts"
+    themes:
+      standard:
+        title: "CHOOSING THE RIGHT CRYPTOGRAPHIC APPROACH FOR DATA AT REST"
+        narrative: |
+          You are the security architect for a cloud-based human resources platform that stores
+          employee records including Social Security numbers, salary information, and medical
+          benefit elections. A recent compliance audit requires that all sensitive data at rest
+          in the database must be encrypted. The development team has proposed three different
+          approaches and has asked you to evaluate them.
+
+          Option one is to use a hashing algorithm like SHA-256 to protect the data. Option two
+          is to use asymmetric encryption with RSA-2048 for all database fields. Option three
+          is to use symmetric encryption with AES-256 for the database fields. Option four is
+          to use Base64 encoding to obscure the data from casual observation. The development
+          team needs guidance on which approach is most appropriate given the requirement that
+          the data must be both protected and retrievable for authorized HR operations.
+
+          Which cryptographic approach is MOST appropriate for encrypting sensitive employee
+          data at rest in the database while maintaining the ability to retrieve the original
+          data for authorized operations?
+        choices:
+          - text: "SHA-256 hashing, because it provides strong cryptographic protection for sensitive data"
+          - text: "RSA-2048 asymmetric encryption, because it provides the strongest available encryption"
+          - text: "AES-256 symmetric encryption, because it provides strong encryption with efficient performance for large volumes of data at rest"
+          - text: "Base64 encoding, because it transforms the data into an unreadable format that protects against unauthorized access"
+        success_text: |
+          Correct. AES-256 symmetric encryption is the most appropriate choice for encrypting
+          data at rest in a database. Symmetric encryption uses the same key for both
+          encryption and decryption, making it highly efficient for encrypting large volumes
+          of data. AES-256 is widely recognized as the industry standard for data-at-rest
+          encryption and is approved by NIST for protecting classified information.
+
+          The key advantage of symmetric encryption for this use case is performance. Database
+          operations frequently read and write data, and symmetric algorithms like AES are
+          orders of magnitude faster than asymmetric algorithms like RSA for bulk data
+          encryption. In practice, many encryption-at-rest solutions use a hybrid approach
+          where symmetric keys encrypt the data and asymmetric keys protect the symmetric
+          keys, but the data itself is always encrypted symmetrically for performance
+          reasons.
+        failure_texts:
+          0: |
+            Incorrect. Hashing is a one-way function that produces a fixed-size digest from
+            input data. The critical limitation is that hashing is irreversible; you cannot
+            recover the original data from a hash value. Since the requirement explicitly
+            states that authorized HR staff must be able to retrieve the original employee
+            data, hashing is not suitable. Hashing is appropriate for password storage and
+            integrity verification, not for protecting data that must be recoverable.
+          1: |
+            Incorrect. While RSA-2048 provides strong encryption and the data would be
+            recoverable, asymmetric encryption is computationally expensive and impractical
+            for encrypting large volumes of database records. RSA is designed for encrypting
+            small amounts of data such as symmetric keys or digital signatures. Using RSA to
+            encrypt every field in a database would result in severe performance degradation
+            and is not how asymmetric cryptography is intended to be used in practice.
+          3: |
+            Incorrect. Base64 is an encoding scheme, not an encryption algorithm. It
+            transforms binary data into ASCII text for safe transmission but provides zero
+            cryptographic protection. Base64 is trivially reversible by anyone, as it uses
+            a publicly known transformation without any secret key. Using Base64 to
+            "protect" sensitive data would provide no security whatsoever and would fail any
+            compliance audit requiring encryption at rest.
+
+  - id: "d1_social_engineering_awareness"
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: General Security Concepts - Social Engineering"
+    themes:
+      standard:
+        title: "EXECUTIVE TARGETED BY SOPHISTICATED IMPERSONATION ATTACK"
+        narrative: |
+          Your organization's CFO receives a phone call from someone claiming to be the CEO,
+          who is currently traveling overseas for a business conference. The caller's voice
+          sounds remarkably similar to the CEO's and references specific details about an
+          ongoing acquisition that only senior leadership would know. The caller urgently
+          requests that the CFO authorize a wire transfer of $2.3 million to a new vendor
+          account to secure a time-sensitive deal component.
+
+          The CFO becomes suspicious because the CEO typically communicates wire transfer
+          requests through the company's secure financial approval workflow rather than by
+          phone. She contacts the security operations center to report the incident. Upon
+          investigation, your team discovers that the attacker likely used AI-generated voice
+          synthesis combined with information gathered from the CEO's social media posts and a
+          previously compromised email account to craft the attack.
+
+          Which type of social engineering attack BEST describes this scenario?
+        choices:
+          - text: "Phishing, because the attacker used deceptive communication to trick the CFO into authorizing a financial transaction"
+          - text: "Vishing combined with impersonation, because the attacker used voice communication and AI-synthesized voice to impersonate the CEO"
+          - text: "Whaling, because the attack exclusively targeted a high-ranking executive within the organization"
+          - text: "Pretexting, because the attacker created a fabricated scenario about the acquisition to justify the request"
+        success_text: |
+          Correct. This scenario is best described as vishing (voice phishing) combined with
+          impersonation. Vishing specifically refers to social engineering attacks conducted
+          over voice communication channels, including phone calls. The attacker elevated
+          this attack by using AI-generated voice synthesis to impersonate the CEO, making
+          the voice communication channel the primary attack vector. The combination of voice-
+          based deception with identity impersonation through deepfake technology makes this
+          a vishing and impersonation attack.
+
+          This type of attack has become increasingly sophisticated with advances in AI voice
+          synthesis technology. Organizations should implement out-of-band verification
+          procedures for high-value transactions, meaning that requests received through one
+          channel (phone) should be verified through a separate channel (secure messaging
+          platform, in-person confirmation, or callback to a known number). The Security+
+          exam covers emerging social engineering techniques including AI-enhanced attacks.
+        failure_texts:
+          0: |
+            Incorrect. While phishing is a broad category of social engineering that uses
+            deceptive communications, the term phishing most specifically refers to attacks
+            conducted through electronic messages, typically email. The attack described uses
+            a voice call as the primary communication channel, which makes it vishing (voice
+            phishing) rather than general phishing. The distinction matters because different
+            attack vectors require different defensive controls and user awareness training.
+          2: |
+            Incorrect. Whaling is a form of phishing that targets high-ranking executives,
+            but it typically refers to email-based attacks crafted specifically for senior
+            leadership. While the CFO is indeed a high-value target, the defining
+            characteristic of this attack is the use of AI-synthesized voice over a phone
+            call to impersonate the CEO. The voice-based nature and impersonation through
+            deepfake technology make vishing with impersonation the most precise
+            classification.
+          3: |
+            Incorrect. Pretexting involves creating a fabricated scenario or pretext to
+            manipulate a target into divulging information or performing actions. While the
+            attacker did use a pretext about the acquisition, pretexting describes the
+            preparation of a backstory, not the complete attack. The most defining and
+            dangerous element of this attack is the AI-synthesized voice impersonation
+            delivered through a phone call, which makes vishing combined with impersonation
+            the most accurate and complete classification.

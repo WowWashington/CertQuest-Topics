@@ -1,0 +1,343 @@
+domain: 5
+domain_name: "Security Program Management and Oversight"
+
+scenarios:
+  - id: "d5_security_policy_lifecycle"
+    domain: 5
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: Security Program Management and Oversight - Security Policies and Procedures"
+    themes:
+      standard:
+        title: "OUTDATED SECURITY POLICIES DISCOVERED DURING ORGANIZATIONAL REVIEW"
+        narrative: |
+          You are a newly hired security program manager at a mid-sized financial services company. During your first month, you conduct a thorough review of the organization's security documentation and discover that the majority of security policies have not been updated in over four years. Several policies reference technologies and procedures that are no longer in use, and critical areas such as cloud security, remote work, and mobile device management have no formal policy coverage at all.
+
+          The CISO asks you to present a plan to the leadership team for addressing this gap. The compliance team has flagged that the company's upcoming SOC 2 Type II audit is scheduled in six months, and auditors will expect current, board-approved policies that align with the organization's actual operational environment. Multiple departments have expressed frustration that existing policies do not reflect how work is actually performed.
+
+          What is the BEST first step to address this situation?
+        choices:
+          - text: "Immediately draft new policies for all missing areas and submit them for board approval before addressing existing documents."
+          - text: "Hire an external consulting firm to rewrite all security policies from scratch to ensure independence and objectivity."
+          - text: "Conduct a comprehensive policy gap analysis comparing current policies against regulatory requirements, industry frameworks, and actual business operations to prioritize remediation efforts."
+          - text: "Adopt a publicly available security policy template set and customize the company name and branding to save time before the audit."
+        success_text: |
+          Correct. A comprehensive policy gap analysis is the essential first step before any remediation work begins. This structured approach identifies which policies are outdated, which areas lack coverage entirely, and how current documentation aligns with both regulatory requirements and actual business operations. The gap analysis provides the data-driven foundation needed to prioritize efforts and allocate resources effectively.
+
+          In the context of security program management, policy governance follows a lifecycle: creation, implementation, review, revision, and retirement. Before jumping into writing or rewriting documents, you must understand the current state. The gap analysis maps existing policies against frameworks such as NIST CSF or ISO 27001, identifies regulatory obligations like SOC 2 requirements, and catalogs how business operations have evolved. This ensures that remediation efforts address the most critical gaps first and produce policies that are both compliant and operationally relevant.
+
+          This approach also builds stakeholder buy-in by presenting leadership with a clear picture of risk exposure from policy gaps, making it easier to secure the resources and executive support needed for the remediation project.
+        failure_texts:
+          0: |
+            Drafting new policies for missing areas without first understanding the full scope of the problem is a reactive approach that risks duplicating effort and missing critical gaps. Without a gap analysis, you cannot prioritize which policies are most urgently needed, and you may create documents that conflict with or overlap existing policies. A structured assessment must come before remediation work begins.
+          1: |
+            While external consultants can provide valuable expertise, hiring a firm to rewrite everything from scratch is unnecessarily expensive and time-consuming. It also risks producing policies that do not reflect the organization's actual culture, operations, and risk tolerance. Policies must be developed with significant internal stakeholder input to ensure they are practical and enforceable. Furthermore, this approach skips the critical step of understanding what gaps exist and which are highest priority.
+          3: |
+            Adopting generic policy templates without tailoring them to the organization's specific risk profile, regulatory environment, and operational reality is a superficial fix that auditors will quickly identify. SOC 2 auditors evaluate whether policies are implemented and followed, not just whether documents exist. Template policies that do not reflect actual practices will create a larger compliance problem than having outdated policies, as they introduce a gap between documented and actual controls.
+
+  - id: "d5_risk_framework_selection"
+    domain: 5
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: Security Program Management and Oversight - Risk Management Frameworks"
+    themes:
+      standard:
+        title: "SELECTING A RISK MANAGEMENT FRAMEWORK FOR A GROWING HEALTHCARE STARTUP"
+        narrative: |
+          You are the information security lead at a healthcare technology startup that has grown from 20 to 200 employees in the past two years. The company processes protected health information through its SaaS platform and has recently signed contracts with several large hospital systems. These new clients are requiring evidence of a mature security program as part of their vendor due diligence process.
+
+          The CEO has asked you to recommend a risk management framework that the organization can adopt to formalize its security program. The company must comply with HIPAA regulations, and several prospective enterprise clients have indicated they expect vendors to demonstrate alignment with recognized security frameworks. The organization currently has informal security practices but no documented risk management methodology. Budget is limited, and the security team consists of only three people.
+
+          Given these constraints and requirements, which framework selection approach is BEST suited for this organization?
+        choices:
+          - text: "Implement ISO 27001 immediately and pursue formal certification within six months to satisfy all client requirements at once."
+          - text: "Adopt the NIST Cybersecurity Framework as a flexible, risk-based foundation that maps well to HIPAA requirements and can demonstrate security maturity to clients without requiring formal certification."
+          - text: "Implement COBIT as the primary framework since it provides the most comprehensive governance coverage for technology companies."
+          - text: "Skip formal frameworks entirely and instead create a custom internal risk management methodology tailored specifically to the company's unique operations."
+        success_text: |
+          Correct. The NIST Cybersecurity Framework (CSF) is the best fit for this organization given the constraints described. The NIST CSF is voluntary, flexible, and scalable, making it ideal for a growing organization with limited resources. It provides a structured approach through its core functions of Identify, Protect, Detect, Respond, and Recover, and it allows organizations to assess their current maturity tier and set target improvement goals incrementally.
+
+          Critically, the NIST CSF maps directly to HIPAA Security Rule requirements, which is essential for a healthcare technology company. NIST has published crosswalks between the CSF and HIPAA, making it straightforward to demonstrate compliance coverage. The framework is also widely recognized by enterprise clients as evidence of security maturity, even without formal certification. Unlike ISO 27001, which requires significant resource investment for certification audits, the NIST CSF allows organizations to self-assess and communicate their security posture through the framework's tiered maturity model.
+
+          For a small security team with budget constraints, the NIST CSF provides the most practical path to formalizing the security program while meeting both regulatory and contractual requirements.
+        failure_texts:
+          0: |
+            While ISO 27001 is an excellent framework and its certification carries significant weight, pursuing formal certification within six months is unrealistic for an organization with no existing documented risk management methodology and only three security staff. ISO 27001 certification requires establishing an Information Security Management System, conducting a formal risk assessment, implementing controls from Annex A, performing internal audits, and passing an external certification audit. This process typically takes 12 to 18 months even for well-resourced organizations. Attempting to rush this would strain the small team and likely result in a superficial implementation.
+          2: |
+            COBIT is primarily an IT governance framework designed for aligning IT strategy with business objectives. While it includes security components, it is not primarily a security risk management framework and does not provide the direct HIPAA mapping that this healthcare organization needs. COBIT is more commonly adopted by larger enterprises with dedicated IT governance teams and would be overly complex for a 200-person startup with a three-person security team. The framework's focus on governance processes rather than security controls makes it a poor primary choice for this use case.
+          3: |
+            Creating a custom internal methodology ignores the significant advantages of established frameworks. Recognized frameworks provide credibility with clients, map to regulatory requirements like HIPAA, and benefit from community expertise and continuous improvement. Enterprise healthcare clients specifically asked for alignment with recognized frameworks, and a custom approach would not satisfy their vendor assessment requirements. Additionally, building a framework from scratch requires far more effort than adopting and tailoring an existing one, which is counterproductive given the team's limited resources.
+
+  - id: "d5_quantitative_risk_analysis"
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: Security Program Management and Oversight - Risk Assessment and Analysis"
+    themes:
+      standard:
+        title: "CALCULATING RISK TO JUSTIFY A SECURITY INVESTMENT"
+        narrative: |
+          You are a senior security analyst at a logistics company that operates a proprietary shipment tracking system. The system processes an average of 50,000 transactions daily. Management has asked you to provide a quantitative risk analysis to justify the purchase of an advanced intrusion prevention system. Based on historical incident data and industry threat intelligence, you have determined the following information about a potential data breach scenario.
+
+          The shipment tracking system has an asset value of $500,000. Historical data and threat analysis indicate that a successful breach would cause damage equal to 40% of the asset value. Your analysis of threat frequency shows that based on industry data and your organization's incident history, you can expect this type of breach to occur approximately once every two years. The proposed intrusion prevention system costs $45,000 per year and is expected to reduce the frequency of successful breaches by 75%.
+
+          Using quantitative risk analysis methodology, what is the annual cost savings the IPS would provide, and does the investment make financial sense?
+        choices:
+          - text: "The Single Loss Expectancy is $200,000, the current Annualized Loss Expectancy is $100,000, the residual ALE with the IPS would be $25,000, yielding $75,000 in risk reduction. After subtracting the $45,000 IPS cost, the net annual savings is $30,000, making the investment financially justified."
+          - text: "The Single Loss Expectancy is $500,000, the current Annualized Loss Expectancy is $250,000, and the IPS reduces this to $62,500, yielding $187,500 in savings minus the $45,000 cost for a net benefit of $142,500."
+          - text: "The Single Loss Expectancy is $200,000, the current Annualized Loss Expectancy is $200,000, and the IPS reduces this to $50,000, yielding $150,000 in savings minus the $45,000 cost for a net benefit of $105,000."
+          - text: "The analysis cannot be completed with the information provided because quantitative risk analysis also requires calculating the total cost of ownership, return on security investment over five years, and the net present value of future losses."
+        success_text: |
+          Correct. This is the accurate application of the quantitative risk analysis formulas used in security program management. The Single Loss Expectancy (SLE) is calculated by multiplying the Asset Value (AV) by the Exposure Factor (EF): $500,000 multiplied by 0.40 equals $200,000. This represents the expected monetary loss each time the breach event occurs.
+
+          The Annualized Rate of Occurrence (ARO) is 0.5, representing one breach every two years. The Annualized Loss Expectancy (ALE) is the SLE multiplied by the ARO: $200,000 multiplied by 0.5 equals $100,000 per year. This is the expected annual cost of this risk without additional controls. With the IPS reducing breach frequency by 75%, the new ARO becomes 0.125 (0.5 multiplied by 0.25). The residual ALE is $200,000 multiplied by 0.125, which equals $25,000. The risk reduction value is the original ALE minus the residual ALE: $100,000 minus $25,000 equals $75,000. Subtracting the $45,000 annual IPS cost yields a net annual savings of $30,000.
+
+          Since the cost of the control ($45,000) is less than the risk reduction it provides ($75,000), the investment is financially justified. This type of analysis gives management concrete financial data to support security spending decisions.
+        failure_texts:
+          1: |
+            This answer incorrectly uses the full asset value of $500,000 as the Single Loss Expectancy. The SLE must account for the Exposure Factor, which represents the percentage of the asset value that would be lost in the event. Since the exposure factor is 40%, the SLE is $500,000 multiplied by 0.40, which equals $200,000, not $500,000. This error cascades through all subsequent calculations, producing inflated figures that do not reflect the actual risk.
+          2: |
+            This answer correctly calculates the SLE as $200,000 but incorrectly uses an ARO of 1.0, which would mean one breach per year. The scenario states that breaches are expected once every two years, making the ARO 0.5, not 1.0. Therefore, the current ALE should be $200,000 multiplied by 0.5, which equals $100,000, not $200,000. Using the correct ARO changes all downstream calculations significantly.
+          3: |
+            While total cost of ownership and return on security investment are useful supplementary analyses, they are not required to complete a standard quantitative risk analysis. The information provided, including asset value, exposure factor, annualized rate of occurrence, and the control's effectiveness, is sufficient to calculate SLE, ALE, residual ALE, and the net value of the proposed control. Quantitative risk analysis using these standard formulas is a well-established methodology that produces actionable results with the given data.
+
+  - id: "d5_business_impact_analysis"
+    domain: 5
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: Security Program Management and Oversight - Business Impact Analysis"
+    themes:
+      standard:
+        title: "CRITICAL SYSTEM RECOVERY PRIORITIES AFTER A RANSOMWARE ATTACK"
+        narrative: |
+          You are the IT security manager at a regional hospital network that has just experienced a ransomware attack affecting multiple systems. The incident response team has contained the attack and confirmed that backups are available for restoration, but the recovery process will take time and not all systems can be restored simultaneously. The hospital must continue providing patient care during recovery.
+
+          The following systems are affected and awaiting restoration: the Electronic Health Records system used by clinicians for patient care, the billing and insurance claims processing system, the internal email and communication platform, and the building environmental control system that manages HVAC and physical access controls. The business impact analysis completed six months ago identified recovery time objectives and maximum tolerable downtime for each system. The hospital's BIA documented the EHR system with a 4-hour RTO, the billing system with a 72-hour RTO, the email system with a 24-hour RTO, and the environmental controls with a 1-hour RTO.
+
+          Based on the BIA documentation and the current situation, what is the correct order for system restoration?
+        choices:
+          - text: "EHR system first because patient care is the hospital's primary mission, then environmental controls, email, and billing last."
+          - text: "Email system first to restore organizational communication needed to coordinate the recovery effort, then EHR, environmental controls, and billing."
+          - text: "All systems should be restored simultaneously by dividing the recovery team into four groups working in parallel to minimize overall downtime."
+          - text: "Environmental controls first due to the 1-hour RTO protecting physical safety, then EHR system within its 4-hour RTO, email within 24 hours, and billing within 72 hours."
+        success_text: |
+          Correct. The restoration order must follow the Recovery Time Objectives established in the Business Impact Analysis. The BIA is conducted before incidents occur specifically to remove emotional and subjective decision-making from crisis situations. The RTOs reflect a careful analysis of the operational, financial, safety, and regulatory impacts of each system's downtime.
+
+          Environmental controls have the shortest RTO at 1 hour because they directly impact physical safety. In a hospital, HVAC systems regulate temperature in operating rooms, medication storage, and patient areas. Physical access controls protect patients, staff, and controlled substances. Failure of these systems creates immediate life-safety risks. The EHR system follows with a 4-hour RTO because clinicians need access to patient records, medication lists, and allergy information to provide safe care. While hospitals have paper-based fallback procedures, these become increasingly dangerous as downtime extends. Email at 24 hours and billing at 72 hours have longer RTOs because their downtime, while disruptive, does not create immediate safety or care-quality risks.
+
+          The BIA process exists precisely for situations like this. When a crisis occurs, the pre-established RTOs provide objective, data-driven restoration priorities that have already been vetted by clinical, operational, and executive stakeholders.
+        failure_texts:
+          0: |
+            While patient care is indeed the hospital's primary mission, this answer ignores the BIA's documented RTOs. Environmental controls have a 1-hour RTO compared to the EHR system's 4-hour RTO because loss of HVAC and physical access controls creates immediate physical safety hazards for everyone in the facility. The BIA process already factored in the hospital's mission when establishing these RTOs. Overriding the BIA during a crisis based on gut instinct undermines the entire purpose of conducting the analysis in advance.
+          1: |
+            Restoring email first contradicts the BIA, which assigned it a 24-hour RTO. While communication is important during incident recovery, it has the second-longest acceptable downtime of the affected systems. Recovery teams can coordinate using alternative methods such as phone calls, text messages, or in-person meetings. Prioritizing email over systems with shorter RTOs like environmental controls and EHR would extend downtime beyond acceptable limits for those critical systems, potentially creating safety risks.
+          2: |
+            Dividing the recovery team into four parallel groups sounds efficient but is impractical and potentially counterproductive. Recovery teams have finite expertise and resources, and splitting them dilutes effectiveness across all workstreams. More critically, system interdependencies often require a sequenced approach. Environmental controls may need to be operational before server rooms reach safe operating temperatures for other system restorations. The BIA's RTOs are specifically designed to establish sequenced priorities that account for resource constraints and interdependencies.
+
+  - id: "d5_vendor_risk_assessment"
+    domain: 5
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: Security Program Management and Oversight - Third-Party Risk Management"
+    themes:
+      standard:
+        title: "EVALUATING A CLOUD VENDOR WITH ACCESS TO SENSITIVE CUSTOMER DATA"
+        narrative: |
+          You are the security architect at an insurance company that is evaluating a cloud-based claims processing vendor. This vendor would handle personally identifiable information including Social Security numbers, medical records, and financial data for policyholders. The vendor has provided marketing materials stating they take security seriously, and their sales team has assured you that they have never experienced a data breach.
+
+          During your vendor risk assessment, you request evidence of their security posture. The vendor provides the following documentation: a one-page security overview written by their marketing department, a self-assessment questionnaire they completed internally, a reference from another insurance company that has used their services for two years, and verbal confirmation from their CTO that they encrypt all data. The vendor has declined to provide results from any independent security assessments, stating that their security architecture is proprietary and sharing audit results would create competitive risk.
+
+          What should your recommendation to leadership be regarding this vendor?
+        choices:
+          - text: "Approve the vendor based on the positive client reference and the CTO's encryption confirmation, with a contractual clause requiring them to notify you of any future breaches."
+          - text: "Require the vendor to provide independent third-party audit evidence such as a SOC 2 Type II report or ISO 27001 certification before proceeding, as self-attestations are insufficient for a vendor handling this level of sensitive data."
+          - text: "Reject the vendor entirely and remove them from consideration because their refusal to share audit results is an automatic disqualifier regardless of other factors."
+          - text: "Accept the current documentation but compensate for the gap by purchasing cyber insurance that specifically covers third-party vendor breaches."
+        success_text: |
+          Correct. When a vendor will handle highly sensitive data such as Social Security numbers, medical records, and financial information, self-attestations and marketing materials are fundamentally insufficient for assessing their security posture. Independent third-party audit evidence is the industry standard for vendor due diligence at this data sensitivity level.
+
+          A SOC 2 Type II report provides an independent auditor's assessment of the vendor's controls over an extended period, covering security, availability, processing integrity, confidentiality, and privacy. ISO 27001 certification demonstrates that the vendor has implemented and maintains an information security management system verified by an accredited certification body. These are standard requests in third-party risk management and are not unreasonable. Reputable vendors handling sensitive data routinely provide these reports to prospective clients, often under NDA.
+
+          Requiring this evidence before proceeding is the appropriate recommendation. It does not permanently reject the vendor but establishes a clear, justifiable requirement. If the vendor is unwilling to provide any form of independent security validation for a relationship involving PII, PHI, and financial data, that itself is a significant risk indicator that should factor into the decision. Regulatory frameworks like HIPAA and state insurance regulations also expect organizations to perform adequate vendor due diligence proportional to the data involved.
+        failure_texts:
+          0: |
+            Approving a vendor based on a client reference and verbal assurances is inadequate due diligence for a relationship involving Social Security numbers, medical records, and financial data. Client references provide anecdotal evidence but no assurance of control effectiveness. Verbal confirmation of encryption is meaningless without verifying what encryption standards are used, whether encryption covers data at rest and in transit, and how keys are managed. A breach notification clause is reactive, not preventive. It does nothing to reduce the likelihood of a breach and would only inform you after sensitive customer data has already been exposed.
+          2: |
+            While the vendor's refusal to share audit results is concerning, an automatic rejection without requesting specific acceptable alternatives is unnecessarily rigid. The vendor may have legitimate concerns about sharing certain proprietary details but might be willing to provide a SOC 2 Type II report or ISO 27001 certification under NDA. Effective third-party risk management involves negotiation and escalation before rejection. Immediately disqualifying the vendor without first clearly communicating what evidence would be acceptable could eliminate a potentially suitable partner and may not align with business objectives.
+          3: |
+            Cyber insurance is a risk transfer mechanism, not a substitute for vendor due diligence. Insurance may provide financial recovery after a breach, but it does not prevent the breach, protect customer data, satisfy regulatory compliance requirements, or address the reputational damage from a vendor-related data exposure. Regulatory bodies like state insurance commissioners and HIPAA enforcement agencies expect organizations to perform adequate vendor security assessments. Pointing to a cyber insurance policy instead of documented vendor due diligence during a regulatory examination would not demonstrate compliance.
+
+  - id: "d5_compliance_requirements"
+    domain: 5
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: Security Program Management and Oversight - Compliance and Regulatory Requirements"
+    themes:
+      standard:
+        title: "NAVIGATING OVERLAPPING REGULATORY REQUIREMENTS FOR A GLOBAL EXPANSION"
+        narrative: |
+          You are the director of information security at a U.S.-based e-commerce company that is expanding operations into the European Union. The company currently processes credit card payments and maintains customer accounts with names, addresses, email addresses, and purchase histories. The company has maintained PCI-DSS compliance for its payment processing environment for the past three years.
+
+          The legal team has informed you that the EU expansion means the company must now also comply with the General Data Protection Regulation. Your CEO, who has a limited technical background, has asked you whether the company's existing PCI-DSS compliance means they are already covered for GDPR. The marketing department is also eager to use existing U.S. customer data to target European customers and wants to know if they can transfer customer data between the U.S. and EU systems freely. The CFO is concerned about the financial implications and wants to understand the potential penalties for non-compliance.
+
+          What is the MOST accurate response to provide to the leadership team?
+        choices:
+          - text: "PCI-DSS compliance fully covers GDPR requirements since both regulations protect personal data, so the company only needs to extend its existing PCI-DSS scope to include European customer data."
+          - text: "GDPR does not apply to U.S.-based companies because it is a European regulation, so the company only needs to comply with PCI-DSS and any applicable U.S. state privacy laws."
+          - text: "PCI-DSS and GDPR have different scopes and objectives. PCI-DSS covers cardholder payment data, while GDPR covers all personal data of EU residents with additional rights like data erasure and portability. The company needs a separate GDPR compliance program, and cross-border data transfers require specific legal mechanisms."
+          - text: "The company should delay EU expansion until a single unified international data protection standard is established to avoid the complexity of managing multiple regulatory frameworks."
+        success_text: |
+          Correct. PCI-DSS and GDPR are fundamentally different regulatory frameworks with distinct scopes, objectives, and requirements. Understanding this distinction is critical for security program management in organizations that must comply with multiple regulations.
+
+          PCI-DSS is an industry standard focused specifically on protecting cardholder data during payment card transactions. It prescribes specific technical and operational controls for the cardholder data environment. GDPR is a comprehensive data protection regulation that covers all personal data of EU data subjects, which includes not just payment information but names, email addresses, purchase histories, IP addresses, cookie identifiers, and any other information that can identify an individual. GDPR also grants data subjects specific rights that have no equivalent in PCI-DSS, including the right to access their data, the right to erasure, the right to data portability, and the right to object to processing. Additionally, GDPR imposes strict requirements on cross-border data transfers outside the EU, requiring mechanisms such as Standard Contractual Clauses, Binding Corporate Rules, or adequacy decisions.
+
+          GDPR penalties can reach up to 20 million euros or 4% of global annual revenue, whichever is higher. The company needs a dedicated GDPR compliance initiative that addresses data mapping, lawful basis for processing, data subject rights procedures, privacy impact assessments, and cross-border transfer mechanisms, all of which are outside PCI-DSS scope.
+        failure_texts:
+          0: |
+            This is incorrect. PCI-DSS and GDPR have fundamentally different scopes. PCI-DSS protects only cardholder data within the payment processing environment, while GDPR covers all personal data of EU residents across all business processes. GDPR includes requirements that do not exist in PCI-DSS, such as data subject rights to access, erasure, and portability, requirements for lawful basis of processing, mandatory data protection impact assessments, and strict rules for cross-border data transfers. A company that is PCI-DSS compliant but has not addressed GDPR-specific requirements faces significant regulatory exposure.
+          1: |
+            This is incorrect. GDPR has extraterritorial scope, meaning it applies to any organization worldwide that processes personal data of EU residents, regardless of where the organization is physically located. If the company offers goods or services to EU residents or monitors their behavior, GDPR applies. This extraterritorial reach is one of GDPR's most significant features and has been enforced against numerous non-EU companies. Ignoring GDPR based on the company's U.S. location would expose the organization to substantial penalties of up to 20 million euros or 4% of global annual revenue.
+          3: |
+            Delaying business expansion to wait for a hypothetical unified international standard is not a practical or reasonable recommendation. No such unified standard is on the horizon, and organizations worldwide successfully manage compliance with multiple overlapping regulatory frameworks simultaneously. Compliance framework mapping, where controls are implemented once and documented against multiple regulatory requirements, is a well-established practice. The security program should enable business objectives, not block them. The correct approach is to build a compliance program that addresses all applicable regulations concurrently.
+
+  - id: "d5_security_awareness_training"
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: Security Program Management and Oversight - Security Awareness Training"
+    themes:
+      standard:
+        title: "REDESIGNING AN INEFFECTIVE SECURITY AWARENESS PROGRAM"
+        narrative: |
+          You are the security awareness manager at a large manufacturing company with 5,000 employees across multiple facilities. The current security awareness program consists of a single annual online training module that employees must complete for compliance. Despite this training, the company has experienced a 35% click rate on simulated phishing emails, three successful business email compromise attacks in the past year resulting in $200,000 in losses, and multiple incidents of tailgating at secured facility entrances.
+
+          The CISO has tasked you with redesigning the security awareness program to produce measurable behavior change. The HR director has expressed concern that employees view the current training as a meaningless checkbox exercise and has asked that any new program be engaging and relevant to employees' actual roles. The operations managers at manufacturing facilities have stated that pulling production workers off the floor for lengthy training sessions is extremely costly and disruptive.
+
+          What is the BEST approach for redesigning the security awareness program?
+        choices:
+          - text: "Implement a continuous, role-based awareness program that includes frequent short training modules tailored to job functions, regular phishing simulations with immediate educational feedback, department-specific threat briefings, and measurable KPIs tied to behavior change metrics rather than completion rates."
+          - text: "Increase the frequency of the existing annual training to quarterly sessions and add a mandatory test at the end with a minimum passing score, requiring employees who fail to retake the training until they pass."
+          - text: "Focus exclusively on phishing simulation campaigns at increasing difficulty levels, since phishing is the primary attack vector, and publicly post department-level click rates to create competitive motivation."
+          - text: "Replace the online training entirely with in-person security workshops led by the IT security team at each facility, covering all security topics comprehensively in a single full-day session."
+        success_text: |
+          Correct. A continuous, role-based security awareness program with measurable behavior change metrics represents the modern best practice for security awareness training. This approach addresses every deficiency identified in the current program while respecting the operational constraints raised by stakeholders.
+
+          The key elements of an effective program include frequency and brevity, where short modules delivered regularly are more effective than lengthy annual sessions, as they reinforce concepts through repetition without disrupting operations. Role-based content ensures relevance because a manufacturing floor worker faces different threats than an accounts payable specialist. Phishing simulations with immediate educational feedback create teachable moments at the point of failure, which research shows is significantly more effective than delayed classroom instruction. Department-specific threat briefings connect security concepts to real scenarios employees encounter in their actual work.
+
+          Most critically, measuring behavior change rather than training completion transforms the program from a compliance checkbox into a genuine risk reduction tool. Key performance indicators should track phishing simulation click rates over time, incident reporting rates, time-to-report for suspicious activities, and reduction in security incidents by category. These metrics demonstrate actual security improvement to leadership and allow continuous program refinement based on data.
+        failure_texts:
+          1: |
+            Increasing the frequency of the same type of training that employees already view as a meaningless checkbox exercise will intensify their frustration without improving outcomes. Adding a mandatory test with forced retakes creates a punitive dynamic that breeds resentment toward the security program rather than genuine engagement. Research in security awareness consistently shows that traditional compliance-based training models, even when made more frequent, do not produce meaningful behavior change. The fundamental problem is the training approach, not just the frequency.
+          2: |
+            While phishing simulations are a valuable component of a security awareness program, focusing exclusively on phishing ignores the other security challenges described, including business email compromise and physical security issues like tailgating. Publicly posting department click rates may seem motivating but can create a hostile environment where employees feel shamed rather than educated. This approach can lead to underreporting of actual phishing attempts as employees fear contributing to poor metrics, which is counterproductive. Effective awareness programs address the full spectrum of human security risks, not just one attack vector.
+          3: |
+            Full-day in-person workshops directly contradict the operations managers' constraint about pulling production workers off the floor. A single comprehensive session suffers from the same fundamental problem as the annual online training: information overload with no reinforcement. Research on learning retention shows that people forget approximately 70% of training content within 24 hours without reinforcement. Full-day sessions are also extremely difficult to schedule across multiple facilities and shifts in a manufacturing environment, making this approach both operationally impractical and pedagogically ineffective.
+
+  - id: "d5_audit_assessment_types"
+    domain: 5
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: Security Program Management and Oversight - Audit and Assessment Types"
+    themes:
+      standard:
+        title: "CHOOSING THE RIGHT ASSESSMENT TYPE AFTER A MERGER"
+        narrative: |
+          You are the chief information security officer at a financial services firm that has just completed the acquisition of a smaller fintech company. The acquired company will be integrated into your network and systems over the next six months. Your board of directors has requested a comprehensive understanding of the security risks introduced by this acquisition before integration begins.
+
+          The acquired company has provided documentation including network diagrams, a list of their security tools, and their most recent internal vulnerability scan results from three months ago. Their IT director has stated that they have a strong security posture and that their internal scans show no critical vulnerabilities. However, your team has no independent verification of these claims, and the acquired company's systems will soon have direct connectivity to your production environment, which processes regulated financial data.
+
+          What is the MOST appropriate assessment approach before proceeding with network integration?
+        choices:
+          - text: "Accept the acquired company's vulnerability scan results and internal documentation as sufficient evidence, supplemented by a review meeting with their IT team to ask clarifying questions about their security architecture."
+          - text: "Conduct an internal vulnerability scan of the acquired company's systems using your own scanning tools to get a current view of their vulnerability posture before integration."
+          - text: "Perform a compliance gap assessment comparing the acquired company's documented controls against your organization's security policies and regulatory requirements."
+          - text: "Commission an independent third-party penetration test of the acquired company's environment combined with a comprehensive security audit that includes vulnerability assessment, configuration review, access control evaluation, and compliance gap analysis."
+        success_text: |
+          Correct. Given the risk level of connecting an unverified external network to a regulated financial services production environment, the most appropriate approach is a comprehensive independent assessment that combines penetration testing with a full security audit. This is the gold standard for merger and acquisition security due diligence.
+
+          A third-party penetration test provides an independent, adversarial evaluation of the acquired company's actual security posture, not just what they claim or believe it to be. Penetration testers attempt to exploit vulnerabilities in realistic attack scenarios, revealing weaknesses that automated scans and self-assessments typically miss, including business logic flaws, chained vulnerabilities, and misconfigurations. Combining this with a comprehensive security audit that reviews configurations, access controls, patch management, and compliance posture provides a complete picture of the risk being introduced.
+
+          Independence is critical in this context. The acquired company has a natural incentive to present their security posture favorably, particularly during an acquisition. Their three-month-old internal scan results may be outdated, and internal assessments often have blind spots created by familiarity with the environment. An independent third party brings objectivity, specialized expertise, and no conflicts of interest. The cost of this assessment is negligible compared to the potential impact of connecting a compromised or poorly secured environment to your regulated financial systems.
+        failure_texts:
+          0: |
+            Accepting the acquired company's self-provided documentation without independent verification is a significant due diligence failure. The acquired company's IT director has a natural bias toward presenting a positive security posture, particularly during an acquisition. Internal vulnerability scans may have been configured with limited scope, may not have included credentialed scanning, and are three months old. Review meetings provide subjective information but no independent verification. Connecting an unverified network to a regulated financial environment based on self-attestation would expose the organization to substantial risk and would likely be viewed as inadequate due diligence by regulators.
+          1: |
+            While conducting your own vulnerability scan is better than relying on the acquired company's self-reported results, a vulnerability scan alone provides only a partial view of the security posture. Automated vulnerability scanners identify known vulnerabilities and missing patches but cannot assess business logic flaws, test for complex attack chains, evaluate access control effectiveness, review security configurations in depth, or determine compliance posture. For a pre-merger integration of this risk level, a vulnerability scan should be one component of a broader assessment, not the sole evaluation method.
+          2: |
+            A compliance gap assessment is an important component of merger due diligence, but it evaluates documented controls and policies rather than actual technical security posture. An organization can have well-documented policies that are poorly implemented, or compliant configurations that still contain exploitable vulnerabilities. For a network integration that will provide direct connectivity to regulated financial systems, a paper-based assessment alone is insufficient. The assessment must include technical testing that verifies the actual security state of systems, not just the documented state.
+
+  - id: "d5_data_governance_classification"
+    domain: 5
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: Security Program Management and Oversight - Data Governance and Classification"
+    themes:
+      standard:
+        title: "IMPLEMENTING A DATA CLASSIFICATION PROGRAM FROM SCRATCH"
+        narrative: |
+          You are the data protection officer at a technology company that has grown rapidly through several acquisitions. The company now has data stored across multiple cloud platforms, on-premises data centers, and employee endpoints. A recent internal audit revealed that there is no consistent data classification scheme. Different departments use different labels, some teams apply no classification at all, and there is no clear mapping between data sensitivity levels and required security controls.
+
+          The audit also found instances of highly sensitive data, including customer financial records and intellectual property, stored in collaboration platforms with default sharing permissions that allow access to anyone in the organization. Meanwhile, the legal team has identified data subject to litigation holds that cannot be located because there is no data inventory. The board has directed you to implement a comprehensive data governance and classification program.
+
+          What is the BEST approach to implementing this program?
+        choices:
+          - text: "Deploy an automated data classification tool across all storage platforms immediately to scan and classify all existing data using artificial intelligence, then build policies around the results."
+          - text: "Establish a data classification policy defining sensitivity levels and handling requirements, conduct a data inventory to identify what data exists and where, assign data owners responsible for classification decisions, and then implement technical controls and tools to enforce the policy."
+          - text: "Classify all data as the highest sensitivity level by default to ensure maximum protection, then gradually downgrade classifications as data owners review and approve lower classifications for their data."
+          - text: "Focus the classification program exclusively on the most sensitive data types such as financial records and intellectual property, since classifying all data across the organization would be too resource-intensive and time-consuming."
+        success_text: |
+          Correct. Implementing a data governance and classification program requires a structured, policy-first approach. Technology tools are important enablers, but they must be guided by clearly defined policies, roles, and procedures. The correct sequence begins with establishing the foundation and then building upon it systematically.
+
+          The data classification policy defines the sensitivity levels the organization will use, such as Public, Internal, Confidential, and Restricted, along with specific handling requirements for each level covering storage, transmission, access, and retention. A data inventory identifies what data exists, where it is stored, how it flows between systems, and which regulations apply to it. Assigning data owners, typically business leaders who understand the data's context and value, ensures that classification decisions are made by those with the appropriate knowledge rather than IT staff making assumptions about business data sensitivity.
+
+          Only after these foundational elements are in place should technical controls and automated tools be deployed. Tools configured to enforce a well-defined policy are effective. Tools deployed without policy guidance produce inconsistent results, generate excessive false positives, and create classification schemes that do not align with the organization's actual risk profile or regulatory requirements. This approach also addresses the immediate risks identified in the audit by establishing clear ownership and handling requirements that can be applied to the sensitive data found in improperly configured collaboration platforms.
+        failure_texts:
+          0: |
+            Deploying automated classification tools before establishing a policy framework puts technology before strategy. Automated tools require configuration that tells them what classification levels to apply, what patterns indicate sensitive data, and what actions to take when sensitive data is found. Without a defined classification scheme, handling requirements, and data ownership model, the tool has no coherent framework to apply. AI-based classification can assist with discovery and labeling at scale, but it cannot define what sensitivity means to your specific organization, determine appropriate handling requirements, or assign accountability. Technology should support policy, not replace it.
+          2: |
+            Classifying all data at the highest sensitivity level defeats the purpose of a classification program. Data classification exists to ensure that security controls are proportional to data sensitivity. When everything is classified as the highest level, the organization must apply the most restrictive and expensive controls universally, which is operationally impractical and financially unsustainable. In practice, organizations that over-classify find that employees ignore classification labels entirely because the restrictions impede their ability to work. This creates a culture where classification is perceived as meaningless, which is worse than having no classification at all because it provides a false sense of security.
+          3: |
+            Focusing exclusively on the most sensitive data types ignores significant risk from improperly handled data at other sensitivity levels. Internal business data, employee information, and operational data all require appropriate handling based on their sensitivity. Additionally, a classification program that covers only select data types provides no guidance for the majority of organizational data, leaving employees to make ad hoc decisions about data handling. A comprehensive classification scheme with defined levels ensures that all data receives appropriate protection proportional to its sensitivity, even if implementation is phased with the most sensitive categories addressed first.
+
+  - id: "d5_bc_dr_planning"
+    domain: 5
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: Security Program Management and Oversight - Business Continuity and Disaster Recovery Planning"
+    themes:
+      standard:
+        title: "TESTING THE DISASTER RECOVERY PLAN AFTER INFRASTRUCTURE CHANGES"
+        narrative: |
+          You are the business continuity manager at an online retail company that processes approximately $2 million in daily transactions. Six months ago, the company migrated its primary e-commerce platform from on-premises servers to a multi-region cloud infrastructure. The disaster recovery plan was last tested eighteen months ago, before the cloud migration. The plan currently references on-premises failover procedures, physical server recovery steps, and tape backup restoration processes that are no longer applicable.
+
+          The CTO has asked you to update and test the disaster recovery plan to reflect the new cloud infrastructure. Your recovery point objective for the e-commerce platform is 1 hour, meaning you can tolerate a maximum of 1 hour of data loss. Your recovery time objective is 4 hours. The company's peak sales period begins in eight weeks, and the board wants assurance that the business can recover from a major disruption during this critical revenue period.
+
+          What is the MOST appropriate approach to DR plan testing given these circumstances?
+        choices:
+          - text: "Perform a full-interruption test by shutting down the primary cloud region during off-peak hours and executing a complete failover to the secondary region to validate the actual recovery capability under realistic conditions."
+          - text: "Conduct a tabletop exercise with key stakeholders to walk through the updated disaster recovery procedures verbally, documenting any gaps or concerns that arise during the discussion."
+          - text: "Update the DR plan to reflect the cloud architecture, then conduct a parallel processing test that activates the secondary cloud region and validates data synchronization and application functionality without disrupting the production environment, followed by a tabletop exercise to validate procedural components."
+          - text: "Defer DR testing until after the peak sales period to avoid any risk of disruption during the most critical revenue window, and instead focus on ensuring monitoring and alerting are robust enough to detect issues early."
+        success_text: |
+          Correct. The parallel processing test combined with a tabletop exercise provides the optimal balance of validation rigor and operational safety given the circumstances. This approach thoroughly tests the technical recovery capability while eliminating the risk of disrupting the $2 million daily revenue stream during the pre-peak preparation period.
+
+          A parallel processing test activates the disaster recovery environment alongside the production environment. In a cloud context, this means spinning up the secondary region, verifying that data replication meets the 1-hour RPO requirement, confirming that applications function correctly in the DR region, validating network routing and DNS failover configurations, and testing the complete recovery procedure without any impact to the production systems serving customers. This provides concrete, measurable evidence that the DR capability works as designed. The tabletop exercise complements the technical test by validating the human and procedural elements: communication plans, escalation procedures, decision-making authority, and coordination between teams during a disaster.
+
+          Updating the DR plan before testing is essential because the current plan references obsolete on-premises procedures. Testing an outdated plan would validate procedures that can no longer be executed, wasting time and providing false confidence. The updated plan should reflect cloud-native recovery mechanisms including region failover, managed service recovery, and infrastructure-as-code deployment capabilities.
+        failure_texts:
+          0: |
+            A full-interruption test provides the most realistic validation of DR capability, but it is inappropriate given the current circumstances. The DR plan has not been updated to reflect the cloud migration and has not been tested in eighteen months. Conducting a full-interruption test with an untested, outdated plan during the preparation period for peak sales creates unacceptable risk. If the failover fails or takes longer than the 4-hour RTO, the company loses revenue at $2 million per day. Full-interruption tests should be the culmination of a DR testing program, conducted only after successful parallel tests have validated the technical recovery capability.
+          1: |
+            A tabletop exercise alone is insufficient for this situation. While tabletop exercises are valuable for validating communication plans, decision-making processes, and procedural awareness, they do not validate technical recovery capability. Given that the infrastructure has fundamentally changed from on-premises to cloud, the organization needs to verify that data replication actually meets the 1-hour RPO, that applications function correctly in the secondary region, and that failover mechanisms work as configured. A tabletop exercise cannot verify any of these technical requirements. With eight weeks before the peak sales period, the company needs concrete evidence that recovery will work, not just confidence that people know the procedures.
+          3: |
+            Deferring DR testing until after the peak sales period leaves the company's most critical revenue period completely unprotected by a validated disaster recovery capability. The current DR plan references procedures for infrastructure that no longer exists. If a major disruption occurs during the peak sales period, the team would have no tested, applicable recovery procedures to follow. The potential revenue loss from a disaster during the peak period far exceeds any risk from a properly conducted parallel test before the peak period. Robust monitoring and alerting help detect problems faster but do not help recover from them. Detection without recovery capability simply means you will know sooner that revenue is being lost.

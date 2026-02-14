@@ -1,0 +1,363 @@
+domain: 4
+domain_name: "Security Operations"
+
+scenarios:
+  - id: "d4_siem_log_monitoring"
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Security Operations - Log Monitoring and SIEM"
+    themes:
+      standard:
+        title: "INVESTIGATING SUSPICIOUS AUTHENTICATION PATTERNS IN THE SIEM"
+        narrative: |
+          You are a security analyst working the overnight shift at a managed security services provider. At 2:47 AM, the SIEM platform generates a high-priority alert correlating multiple events across several log sources. The correlation rule has detected that a single user account has successfully authenticated from three different countries within a 30-minute window: the United States, Germany, and Singapore.
+
+          Reviewing the raw logs, you see that the account belongs to a senior finance director. The authentication events show successful logins to the corporate VPN from a US IP address at 2:15 AM, to the cloud email platform from a German IP address at 2:28 AM, and to the corporate file sharing application from a Singapore IP address at 2:40 AM. All three logins used valid credentials and passed the first factor of authentication, but the MFA logs show that the VPN login prompted an MFA push notification that was approved, while the cloud email and file sharing logins used previously cached session tokens.
+
+          You need to determine the most appropriate immediate response based on these SIEM findings.
+
+          What is the BEST immediate action to take?
+        choices:
+          - text: "Close the alert as a false positive because all three logins used valid credentials and at least one passed MFA verification, indicating the user likely used a VPN service that routes through different countries."
+          - text: "Treat this as a likely account compromise, immediately disable the user account and revoke all active sessions and cached tokens, then escalate to the incident response team for further investigation."
+          - text: "Send an email to the finance director asking them to confirm whether they are currently traveling internationally and wait for their response before taking any action."
+          - text: "Add the German and Singapore IP addresses to the firewall blocklist and continue monitoring the account for additional suspicious activity without disabling it."
+        success_text: |
+          Correct. The impossible travel pattern, where a user authenticates from geographically distant locations within a timeframe that makes physical travel impossible, is a strong indicator of account compromise. Successful authentication from three countries within 30 minutes is physically impossible, and this pattern is consistent with credential theft where an attacker is using stolen credentials or session tokens from a different location.
+
+          The immediate priority is containment: disabling the account prevents further unauthorized access, and revoking all active sessions and cached tokens invalidates any access the attacker currently has. This is especially critical because the cloud email and file sharing logins used cached session tokens, meaning the attacker may have stolen these tokens and can access resources without triggering additional MFA challenges.
+
+          Escalating to the incident response team ensures that a thorough investigation follows, including determining how the credentials or tokens were stolen, what data may have been accessed, and whether other accounts are affected. The finance director should be contacted through a verified out-of-band channel (phone call, not email since their email may be compromised) to confirm their location and activity. Time is critical in credential compromise scenarios, and containment must happen before investigation.
+        failure_texts:
+          0: |
+            Closing this as a false positive is dangerously inappropriate. While VPN services can route traffic through different countries, simultaneous active sessions from three different countries within 30 minutes is a classic indicator of credential compromise, not VPN usage. A personal VPN would show a single exit country, not three different ones with separate authentication events. The use of cached session tokens for two of the three logins suggests token theft, which is a known post-compromise technique. Dismissing this alert could allow an attacker to continue exfiltrating data.
+          2: |
+            Emailing the finance director introduces unacceptable delay and uses a potentially compromised communication channel. If the account is compromised, the attacker may have access to the email and could respond to your inquiry pretending to be the legitimate user. During the time spent waiting for a response, the attacker could be exfiltrating sensitive financial data. Incident response requires immediate containment actions, not passive verification through potentially compromised channels.
+          3: |
+            Blocking specific IP addresses is insufficient because attackers can easily switch to different IP addresses. This action also fails to address the core problem: the attacker has valid credentials or session tokens and can authenticate from any IP address. Continuing to monitor without disabling the account leaves the door open for ongoing unauthorized access. Containment, not just detection, is the priority when active compromise indicators are present.
+
+  - id: "d4_edr_operations"
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Security Operations - Endpoint Detection and Response"
+    themes:
+      standard:
+        title: "RESPONDING TO A FILELESS MALWARE DETECTION"
+        narrative: |
+          Your organization's endpoint detection and response (EDR) platform has flagged a high-severity alert on a workstation belonging to a software developer. The EDR telemetry shows that a PowerShell process was launched from Microsoft Word, executed an obfuscated Base64-encoded command, and established an outbound connection to an external IP address over port 443. The EDR has classified this as a fileless malware attack using a living-off-the-land technique.
+
+          The EDR dashboard provides detailed process tree information showing the full attack chain: the developer received an email with a Word document attachment, opened the document which triggered a macro, the macro launched PowerShell, and PowerShell executed an encoded command that downloaded and ran a script entirely in memory without writing any files to disk. The external IP address has been flagged in threat intelligence feeds as a known command-and-control server.
+
+          The developer's workstation has access to the company's source code repositories, CI/CD pipelines, and internal development tools. The EDR agent is still active on the endpoint and can execute response actions.
+
+          What is the BEST immediate response using the EDR platform's capabilities?
+        choices:
+          - text: "Use the EDR to isolate the workstation from the network while keeping the EDR agent connection alive, kill the malicious PowerShell process, and collect a memory dump for forensic analysis before any evidence is lost."
+          - text: "Immediately reboot the workstation to clear the fileless malware from memory, then run a full antivirus scan to ensure the system is clean before allowing the developer to resume work."
+          - text: "Use the EDR to monitor the malicious process without intervening to gather more intelligence about the attacker's techniques and determine the full scope of the compromise before taking action."
+          - text: "Uninstall the EDR agent from the workstation and physically disconnect the network cable to ensure complete isolation, then reimage the machine from a known-good backup."
+        success_text: |
+          Excellent response. Using the EDR to network-isolate the workstation is the critical first step because it immediately stops the command-and-control communication while preserving all evidence on the endpoint. Modern EDR platforms have a network isolation feature that blocks all network traffic except the EDR management channel, preventing the attacker from exfiltrating data or receiving further commands while keeping you in full control of the endpoint.
+
+          Killing the malicious PowerShell process terminates the active threat on the system. Since this is fileless malware running entirely in memory, collecting a memory dump before rebooting or taking other actions that would clear volatile memory is essential for forensic analysis. The memory dump may contain the decoded payload, encryption keys, stolen credentials, and evidence of what actions the malware performed, all of which would be permanently lost if the system were rebooted.
+
+          This approach follows the incident response principle of contain, eradicate, and preserve evidence. The EDR provides the tools to accomplish all three simultaneously: network isolation for containment, process termination for eradication of the active threat, and memory collection for evidence preservation. The forensic data will be critical for determining whether the attacker accessed source code repositories or CI/CD pipelines.
+        failure_texts:
+          1: |
+            Rebooting the workstation would destroy the most critical forensic evidence. Since this is fileless malware operating entirely in memory, a reboot would clear all traces of the malicious payload, including the decoded script, any credentials it harvested, and records of what the malware communicated to the C2 server. Traditional antivirus scans look for files on disk and would find nothing because this attack never wrote files to disk. This approach eliminates evidence and provides false assurance that the system is clean.
+          2: |
+            Allowing a known malicious process to continue running while an active C2 connection exists is extremely dangerous. The attacker could exfiltrate source code, implant backdoors in CI/CD pipelines, or pivot to other systems while you are passively observing. The risk of ongoing damage far outweighs the intelligence value of monitoring. In incident response, containment must take priority over intelligence gathering when active data exfiltration or lateral movement is possible.
+          3: |
+            Uninstalling the EDR agent removes your primary visibility and control tool on the endpoint. Without the EDR agent, you lose the ability to collect forensic artifacts, monitor for persistence mechanisms, or verify that the threat has been fully eradicated after reimaging. Physically disconnecting the network cable achieves isolation but also severs the EDR management connection. Reimaging without first collecting forensic evidence from memory means you will never know what data the attacker accessed or whether they established persistence elsewhere in the environment.
+
+  - id: "d4_vulnerability_management"
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Security Operations - Vulnerability Management Lifecycle"
+    themes:
+      standard:
+        title: "PRIORITIZING VULNERABILITY REMEDIATION ACROSS THE ENTERPRISE"
+        narrative: |
+          Your organization's quarterly vulnerability scan has completed, and the results show 3,200 vulnerabilities across the enterprise infrastructure. The vulnerability management team needs to prioritize remediation efforts because the patching team has limited capacity and cannot address all vulnerabilities simultaneously. The scan results include a mix of critical, high, medium, and low severity findings across servers, workstations, network devices, and cloud resources.
+
+          Among the findings, you notice 45 critical vulnerabilities on internet-facing web servers, 120 high-severity vulnerabilities on internal database servers containing customer PII, 800 medium-severity vulnerabilities on employee workstations, and 15 critical vulnerabilities on development servers in an isolated lab network. The critical vulnerabilities on the web servers have known public exploits available, while the critical vulnerabilities on the lab servers do not yet have public exploit code.
+
+          The patching team can address approximately 200 vulnerabilities per week. The CISO wants a risk-based prioritization strategy that considers both the severity of the vulnerabilities and the business context of the affected assets.
+
+          What is the BEST prioritization approach for vulnerability remediation?
+        choices:
+          - text: "Remediate all 3,200 vulnerabilities in order of CVSS severity score from highest to lowest, regardless of the asset's business context or exposure level."
+          - text: "Focus exclusively on the 800 medium-severity workstation vulnerabilities first because they represent the largest attack surface by volume and affect the most users."
+          - text: "Remediate the 15 critical vulnerabilities on the development lab servers first because critical severity always takes priority, then move to the web servers."
+          - text: "Prioritize the 45 critical vulnerabilities on internet-facing web servers first because they combine the highest severity with direct internet exposure and available public exploits."
+        success_text: |
+          Correct. Risk-based vulnerability prioritization considers multiple factors beyond just the CVSS severity score: asset exposure, business criticality, threat intelligence (availability of public exploits), and potential impact. The 45 critical vulnerabilities on internet-facing web servers represent the highest risk because they combine every aggravating factor.
+
+          These web servers are directly accessible from the internet, meaning any attacker worldwide can attempt exploitation without needing internal network access. The vulnerabilities are rated critical, indicating they likely allow remote code execution or similar high-impact exploitation. The existence of known public exploits means that exploitation tools are readily available to attackers, dramatically reducing the skill level needed to exploit them. This combination of exposure, severity, and exploitability creates the highest risk to the organization.
+
+          After addressing the internet-facing critical vulnerabilities, the next priority should be the 120 high-severity vulnerabilities on internal database servers containing customer PII, as these assets hold the organization's most sensitive data. The development lab servers, while having critical vulnerabilities, are in an isolated network with no public exploits available, making them a lower immediate risk. A mature vulnerability management program uses this contextual, risk-based approach rather than simple severity-based ordering.
+        failure_texts:
+          0: |
+            Prioritizing solely by CVSS score without considering business context is a common but ineffective approach. CVSS scores measure the technical severity of a vulnerability in isolation but do not account for the asset's exposure, business value, or the availability of public exploits. A critical vulnerability on an isolated lab server poses far less risk than a high-severity vulnerability on an internet-facing server containing sensitive data. Risk-based prioritization must incorporate environmental and threat context.
+          1: |
+            Addressing medium-severity workstation vulnerabilities first because of their volume is a poor use of the patching team's limited capacity. While 800 vulnerabilities seems like a large number, medium-severity findings on internal workstations typically require local access or user interaction to exploit and pose less immediate risk than critical vulnerabilities on internet-facing servers with public exploits. Volume alone is not a valid prioritization criterion in a risk-based approach.
+          2: |
+            While these are critical vulnerabilities, the development lab servers are in an isolated network and the vulnerabilities do not yet have public exploit code. This significantly reduces the likelihood of exploitation compared to the internet-facing web servers where critical vulnerabilities have known public exploits. The isolated network limits attacker access, and the lack of public exploits means that exploitation requires original research. These factors make the lab servers a lower immediate risk despite the critical severity rating.
+
+  - id: "d4_incident_response"
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Security Operations - Incident Response Procedures"
+    themes:
+      standard:
+        title: "MANAGING A RANSOMWARE INCIDENT"
+        narrative: |
+          It is Monday morning, and multiple employees across three departments report that they cannot access their files. Their screens display a ransom note demanding payment in cryptocurrency within 72 hours or all encrypted files will be permanently deleted. The IT help desk has received 47 calls in the past 20 minutes, and the number is growing. You are the incident response lead and have been paged to coordinate the response.
+
+          Initial investigation reveals that the ransomware has encrypted files on local drives and mapped network shares. The encryption appears to be spreading through the network as more users report being affected. The organization's backup system performed its last successful backup at 11 PM the previous night. The ransomware variant has been identified through the ransom note as a known strain that exploits a vulnerability in the file sharing protocol.
+
+          The CEO is demanding an immediate status update, the legal team wants to know about regulatory notification obligations, and the IT team is asking whether they should shut down all servers. You need to follow the established incident response framework to manage this crisis effectively.
+
+          What is the correct FIRST phase of the incident response process you should be executing right now?
+        choices:
+          - text: "Recovery: Begin restoring systems from last night's backups immediately to minimize business disruption and get employees back to work as quickly as possible."
+          - text: "Eradication: Identify and remove the ransomware from all affected systems, patch the file sharing vulnerability, and clean all infected machines before the ransomware spreads further."
+          - text: "Containment: Isolate affected network segments to stop the ransomware from spreading, disconnect infected systems from the network, and block the exploit vector to prevent new infections."
+          - text: "Post-incident activity: Document everything that has happened so far, conduct a lessons-learned review with all stakeholders, and update the incident response plan based on this experience."
+        success_text: |
+          Correct. The standard incident response process follows a defined sequence: Preparation, Detection and Analysis, Containment, Eradication, Recovery, and Post-Incident Activity. Given that the ransomware has already been detected and identified (Detection and Analysis is complete), the immediate priority is Containment.
+
+          Containment focuses on limiting the scope and impact of the incident. For an actively spreading ransomware attack, this means isolating affected network segments to stop lateral propagation, disconnecting infected systems to prevent further encryption of network shares, blocking the known exploit vector (the file sharing protocol vulnerability) at the network level, and preserving evidence on infected systems for later forensic analysis. Without effective containment, any eradication or recovery efforts will be undermined as the ransomware continues to spread.
+
+          Containment must happen before eradication and recovery. Attempting to restore from backups while the ransomware is still spreading would result in newly restored systems being immediately re-encrypted. Similarly, cleaning individual machines while the exploit vector remains open would result in reinfection. Containment stops the bleeding, eradication removes the threat, and recovery restores operations, always in that order.
+        failure_texts:
+          0: |
+            Jumping to recovery before containment and eradication is a critical mistake. If you restore systems from backup while the ransomware is still actively spreading through the network, the restored systems will be immediately re-encrypted through the same unpatched vulnerability. Recovery must only begin after the threat has been contained and eradicated. Premature recovery wastes time, resources, and potentially corrupts backup data if infected systems connect to backup storage.
+          1: |
+            Eradication comes after containment in the incident response process. While removing the ransomware and patching the vulnerability are necessary steps, attempting eradication on individual systems while the ransomware is still spreading across the network is inefficient and ineffective. New systems are being infected faster than you can clean them. You must first contain the spread by isolating network segments and blocking the exploit vector, then proceed with systematic eradication across all affected systems.
+          3: |
+            Post-incident activity is the final phase of incident response, conducted after the incident has been fully resolved and systems have been restored to normal operations. Attempting to conduct lessons-learned reviews and documentation updates while the ransomware is actively encrypting files across the network is completely inappropriate. The priority during an active incident is containment, not reflection. Documentation should occur throughout the response, but the formal post-incident review happens after recovery is complete.
+
+  - id: "d4_digital_forensics"
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Security Operations - Digital Forensics Basics"
+    themes:
+      standard:
+        title: "PRESERVING EVIDENCE FROM A COMPROMISED SERVER"
+        narrative: |
+          The incident response team has identified a Linux web server that was compromised through a remote code execution vulnerability. The attacker gained initial access three days ago and has been using the server as a staging point for lateral movement into the internal network. Law enforcement has been notified, and the legal team has indicated that forensic evidence from this server may be needed for criminal prosecution.
+
+          The server is currently powered on and the attacker's processes are still running. The server has 64 GB of RAM, a 500 GB SSD for the operating system, and a 2 TB data volume. The incident response team needs to collect forensic evidence from this server while maintaining the chain of custody and ensuring evidence integrity for potential court proceedings.
+
+          You are the forensic analyst assigned to evidence collection. The incident commander has asked you to begin the evidence acquisition process. You need to determine the correct order of evidence collection to preserve the most volatile data before it is lost.
+
+          What is the BEST approach to begin forensic evidence collection?
+        choices:
+          - text: "Create a forensic disk image of the 500 GB SSD first since it contains the operating system, web server logs, and attacker artifacts, then image the 2 TB data volume, and finally collect a RAM dump."
+          - text: "Collect a full memory dump of the 64 GB RAM first, then create forensic images of the storage volumes, documenting cryptographic hashes at each step to maintain evidence integrity."
+          - text: "Immediately power off the server to prevent the attacker from destroying evidence, then remove the drives and create forensic images in a controlled lab environment."
+          - text: "Log into the server and manually review running processes, network connections, and open files to document the attacker's activities, then decide which evidence to collect based on your findings."
+        success_text: |
+          Correct. The order of volatility principle in digital forensics dictates that evidence must be collected from the most volatile sources first. RAM is the most volatile evidence source because its contents are lost immediately when the system is powered off or rebooted. The server's 64 GB of RAM may contain running attacker processes, decrypted data, encryption keys, network connection details, command history, and loaded malware that exists only in memory.
+
+          After capturing the memory dump, creating forensic images of the storage volumes preserves the less volatile but equally important evidence: log files, attacker tools, web shells, configuration changes, and file system timestamps. Forensic imaging creates a bit-for-bit copy of each volume, and cryptographic hashes (MD5 and SHA-256) must be calculated for both the source and the image to prove that the evidence was not altered during collection. This establishes evidence integrity for the chain of custody.
+
+          Documenting every step, including who performed the collection, when each artifact was acquired, what tools were used, and the hash values at each stage, maintains the chain of custody required for criminal prosecution. This systematic approach, following the order of volatility and maintaining rigorous documentation, ensures that all evidence is preserved in a manner that will be admissible in court.
+        failure_texts:
+          0: |
+            Imaging the disk drives before collecting RAM violates the order of volatility principle. Disk evidence is less volatile than RAM; it will persist even if the system is powered off. However, RAM contents are lost the moment the system loses power, and every minute that passes while you image storage volumes is time during which RAM contents may change as processes run and memory is reallocated. By the time you finish imaging 2.5 TB of storage, critical volatile evidence in RAM may have been overwritten by normal system operations.
+          2: |
+            Powering off the server immediately destroys all volatile evidence in RAM. The 64 GB of RAM may contain the attacker's running processes, active network connections to the C2 server, decrypted credentials, and in-memory-only malware that would be permanently lost. While removing drives for lab imaging is a valid technique for powered-off systems, deliberately powering off a running system before collecting volatile evidence is a fundamental forensic error that could compromise the criminal case.
+          3: |
+            Logging into the server and manually browsing through it modifies the evidence. Every command you execute changes file access timestamps, creates new log entries, potentially overwrites deleted data in memory, and alters the system state. In forensic investigations, especially those intended for legal proceedings, interacting directly with the live system before proper evidence collection contaminates the evidence and can be challenged in court. Forensic evidence collection must use specialized tools that minimize the footprint on the target system.
+
+  - id: "d4_dlp_operations"
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Security Operations - Data Loss Prevention"
+    themes:
+      standard:
+        title: "PREVENTING SENSITIVE DATA EXFILTRATION"
+        narrative: |
+          Your organization, a healthcare insurer, has experienced two data loss incidents in the past six months. In the first incident, an employee emailed a spreadsheet containing 5,000 member Social Security numbers to their personal email account. In the second incident, a contractor uploaded a database export containing protected health information to a personal cloud storage service. Both incidents resulted in regulatory notifications and significant fines.
+
+          The compliance officer has mandated the deployment of a data loss prevention (DLP) solution to prevent unauthorized transmission of sensitive data. The organization handles multiple types of regulated data including Social Security numbers, health insurance policy numbers, medical diagnosis codes, and payment card numbers. Employees use email, web browsers, cloud applications, USB devices, and printing to perform their daily work.
+
+          You need to recommend a DLP deployment strategy that can identify and protect sensitive data across all transmission channels while minimizing disruption to legitimate business operations.
+
+          What is the BEST DLP deployment strategy?
+        choices:
+          - text: "Deploy DLP across network, endpoint, and cloud channels with content inspection policies that detect sensitive data patterns like SSNs and PHI, starting in monitor-only mode before enabling blocking to tune rules and reduce false positives."
+          - text: "Deploy network-based DLP only at the email gateway to block all outbound emails containing numeric patterns that could be Social Security numbers, and block access to all personal cloud storage services."
+          - text: "Implement a strict policy that prohibits all use of USB devices, personal email, and cloud storage services across the organization, enforced through group policy, without deploying DLP technology."
+          - text: "Deploy endpoint DLP agents only on contractor workstations since the incidents involved an employee and a contractor, and contractors represent the higher risk population."
+        success_text: |
+          Excellent strategy. A comprehensive DLP deployment must cover all data transmission channels where sensitive data could leave the organization: network (email, web traffic), endpoint (USB, printing, clipboard), and cloud (SaaS applications, cloud storage). Deploying across all three channels prevents attackers and careless users from simply switching to an unmonitored channel when one is blocked.
+
+          Content inspection policies use pattern matching (regular expressions for SSN formats, credit card number patterns), data fingerprinting, and keyword matching to identify sensitive data regardless of the file format or application being used. For healthcare data, this includes matching patterns for SSNs (XXX-XX-XXXX), medical diagnosis codes (ICD-10 formats), and policy numbers specific to your organization's numbering scheme.
+
+          Starting in monitor-only mode is a critical best practice. DLP rules inevitably generate false positives when first deployed, and immediately blocking traffic based on untuned rules would disrupt legitimate business operations and erode user trust. Monitor mode allows the security team to observe what the rules detect, refine patterns to reduce false positives, understand normal data flow patterns, and build exception rules for legitimate business processes before enabling enforcement. This phased approach ensures that when blocking is enabled, it is accurate and minimally disruptive.
+        failure_texts:
+          1: |
+            Deploying DLP only at the email gateway leaves multiple exfiltration channels unprotected. The second incident involved cloud storage upload, which a network email gateway would not detect. Additionally, blocking all numeric patterns in email would generate an enormous number of false positives since many legitimate business communications contain numbers. Blocking all personal cloud storage services without content inspection would prevent legitimate use cases and push users to find other unmonitored channels. A single-channel approach is insufficient.
+          2: |
+            Prohibiting all USB, personal email, and cloud storage through policy alone without technical enforcement is ineffective. Users may violate policy intentionally or accidentally, and group policy restrictions can often be circumvented. More importantly, this approach does not detect sensitive data, it only restricts channels. An employee could still print sensitive data, use a different unblocked application, or find other ways to exfiltrate data. DLP technology provides content-aware enforcement that policy alone cannot achieve. It also disrupts legitimate business needs unnecessarily by blocking entire channels rather than only blocking sensitive data.
+          3: |
+            Deploying DLP only on contractor workstations ignores the fact that one of the two incidents involved a regular employee. Insider threats and accidental data exposure can come from any user population. Limiting DLP to contractors creates a false sense of security while leaving the majority of the workforce unmonitored. A comprehensive DLP strategy must cover all users who handle sensitive data, regardless of their employment classification. Additionally, endpoint-only DLP misses network-based exfiltration from unmanaged devices.
+
+  - id: "d4_iam_operations"
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Security Operations - Identity and Access Management"
+    themes:
+      standard:
+        title: "IMPLEMENTING LEAST PRIVILEGE IN A GROWING ORGANIZATION"
+        narrative: |
+          A technology company has grown from 50 to 500 employees over two years. During the rapid growth, access management was handled ad hoc, with managers requesting access for new hires by saying "give them the same access as this other employee." Over time, this has resulted in significant privilege creep, where employees accumulate access rights that far exceed what they need for their current role. A recent access review discovered that 60% of employees have administrative access to at least one system they do not need for their job.
+
+          The audit team has flagged this as a critical risk. Several employees who transferred between departments retain full access to systems from their previous roles in addition to their new role's access. Terminated employee accounts have been found with active access up to three weeks after their departure date. There is no formal process for requesting, approving, or reviewing access rights.
+
+          The CISO has tasked you with implementing a structured identity and access management program that enforces the principle of least privilege and prevents future privilege accumulation.
+
+          What is the BEST approach to establish effective identity and access management?
+        choices:
+          - text: "Immediately revoke all user access across the organization and require every employee to submit new access requests for each system, rebuilding all permissions from scratch."
+          - text: "Implement an automated provisioning system that grants access based on job title alone, automatically removing access when an employee's title changes in the HR system."
+          - text: "Implement role-based access control with defined role templates, automated provisioning and deprovisioning tied to HR lifecycle events, and periodic access certification reviews."
+          - text: "Deploy a privileged access management vault for administrative accounts and require all employees to check out credentials each time they need elevated access to any system."
+        success_text: |
+          Correct. Role-based access control (RBAC) with lifecycle automation and periodic reviews provides a comprehensive solution to the privilege management challenges described. RBAC defines standard access templates for each role in the organization, ensuring that employees receive exactly the permissions needed for their job function, nothing more and nothing less.
+
+          Automated provisioning and deprovisioning tied to HR lifecycle events addresses the most critical gaps. When an employee is hired, they automatically receive the access defined for their role. When they transfer to a new department, access from the old role is revoked and access for the new role is granted. When they are terminated, all access is immediately revoked. This eliminates the privilege creep from ad-hoc "same as this person" requests and the delayed deprovisioning of terminated accounts.
+
+          Periodic access certification reviews (typically quarterly) require managers to review and confirm that their team members' access rights are still appropriate. This catches exceptions that automation may miss, such as temporary access that was never revoked or access granted outside the standard RBAC model. The combination of defined roles, automated lifecycle management, and regular reviews creates a sustainable least-privilege program that scales with organizational growth.
+        failure_texts:
+          0: |
+            Revoking all access simultaneously would cause a complete operational shutdown. Five hundred employees would be unable to perform any work until new access requests are processed, which could take days or weeks. This approach creates an immediate business crisis that would undermine support for the IAM program. While the intent of starting fresh is understandable, the implementation must be phased and planned to avoid disrupting operations. A role-based approach achieves the same outcome of right-sized permissions without the operational disruption.
+          1: |
+            Basing access solely on job title is overly simplistic and does not account for the nuances of actual job responsibilities. Employees with the same title in different departments may need very different system access. Job title alone is too coarse a granularity for access control. Additionally, this approach does not address privilege creep from temporary or project-based access, nor does it include periodic reviews to catch access that should be revoked. RBAC using role templates that consider department, function, and level provides much more accurate access mapping.
+          3: |
+            A privileged access management (PAM) vault is an important tool for managing administrative and elevated-privilege accounts, but it addresses only a subset of the problem. The scenario describes a broader IAM challenge affecting all employees and all types of access, not just administrative credentials. PAM does not solve the issues of privilege creep in standard user access, lack of automated provisioning and deprovisioning, or the absence of periodic access reviews. PAM should be part of the IAM program but cannot be the entire solution.
+
+  - id: "d4_mfa_implementation"
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Security Operations - Multi-Factor Authentication"
+    themes:
+      standard:
+        title: "STRENGTHENING AUTHENTICATION AFTER A CREDENTIAL STUFFING ATTACK"
+        narrative: |
+          Your organization has been targeted by a credential stuffing attack. Attackers used a database of credentials from a third-party breach to attempt logins against your corporate SSO portal. The attack was successful against 23 employee accounts whose users had reused passwords from the breached service. The attackers accessed corporate email, internal wikis, and cloud storage for these compromised accounts.
+
+          In response, the CISO has mandated the implementation of multi-factor authentication for all employee accounts. The IT team is evaluating MFA options and needs to balance security strength against usability and deployment complexity. The organization has 2,000 employees using a mix of Windows laptops, macOS devices, and personal smartphones. Some employees work in manufacturing areas where smartphone use is restricted.
+
+          The security team is debating which MFA factors to implement. They need a solution that significantly reduces the risk of credential-based attacks, resists phishing and MFA fatigue attacks, works across all device types, and can accommodate employees without smartphone access.
+
+          What is the BEST MFA implementation strategy?
+        choices:
+          - text: "Implement SMS-based one-time passcodes as the second factor for all employees, as it is the simplest to deploy and does not require any additional hardware or software."
+          - text: "Deploy a mobile authenticator app that generates time-based one-time passcodes (TOTP), requiring all employees to install the app on their personal smartphones."
+          - text: "Implement email-based one-time passcodes sent to employees' secondary personal email addresses as the second factor of authentication."
+          - text: "Deploy FIDO2/WebAuthn hardware security keys as the primary MFA method, with biometric authentication on supported devices as an alternative, providing phishing-resistant authentication for all users."
+        success_text: |
+          Excellent choice. FIDO2/WebAuthn hardware security keys provide the strongest protection against the specific threats described in this scenario. FIDO2 authentication is phishing-resistant because the cryptographic challenge-response is bound to the specific origin (domain) of the authentication request. Even if an attacker creates a convincing phishing page, the security key will not respond to a challenge from an unauthorized domain, making credential phishing and real-time phishing proxy attacks ineffective.
+
+          Hardware security keys are also immune to MFA fatigue attacks because they require deliberate physical interaction (touch or biometric) rather than push notifications that can be spammed. Unlike TOTP codes or SMS passcodes, there is no code for an attacker to intercept, steal, or socially engineer from the user. The authentication happens locally between the security key and the browser through a cryptographic protocol.
+
+          For employees without smartphone access in manufacturing areas, hardware security keys are ideal because they do not require a smartphone. They are small USB or NFC devices that work with any device that has a USB port or NFC capability. Biometric authentication (Windows Hello, Touch ID) on supported devices provides a convenient phishing-resistant alternative for users at their primary workstations. This combination ensures universal coverage with the highest security level across all device types.
+        failure_texts:
+          0: |
+            SMS-based one-time passcodes are the weakest form of MFA and are specifically vulnerable to several attacks: SIM swapping, where an attacker convinces the carrier to transfer the phone number to a new SIM; SS7 protocol exploitation, which allows interception of SMS messages; and social engineering of carrier support representatives. NIST has deprecated SMS as an out-of-band authenticator for high-security applications. While SMS OTP is better than no MFA, it does not meet the requirement for phishing-resistant authentication or resistance to sophisticated attacks.
+          1: |
+            TOTP authenticator apps are a significant improvement over SMS but have limitations. TOTP codes can be phished through real-time phishing proxy attacks where an attacker presents a fake login page, captures the TOTP code the user enters, and immediately replays it against the real service. TOTP also requires all employees to have smartphones, which directly conflicts with the requirement that some manufacturing employees cannot use smartphones. This solution does not accommodate the full workforce and is not phishing-resistant.
+          2: |
+            Email-based one-time passcodes provide very weak security as a second factor. If an attacker has compromised the user's primary email through credential stuffing (as happened in this scenario), they may also be able to access the user's personal email, especially if the same password was reused. Email OTPs are also vulnerable to interception and do not provide phishing resistance. Using a channel that may itself be compromised as a second factor fundamentally undermines the purpose of MFA.
+
+  - id: "d4_pam_operations"
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Security Operations - Privilege Access Management"
+    themes:
+      standard:
+        title: "CONTROLLING ADMINISTRATIVE ACCESS TO CRITICAL INFRASTRUCTURE"
+        narrative: |
+          Your organization's IT infrastructure includes 200 servers, 50 network devices, and 30 database instances managed by a team of 15 system administrators. A recent security incident revealed that all administrators share a common root password for Linux servers, a single domain admin account for Windows servers, and a shared service account for database access. These passwords are stored in a shared spreadsheet accessible to the entire IT department.
+
+          The forensic investigation of the incident could not determine which administrator performed the actions that led to the compromise because all administrators used the same shared accounts. The audit team has also identified that administrators use these privileged credentials for both routine tasks and critical changes, with no separation of duties or approval workflow for sensitive operations.
+
+          The CISO has mandated the implementation of a privileged access management solution that eliminates shared credentials, provides individual accountability for all privileged actions, and enforces approval workflows for critical operations.
+
+          What is the BEST approach to implement privileged access management?
+        choices:
+          - text: "Deploy a PAM vault that stores all privileged credentials, requires individual authentication with MFA to check out credentials, automatically rotates passwords after each use, and logs all privileged sessions with video recording."
+          - text: "Create individual administrator accounts with static passwords on every system and require administrators to manually update their passwords every 30 days according to a password rotation policy."
+          - text: "Implement sudo rules on all Linux servers to allow administrators to run commands as root using their individual accounts, without centralizing credential management or session recording."
+          - text: "Replace all shared accounts with a single service account per administrator and store the credentials in an encrypted password manager that each administrator installs locally on their workstation."
+        success_text: |
+          Correct. A PAM vault addresses every requirement identified in the scenario. By storing all privileged credentials in a centralized vault, shared passwords are eliminated because no administrator directly knows the passwords. When an administrator needs privileged access, they authenticate to the vault with their individual credentials and MFA, check out the necessary privileged credential, and the vault logs who checked out what, when, and for how long.
+
+          Automatic password rotation after each use ensures that even if a credential is somehow intercepted or retained by an administrator, it becomes invalid after the session ends. This eliminates the risk of credentials being reused or shared outside the vault. Session recording with video capture provides a complete audit trail of every action taken during a privileged session, directly solving the accountability gap that prevented forensic investigation of the recent incident.
+
+          Approval workflows for critical operations can be configured in the PAM vault to require a second administrator or manager to approve checkout of the most sensitive credentials, such as domain admin or database superuser accounts. This enforces separation of duties and ensures that high-risk changes receive oversight. The combination of credential vaulting, individual accountability, automatic rotation, session recording, and approval workflows represents a mature privileged access management implementation.
+        failure_texts:
+          1: |
+            Creating individual accounts with static passwords addresses individual accountability but does not solve the other problems. Static passwords that administrators must manually rotate are frequently reused, shared, or written down. Without centralized credential management, there is no mechanism to enforce password rotation compliance, no approval workflow for critical operations, and no session recording for audit purposes. This approach relies on manual processes that are prone to human error and do not scale across 280 systems.
+          2: |
+            Sudo rules on Linux servers provide individual accountability for commands run as root, which is a positive step. However, this only addresses Linux servers and does not cover Windows servers, network devices, or database instances. It also does not eliminate the shared credentials because administrators would still need shared accounts for non-Linux systems. Without centralized credential management, session recording, or approval workflows, this is a partial solution that leaves significant gaps in privileged access control.
+          3: |
+            Individual service accounts stored in locally installed password managers create a decentralized approach that lacks centralized visibility, audit capability, and control. There is no central record of when credentials are accessed, no automatic password rotation, no session recording, and no approval workflow. If an administrator's workstation is compromised, the attacker gains access to all the credentials in the local password manager. This approach also does not provide the separation of duties or oversight capabilities required by the CISO.
+
+  - id: "d4_backup_recovery"
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Security Operations - Backup and Recovery Strategies"
+    themes:
+      standard:
+        title: "DESIGNING A RANSOMWARE-RESILIENT BACKUP STRATEGY"
+        narrative: |
+          Following a wave of ransomware attacks in your industry, the CISO has tasked you with reviewing and strengthening the organization's backup strategy. The current backup infrastructure performs nightly incremental backups to a network-attached storage device on the same network as the production servers, with weekly full backups retained for 30 days. The backup storage is accessible via the same domain credentials used by system administrators.
+
+          The security team has identified several weaknesses in this approach. Recent ransomware variants specifically target backup storage, searching for and encrypting or deleting backup files before encrypting production data. If an attacker compromises domain admin credentials, they would have full access to both production systems and backup storage. There is no offline or offsite copy of the backups, meaning a single site disaster could destroy both production data and all backups simultaneously.
+
+          You need to redesign the backup strategy to ensure that backups survive a ransomware attack that compromises domain admin credentials and encrypts all network-accessible storage.
+
+          What is the BEST backup strategy to ensure ransomware resilience?
+        choices:
+          - text: "Increase the backup frequency from nightly to hourly to minimize data loss, and store all backups on the existing network-attached storage with snapshots enabled for version control."
+          - text: "Implement the 3-2-1 backup rule with immutable backup copies: maintain three copies of data on two different media types, with one copy stored offsite in air-gapped or immutable cloud storage using separate authentication credentials."
+          - text: "Encrypt all backup files with AES-256 and store the encryption keys on the same backup server so that ransomware cannot encrypt data that is already encrypted."
+          - text: "Move all backup storage to a cloud provider and rely on the cloud provider's built-in redundancy and disaster recovery capabilities to protect against ransomware and site disasters."
+        success_text: |
+          Excellent. The 3-2-1 backup rule with immutable storage directly addresses every weakness identified in the current backup strategy. Three copies of data means the original production data plus two backup copies, providing redundancy against any single copy being lost or corrupted. Two different media types, such as disk-based backup and tape or cloud storage, protect against media-specific failures. One offsite copy ensures survival of a site disaster.
+
+          The critical addition is immutability. Immutable backups cannot be modified, encrypted, or deleted for a defined retention period, even by administrators. When stored in cloud object storage with immutability policies (like AWS S3 Object Lock or Azure Immutable Blob Storage), not even the cloud account administrator can delete or modify the data before the retention period expires. This defeats ransomware that targets backup storage because the encrypted or deleted backup files are protected by the immutability policy.
+
+          Using separate authentication credentials for the backup storage, independent from the domain credentials, addresses the scenario where an attacker compromises domain admin access. If the backup storage requires different, separately managed credentials with its own MFA, compromising the production domain does not grant access to the backup infrastructure. Air-gapped storage, where backup media is physically disconnected from any network, provides the ultimate protection against network-based attacks.
+        failure_texts:
+          0: |
+            Increasing backup frequency without addressing the fundamental storage vulnerabilities does not improve ransomware resilience. If the backup storage is still on the same network, accessible with the same domain credentials, and without immutability protection, the ransomware will simply encrypt or delete the more frequent backups along with everything else. Snapshots on the same network-attached storage can also be deleted by an attacker with administrative access. This approach addresses data loss granularity but not backup survivability.
+          2: |
+            Encrypting backup files does not protect them from ransomware. Ransomware does not need to decrypt your files before encrypting them; it simply encrypts the already-encrypted backup files with its own key, making them doubly encrypted and inaccessible. Storing encryption keys on the same backup server is also a security anti-pattern, as an attacker who compromises the server gains access to both the encrypted data and the keys. This approach provides no meaningful protection against the threats described.
+          3: |
+            Simply moving backups to the cloud without additional protective measures does not inherently provide ransomware resilience. If the cloud storage is accessible with compromised credentials (synced via the same identity provider or using stored API keys), an attacker can delete or encrypt the cloud backups just as easily as on-premises storage. Cloud provider redundancy protects against infrastructure failures, not against authorized credential-based deletion. Without immutability policies and separate authentication, cloud storage is just as vulnerable to ransomware as on-premises network storage.

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "repo_url": "https://github.com/WowWashington/CertQuest-Topics",
+  "topics": [
+    {
+      "id": "comptia-security-plus",
+      "name": "CompTIA Security+",
+      "full_name": "CompTIA Security+ (SY0-701)",
+      "organization": "CompTIA",
+      "domain_count": 5,
+      "scenario_count": 50,
+      "themes": ["standard"],
+      "description": "Security+ certification prep covering general security concepts, threats, architecture, operations, and governance.",
+      "files": [
+        "config.yaml",
+        "intros.yaml",
+        "scenarios/domain_1.yaml",
+        "scenarios/domain_2.yaml",
+        "scenarios/domain_3.yaml",
+        "scenarios/domain_4.yaml",
+        "scenarios/domain_5.yaml"
+      ]
+    }
+  ]
+}

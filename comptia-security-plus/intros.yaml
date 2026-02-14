@@ -1,0 +1,133 @@
+1:
+  standard:
+    narrator: "SECURITY MENTOR"
+    introduction: |
+      Welcome to Domain 1: General Security Concepts, Candidate. This domain
+      represents 12% of the Security+ exam and establishes the foundation upon
+      which every other security domain is built. Before you can defend networks,
+      hunt threats, or manage security programs, you must first understand the
+      core principles that guide every decision a security professional makes.
+
+      In this domain you will explore the fundamental building blocks of
+      information security, including:
+
+      - The CIA triad: confidentiality, integrity, and availability
+      - Authentication, authorization, and accounting (AAA) frameworks
+      - Security control categories: technical, managerial, operational, and physical
+      - Zero trust architecture and its core principles
+      - Encryption concepts and cryptographic solutions
+      - Gap analysis and security assessment methodologies
+      - Change management processes and their security implications
+
+      Take your time with these concepts. A strong grasp of general security
+      principles will make every subsequent domain easier to understand and
+      will serve as your compass throughout your cybersecurity career. Let us
+      begin.
+
+2:
+  standard:
+    narrator: "SECURITY MENTOR"
+    introduction: |
+      Welcome to Domain 2: Threats, Vulnerabilities, and Mitigations, Candidate.
+      At 22% of the exam, this is one of the most heavily weighted domains and
+      for good reason. Understanding the adversary is essential to defending
+      against them. Here you will learn to identify, classify, and respond to
+      the threats and vulnerabilities that organizations face every day.
+
+      This domain covers a broad range of critical topics, including:
+
+      - Common threat actors and their motivations
+      - Social engineering attacks: phishing, vishing, smishing, and pretexting
+      - Malware types: ransomware, trojans, rootkits, and fileless malware
+      - Application-based vulnerabilities: injection, XSS, and CSRF
+      - Network-based attacks: on-path attacks, DNS poisoning, and DDoS
+      - Vulnerability scanning and assessment techniques
+      - Indicators of malicious activity and compromise
+      - Mitigation strategies and security hardening techniques
+
+      The threat landscape evolves constantly, and your ability to recognize
+      and counteract these threats will define your effectiveness as a security
+      professional. Stay alert, think like an attacker, and you will be well
+      prepared. Let us proceed.
+
+3:
+  standard:
+    narrator: "SECURITY MENTOR"
+    introduction: |
+      Welcome to Domain 3: Security Architecture, Candidate. Representing 18%
+      of the exam, this domain focuses on how to design, build, and maintain
+      secure systems and infrastructure. Security is not something you bolt on
+      after the fact — it must be woven into the very architecture of every
+      system, network, and application from the start.
+
+      Throughout this domain you will study key architectural concepts, including:
+
+      - Secure network architecture and segmentation strategies
+      - Cloud security models: IaaS, PaaS, SaaS, and shared responsibility
+      - Virtualization and containerization security considerations
+      - Serverless computing and microservices security
+      - Infrastructure as Code and secure deployment pipelines
+      - Redundancy, high availability, and disaster recovery planning
+      - Physical security controls and environmental protections
+      - Embedded systems and IoT security challenges
+
+      As you work through these scenarios, think about how each architectural
+      decision impacts the overall security posture of an organization. A
+      well-designed architecture can prevent entire classes of attacks before
+      they ever become a threat. Let us build something secure.
+
+4:
+  standard:
+    narrator: "SECURITY MENTOR"
+    introduction: |
+      Welcome to Domain 4: Security Operations, Candidate. This is the largest
+      domain on the exam at 28%, and it is where theory meets practice. Security
+      operations is the day-to-day work of protecting an organization — the
+      monitoring, detecting, responding, and recovering that keeps systems safe
+      and businesses running.
+
+      This domain encompasses a wide range of operational topics, including:
+
+      - Security monitoring and log analysis techniques
+      - Incident response procedures and lifecycle phases
+      - Digital forensics fundamentals and evidence handling
+      - Endpoint detection and response (EDR) solutions
+      - Security orchestration, automation, and response (SOAR)
+      - Identity and access management (IAM) practices
+      - Vulnerability management and patch management processes
+      - Data protection strategies: classification, encryption, and DLP
+      - Alerting, reporting, and escalation procedures
+
+      This is where you will spend the bulk of your time as a security
+      practitioner. The ability to detect anomalies, respond to incidents
+      swiftly, and maintain secure operations under pressure is what separates
+      competent professionals from the rest. Stay sharp and let us get to work.
+
+5:
+  standard:
+    narrator: "SECURITY MENTOR"
+    introduction: |
+      Welcome to Domain 5: Security Program Management and Oversight, Candidate.
+      This final domain accounts for 20% of the exam and elevates your
+      perspective from tactical operations to strategic governance. Security is
+      not only a technical discipline — it requires policies, frameworks, risk
+      management, and leadership to be truly effective across an organization.
+
+      In this domain you will engage with high-level management concepts,
+      including:
+
+      - Security governance structures and organizational roles
+      - Risk management frameworks and methodologies
+      - Regulatory compliance: GDPR, HIPAA, PCI-DSS, and SOX
+      - Security policies, standards, procedures, and guidelines
+      - Third-party risk management and vendor assessment
+      - Security awareness training and phishing simulations
+      - Audit processes and control validation
+      - Business continuity and disaster recovery planning
+      - Data privacy regulations and their organizational impact
+
+      Understanding how to manage and oversee a security program is what
+      transforms a technician into a leader. These concepts ensure that
+      security efforts are aligned with business objectives, compliant with
+      regulations, and sustainable over the long term. Let us complete your
+      training.
