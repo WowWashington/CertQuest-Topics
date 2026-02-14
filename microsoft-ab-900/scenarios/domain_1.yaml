@@ -1,0 +1,961 @@
+domain: 1
+domain_name: "Core Features and Objects of Microsoft 365 Services"
+
+scenarios:
+  - id: m365_apps_overview_copilot_integration
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Microsoft 365 Apps Overview - Copilot Integration Points"
+    themes:
+      standard:
+        title: "THE COPILOT ECOSYSTEM ACROSS M365 APPS"
+        narrative: |
+          You are Priya Nair, a newly hired Microsoft 365 administrator at Ridgemont
+          Financial Services, a mid-sized investment advisory firm with 800 employees.
+          Your CTO has just secured Microsoft 365 Copilot licenses for a pilot group of
+          150 users across multiple departments.
+
+          During your onboarding meeting, the CTO asks you to prepare a brief for the
+          executive leadership team explaining where users will encounter Copilot
+          capabilities within their existing Microsoft 365 workflow. The executives are
+          non-technical and need to understand the breadth of Copilot integration to
+          justify the investment to the board of directors.
+
+          You know that Copilot is not a standalone application but rather an embedded
+          AI assistant that surfaces within the M365 apps employees already use daily.
+          The executives want to understand the scope: which applications include Copilot
+          features and what kind of tasks Copilot can assist with across those apps.
+
+          Your colleague suggests several framings for the executive brief. Which of the
+          following most accurately describes where Microsoft 365 Copilot is available
+          and how it integrates across the productivity suite?
+        choices:
+          - text: "Copilot is only available in Word and Excel, where it generates documents and analyzes spreadsheets using GPT technology independent of organizational data."
+          - text: "Copilot is a standalone web portal that users access separately from their M365 apps, where they can upload documents for AI processing and receive results."
+          - text: "Copilot is embedded directly within M365 apps including Word, Excel, PowerPoint, Outlook, Teams, and more, using organizational context from Microsoft Graph to assist with tasks like drafting, summarizing, analyzing data, and managing communications."
+          - text: "Copilot replaces the existing M365 apps with a single unified AI interface that handles all document creation, email, and collaboration from one screen."
+        success_text: |
+          Excellent work, Administrator. Microsoft 365 Copilot is indeed embedded
+          directly within the familiar M365 applications that users already work with
+          every day. It appears in Word for drafting and rewriting, Excel for data
+          analysis and formula generation, PowerPoint for presentation creation,
+          Outlook for email summarization and drafting, Teams for meeting recaps and
+          chat summaries, and additional apps like OneNote and Loop. Critically, Copilot
+          leverages Microsoft Graph to access organizational context, meaning it can
+          reference emails, files, meetings, and chats that the user has permission to
+          access. This integration model is a key exam concept: Copilot does not operate
+          in isolation but is woven into the productivity fabric of Microsoft 365.
+        failure_texts:
+          0: |
+            This is incorrect. While Copilot does offer powerful capabilities in Word
+            and Excel, it is not limited to those two applications. Copilot is available
+            across the broader M365 suite including PowerPoint, Outlook, Teams, OneNote,
+            Loop, and more. Additionally, Copilot does not operate independently of
+            organizational data; it specifically uses Microsoft Graph to access and
+            reason over the user's organizational content.
+          1: |
+            This is incorrect. Copilot is not a standalone web portal separate from M365
+            apps. While Microsoft Copilot does have a chat experience accessible via
+            copilot.microsoft.com, the core M365 Copilot functionality is embedded
+            directly within each application. Users interact with Copilot within Word,
+            Excel, PowerPoint, Outlook, and Teams without leaving those apps.
+          3: |
+            This is incorrect. Copilot does not replace existing M365 applications.
+            Instead, it augments them by adding AI-powered assistance within each app.
+            Word, Excel, PowerPoint, Outlook, and Teams all continue to function as
+            independent applications with their full feature sets. Copilot adds a layer
+            of intelligent assistance within these existing tools.
+
+  - id: microsoft_graph_role_in_copilot
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Microsoft Graph - Role in Copilot"
+    themes:
+      standard:
+        title: "THE GRAPH BEHIND THE INTELLIGENCE"
+        narrative: |
+          You are Marcus Chen, a senior systems administrator at Greenleaf Consulting,
+          a management consulting firm with 2,000 employees spread across five offices.
+          Your organization recently deployed Microsoft 365 Copilot to all licensed users,
+          and the feedback has been overwhelmingly positive, but some users are confused
+          about how Copilot seems to "know" about their projects, recent emails, and
+          meeting notes.
+
+          During a town hall Q&A session, a senior consultant asks: "How does Copilot
+          know about my client proposals and team meeting notes when I never explicitly
+          told it about them?" Your IT director turns to you to provide a clear,
+          accurate explanation.
+
+          You need to explain the underlying technology that enables Copilot to access
+          and reason over organizational data. This is a critical concept both for user
+          trust and for the AB-900 exam: understanding the data layer that powers
+          Copilot's contextual awareness.
+
+          Which of the following best explains how Microsoft 365 Copilot accesses
+          organizational data to provide contextually relevant responses?
+        choices:
+          - text: "Copilot uses a dedicated AI database that periodically copies all organizational files and emails into a separate storage system where the large language model can search them independently."
+          - text: "Copilot uses Microsoft Graph to access organizational data in real time, including emails, files, calendar events, chats, and contacts, respecting existing user permissions so it only surfaces content the user already has access to."
+          - text: "Copilot accesses data through direct connections to SharePoint and Exchange databases, bypassing the normal permission model to provide the most comprehensive results possible."
+          - text: "Copilot relies solely on the content of the currently open document or email, and does not access any other organizational data beyond what the user has explicitly pasted into the prompt."
+        success_text: |
+          Precisely right, Administrator. Microsoft Graph is the foundational data
+          layer that powers Copilot's contextual intelligence. Graph provides a unified
+          programmable interface to the data stored across Microsoft 365 services,
+          including Exchange Online emails, SharePoint and OneDrive files, Teams messages
+          and meeting transcripts, calendar events, contacts, and more. When a user
+          interacts with Copilot, the system queries Microsoft Graph in real time to
+          retrieve relevant context. Crucially, Microsoft Graph respects the existing
+          permission model: Copilot can only access data that the individual user already
+          has permission to view. This permission-respecting design is a fundamental
+          exam concept and a critical point for building user trust in Copilot.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot does not copy organizational data into a separate
+            AI database. It accesses data in real time through Microsoft Graph, which
+            queries data where it already resides across M365 services. There is no
+            separate storage system for AI processing. The semantic index for Copilot
+            creates enhanced indexes but does not duplicate the underlying data into an
+            independent database.
+          2: |
+            This is incorrect and describes a significant security concern that does not
+            exist. Copilot does not bypass the normal permission model. It strictly
+            respects existing access controls through Microsoft Graph. If a user does
+            not have permission to access a document in SharePoint, Copilot cannot
+            surface that document's content either. This permission boundary is a
+            fundamental design principle of M365 Copilot.
+          3: |
+            This is incorrect. While Copilot does consider the content of the currently
+            open document, it also accesses broader organizational context through
+            Microsoft Graph. This includes relevant emails, files from SharePoint and
+            OneDrive, Teams messages, calendar events, and more. This broad contextual
+            awareness is what makes Copilot particularly powerful compared to a simple
+            AI tool that only sees the current document.
+
+  - id: sharepoint_sites_document_libraries
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: SharePoint - Sites and Document Libraries"
+    themes:
+      standard:
+        title: "SHAREPOINT AS THE CONTENT BACKBONE"
+        narrative: |
+          You are Alicia Torres, an M365 administrator at Brightpath Education, a
+          university system with 5,000 faculty and staff members. The university is
+          rolling out Microsoft 365 Copilot to academic department heads and
+          administrative leadership. During a planning session, the Chief Information
+          Officer raises concerns about how Copilot will interact with the university's
+          extensive SharePoint environment, which contains thousands of sites, document
+          libraries, and shared resources.
+
+          The CIO wants to understand the relationship between SharePoint's organizational
+          structure and Copilot's ability to find and reference content. Specifically,
+          she wants to know how SharePoint sites and document libraries serve as content
+          repositories that Copilot can draw upon when users ask questions or request
+          assistance with documents.
+
+          Your SharePoint environment includes team sites connected to Microsoft 365
+          Groups, communication sites for university-wide announcements, and hub sites
+          that organize related department sites. Each site contains multiple document
+          libraries with varying permission levels.
+
+          How do SharePoint sites and document libraries relate to Microsoft 365 Copilot's
+          ability to access and surface organizational content?
+        choices:
+          - text: "SharePoint sites and document libraries are primary content repositories indexed by Microsoft Graph, and Copilot can surface content from any SharePoint location the user has permission to access, making proper site structure and permissions critical for effective Copilot results."
+          - text: "Copilot only accesses SharePoint content that has been explicitly tagged with a Copilot-enabled metadata property, so administrators must manually mark every document library for AI indexing."
+          - text: "SharePoint content is not directly accessible to Copilot; users must first move documents from SharePoint to OneDrive before Copilot can reference them in responses."
+          - text: "Copilot has full unrestricted access to all SharePoint content regardless of site permissions, which is why SharePoint should be locked down before enabling Copilot licenses."
+        success_text: |
+          Excellent, Administrator. SharePoint Online is one of the most significant
+          content repositories that Microsoft 365 Copilot draws upon through Microsoft
+          Graph. The content stored in SharePoint sites and document libraries is indexed
+          and made available to Copilot for any user who has the appropriate permissions
+          to access that content. This means that the organizational structure of your
+          SharePoint environment, how sites are organized, how document libraries are
+          configured, and critically how permissions are set, directly impacts what
+          Copilot can surface for each user. This is why a SharePoint governance review
+          is a recommended best practice before deploying Copilot: if permissions are
+          overly broad, Copilot may surface content that users did not realize they
+          could access. For the AB-900 exam, remember that SharePoint is a key data
+          source for Copilot and that permissions are the governing boundary.
+        failure_texts:
+          1: |
+            This is incorrect. Copilot does not require documents to be manually tagged
+            with a special metadata property for AI indexing. SharePoint content is
+            automatically indexed through Microsoft Graph and the semantic index for
+            Copilot. While sensitivity labels and metadata can influence how content is
+            handled, there is no Copilot-specific tag that must be applied to each
+            document library to enable AI access.
+          2: |
+            This is incorrect. SharePoint content is directly accessible to Copilot
+            through Microsoft Graph. Users do not need to move documents to OneDrive
+            for Copilot to reference them. Both SharePoint and OneDrive content are
+            indexed and accessible to Copilot, as they are both core M365 content
+            stores connected through the Graph API.
+          3: |
+            This is incorrect and misrepresents how Copilot handles permissions. Copilot
+            does not have unrestricted access to all SharePoint content. It strictly
+            respects the existing SharePoint permission model. A user can only surface
+            content through Copilot that they already have permission to view in
+            SharePoint. The concern about oversharing is valid but the solution is
+            proper permission governance, not locking down SharePoint entirely.
+
+  - id: onedrive_for_business_copilot
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: OneDrive for Business - Personal Storage and Copilot"
+    themes:
+      standard:
+        title: "PERSONAL FILES IN THE AI ERA"
+        narrative: |
+          You are David Okonkwo, an IT support specialist at Mariposa Healthcare, a
+          regional hospital network with 3,500 employees. The organization has deployed
+          Microsoft 365 Copilot to clinical administrators and department managers.
+          Several users have contacted the help desk with questions about their OneDrive
+          for Business files and how they interact with Copilot.
+
+          One department manager, Dr. Reeves, is concerned because she stores sensitive
+          draft performance reviews in her OneDrive for Business account. She wants to
+          know whether her private OneDrive files will be surfaced by Copilot when other
+          people in the organization use the AI assistant. Another manager is confused
+          about the difference between files stored in OneDrive versus files stored in
+          SharePoint team sites, specifically in terms of how Copilot treats them.
+
+          Your help desk lead has asked you to prepare a clear FAQ response that explains
+          the role of OneDrive for Business in the Copilot ecosystem, including how
+          permissions apply to personal cloud storage.
+
+          Which of the following most accurately describes how OneDrive for Business
+          content interacts with Microsoft 365 Copilot?
+        choices:
+          - text: "OneDrive for Business files are completely excluded from Copilot's data access to protect user privacy, and only SharePoint document library content is available to the AI assistant."
+          - text: "All OneDrive for Business files are visible to Copilot for every user in the organization, regardless of sharing settings, because OneDrive is part of the same Microsoft Graph index."
+          - text: "OneDrive for Business files are only accessible to Copilot if the user manually enables AI indexing for each individual file through the OneDrive settings panel."
+          - text: "OneDrive for Business files are accessible to Copilot for the file owner by default, and only become accessible to other users through Copilot if those files have been explicitly shared with them, following standard OneDrive sharing permissions."
+        success_text: |
+          Well done, Administrator. OneDrive for Business is a key personal content
+          repository within Microsoft 365, and Copilot does have access to the files
+          stored there, but strictly within the bounds of the existing permission model.
+          For the file owner, Copilot can reference their OneDrive files when providing
+          contextual assistance. For other users, Copilot can only surface OneDrive
+          content that has been explicitly shared with them. If Dr. Reeves has not
+          shared her draft performance reviews with anyone, those files will only be
+          surfaced by Copilot when she herself interacts with the AI assistant. This is
+          because OneDrive for Business is indexed by Microsoft Graph just like
+          SharePoint, but the per-file and per-folder sharing permissions serve as the
+          access boundary. For the AB-900 exam, understand that OneDrive content is
+          included in Copilot's data scope and that sharing permissions are the
+          controlling factor.
+        failure_texts:
+          0: |
+            This is incorrect. OneDrive for Business files are not excluded from
+            Copilot's data access. OneDrive content is indexed by Microsoft Graph and
+            is accessible to Copilot, subject to the standard sharing permissions. The
+            file owner can always have their own OneDrive content surfaced by Copilot,
+            and shared files become accessible to Copilot for the recipients as well.
+          1: |
+            This is incorrect and describes a privacy violation that does not exist.
+            OneDrive for Business files are not visible to all users through Copilot.
+            The existing sharing permissions are strictly enforced. Files that have not
+            been shared remain private to the owner, and Copilot cannot surface them
+            for other users. The Microsoft Graph permission model ensures that OneDrive
+            privacy settings are respected.
+          2: |
+            This is incorrect. There is no manual AI indexing toggle for individual
+            OneDrive files. OneDrive for Business content is automatically indexed
+            through Microsoft Graph and the semantic index for Copilot. The controlling
+            factor for access is not a special indexing setting but rather the standard
+            sharing permissions that determine who can view each file.
+
+  - id: teams_channels_chats_meetings
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Microsoft Teams - Channels, Chats, and Meetings"
+    themes:
+      standard:
+        title: "COPILOT IN THE COLLABORATION HUB"
+        narrative: |
+          You are Samira Patel, a collaboration platform administrator at NovaTech
+          Solutions, a software development company with 1,200 employees who rely heavily
+          on Microsoft Teams for daily communication. Your organization has enabled
+          Microsoft 365 Copilot and the Teams meeting recap feature has become the most
+          talked-about capability among employees.
+
+          The VP of Engineering has asked you to prepare a training session for team leads
+          explaining the different ways Copilot operates within Microsoft Teams. He wants
+          the team leads to understand how Copilot can assist with channels, one-on-one
+          and group chats, and meetings, including what data Copilot accesses in each
+          context.
+
+          During your preparation, you discover that some team leads are confused about
+          the boundaries of Copilot in Teams. One lead thinks Copilot in a meeting only
+          uses the meeting transcript, while another believes Copilot in a channel can
+          access private chats. You need to clarify these distinctions.
+
+          Which statement most accurately describes how Microsoft 365 Copilot operates
+          across Teams channels, chats, and meetings?
+        choices:
+          - text: "Copilot in Teams only works during live meetings to provide real-time transcription, and it has no capabilities within channels or chat conversations."
+          - text: "Copilot in Teams provides contextual assistance across channels, chats, and meetings, offering capabilities like summarizing channel discussions, catching up on chat threads, and generating meeting recaps from transcripts, all while respecting the access boundaries of each conversation context."
+          - text: "Copilot in Teams has universal access to all channels, chats, and meetings across the organization, allowing any user to ask Copilot about conversations in channels they have not joined or meetings they did not attend."
+          - text: "Copilot in Teams is limited to standard channels only and cannot access private channels, group chats, or meeting transcripts due to encryption restrictions."
+        success_text: |
+          Precisely correct, Administrator. Microsoft 365 Copilot in Teams provides
+          rich contextual assistance across the three primary communication contexts:
+          channels, chats, and meetings. In channels, Copilot can summarize recent
+          discussions, highlight key decisions, and help users catch up on conversations
+          they missed. In chats, Copilot offers similar summarization and can help draft
+          responses. In meetings, Copilot can generate recaps, extract action items, and
+          summarize key discussion points from the meeting transcript. Critically, Copilot
+          respects the access boundaries of each context: it can only access channel
+          content the user is a member of, chat content the user participates in, and
+          meeting content from meetings the user attended or was invited to with
+          transcription enabled. These contextual boundaries are important for the AB-900
+          exam.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot in Teams is not limited to live meetings. It
+            provides capabilities across channels, chats, and meetings. Users can ask
+            Copilot to summarize channel discussions, catch up on chat threads, and
+            review meeting recaps. The meeting functionality extends beyond real-time
+            transcription to include post-meeting summaries and action item extraction.
+          2: |
+            This is incorrect and describes a privacy violation. Copilot in Teams does
+            not provide universal access across all conversations. It respects the
+            membership and access boundaries of each channel, chat, and meeting. A user
+            cannot use Copilot to access conversations in channels they have not joined
+            or meetings they did not attend. The permission model of Teams is strictly
+            enforced.
+          3: |
+            This is incorrect. Copilot in Teams is not limited to standard channels.
+            It can operate within private channels (for members of those channels),
+            group chats, one-on-one chats, and meetings with transcription enabled.
+            While there are specific requirements for each context, Copilot is designed
+            to work across the full range of Teams communication modalities.
+
+  - id: exchange_online_mailboxes
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Exchange Online - Mailboxes and Copilot"
+    themes:
+      standard:
+        title: "AI-POWERED EMAIL MANAGEMENT"
+        narrative: |
+          You are Jordan Blake, an Exchange Online administrator at Summit Legal Group,
+          a law firm with 450 attorneys and support staff. The firm has deployed Microsoft
+          365 Copilot to all attorneys, and email management is the area where they expect
+          the greatest productivity gains. Attorneys at the firm receive an average of 150
+          emails per day and spend significant time reading, triaging, and responding to
+          client communications.
+
+          The managing partner has asked you to explain how Copilot interacts with Exchange
+          Online mailboxes. Specifically, she wants to know what email-related tasks
+          Copilot can assist with in Outlook and how the AI assistant accesses mailbox
+          data. She is also concerned about whether Copilot could inadvertently expose
+          privileged attorney-client communications.
+
+          You review the Microsoft documentation and prepare your explanation. You
+          understand that Copilot in Outlook leverages the user's Exchange Online mailbox
+          data through Microsoft Graph, and you need to communicate this clearly.
+
+          Which of the following best describes Copilot's interaction with Exchange Online
+          mailboxes in the context of Microsoft 365 Copilot in Outlook?
+        choices:
+          - text: "Copilot in Outlook accesses the user's Exchange Online mailbox through Microsoft Graph to help with tasks like summarizing email threads, drafting replies, prioritizing messages, and coaching on email tone, while only accessing mail that the individual user has permission to view in their own mailbox."
+          - text: "Copilot in Outlook creates a separate searchable index of all firm emails across all mailboxes, allowing any Copilot user to search and summarize emails from any attorney's mailbox for collaboration purposes."
+          - text: "Copilot in Outlook is limited to reading the subject lines and sender information of emails and cannot access the full body content of messages due to privacy restrictions in Exchange Online."
+          - text: "Copilot in Outlook requires each email to be individually forwarded to a special Copilot processing mailbox before the AI can analyze or summarize the content."
+        success_text: |
+          Correct, Administrator. Copilot in Outlook leverages Exchange Online mailbox
+          data through Microsoft Graph to provide powerful email management capabilities.
+          Users can ask Copilot to summarize lengthy email threads, draft contextual
+          replies, prioritize their inbox, and even receive coaching on the tone and
+          clarity of their messages. The critical security boundary is that Copilot
+          only accesses the individual user's mailbox, the same emails they can already
+          see in Outlook. It does not create cross-mailbox access or allow one user to
+          search another's email. For the managing partner's concern about privileged
+          communications, Copilot respects the same access boundaries as Outlook itself.
+          Combined with sensitivity labels and Data Loss Prevention policies, the firm
+          can maintain appropriate protections around privileged content. This mailbox-
+          level permission boundary is a key AB-900 concept.
+        failure_texts:
+          1: |
+            This is incorrect and represents a serious misunderstanding of Copilot's
+            access model. Copilot does not create a shared index across all mailboxes
+            in the organization. Each user's Copilot experience is scoped to their own
+            mailbox data. One attorney cannot use Copilot to search or summarize emails
+            from another attorney's mailbox. Exchange Online's mailbox-level permissions
+            are strictly respected.
+          2: |
+            This is incorrect. Copilot in Outlook can access the full content of emails,
+            not just subject lines and sender information. This full content access is
+            what enables Copilot to summarize email threads, draft contextual replies,
+            and provide meaningful assistance. The privacy protection comes from the
+            permission model, not from limiting what content Copilot can read within an
+            authorized mailbox.
+          3: |
+            This is incorrect. Copilot does not require emails to be forwarded to a
+            special processing mailbox. It accesses Exchange Online mailbox data directly
+            through Microsoft Graph in real time. The integration is seamless and
+            automatic for licensed users; there is no manual forwarding or separate
+            processing step required.
+
+  - id: microsoft_loop_components
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Microsoft Loop - Components and Collaboration"
+    themes:
+      standard:
+        title: "LOOP COMPONENTS IN THE COPILOT WORKFLOW"
+        narrative: |
+          You are Kenji Nakamura, a digital workplace architect at Traverse Media, a
+          digital marketing agency with 600 employees. Your team has been evaluating
+          Microsoft Loop as part of the broader M365 Copilot rollout. Several project
+          managers have started using Loop components in Teams chats and Outlook emails,
+          and they are excited about the real-time collaborative editing capabilities.
+
+          During a technology review meeting, the Creative Director asks about Microsoft
+          Loop and how it fits into the Copilot experience. She has seen Loop components
+          appearing in Teams conversations and wants to understand what they are, how
+          they work across applications, and how Copilot interacts with Loop content.
+
+          You recall that Loop introduces a new paradigm for collaborative content that
+          lives across application boundaries. Loop components can be created and edited
+          within Teams, Outlook, Word for the web, and the Loop app itself, and they
+          stay synchronized across all contexts where they are shared.
+
+          Which of the following most accurately describes Microsoft Loop components
+          and their relationship to Microsoft 365 Copilot?
+        choices:
+          - text: "Loop components are static content blocks that are copied into each application where they appear, and Copilot cannot access Loop content because it uses a proprietary storage format outside of Microsoft Graph."
+          - text: "Loop components are only available within the dedicated Loop application and cannot be embedded in Teams or Outlook, though Copilot can generate Loop pages when asked."
+          - text: "Loop components are portable, live collaborative units of content that stay synchronized across Teams, Outlook, and the Loop app, stored in the user's OneDrive and accessible to Copilot through Microsoft Graph like other M365 content."
+          - text: "Loop components replace SharePoint document libraries as the primary content storage system in Microsoft 365, and Copilot uses Loop exclusively instead of SharePoint for accessing organizational knowledge."
+        success_text: |
+          Excellent, Administrator. Microsoft Loop components represent a modern
+          approach to collaborative content in Microsoft 365. They are live, portable
+          units of content, such as tables, task lists, or paragraphs, that can be
+          created and embedded across multiple M365 applications including Teams chats,
+          Outlook emails, and the Loop app. When someone edits a Loop component in one
+          location, the changes are reflected everywhere that component appears in real
+          time. Loop components are stored in the creator's OneDrive for Business,
+          which means they are indexed by Microsoft Graph and accessible to Copilot
+          just like other M365 content, subject to the standard permission model. For
+          the AB-900 exam, understand that Loop is part of the broader M365 content
+          ecosystem that Copilot can leverage, and that its cross-application nature
+          represents the evolving model of collaborative work in Microsoft 365.
+        failure_texts:
+          0: |
+            This is incorrect. Loop components are not static copies. They are live,
+            synchronized content blocks that update in real time across all locations
+            where they are embedded. Additionally, Loop content is stored in OneDrive
+            for Business and is indexed by Microsoft Graph, making it accessible to
+            Copilot just like other M365 content. Loop does not use a proprietary
+            storage format outside the Graph ecosystem.
+          1: |
+            This is incorrect. One of the defining features of Microsoft Loop is that
+            its components can be embedded across multiple applications. Loop components
+            can be created and edited within Teams chats, Outlook emails, Word for the
+            web, and the Loop app. This cross-application portability is a core design
+            principle of Loop.
+          3: |
+            This is incorrect. Loop components do not replace SharePoint document
+            libraries. SharePoint remains the primary content management and document
+            storage platform in Microsoft 365. Loop serves a complementary role focused
+            on lightweight, collaborative content blocks. Copilot accesses both
+            SharePoint and Loop content through Microsoft Graph; neither is used
+            exclusively.
+
+  - id: microsoft_planner_task_management
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Microsoft Planner - Task Management and Copilot"
+    themes:
+      standard:
+        title: "INTELLIGENT TASK MANAGEMENT"
+        narrative: |
+          You are Elena Vasquez, an IT project coordinator at Cascadia Engineering, a
+          civil engineering firm with 900 employees. The firm uses Microsoft Planner
+          extensively for project task management, with over 200 active plans tracking
+          tasks across dozens of engineering projects. Your organization recently
+          enabled Microsoft 365 Copilot and the project management office wants to
+          understand how Copilot interacts with Planner.
+
+          The PMO director has noticed that Copilot can reference task information during
+          Teams meetings and wants to explore how the integration between Planner and
+          Copilot might improve project oversight. She has also heard that Copilot can
+          help create and manage tasks but wants clarity on exactly how this works.
+
+          You are preparing a demonstration for the PMO team that shows how Planner data
+          connects to the broader M365 Copilot experience. You know that Planner is
+          integrated with Microsoft 365 Groups and Teams, and that task data is part of
+          the Microsoft Graph ecosystem.
+
+          Which of the following best describes how Microsoft Planner integrates with
+          the Microsoft 365 Copilot experience?
+        choices:
+          - text: "Planner is a standalone task management tool that has no integration with Copilot, and users must manually export task data to Excel before Copilot can analyze project status."
+          - text: "Copilot completely replaces Planner's interface, automatically creating and assigning all tasks based on AI analysis of meeting transcripts without any user input required."
+          - text: "Planner data is only accessible to Copilot within the Planner app itself, and Copilot cannot reference task information in other contexts like Teams meetings or Outlook."
+          - text: "Planner tasks are part of the Microsoft Graph data ecosystem, allowing Copilot to reference task data in context, help users manage tasks through natural language in Teams, and provide status insights as part of broader organizational data queries."
+        success_text: |
+          Well done, Administrator. Microsoft Planner is integrated into the Microsoft
+          Graph ecosystem, which means task data including assignments, due dates,
+          progress status, and plan structures is accessible to Copilot as part of the
+          broader organizational data landscape. Copilot can reference Planner task
+          information when users interact with it in Teams or other M365 apps, helping
+          users stay on top of their assignments and project timelines through natural
+          language queries. The integration between Planner, Teams, and M365 Groups
+          means that Copilot can provide contextual task information during meetings,
+          help users create tasks through conversation, and offer status summaries.
+          For the AB-900 exam, remember that Planner is one of the many M365 services
+          whose data feeds into Copilot through Microsoft Graph, reinforcing the
+          concept that Copilot draws upon the full breadth of M365 organizational data.
+        failure_texts:
+          0: |
+            This is incorrect. Planner is not isolated from Copilot. As a Microsoft 365
+            service, Planner data is part of the Microsoft Graph ecosystem and is
+            accessible to Copilot. Users do not need to export task data to Excel for
+            Copilot to work with it. The integration is built into the platform through
+            Graph APIs.
+          1: |
+            This is incorrect. Copilot does not replace Planner's interface or
+            autonomously create and assign tasks without user involvement. Copilot
+            augments Planner by helping users interact with task data through natural
+            language and providing intelligent suggestions, but Planner remains a fully
+            functional standalone tool. Users maintain control over task creation and
+            assignment.
+          2: |
+            This is incorrect. Planner data accessible through Microsoft Graph is not
+            limited to the Planner app context. Copilot can reference task information
+            across M365 applications, including during Teams meetings and in other
+            contexts where organizational data is relevant. This cross-application data
+            access is a core capability of the Microsoft Graph integration.
+
+  - id: copilot_in_word_document_creation
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Copilot Integration - Word Document Creation"
+    themes:
+      standard:
+        title: "DRAFTING WITH INTELLIGENCE"
+        narrative: |
+          You are Rachel Kim, a training coordinator at Pinnacle Insurance Group, a
+          property and casualty insurance company with 2,500 employees. Your company
+          has rolled out Microsoft 365 Copilot to the claims department, and the claims
+          adjusters are eager to use Copilot in Word to help draft complex claims
+          reports, policy summaries, and client correspondence.
+
+          The claims director approaches you to understand what Copilot in Word can
+          actually do. She has heard various claims from vendors and wants a grounded
+          understanding of Copilot's document creation capabilities. Specifically, she
+          wants to know whether Copilot can generate entirely new documents, rewrite
+          existing content, and reference information from other M365 sources when
+          creating content in Word.
+
+          You need to provide an accurate overview of Copilot's capabilities within
+          Microsoft Word, including how it leverages organizational data and what
+          limitations exist.
+
+          Which of the following most accurately describes Microsoft 365 Copilot's
+          capabilities within Microsoft Word?
+        choices:
+          - text: "Copilot in Word can draft new documents from natural language prompts, rewrite and transform existing content, summarize long documents, and reference files from SharePoint and OneDrive as source material, all while the user retains full editorial control over the output."
+          - text: "Copilot in Word is limited to grammar and spelling corrections and cannot generate new content or reference external files, functioning similarly to the existing Editor feature with minor AI enhancements."
+          - text: "Copilot in Word generates final, publication-ready documents that require no human review, automatically pulling from all company databases including CRM and ERP systems outside of Microsoft 365."
+          - text: "Copilot in Word only works with templates pre-approved by the IT department and cannot create freeform content or reference organizational data beyond the current document."
+        success_text: |
+          Correct, Administrator. Microsoft 365 Copilot in Word offers a rich set of
+          document creation and editing capabilities. Users can prompt Copilot to draft
+          entirely new documents from scratch using natural language descriptions, and
+          they can reference existing files from SharePoint and OneDrive as source
+          material by using the forward slash reference feature. Copilot can also rewrite
+          selected passages, adjust tone, transform content between formats like turning
+          bullet points into prose, and summarize lengthy documents. A critical point
+          for the AB-900 exam is that Copilot generates draft content that the user must
+          review and edit. The human remains in control and is responsible for the final
+          output. Copilot is an assistant that accelerates the writing process, not a
+          replacement for human judgment and editorial oversight.
+        failure_texts:
+          1: |
+            This is incorrect. Copilot in Word goes far beyond grammar and spelling
+            corrections. It can generate new document content from natural language
+            prompts, rewrite and transform existing text, summarize documents, and
+            reference files from SharePoint and OneDrive. It represents a significant
+            leap beyond the traditional Editor feature in both scope and capability.
+          2: |
+            This is incorrect on multiple points. Copilot does not generate final,
+            publication-ready documents. All AI-generated content is a draft that
+            requires human review and editing. Additionally, Copilot accesses
+            organizational data through Microsoft Graph, which covers M365 services.
+            It does not directly connect to external databases like CRM or ERP systems
+            outside the M365 ecosystem without custom extensions.
+          3: |
+            This is incorrect. Copilot in Word is not limited to IT-approved templates.
+            Users can generate freeform content through natural language prompts on any
+            topic. Copilot can also reference organizational data from SharePoint and
+            OneDrive through Microsoft Graph, reaching well beyond just the current
+            document for context and source material.
+
+  - id: copilot_in_excel_data_analysis
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Copilot Integration - Excel Data Analysis"
+    themes:
+      standard:
+        title: "DATA INSIGHTS ON DEMAND"
+        narrative: |
+          You are Tomasz Kowalski, a business intelligence analyst and M365 power user
+          at Meridian Retail Corporation, a chain of 350 retail stores. Your company has
+          deployed Microsoft 365 Copilot and the finance team is particularly interested
+          in Copilot's capabilities within Excel. The CFO wants to understand how Copilot
+          can help financial analysts work with large datasets, create formulas, and
+          generate insights without requiring advanced Excel expertise.
+
+          The finance team currently struggles with complex formula creation, pivot table
+          construction, and data visualization. Several junior analysts have expressed
+          frustration with the learning curve of advanced Excel features. The CFO sees
+          Copilot as an opportunity to democratize data analysis across the team.
+
+          You are tasked with demonstrating Copilot in Excel to the finance leadership
+          and need to accurately represent its capabilities and requirements. You know
+          that Copilot in Excel has specific requirements around data formatting and
+          that it operates within the context of the current workbook.
+
+          Which statement best describes Microsoft 365 Copilot's capabilities and
+          requirements in Excel?
+        choices:
+          - text: "Copilot in Excel can only create basic charts and has no ability to generate formulas, analyze trends, or manipulate data through natural language prompts."
+          - text: "Copilot in Excel works on any data layout and automatically restructures messy spreadsheets into proper tables before performing analysis, requiring no preparation from users."
+          - text: "Copilot in Excel can analyze data, generate formulas, create charts, identify trends, and add formula columns through natural language prompts, but the data should be formatted as an Excel Table for optimal Copilot performance."
+          - text: "Copilot in Excel replaces the need for formulas entirely by performing all calculations server-side and returning static results that cannot be audited or modified by the user."
+        success_text: |
+          Excellent, Administrator. Copilot in Excel provides powerful data analysis
+          capabilities through natural language interaction. Users can ask Copilot to
+          analyze datasets, generate complex formulas, create charts and visualizations,
+          identify trends and outliers, sort and filter data, and add calculated columns.
+          An important requirement for the AB-900 exam is that Copilot in Excel works
+          best when data is formatted as an Excel Table rather than a plain range of
+          cells. Excel Tables provide the structured format with headers and defined
+          boundaries that Copilot needs to understand the data effectively. Additionally,
+          Copilot generates formulas and analysis that the user can inspect, modify, and
+          validate. It does not produce opaque results; the user always retains
+          visibility into the underlying formulas and calculations. This transparency
+          is a key design principle of Copilot in Excel.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot in Excel has extensive capabilities beyond basic
+            chart creation. It can generate complex formulas, analyze trends, identify
+            patterns, create various types of visualizations, add calculated columns,
+            and manipulate data through natural language prompts. Its ability to help
+            users who are not formula experts is one of its most significant value
+            propositions.
+          1: |
+            This is incorrect. While Copilot in Excel is powerful, it works best when
+            data is already formatted as an Excel Table with clear headers and
+            structured rows. Copilot does not automatically restructure messy
+            spreadsheets into proper tables. Users should prepare their data in table
+            format for optimal Copilot performance. This data preparation requirement
+            is an important exam concept.
+          3: |
+            This is incorrect. Copilot in Excel does not replace formulas with opaque
+            server-side calculations. When Copilot generates formulas, they are standard
+            Excel formulas visible in the formula bar that users can review, modify,
+            and audit. Transparency and user control are fundamental design principles.
+            Copilot assists with formula creation but does not hide the underlying logic.
+
+  - id: copilot_in_powerpoint_presentations
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Copilot Integration - PowerPoint Presentations"
+    themes:
+      standard:
+        title: "PRESENTATIONS POWERED BY AI"
+        narrative: |
+          You are Lisa Andersen, a communications specialist at Horizon Pharmaceuticals,
+          a biotech company with 1,800 employees. The marketing department has been given
+          Microsoft 365 Copilot licenses and is most excited about Copilot in PowerPoint.
+          The marketing VP frequently needs to create presentations for investor meetings,
+          product launches, and conference talks, and she spends hours assembling slides
+          from various sources.
+
+          The VP asks you to demonstrate how Copilot in PowerPoint works. She wants to
+          know if Copilot can create an entire presentation from a Word document or
+          outline, add relevant images and formatting, and help reorganize existing
+          presentations. She has a 40-page product brief in Word and wants to turn it
+          into a 15-slide investor presentation.
+
+          You prepare for the demonstration by reviewing the capabilities and current
+          limitations of Copilot in PowerPoint, ensuring you set appropriate expectations
+          for the marketing team.
+
+          Which of the following most accurately describes Copilot's capabilities in
+          Microsoft PowerPoint?
+        choices:
+          - text: "Copilot in PowerPoint can only modify existing slides by changing fonts and colors, and cannot generate new slides or create presentations from source documents."
+          - text: "Copilot in PowerPoint can create new presentations from natural language prompts or reference files like Word documents, generate slides with content and design suggestions, add images from organizational stock, reorganize slides, and summarize existing presentations, while the user retains editorial control."
+          - text: "Copilot in PowerPoint generates complete, final presentations that perfectly match company brand guidelines with no editing needed, including custom animations and embedded videos from external sources."
+          - text: "Copilot in PowerPoint is only available for presentations stored in SharePoint and cannot be used with files stored locally or in OneDrive for Business."
+        success_text: |
+          Well done, Administrator. Copilot in PowerPoint offers a range of capabilities
+          that significantly accelerate presentation creation. Users can prompt Copilot
+          to create entirely new presentations from a topic description, or they can
+          reference existing Word documents, PDFs, and other files as source material
+          for slide generation. Copilot can add content to slides, suggest design
+          layouts, insert relevant stock images, reorganize slide order, and summarize
+          lengthy presentations. For the VP's use case of converting a Word document
+          into an investor presentation, Copilot can use the Word file as a reference
+          to generate a draft presentation. However, as with all Copilot outputs, the
+          generated presentation is a starting point that requires human review and
+          refinement. Copilot produces drafts, not final products. This expectation-
+          setting is important both for users and for the AB-900 exam.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot in PowerPoint can do much more than modify fonts
+            and colors. It can generate entirely new presentations from natural language
+            prompts, create slides from reference documents, add content and images,
+            reorganize existing slides, and summarize presentations. Its generative
+            capabilities go well beyond formatting adjustments.
+          2: |
+            This is incorrect. Copilot does not generate perfect, final presentations.
+            Like all Copilot outputs across M365, the generated content is a draft that
+            requires human review and editing. Copilot may not perfectly match brand
+            guidelines, and it does not create custom animations or embed videos from
+            external sources. Setting realistic expectations about Copilot output quality
+            is important.
+          3: |
+            This is incorrect. Copilot in PowerPoint is not limited to SharePoint-stored
+            files. It works with presentations regardless of their storage location,
+            including files in OneDrive for Business. The key requirement is that the
+            user has a Microsoft 365 Copilot license and is working within the
+            PowerPoint application.
+
+  - id: m365_licensing_for_copilot
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: M365 Licensing - Copilot License Requirements"
+    themes:
+      standard:
+        title: "THE LICENSE TO COPILOT"
+        narrative: |
+          You are Robert Chang, the IT procurement manager at Westfield Municipal
+          Government, a city government administration with 2,200 employees. The city
+          council has approved budget for a Microsoft 365 Copilot pilot program, and you
+          need to ensure the proper licensing is in place before deployment. The IT
+          director wants you to clarify the licensing prerequisites for Microsoft 365
+          Copilot.
+
+          Your current M365 environment has a mix of license types: some employees have
+          Microsoft 365 E3, some have E5, some have Microsoft 365 Business Premium, and
+          a group of seasonal workers has Microsoft 365 Business Basic. The IT director
+          wants to know which of these existing licenses qualify as prerequisites for
+          adding the Microsoft 365 Copilot add-on license.
+
+          You review the Microsoft licensing documentation and need to provide clear
+          guidance on what is required to enable Copilot for different user groups.
+
+          Which of the following best describes the licensing requirements for Microsoft
+          365 Copilot?
+        choices:
+          - text: "Microsoft 365 Copilot is included at no additional cost in all Microsoft 365 E5 licenses and does not require any additional license purchase for E5 users."
+          - text: "Microsoft 365 Copilot requires only a standalone Copilot license and does not have any prerequisite Microsoft 365 subscription requirement."
+          - text: "Microsoft 365 Copilot is available as a free add-on for any Microsoft account, including personal Microsoft accounts and Microsoft 365 Basic subscriptions."
+          - text: "Microsoft 365 Copilot is an add-on license that requires a qualifying base Microsoft 365 subscription such as Microsoft 365 E3, E5, Business Standard, or Business Premium, and is assigned on a per-user basis."
+        success_text: |
+          Correct, Administrator. Microsoft 365 Copilot is an add-on license that must
+          be purchased in addition to a qualifying base Microsoft 365 subscription. The
+          qualifying base plans include Microsoft 365 E3, E5, F1, F3, Business Standard,
+          and Business Premium, among others. The Copilot license is assigned on a
+          per-user basis, meaning you purchase it for each individual user who needs
+          Copilot access. For the city government scenario, employees on E3, E5, and
+          Business Premium would qualify for the Copilot add-on, but seasonal workers
+          on Business Basic would need to be upgraded to a qualifying plan first. This
+          licensing model is a key AB-900 exam topic: understanding that Copilot is not
+          automatically included in any existing plan but requires both a qualifying
+          base license and the separate Copilot add-on license.
+        failure_texts:
+          0: |
+            This is incorrect. Microsoft 365 Copilot is not automatically included in
+            E5 licenses. It is a separate add-on license that must be purchased
+            independently, even for E5 subscribers. While E5 is a qualifying base
+            license for the Copilot add-on, the Copilot capability still requires an
+            additional per-user license purchase.
+          1: |
+            This is incorrect. Microsoft 365 Copilot cannot be purchased as a standalone
+            license without a base M365 subscription. It requires a qualifying base
+            subscription such as Microsoft 365 E3, E5, Business Standard, or Business
+            Premium. The Copilot license is specifically an add-on that builds on top
+            of an existing M365 plan.
+          2: |
+            This is incorrect. Microsoft 365 Copilot is not free and is not available
+            for personal Microsoft accounts or Microsoft 365 Basic subscriptions. It is
+            a paid add-on license that requires a qualifying organizational Microsoft
+            365 subscription. The distinction between personal Copilot features and
+            Microsoft 365 Copilot for organizations is an important exam concept.
+
+  - id: semantic_index_for_copilot
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Microsoft Graph - Semantic Index for Copilot"
+    themes:
+      standard:
+        title: "THE SEMANTIC SEARCH ENGINE"
+        narrative: |
+          You are Fatima Al-Hassan, a cloud infrastructure engineer at Polaris
+          Consulting, a technology consulting firm with 1,500 employees. Your
+          organization has deployed Microsoft 365 Copilot and users are impressed by how
+          well it understands their natural language questions and finds relevant content.
+          The technical architecture team wants to understand the technology behind
+          Copilot's ability to match conceptual queries to relevant organizational
+          content.
+
+          During an architecture review, a senior architect asks about the semantic index
+          for Copilot. He understands that Microsoft Graph provides the data layer, but
+          he wants to know what makes Copilot's search capabilities more sophisticated
+          than a traditional keyword search. When a user asks Copilot about "our
+          renewable energy strategy," how does it find relevant documents that might
+          not contain that exact phrase?
+
+          You need to explain the role of the semantic index in enabling Copilot's
+          intelligent content discovery.
+
+          Which of the following best describes the semantic index for Copilot and its
+          role in the Microsoft 365 Copilot architecture?
+        choices:
+          - text: "The semantic index is a separate database that administrators must manually build by tagging every document with AI keywords, and Copilot cannot function until this index is fully populated."
+          - text: "The semantic index for Copilot creates enhanced, conceptual representations of organizational content in Microsoft Graph, enabling Copilot to understand the meaning behind user queries and find relevant content based on concepts rather than just exact keyword matches."
+          - text: "The semantic index is a traditional full-text search index identical to SharePoint Search, with no AI or natural language processing capabilities beyond standard keyword matching."
+          - text: "The semantic index stores complete copies of all organizational documents in a centralized AI processing center, where the large language model reads through every document for each Copilot query."
+        success_text: |
+          Excellent, Administrator. The semantic index for Copilot is a critical
+          component that enhances Microsoft Graph with conceptual understanding of
+          organizational content. Unlike traditional keyword search, the semantic index
+          creates vector representations of content that capture the meaning and
+          relationships between concepts. When a user asks about "our renewable energy
+          strategy," the semantic index can match that query to documents about
+          "sustainability initiatives," "green power procurement," or "carbon reduction
+          plans" even if they do not contain the exact words in the query. This
+          conceptual matching is powered by the same type of AI technology that underlies
+          large language models. For the AB-900 exam, understand that the semantic index
+          sits within the Microsoft Graph layer, works automatically without manual
+          administrator intervention, respects existing permissions, and significantly
+          enhances the quality and relevance of Copilot responses by enabling meaning-
+          based rather than keyword-based content discovery.
+        failure_texts:
+          0: |
+            This is incorrect. The semantic index is not manually built by administrators.
+            It is created and maintained automatically by the Microsoft 365 platform.
+            Administrators do not need to tag documents with AI keywords. The semantic
+            index processes and indexes content automatically as it is created and
+            modified within the M365 environment. Copilot can function as long as the
+            user has the appropriate license and base subscription.
+          2: |
+            This is incorrect. The semantic index is fundamentally different from
+            traditional SharePoint Search. While SharePoint Search relies on keyword
+            matching and metadata, the semantic index creates conceptual representations
+            that understand meaning and relationships between content. This is what
+            enables Copilot to find relevant results even when the user's query does
+            not match the exact words in the documents.
+          3: |
+            This is incorrect. The semantic index does not store complete copies of all
+            documents in a centralized location. It creates lightweight conceptual
+            representations and enhanced indexes of content while the original documents
+            remain in their existing storage locations like SharePoint and OneDrive. The
+            large language model does not read through every document for each query;
+            the semantic index helps efficiently identify relevant content.
+
+  - id: teams_copilot_meeting_recap
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Microsoft Teams - Copilot Meeting Recap"
+    themes:
+      standard:
+        title: "NEVER MISS A MEETING AGAIN"
+        narrative: |
+          You are Carlos Rivera, an IT administrator at Landmark Architecture, a design
+          firm with 450 employees who conduct an average of 60 Teams meetings per day.
+          The firm has enabled Microsoft 365 Copilot and meeting recaps have become the
+          most popular feature. However, several employees have raised questions about
+          how meeting recaps work and what prerequisites are needed.
+
+          The firm's operations director missed an important client design review meeting
+          due to a scheduling conflict. She wants to use Copilot to get a recap of the
+          meeting, including the key decisions made and action items assigned. She asks
+          you whether this is possible and what conditions need to be met for Copilot
+          meeting recaps to work.
+
+          You also receive questions from project managers about whether Copilot can
+          access meetings that occurred before the Copilot license was assigned to
+          their accounts.
+
+          Which of the following best describes the requirements and capabilities of
+          Copilot meeting recaps in Microsoft Teams?
+        choices:
+          - text: "Copilot meeting recaps require that meeting transcription is enabled and that the meeting was recorded or transcribed. Copilot can then generate summaries, extract action items, and answer questions about the meeting content, but only for users who were invited to or attended the meeting."
+          - text: "Copilot meeting recaps work for all meetings automatically without any prerequisites, including meetings where transcription was disabled, by analyzing the meeting audio stream directly."
+          - text: "Copilot meeting recaps are only available during live meetings and cannot be accessed after the meeting has ended, regardless of whether transcription was enabled."
+          - text: "Copilot meeting recaps are available to all users in the organization for any meeting, including meetings they were not invited to, as long as they know the meeting subject or organizer name."
+        success_text: |
+          Correct, Administrator. Copilot meeting recaps in Teams are one of the most
+          valued Copilot features, but they have specific requirements that
+          administrators must understand. First, meeting transcription must be enabled
+          either by organizational policy or by the meeting organizer. Without a
+          transcript, Copilot has no content to analyze for recaps. When transcription
+          is active, Copilot can generate comprehensive meeting summaries, extract
+          action items and decisions, and answer specific questions about what was
+          discussed. The access boundary is important: only users who were invited to
+          or attended the meeting can access the Copilot recap, maintaining meeting
+          privacy. For the operations director who missed the meeting, she can access
+          the recap if she was on the invite list and transcription was enabled. This
+          transcription prerequisite and the attendee-based access model are key AB-900
+          exam concepts.
+        failure_texts:
+          1: |
+            This is incorrect. Copilot meeting recaps require meeting transcription to
+            be enabled. Copilot does not analyze raw audio streams; it works with the
+            meeting transcript text. If transcription was not enabled for a meeting,
+            Copilot cannot generate a recap for that meeting. This is an important
+            prerequisite that administrators must ensure is configured properly.
+          2: |
+            This is incorrect. Copilot meeting recaps are specifically designed to be
+            available after meetings end, not just during live meetings. The primary
+            value of meeting recaps is the ability to review what happened in a meeting
+            after it has concluded. Users can access recaps in the meeting chat or
+            through the Teams Copilot experience after the meeting.
+          3: |
+            This is incorrect and describes a privacy violation. Meeting recaps are not
+            available to all users in the organization. Access to Copilot meeting recaps
+            is restricted to users who were invited to or attended the meeting. A user
+            who was not part of the meeting cannot use Copilot to access recap content,
+            even if they know the meeting details. This access boundary protects meeting
+            privacy.
+

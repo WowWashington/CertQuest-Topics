@@ -1,0 +1,641 @@
+domain: 1
+domain_name: "Plan and Manage an Azure AI Solution"
+
+scenarios:
+  - id: select_ai_service_for_sentiment
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Plan and Manage - Selecting Azure AI Services"
+    themes:
+      standard:
+        title: "CHOOSING THE RIGHT AI SERVICE"
+        narrative: |
+          You are a senior developer at a financial services company that processes
+          thousands of customer feedback emails daily. The product team wants to
+          automatically categorize the sentiment of each email as positive, negative,
+          or neutral, and extract key phrases that indicate specific product complaints
+          or praise.
+
+          Your team has no machine learning expertise, and the project deadline is three
+          weeks away. The solution must support English, Spanish, and French, as your
+          company operates across North America and Europe. The CTO has emphasized that
+          the solution should require minimal custom model training and leverage
+          pre-built capabilities wherever possible.
+
+          You have evaluated several options including building a custom model with
+          Azure Machine Learning, using Azure AI Language pre-built features, deploying
+          an open-source NLP library on Azure Kubernetes Service, and creating a Custom
+          Text Classification project. Given the tight timeline, lack of ML expertise,
+          multilingual requirements, and preference for pre-built capabilities, which
+          approach should you recommend?
+        choices:
+          - text: "Build a custom sentiment model using Azure Machine Learning Studio with labeled training data from past emails"
+          - text: "Deploy a pre-trained open-source transformer model on Azure Kubernetes Service with custom inference endpoints"
+          - text: "Use Azure AI Language pre-built sentiment analysis and key phrase extraction APIs with multi-language support"
+          - text: "Create a Custom Text Classification project in Azure AI Language with manually labeled email categories"
+        success_text: |
+          Correct. Azure AI Language pre-built sentiment analysis and key phrase
+          extraction APIs are the ideal choice here. These APIs support multiple
+          languages out of the box including English, Spanish, and French, require no
+          custom model training, and can be integrated via simple REST API calls. The
+          sentiment analysis API returns document-level and sentence-level sentiment
+          scores, while key phrase extraction identifies the most relevant terms in
+          each email. This approach meets all requirements: tight timeline, no ML
+          expertise needed, multilingual support, and pre-built capabilities. The
+          team can have a working prototype within days rather than weeks.
+        failure_texts:
+          0: |
+            Building a custom sentiment model with Azure Machine Learning requires
+            labeled training data, ML expertise for model selection and tuning, and
+            significant development time. With a three-week deadline and no ML
+            expertise on the team, this approach is impractical. Pre-built Azure AI
+            Language APIs provide sentiment analysis out of the box without any
+            training.
+          1: |
+            Deploying an open-source transformer model on AKS requires container
+            orchestration expertise, model serving infrastructure, and ongoing
+            maintenance. This introduces unnecessary complexity when Azure AI Language
+            already provides pre-built sentiment analysis and key phrase extraction
+            as managed services with multilingual support.
+          3: |
+            Custom Text Classification requires you to manually label training data
+            and train a custom model, which contradicts the requirement for minimal
+            custom model training. The pre-built sentiment analysis API already
+            handles sentiment categorization without any labeling or training effort.
+
+  - id: multi_service_vs_single_resource
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Plan and Manage - Resource Provisioning"
+    themes:
+      standard:
+        title: "MULTI-SERVICE RESOURCE STRATEGY"
+        narrative: |
+          You are an Azure architect at a healthcare technology startup designing the
+          AI infrastructure for a new patient engagement platform. The platform will
+          use text analytics to analyze patient messages, computer vision to process
+          uploaded medical images, and speech services for a voice-enabled chatbot.
+
+          Your team of five developers needs to move quickly. The CTO wants to minimize
+          the number of Azure resources to manage and prefers a single endpoint and key
+          for all AI capabilities during the development phase. However, the compliance
+          officer has noted that in production, the medical imaging component must be
+          isolated with its own access controls and network restrictions due to HIPAA
+          requirements for protected health information.
+
+          You need to design a resource strategy that supports rapid development with
+          simplified management while also providing a clear path to production
+          compliance. The solution must balance developer velocity with security
+          requirements. Which approach best addresses both the development and
+          production needs?
+        choices:
+          - text: "Deploy separate single-service resources for each AI capability from the start to ensure compliance readiness"
+          - text: "Use a multi-service Azure AI Services resource for development, then isolate the vision service into a dedicated resource with private endpoints for production"
+          - text: "Deploy all services under a single multi-service resource in both development and production with role-based access controls"
+          - text: "Use Azure API Management as a gateway in front of separate AI service resources to provide a unified endpoint"
+        success_text: |
+          Correct. Starting with a multi-service Azure AI Services resource gives the
+          development team a single endpoint and key for text analytics, vision, and
+          speech, maximizing developer velocity. For production, isolating the computer
+          vision component into a dedicated single-service resource with private
+          endpoints and strict network controls satisfies HIPAA compliance requirements
+          for the medical imaging pipeline. This phased approach balances rapid
+          development with a clear compliance path. Multi-service resources share a
+          single key and endpoint, simplifying management, while single-service
+          resources allow granular access control and network isolation when needed.
+        failure_texts:
+          0: |
+            Deploying separate single-service resources from the start contradicts the
+            CTO's requirement for simplified management during development. While this
+            provides compliance readiness, it unnecessarily slows developer velocity
+            by requiring the team to manage multiple endpoints and keys during the
+            development phase when compliance isolation is not yet required.
+          2: |
+            Keeping all services under a single multi-service resource in production
+            does not satisfy the compliance requirement to isolate the medical imaging
+            component. HIPAA requirements for protected health information demand that
+            the vision service have its own access controls and network restrictions,
+            which a shared multi-service resource cannot provide.
+          3: |
+            Azure API Management can provide a unified gateway, but this adds
+            unnecessary complexity and cost during the development phase. It also does
+            not inherently solve the HIPAA compliance requirement for isolating the
+            medical imaging component at the resource level with dedicated network
+            controls and access policies.
+
+  - id: managed_identity_authentication
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Plan and Manage - Authentication and Security"
+    themes:
+      standard:
+        title: "SECURING AI SERVICE ACCESS"
+        narrative: |
+          You are a DevOps engineer at an insurance company migrating a claims
+          processing application to Azure. The application uses Azure AI Language to
+          extract entities from claim documents and Azure AI Vision to analyze accident
+          photos. Currently, the application stores API keys in Azure Key Vault and
+          retrieves them at runtime.
+
+          During a recent security audit, the compliance team flagged that API keys,
+          even when stored in Key Vault, still represent a credential management
+          burden. Keys must be rotated periodically, and any key compromise requires
+          immediate rotation across all services. The security architect has mandated
+          that the application must eliminate the use of API keys entirely and adopt a
+          credential-free authentication approach.
+
+          The application runs on Azure App Service and connects to Azure AI Services
+          resources in the same subscription. The security team requires that
+          authentication follows the principle of least privilege with no shared
+          secrets. Which authentication strategy should you implement?
+        choices:
+          - text: "Enable system-assigned managed identity on the App Service and assign the Cognitive Services User role to the identity on each AI resource"
+          - text: "Create a service principal with a client certificate and configure certificate-based authentication to Azure AI Services"
+          - text: "Use Microsoft Entra ID user delegation tokens generated by an admin account with Cognitive Services Contributor permissions"
+          - text: "Configure the App Service to use shared access signatures generated from the Azure AI Services resource keys"
+        success_text: |
+          Correct. System-assigned managed identity is the ideal credential-free
+          authentication approach. When enabled on Azure App Service, Azure
+          automatically creates and manages an identity in Microsoft Entra ID tied to
+          the app's lifecycle. By assigning the Cognitive Services User role to this
+          identity, you grant precisely the permissions needed to call AI APIs without
+          any keys or secrets. There are no credentials to rotate, no secrets to store,
+          and the identity is automatically cleaned up if the App Service is deleted.
+          This follows the principle of least privilege since Cognitive Services User
+          provides only the ability to call APIs, not manage resources.
+        failure_texts:
+          1: |
+            Service principals with client certificates still require credential
+            management. Certificates must be stored securely, rotated before
+            expiration, and distributed to application instances. While more secure
+            than API keys, this approach does not eliminate the credential management
+            burden that the security team wants to avoid. Managed identity provides
+            truly credential-free authentication.
+          2: |
+            User delegation tokens generated by an admin account introduce a
+            dependency on a specific user's credentials and do not follow the
+            principle of least privilege. The Cognitive Services Contributor role also
+            grants management permissions beyond what the application needs. Managed
+            identity with the Cognitive Services User role is the correct approach.
+          3: |
+            Shared access signatures are generated from resource keys, so they do not
+            eliminate key dependency. If the underlying key is compromised, all SAS
+            tokens derived from it are also compromised. This approach still requires
+            key management and does not meet the mandate for credential-free
+            authentication.
+
+  - id: network_security_private_endpoint
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Plan and Manage - Network Security"
+    themes:
+      standard:
+        title: "NETWORK ISOLATION FOR AI SERVICES"
+        narrative: |
+          You are a cloud security engineer at a defense contractor building an
+          AI-powered document classification system. The system uses Azure AI Language
+          for text classification and Azure AI Vision for document image analysis. All
+          data is classified as Controlled Unclassified Information and must never
+          traverse the public internet.
+
+          The application runs in an Azure Virtual Network with strict network security
+          group rules. The security requirements mandate that all traffic between the
+          application and Azure AI Services must remain on the Microsoft backbone
+          network with no public internet exposure. Additionally, the AI service
+          endpoints must not be accessible from any public IP address.
+
+          Your network architect has confirmed that the virtual network uses a
+          10.0.0.0/16 address space with available subnets. DNS resolution must work
+          correctly so the application can reach the AI services using their standard
+          FQDN hostnames. Which network configuration meets all security requirements?
+        choices:
+          - text: "Configure Azure AI Services firewall rules to allow only the virtual network's public IP address range"
+          - text: "Deploy Azure AI Services with virtual network service endpoints enabled on the application subnet"
+          - text: "Use an Azure Application Gateway with Web Application Firewall in front of Azure AI Services to filter traffic"
+          - text: "Create private endpoints for the Azure AI Services resources in the application's virtual network and disable public network access"
+        success_text: |
+          Correct. Private endpoints create a network interface in your virtual
+          network with a private IP address from your subnet's address space. All
+          traffic between your application and Azure AI Services flows over the
+          Microsoft backbone network through this private connection, never touching
+          the public internet. By disabling public network access on the AI Services
+          resources, you ensure that only traffic from the private endpoint can reach
+          the services. Azure Private DNS zones handle name resolution so the
+          application can use standard FQDNs that resolve to the private IP addresses.
+          This is the only configuration that fully satisfies both requirements: all
+          traffic stays private and no public endpoint exists.
+        failure_texts:
+          0: |
+            Firewall rules with IP address allowlists still expose a public endpoint
+            on the AI Services resource. While they restrict which IP addresses can
+            connect, the service remains accessible on the public internet. This
+            violates the requirement that endpoints must not be accessible from any
+            public IP address.
+          1: |
+            Virtual network service endpoints route traffic over the Azure backbone
+            but do not eliminate the public endpoint on the AI Services resource. The
+            service still has a publicly accessible endpoint, and service endpoints
+            do not provide a private IP address in your virtual network. Private
+            endpoints are required to fully disable public access.
+          2: |
+            Application Gateway with WAF is designed for web application protection,
+            not for securing Azure PaaS service connectivity. It does not provide
+            private network connectivity to Azure AI Services and would add
+            unnecessary complexity without meeting the core requirement of private
+            endpoint connectivity with no public exposure.
+
+  - id: monitoring_diagnostic_logging
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Plan and Manage - Monitoring with Azure Monitor"
+    themes:
+      standard:
+        title: "MONITORING AI SERVICE HEALTH"
+        narrative: |
+          You are an operations engineer at an e-commerce company that relies heavily
+          on Azure AI Services for product search, customer service chatbots, and
+          content moderation. Last month, the AI-powered chatbot experienced degraded
+          performance for six hours before anyone noticed. Customer complaints piled
+          up, and the incident postmortem revealed that the team had no visibility into
+          API latency, error rates, or throttling events.
+
+          The VP of Engineering has tasked you with implementing a comprehensive
+          monitoring solution. The requirements are: real-time alerts when API error
+          rates exceed five percent or latency exceeds two seconds, a dashboard showing
+          request volumes and success rates across all AI services, diagnostic logs
+          capturing individual API call details for troubleshooting, and the ability to
+          correlate AI service metrics with application-level telemetry from the
+          chatbot backend.
+
+          Your application already uses Application Insights for application-level
+          monitoring. Which monitoring approach best satisfies all four requirements?
+        choices:
+          - text: "Enable Application Insights dependency tracking alone, since it captures all outbound HTTP calls to Azure AI Services"
+          - text: "Configure Azure Monitor diagnostic settings on each AI resource to send logs and metrics to a Log Analytics workspace, create alert rules for error rates and latency, and build Azure Monitor workbooks that correlate with Application Insights data"
+          - text: "Use Azure Service Health alerts to detect Azure AI service outages and combine with custom application logging"
+          - text: "Build a custom health-check endpoint that periodically calls each AI service and logs results to Azure Table Storage"
+        success_text: |
+          Correct. Configuring Azure Monitor diagnostic settings on each AI resource
+          sends detailed logs and metrics to a Log Analytics workspace where you can
+          query, analyze, and visualize them. Alert rules on metrics like error rates
+          and latency provide real-time notifications. Azure Monitor workbooks create
+          rich dashboards showing request volumes and success rates. Since the data
+          lands in Log Analytics, you can write Kusto queries that join AI service
+          diagnostic data with Application Insights telemetry, enabling full
+          correlation between AI service performance and application behavior. This
+          approach satisfies all four requirements with native Azure capabilities.
+        failure_texts:
+          0: |
+            Application Insights dependency tracking captures outbound HTTP call
+            metadata from the application side, but it does not provide the detailed
+            diagnostic logs from the AI service itself. You miss throttling events,
+            server-side latency breakdowns, and detailed error information that only
+            the service-side diagnostic logs contain. It cannot serve as the sole
+            monitoring solution.
+          2: |
+            Azure Service Health alerts only notify you about Azure-wide service
+            outages and planned maintenance. They do not detect performance
+            degradation specific to your resources, such as high error rates or
+            elevated latency caused by throttling. Custom application logging alone
+            cannot capture the server-side diagnostic details needed for full
+            troubleshooting.
+          3: |
+            A custom health-check endpoint provides only point-in-time availability
+            data and cannot capture real production traffic metrics like actual error
+            rates, latency distributions, or request volumes. Storing results in
+            Table Storage lacks the query, alerting, and visualization capabilities
+            of Azure Monitor and Log Analytics.
+
+  - id: cost_management_pricing_tiers
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Plan and Manage - Cost Management"
+    themes:
+      standard:
+        title: "OPTIMIZING AI SERVICE COSTS"
+        narrative: |
+          You are a solutions architect at a media company that uses Azure AI Services
+          extensively. The monthly Azure bill for AI services has grown to forty
+          thousand dollars, and the CFO has requested a thirty percent cost reduction
+          without degrading service quality. After analyzing usage patterns, you
+          discover the following: the text analytics service processes two million
+          documents per month but only during business hours, the computer vision
+          service handles a steady stream of image analysis requests around the clock,
+          and the speech service has unpredictable spikes during live broadcast events
+          but is idle most of the time.
+
+          You also notice that the team deployed all services at the Standard pricing
+          tier with no commitment discounts. Several development and staging
+          environments are running identical Standard tier resources that are used only
+          during weekday working hours. The team has not implemented any request
+          batching or caching strategies.
+
+          Which cost optimization strategy would most effectively reduce the monthly
+          bill while maintaining production service quality?
+        choices:
+          - text: "Switch development environments to the Free tier, implement response caching for repeated requests, use batch processing for text analytics during off-peak hours, and evaluate commitment tier pricing for the steady-state vision workload"
+          - text: "Downgrade all services from Standard to Free tier and implement request queuing to stay within free tier limits"
+          - text: "Consolidate all AI services into a single multi-service resource to receive a volume discount on the combined usage"
+          - text: "Migrate all AI workloads to custom models deployed on Azure Machine Learning compute instances with reserved pricing"
+        success_text: |
+          Correct. This multi-pronged approach targets each waste area specifically.
+          Free tier for dev/staging environments eliminates unnecessary costs for
+          non-production workloads. Response caching avoids paying for duplicate
+          processing of identical requests. Batch processing for text analytics
+          consolidates API calls for efficiency. Commitment tier pricing for the
+          steady-state vision workload provides significant discounts when you can
+          commit to a predictable usage level. Together, these strategies reduce costs
+          without impacting production quality since production workloads remain on
+          appropriate tiers with the added efficiency of caching and batching.
+        failure_texts:
+          1: |
+            Downgrading all services to Free tier would severely degrade production
+            service quality. Free tier has strict rate limits, limited transactions
+            per month, and no SLA guarantees. A media company processing two million
+            documents monthly cannot operate within free tier limits. This approach
+            prioritizes cost savings over the explicit requirement to maintain service
+            quality.
+          2: |
+            Multi-service resources provide management convenience through a single
+            endpoint and key, but they do not offer volume discounts on combined
+            usage. Pricing is still calculated per service based on the number of
+            transactions. Consolidation alone does not reduce costs; you need targeted
+            strategies like caching, batching, and appropriate tier selection.
+          3: |
+            Migrating to custom models on Azure Machine Learning compute instances
+            introduces significant complexity, requires ML expertise, and may actually
+            increase costs through compute instance charges. Pre-built AI services
+            are typically more cost-effective for standard tasks like text analytics
+            and image analysis than running custom infrastructure.
+
+  - id: responsible_ai_implementation
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Plan and Manage - Responsible AI"
+    themes:
+      standard:
+        title: "RESPONSIBLE AI IN PRACTICE"
+        narrative: |
+          You are the AI ethics lead at a recruitment technology company. Your company
+          is building a resume screening system that uses Azure AI Language to extract
+          skills and qualifications from resumes, and a scoring algorithm to rank
+          candidates. During internal testing, the team discovered that the system
+          consistently scored candidates from certain demographic groups lower than
+          others with equivalent qualifications.
+
+          The engineering manager wants to ship the feature quickly and proposes
+          adding a disclaimer that the system is for informational purposes only.
+          The legal team requires documentation of bias mitigation efforts. The
+          product team wants to ensure the system provides transparent explanations
+          for every scoring decision. The CEO has asked you to recommend an approach
+          that addresses fairness concerns while still delivering the product.
+
+          You must propose a strategy that aligns with Microsoft's responsible AI
+          principles of fairness, reliability, safety, privacy, inclusiveness,
+          transparency, and accountability. Which approach best addresses the
+          identified bias while maintaining product viability?
+        choices:
+          - text: "Remove all demographic-related features from the input data and retrain the scoring algorithm to ensure equal outcomes across all groups"
+          - text: "Add the disclaimer as suggested and implement a manual review process for candidates who score below the threshold"
+          - text: "Conduct a thorough fairness assessment to identify bias sources, implement bias mitigation techniques in the scoring pipeline, add transparency features that explain scoring factors, and establish ongoing monitoring with human oversight for all automated decisions"
+          - text: "Replace the AI scoring system with keyword matching to eliminate any possibility of algorithmic bias in candidate evaluation"
+        success_text: |
+          Correct. This comprehensive approach aligns with all six Microsoft
+          responsible AI principles. A fairness assessment identifies the root causes
+          of bias, which may include biased training data, proxy features, or
+          algorithmic design choices. Bias mitigation techniques address the identified
+          issues directly. Transparency features ensure candidates and recruiters
+          understand why scores are assigned, supporting the transparency principle.
+          Ongoing monitoring catches bias drift over time, and human oversight ensures
+          accountability by keeping humans in the loop for consequential decisions.
+          This approach does not simply hide the problem but systematically addresses
+          it while delivering a viable product.
+        failure_texts:
+          0: |
+            Simply removing demographic features does not eliminate bias. Proxy
+            features such as zip codes, school names, and organization memberships
+            can still encode demographic information. Additionally, forcing equal
+            outcomes without understanding the root cause may reduce the system's
+            accuracy and usefulness. A thorough fairness assessment is needed to
+            identify the actual sources of bias.
+          1: |
+            A disclaimer does not address the underlying bias problem. It merely
+            shifts responsibility to the user while the system continues producing
+            biased results. Manual review as a safety net still relies on a biased
+            initial screening, meaning many qualified candidates from disadvantaged
+            groups may never reach the review stage. This approach fails the fairness
+            and accountability principles.
+          3: |
+            Replacing AI with keyword matching eliminates the product's value
+            proposition and does not guarantee fairness. Keyword matching is still
+            susceptible to bias through keyword selection and weighting. It also
+            reduces the system's ability to understand context, transferable skills,
+            and equivalent qualifications, potentially creating new forms of unfairness.
+
+  - id: container_deployment_edge
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Plan and Manage - Azure AI Containers"
+    themes:
+      standard:
+        title: "AI SERVICES AT THE EDGE"
+        narrative: |
+          You are an IoT solutions architect at a manufacturing company with factories
+          in remote locations that have limited and unreliable internet connectivity.
+          The quality assurance team needs to implement real-time defect detection on
+          the assembly line using computer vision and text recognition on product
+          labels. Processing must happen locally with sub-second latency because
+          defective products must be diverted immediately.
+
+          The factories have on-premises Kubernetes clusters with GPU-enabled nodes.
+          Azure connectivity is available but intermittent, with outages lasting up to
+          several hours per week. The solution must continue operating during internet
+          outages while still sending billing and telemetry data to Azure when
+          connectivity is available. The security team requires that the container
+          images come from a trusted Microsoft registry and that all containers
+          maintain a valid license through periodic Azure connectivity.
+
+          Which deployment approach meets the requirements for local processing,
+          offline capability, and Azure compliance?
+        choices:
+          - text: "Deploy custom machine learning models on Azure IoT Edge modules that operate fully independently without any Azure licensing requirements"
+          - text: "Use Azure AI Services REST APIs with a local caching proxy that stores and replays responses during connectivity outages"
+          - text: "Deploy Azure Stack Hub in each factory to run a full local Azure region with all AI services available natively"
+          - text: "Deploy Azure AI Services containers from Microsoft Container Registry to the on-premises Kubernetes cluster, configured with billing endpoint connectivity for periodic license validation"
+        success_text: |
+          Correct. Azure AI Services containers allow you to run services like
+          Computer Vision and OCR (Read) locally on your own infrastructure. The
+          containers are pulled from Microsoft Container Registry, ensuring they come
+          from a trusted source. They process all data locally with low latency,
+          satisfying the real-time requirement. While the containers need periodic
+          connectivity to the Azure billing endpoint for license validation (typically
+          every few hours), they continue operating during short outages. The
+          containers send usage metering data to Azure when connectivity is available.
+          This approach provides local processing, handles intermittent connectivity,
+          and maintains Azure compliance through the billing endpoint.
+        failure_texts:
+          0: |
+            Custom ML models on IoT Edge could handle local processing, but building
+            custom computer vision and OCR models from scratch requires significant ML
+            expertise and training data. The question specifies using Azure AI
+            capabilities, and Azure AI Services containers provide pre-built models
+            that can run on-premises. IoT Edge modules also still require some Azure
+            connectivity for deployment and management.
+          1: |
+            A caching proxy that replays responses only works for repeated identical
+            requests. Assembly line defect detection processes unique images for each
+            product, so cached responses are useless. This approach does not provide
+            actual local AI processing capability and would fail immediately upon
+            encountering new images during an outage.
+          2: |
+            Azure Stack Hub is a major infrastructure investment that provides a full
+            local Azure environment. This is extremely expensive and operationally
+            complex for the specific need of running a few AI services locally.
+            Azure AI Services containers provide a lightweight, targeted solution
+            that runs on existing Kubernetes infrastructure without the overhead of
+            Azure Stack Hub.
+
+  - id: entra_id_rbac_configuration
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Plan and Manage - Microsoft Entra ID RBAC"
+    themes:
+      standard:
+        title: "ROLE-BASED ACCESS FOR AI TEAMS"
+        narrative: |
+          You are an identity and access management specialist at a large consulting
+          firm. The AI Center of Excellence has three distinct teams working with
+          Azure AI Services: a data science team that builds and tests AI models, an
+          application development team that integrates AI APIs into client-facing
+          applications, and an operations team that manages resource provisioning,
+          key rotation, and cost monitoring.
+
+          The security policy requires that each team has only the minimum permissions
+          needed for their responsibilities. The data science team needs to call AI
+          APIs for experimentation and testing. The application development team needs
+          the same API access plus the ability to view resource configuration. The
+          operations team needs full management control including creating resources,
+          regenerating keys, and configuring network settings, but does not need to
+          call the AI APIs directly.
+
+          You must assign Microsoft Entra ID roles following the principle of least
+          privilege. Which role assignment strategy correctly maps each team to the
+          appropriate Cognitive Services role?
+        choices:
+          - text: "Data Science: Cognitive Services Contributor, App Development: Cognitive Services Contributor, Operations: Cognitive Services Owner"
+          - text: "Data Science: Cognitive Services User, App Development: Cognitive Services User, Operations: Cognitive Services Contributor"
+          - text: "Data Science: Cognitive Services User, App Development: Cognitive Services Contributor, Operations: Cognitive Services User"
+          - text: "Data Science: Reader, App Development: Cognitive Services User, Operations: Contributor"
+        success_text: |
+          Correct. The Cognitive Services User role grants the ability to call AI
+          service APIs, which is exactly what both the data science and application
+          development teams need. The Cognitive Services Contributor role grants full
+          management control over AI resources including creating, deleting, and
+          configuring resources, regenerating keys, and modifying network settings,
+          but it also includes API access by inheritance. For least privilege, the
+          operations team gets Contributor since they need management capabilities.
+          The App Development team only needs API access and resource viewing, which
+          the User role provides (the User role includes read access to resource
+          properties). This mapping gives each team exactly what they need.
+        failure_texts:
+          0: |
+            Assigning Cognitive Services Contributor to the data science team violates
+            the principle of least privilege. The data science team only needs to call
+            APIs for experimentation, not manage resources. Contributor grants
+            unnecessary management permissions including the ability to create,
+            delete, and reconfigure resources. The Cognitive Services User role
+            provides the appropriate level of access.
+          2: |
+            Assigning Cognitive Services User to the operations team does not provide
+            the management permissions they need. The operations team must create
+            resources, regenerate keys, and configure network settings, which require
+            the Contributor role. The User role only allows calling APIs and viewing
+            resource properties, insufficient for operations management.
+          3: |
+            The generic Reader role does not grant permissions to call Cognitive
+            Services APIs. The data science team would be unable to make API calls
+            for experimentation. The generic Contributor role at the subscription or
+            resource group level grants overly broad permissions beyond just AI
+            services. Cognitive Services-specific roles provide more precise access
+            control.
+
+  - id: ai_service_diagnostic_troubleshoot
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Plan and Manage - Diagnostics and Troubleshooting"
+    themes:
+      standard:
+        title: "DIAGNOSING THROTTLED REQUESTS"
+        narrative: |
+          You are a site reliability engineer at an online travel agency. During peak
+          booking season, the customer support chatbot began returning errors to users.
+          The application team reports that approximately fifteen percent of requests
+          to the Azure AI Language endpoint are failing with HTTP 429 status codes.
+          The chatbot processes an average of five hundred requests per minute during
+          peak hours.
+
+          The Azure AI Language resource is deployed on the Standard S tier. The
+          application uses synchronous API calls with no retry logic, and each user
+          interaction generates three separate API calls: one for language detection,
+          one for sentiment analysis, and one for key phrase extraction. The team wants
+          to resolve the throttling issue without simply upgrading to a higher pricing
+          tier, as budget approval for tier changes takes weeks.
+
+          You need to identify the most effective immediate remediation strategy that
+          reduces throttling while maintaining response quality for customers. Which
+          approach should you implement first?
+        choices:
+          - text: "Deploy a second Azure AI Language resource in a different region and distribute requests using Azure Traffic Manager"
+          - text: "Switch all API calls to asynchronous batch processing using the analyze text batch endpoint"
+          - text: "Implement exponential backoff retry logic and consolidate the three separate API calls into a single multi-feature request per interaction"
+          - text: "Cache all AI service responses in Azure Redis Cache and serve cached results for identical queries"
+        success_text: |
+          Correct. This two-part strategy addresses the root cause most effectively.
+          Exponential backoff retry logic handles transient 429 errors gracefully by
+          automatically retrying failed requests with increasing delays, preventing
+          cascading failures. Consolidating three separate API calls into a single
+          request using the multi-feature text analytics endpoint reduces the total
+          request count by two-thirds, from fifteen hundred per minute to five hundred
+          per minute. The Language API supports submitting multiple analysis tasks
+          like sentiment, key phrases, and language detection in a single request.
+          This immediately reduces the load on the throttling boundary without
+          requiring budget approval or architectural changes.
+        failure_texts:
+          0: |
+            Deploying a second resource in a different region adds complexity and
+            cost. Azure Traffic Manager is designed for DNS-based routing and adds
+            latency. This approach does not address the fundamental problem of making
+            three times more API calls than necessary per user interaction. Reducing
+            the call volume through consolidation is more effective and immediate.
+          1: |
+            Switching to asynchronous batch processing introduces significant latency
+            because batch operations are designed for large-scale offline processing,
+            not real-time chatbot interactions. Users expect immediate responses from
+            a chatbot, and batch processing could take seconds to minutes, degrading
+            the customer experience unacceptably during peak booking season.
+          3: |
+            Caching AI service responses only helps for identical queries. Customer
+            support messages are highly varied and rarely identical, making cache hit
+            rates extremely low. This approach would consume Redis resources with
+            minimal benefit for unique conversational inputs while not addressing the
+            core issue of excessive API calls per interaction.

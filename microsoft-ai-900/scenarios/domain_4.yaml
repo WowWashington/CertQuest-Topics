@@ -1,0 +1,779 @@
+domain: 4
+domain_name: "Natural Language Processing on Azure"
+
+scenarios:
+  - id: key_phrase_extraction
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Azure AI Language - Key Phrase Extraction"
+    themes:
+      standard:
+        title: "FINDING WHAT MATTERS IN TEXT"
+        narrative: |
+          You are a data engineer at a market research company called InsightPulse. The company
+          collects thousands of open-ended survey responses from consumers about new products.
+          Analysts currently spend days reading through responses to manually identify the most
+          frequently discussed topics and themes.
+
+          The product director wants to automate this process. Specifically, she wants to
+          extract the main talking points from each survey response so the team can quickly
+          understand what aspects of the product consumers are discussing most frequently. For
+          example, from a response like "The battery life is excellent but the screen resolution
+          could be better and the price seems fair for the features offered," the system should
+          identify the main topics being discussed.
+
+          The engineering team needs to select the specific Azure AI Language capability that
+          identifies the most important topics and talking points in text without requiring
+          any custom model training.
+
+          Which Azure AI Language capability automatically identifies the main talking points
+          and important topics in text documents?
+        choices:
+          - text: "Sentiment analysis, which identifies the main topics by determining whether each topic is discussed positively or negatively."
+          - text: "Named entity recognition, which identifies all important nouns and concepts mentioned in the text including topics, features, and attributes."
+          - text: "Key phrase extraction, which identifies the main talking points and important phrases in text that represent the core topics being discussed."
+          - text: "Language detection, which identifies the primary topics by analyzing the linguistic patterns and word frequency in the text."
+        success_text: |
+          Correct! Key phrase extraction is the Azure AI Language capability that automatically
+          identifies the main talking points in text. For the example response about a product,
+          key phrase extraction would return phrases like "battery life," "screen resolution,"
+          "price," and "features offered," capturing the core topics being discussed.
+
+          For the AI-900 exam, key phrase extraction is one of the pre-built text analytics
+          capabilities in Azure AI Language. It analyzes text and returns a list of phrases
+          that represent the main points or topics. This is useful for quickly understanding
+          the content of large volumes of text without reading every document. Key phrase
+          extraction differs from entity recognition, which identifies specific named entities
+          like people, places, and organizations, and from sentiment analysis, which determines
+          emotional tone.
+        failure_texts:
+          0: |
+            That is incorrect. Sentiment analysis determines the emotional tone of text,
+            classifying it as positive, negative, neutral, or mixed. While sentiment analysis
+            is valuable, it does not extract the specific topics or talking points from text.
+            Key phrase extraction is the capability that identifies the main phrases and topics
+            being discussed in text.
+          1: |
+            That is incorrect. Named entity recognition identifies specific named entities like
+            people, organizations, locations, dates, and quantities. While related, it focuses
+            on proper nouns and specific entities rather than general topics and talking points.
+            Key phrase extraction identifies the main discussion topics and important phrases,
+            which may or may not be named entities.
+          3: |
+            That is incorrect. Language detection identifies which language a text is written
+            in, such as English, Spanish, or French. It does not analyze the topics or content
+            of the text. Key phrase extraction is the capability that identifies the main
+            talking points and important phrases within text documents.
+
+  - id: entity_recognition
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Azure AI Language - Entity Recognition"
+    themes:
+      standard:
+        title: "IDENTIFYING ENTITIES IN TEXT"
+        narrative: |
+          You are a developer at a news aggregation company called NewsFeed Analytics. The
+          company processes thousands of news articles daily and wants to automatically catalog
+          them by extracting structured information about the people, organizations, locations,
+          dates, and monetary amounts mentioned in each article.
+
+          For example, from a sentence like "Microsoft CEO Satya Nadella announced a ten
+          billion dollar investment in OpenAI at the company's headquarters in Redmond,
+          Washington, on January 23, 2023," the system should identify and categorize each
+          specific entity: Microsoft as an organization, Satya Nadella as a person, Redmond
+          and Washington as locations, ten billion dollars as a monetary amount, and January
+          23, 2023 as a date.
+
+          The development team needs to choose the Azure AI Language capability that
+          specifically identifies and categorizes these types of named entities within text.
+
+          Which Azure AI Language capability identifies and categorizes specific named entities
+          such as people, organizations, locations, dates, and monetary values in text?
+        choices:
+          - text: "Named entity recognition, which identifies specific entities in text and categorizes them into predefined types such as person, organization, location, date, quantity, and more."
+          - text: "Key phrase extraction, which identifies all important nouns, proper names, and references in text and groups them by category."
+          - text: "Text classification, which categorizes entire text documents into predefined entity categories based on their content."
+          - text: "Sentiment analysis with entity detection, which combines emotional analysis with entity identification to understand how each entity is perceived."
+        success_text: |
+          Correct! Named entity recognition (NER) is the Azure AI Language capability that
+          identifies specific entities in text and classifies them into predefined categories.
+          These categories include person, organization, location, date, time, quantity,
+          percentage, currency, email, URL, and more. NER can link recognized entities to
+          well-known knowledge bases for disambiguation.
+
+          For the AI-900 exam, NER is a core text analytics capability. It differs from key
+          phrase extraction in that NER identifies specific named entities and categorizes
+          them, while key phrase extraction identifies important topics and talking points.
+          Azure AI Language provides pre-built NER models that work across many languages
+          and entity types. Entity linking, a related capability, connects recognized entities
+          to entries in a knowledge base to resolve ambiguity.
+        failure_texts:
+          1: |
+            That is incorrect. Key phrase extraction identifies important topics and talking
+            points in text but does not categorize them into entity types. It might extract
+            "Microsoft" as a key phrase but would not classify it as an organization.
+            Named entity recognition specifically identifies entities and assigns them to
+            categories like person, organization, location, and date.
+          2: |
+            That is incorrect. Text classification assigns category labels to entire documents,
+            not to individual entities within text. For example, it might classify a news
+            article as "technology" or "politics." Named entity recognition operates at a
+            much more granular level, identifying and categorizing specific people,
+            organizations, locations, and other entities mentioned within the text.
+          3: |
+            That is incorrect. There is no combined "sentiment analysis with entity detection"
+            capability in Azure AI Language. Sentiment analysis and named entity recognition
+            are separate capabilities. Sentiment analysis determines emotional tone, while
+            named entity recognition identifies and categorizes specific entities. They can
+            be used together but are distinct features.
+
+  - id: sentiment_analysis
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Azure AI Language - Sentiment Analysis"
+    themes:
+      standard:
+        title: "MEASURING CUSTOMER SENTIMENT"
+        narrative: |
+          You are a data analyst at a hotel chain called Grandview Hotels. The marketing team
+          monitors online reviews across multiple platforms to understand guest satisfaction.
+          They want to build a dashboard that automatically tracks the overall sentiment of
+          guest reviews over time, identifying whether reviews are expressing positive,
+          negative, neutral, or mixed feelings.
+
+          The system needs to analyze each review and determine its overall emotional tone.
+          For a review like "The room was beautiful and the staff was incredibly helpful, but
+          the restaurant food was disappointing and overpriced," the system should recognize
+          that this review contains both positive and negative sentiments, classifying it
+          appropriately.
+
+          The analytics team also wants to understand sentiment at the sentence level, not
+          just the document level, so they can identify which specific aspects of the hotel
+          experience are driving positive or negative feelings.
+
+          Which Azure AI Language capability analyzes text to determine its emotional tone,
+          providing both document-level and sentence-level sentiment classifications?
+        choices:
+          - text: "Key phrase extraction with sentiment scoring, which extracts important phrases and assigns a sentiment score to each phrase based on its emotional context."
+          - text: "Sentiment analysis, which evaluates text and returns sentiment labels of positive, negative, neutral, or mixed with confidence scores at both the document and sentence level."
+          - text: "Opinion mining, which is a standalone service that identifies products and services mentioned in reviews and determines consumer preferences."
+          - text: "Text analytics emotion detection, which identifies specific emotions like happiness, anger, sadness, and surprise in written text."
+        success_text: |
+          Correct! Sentiment analysis in Azure AI Language evaluates text and returns sentiment
+          classifications at both the document level and the sentence level. Each piece of text
+          receives a label of positive, negative, neutral, or mixed, along with confidence
+          scores for each classification. For the hotel review example, the overall sentiment
+          might be mixed, with individual sentences classified as positive for the room and
+          staff and negative for the restaurant.
+
+          For the AI-900 exam, sentiment analysis is a core pre-built capability of Azure AI
+          Language. It provides document-level sentiment representing the overall tone,
+          sentence-level sentiment showing how individual sentences contribute, and confidence
+          scores indicating certainty. Opinion mining, which is an enhancement of sentiment
+          analysis, can further extract the specific aspects (targets) and opinions about them,
+          such as identifying that "room" received positive sentiment while "food" received
+          negative sentiment.
+        failure_texts:
+          0: |
+            That is incorrect. Key phrase extraction identifies important topics in text but
+            does not provide sentiment scoring. These are separate capabilities in Azure AI
+            Language. Sentiment analysis is the specific capability that evaluates the emotional
+            tone of text, returning labels of positive, negative, neutral, or mixed at both
+            document and sentence levels.
+          2: |
+            That is incorrect. Opinion mining is not a standalone service but rather an
+            enhancement of the sentiment analysis capability within Azure AI Language. When
+            enabled, it extends sentiment analysis to identify specific targets and the opinions
+            expressed about them. The base capability for determining emotional tone of text is
+            sentiment analysis.
+          3: |
+            That is incorrect. Azure AI Language does not have a text analytics emotion
+            detection feature that identifies specific emotions like happiness, anger, or
+            sadness from text. Sentiment analysis provides labels of positive, negative,
+            neutral, or mixed. Microsoft has been cautious about emotion detection capabilities
+            due to reliability concerns across contexts and cultures.
+
+  - id: language_detection
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Azure AI Language - Language Detection"
+    themes:
+      standard:
+        title: "IDENTIFYING THE LANGUAGE"
+        narrative: |
+          You are a backend developer at a global customer support platform called SupportHub.
+          The platform serves customers in over 40 countries, and support tickets arrive in
+          dozens of different languages. Currently, human agents manually identify the language
+          of each ticket and route it to the appropriate language team.
+
+          The operations director wants to automate this routing process. When a new support
+          ticket arrives, the system should automatically determine which language the customer
+          is writing in so the ticket can be routed to the correct language team. The system
+          also encounters tickets that contain text in multiple languages, such as a customer
+          who writes the subject line in English but the body in Portuguese.
+
+          The development team needs to implement the first step of this pipeline, which is
+          automatically identifying the language of incoming text before any other processing
+          can occur.
+
+          Which Azure AI Language capability identifies which language a piece of text is
+          written in, returning the language name, code, and confidence score?
+        choices:
+          - text: "Azure AI Translator, which detects the source language as part of its translation process and returns the language code and confidence."
+          - text: "Text classification, which categorizes text documents by language based on linguistic patterns and character sets."
+          - text: "Named entity recognition with language tags, which identifies the language of text by detecting language-specific entities and patterns."
+          - text: "Language detection, which analyzes text and returns the identified language name, ISO language code, and a confidence score indicating certainty."
+        success_text: |
+          Correct! Language detection is a pre-built capability of Azure AI Language that
+          analyzes text and identifies which language it is written in. It returns the language
+          name, the ISO 639-1 language code, and a confidence score. It supports over 120
+          languages and can handle documents with mixed-language content by identifying the
+          predominant language.
+
+          For the AI-900 exam, language detection is often the first step in an NLP pipeline.
+          Before you can perform sentiment analysis, entity recognition, or translation, you
+          need to know the language of the input text. Language detection handles ambiguous
+          content and mixed-language text by returning the most likely language with its
+          confidence score. While Azure AI Translator also performs language detection as part
+          of translation, language detection in Azure AI Language is the dedicated standalone
+          capability for this specific task.
+        failure_texts:
+          0: |
+            That is incorrect. While Azure AI Translator can detect source languages as part
+            of the translation process, language detection is a dedicated standalone capability
+            within Azure AI Language. The dedicated language detection service is designed
+            specifically for identifying the language of text and is the appropriate first step
+            when language identification is the primary goal, not translation.
+          1: |
+            That is incorrect. Text classification assigns category labels to documents based
+            on their content, not their language. It might classify a document by topic like
+            technology or sports. Language detection is the specific capability in Azure AI
+            Language that identifies which human language a piece of text is written in.
+          2: |
+            That is incorrect. Named entity recognition identifies specific entities like
+            people, places, and organizations in text. It does not identify the language of
+            the text itself. Language detection is a separate, dedicated capability in Azure AI
+            Language that analyzes text and returns the identified language with its ISO code
+            and confidence score.
+
+  - id: conversational_language_understanding
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: CLU - Intents, Utterances, and Entities"
+    themes:
+      standard:
+        title: "UNDERSTANDING USER INTENT"
+        narrative: |
+          You are a developer building a virtual assistant for a pizza restaurant called
+          PizzaPalace. The assistant needs to understand what customers want when they say
+          things like "I'd like to order a large pepperoni pizza for delivery to 123 Main
+          Street," or "Can you tell me what time you close tonight?" or "I want to cancel
+          my order number 4521."
+
+          You are using conversational language understanding in Azure AI Language to build
+          the natural language model. You need to define the structure of the model so it can
+          interpret customer requests correctly. For each customer message, the model should
+          determine what the customer wants to do, what specific information they have
+          provided, and how to route the request to the appropriate business logic.
+
+          Your team lead asks you to explain the three fundamental components that make up a
+          conversational language understanding model and how they work together to interpret
+          customer messages.
+
+          What are the three fundamental components of a conversational language understanding
+          model, and how do they work together?
+        choices:
+          - text: "Intents represent what the user wants to do, utterances are example phrases that map to intents, and entities are specific pieces of information extracted from the user's message."
+          - text: "Actions represent operations the system can perform, triggers are keywords that activate actions, and parameters are configuration values that control how actions execute."
+          - text: "Commands represent user instructions, patterns are regular expressions that match commands, and variables are values extracted from matched patterns."
+          - text: "Topics represent conversation subjects, responses are predefined answers to common questions, and keywords are important words that link topics to responses."
+        success_text: |
+          Correct! The three fundamental components of conversational language understanding
+          are intents, utterances, and entities. Intents define the user's goal or action, such
+          as OrderPizza, CheckHours, or CancelOrder. Utterances are example sentences that map
+          to each intent, used to train the model to recognize variations of how people express
+          the same intent. Entities are specific data values extracted from utterances, such as
+          pizza size, topping, delivery address, or order number.
+
+          For the AI-900 exam, understanding intents, utterances, and entities is essential.
+          For PizzaPalace, you would define intents like OrderPizza, CheckHours, and
+          CancelOrder, provide multiple utterance examples for each intent, and define entities
+          like Size, Topping, Address, and OrderNumber. The model learns from these examples
+          to classify new customer messages into intents and extract relevant entities, enabling
+          the application to take the appropriate action with the right information.
+        failure_texts:
+          1: |
+            That is incorrect. Conversational language understanding does not use the concepts
+            of actions, triggers, and parameters. The three core components are intents, which
+            represent what the user wants to do; utterances, which are example phrases that
+            demonstrate how users express each intent; and entities, which are specific pieces
+            of data extracted from the user's message.
+          2: |
+            That is incorrect. CLU does not use commands, patterns, and variables. It uses
+            machine learning rather than pattern matching. The three components are intents
+            representing the user's goal, utterances providing training examples for each
+            intent, and entities capturing specific data values from user messages.
+          3: |
+            That is incorrect. Topics, responses, and keywords are not the components of CLU.
+            The model uses intents to classify the user's purpose, utterances as training
+            examples that teach the model to recognize different ways of expressing each intent,
+            and entities to extract specific information from the user's message.
+
+  - id: azure_translator_service
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Azure AI Translator - Translation"
+    themes:
+      standard:
+        title: "BREAKING LANGUAGE BARRIERS"
+        narrative: |
+          You are a solutions architect at an international e-commerce platform called
+          GlobalMart. The platform currently operates in English, but the business is expanding
+          into twelve new markets across Europe, Asia, and South America. The product catalog
+          contains 500,000 items, each with titles, descriptions, and specification text that
+          must be translated into the local languages of each new market.
+
+          The localization team also needs to support real-time translation of customer
+          reviews, so shoppers in Japan can read reviews originally written in German, and
+          Brazilian customers can read reviews written in French. The system should handle
+          these translations automatically without human intervention for the initial pass,
+          though human reviewers will check critical marketing content.
+
+          Additionally, some product categories use specialized terminology that generic
+          translation might not handle correctly. The team wants the ability to customize
+          translations for these domain-specific terms.
+
+          Which Azure AI service provides text translation capabilities across multiple
+          languages with support for customization of domain-specific terminology?
+        choices:
+          - text: "Azure AI Language with translation skills, which provides built-in text translation as part of its text analytics pipeline alongside sentiment analysis and entity recognition."
+          - text: "Azure AI Translator, which provides neural machine translation across dozens of languages with support for custom translation models trained on domain-specific terminology."
+          - text: "Azure AI Speech with text translation mode, which converts text to speech in the source language and then translates the speech output to the target language."
+          - text: "Azure OpenAI Service with GPT models, which is the only Azure service capable of high-quality translation across multiple languages with domain-specific customization."
+        success_text: |
+          Correct! Azure AI Translator is the dedicated service for text translation in Azure.
+          It provides neural machine translation across more than 100 languages and dialects.
+          It supports both real-time translation of text and batch translation of documents
+          while preserving formatting. Custom Translator allows you to build custom translation
+          models trained on your domain-specific terminology and style.
+
+          For the AI-900 exam, Azure AI Translator is distinct from other language services.
+          Key capabilities include text translation with language auto-detection, transliteration
+          for converting between scripts, dictionary lookup, document translation for batch
+          processing, and Custom Translator for domain-specific terminology. The service uses
+          neural machine translation for high-quality results and continuously improves across
+          language pairs.
+        failure_texts:
+          0: |
+            That is incorrect. Azure AI Language provides text analytics capabilities like
+            sentiment analysis, entity recognition, and key phrase extraction, but it does not
+            include translation as a built-in feature. Azure AI Translator is the dedicated
+            service for text translation across multiple languages.
+          2: |
+            That is incorrect. Azure AI Speech provides speech-to-text, text-to-speech, and
+            speech translation for spoken language, not text-to-text translation. For
+            translating written text like product descriptions and reviews, Azure AI Translator
+            is the appropriate service. It provides direct text translation without converting
+            to speech first.
+          3: |
+            That is incorrect. While Azure OpenAI GPT models can perform translation, Azure AI
+            Translator is the dedicated and optimized service for text translation. It provides
+            specific features like Custom Translator for domain terminology, document
+            translation with format preservation, and transliteration. It is not accurate to
+            say that OpenAI is the only option for quality translation.
+
+  - id: speech_to_text
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Azure AI Speech - Speech-to-Text"
+    themes:
+      standard:
+        title: "CONVERTING SPEECH TO TEXT"
+        narrative: |
+          You are a developer at a legal technology company called LegalScribe. Law firms need
+          to transcribe court proceedings, depositions, and client meetings into written text
+          for their case files. Currently, professional transcriptionists listen to audio
+          recordings and manually type the transcriptions, which is expensive and slow.
+
+          The company wants to build an automated transcription service using Azure AI. The
+          system needs to convert spoken audio into written text in real time during meetings
+          and also process pre-recorded audio files. The system should handle multiple speakers,
+          different accents, and legal terminology. The firms also need timestamps indicating
+          when each segment was spoken.
+
+          The development team is evaluating Azure AI Speech capabilities and needs to
+          understand which specific feature converts spoken language into written text.
+
+          Which Azure AI Speech capability converts spoken audio into written text, supporting
+          both real-time and batch transcription scenarios?
+        choices:
+          - text: "Text-to-speech, which converts audio recordings into text documents by reversing the speech synthesis process."
+          - text: "Speech translation, which listens to audio and produces a written translation, effectively converting speech into text in any language."
+          - text: "Speech-to-text, which uses speech recognition to convert spoken audio into written text, supporting real-time streaming and batch processing of audio files."
+          - text: "Azure AI Language transcription, which is a text analytics feature that processes audio files and extracts written transcripts using language models."
+        success_text: |
+          Correct! Speech-to-text is the Azure AI Speech capability that converts spoken
+          language into written text. It supports real-time recognition for live transcription
+          during meetings and batch transcription for processing pre-recorded audio files.
+          Features include speaker diarization to identify different speakers, custom speech
+          models for domain-specific vocabulary like legal terminology, and timestamped output.
+
+          For the AI-900 exam, speech-to-text is one of three core capabilities of Azure AI
+          Speech. It uses advanced speech recognition models to convert audio into text with
+          high accuracy. Key features include support for many languages and dialects,
+          real-time and batch processing, custom speech models for specialized vocabulary,
+          speaker identification, and punctuation insertion. Understanding that speech-to-text
+          converts audio into text (the opposite of text-to-speech) is a fundamental exam
+          concept.
+        failure_texts:
+          0: |
+            That is incorrect. Text-to-speech is the opposite capability. It converts written
+            text into spoken audio output, synthesizing natural-sounding speech from text. The
+            capability that converts spoken audio into written text is speech-to-text. These
+            two capabilities work in opposite directions and serve different purposes.
+          1: |
+            That is incorrect. Speech translation converts spoken language in one language into
+            spoken or written output in another language. It focuses on cross-language
+            translation, not same-language transcription. Speech-to-text is the capability that
+            transcribes spoken audio into written text in the same language, which is what
+            LegalScribe needs for court and meeting transcription.
+          3: |
+            That is incorrect. Azure AI Language provides text analytics capabilities and does
+            not process audio. Speech-to-text is a capability of Azure AI Speech, not Azure AI
+            Language. The Speech service handles audio input and output, while the Language
+            service handles text analysis.
+
+  - id: text_to_speech
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Azure AI Speech - Text-to-Speech"
+    themes:
+      standard:
+        title: "GIVING AI A VOICE"
+        narrative: |
+          You are a developer at an educational technology company called ReadAloud. The
+          company is building an accessibility feature for their digital textbook platform that
+          can read textbook content aloud to students who are visually impaired or who learn
+          better through auditory channels. The spoken output needs to sound natural and
+          engaging, not robotic.
+
+          The platform contains textbook content in twelve languages, and the speech output
+          needs to match the language of the content. The product team also wants the ability
+          to customize voice characteristics such as pitch, speed, and speaking style to make
+          the listening experience more pleasant and to match different content types, for
+          example using a more energetic voice for elementary content and a more measured
+          voice for advanced academic material.
+
+          The engineering team needs to identify which Azure AI Speech capability converts
+          written text into natural-sounding spoken audio.
+
+          Which Azure AI Speech capability converts written text into natural-sounding
+          spoken audio output?
+        choices:
+          - text: "Speech recognition, which processes text documents and generates audio pronunciations for each word in the document."
+          - text: "Speech-to-text with reverse mode, which can operate bidirectionally to convert both speech to text and text to speech using the same engine."
+          - text: "Azure AI Language speech synthesis, which generates spoken audio from text as part of the Language service's text processing pipeline."
+          - text: "Text-to-speech, which uses neural speech synthesis to convert written text into natural-sounding spoken audio with customizable voice characteristics."
+        success_text: |
+          Correct! Text-to-speech is the Azure AI Speech capability that converts written text
+          into natural-sounding spoken audio. It uses neural speech synthesis to produce
+          realistic speech output. Azure provides a wide selection of pre-built neural voices
+          across many languages, and Custom Neural Voice allows you to create unique branded
+          voices trained on your own audio samples.
+
+          For the AI-900 exam, text-to-speech is the counterpart to speech-to-text. Key
+          features include neural voice synthesis for natural-sounding output, support for
+          many languages and voices, SSML (Speech Synthesis Markup Language) for fine-grained
+          control over pronunciation, pitch, rate, and pauses, and Custom Neural Voice for
+          creating unique voice identities. Understanding that text-to-speech generates audio
+          from text while speech-to-text does the reverse is essential.
+        failure_texts:
+          0: |
+            That is incorrect. Speech recognition, or speech-to-text, converts spoken audio
+            into written text, not the other way around. The capability that converts written
+            text into spoken audio is text-to-speech. These are complementary but opposite
+            capabilities within Azure AI Speech.
+          1: |
+            That is incorrect. Speech-to-text and text-to-speech are separate capabilities
+            within Azure AI Speech, not a single bidirectional engine. Speech-to-text converts
+            audio to text, and text-to-speech converts text to audio. They use different
+            underlying models and technologies. There is no reverse mode for speech-to-text.
+          2: |
+            That is incorrect. Speech synthesis, or text-to-speech, is a capability of Azure
+            AI Speech, not Azure AI Language. Azure AI Language handles text analysis tasks
+            like sentiment analysis and entity recognition. Azure AI Speech handles audio-
+            related tasks including speech-to-text, text-to-speech, and speech translation.
+
+  - id: speech_translation
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Azure AI Speech - Speech Translation"
+    themes:
+      standard:
+        title: "TRANSLATING SPOKEN LANGUAGE"
+        narrative: |
+          You are a product designer at a conference technology company called ConferenceLink.
+          The company provides live interpretation services for international conferences where
+          speakers present in their native languages and attendees listen in their preferred
+          languages. Currently, human interpreters perform simultaneous translation, but this
+          is expensive and limits the number of language pairs that can be supported.
+
+          The company wants to build an AI-powered system that can listen to a speaker talking
+          in one language and produce a real-time translation of their speech in another
+          language. The output should be available as both translated text displayed on screens
+          and translated spoken audio through attendee headsets. The system needs to handle
+          the translation in near real-time to keep pace with the speaker.
+
+          The engineering team asks which Azure AI Speech capability can convert spoken language
+          in one language into text or speech in another language in real time.
+
+          Which Azure AI Speech capability provides real-time translation of spoken language
+          from one language to another, supporting both text and speech output?
+        choices:
+          - text: "Speech translation, which converts spoken audio in one language into translated text or spoken audio in another language in near real-time."
+          - text: "Azure AI Translator with speech input, which accepts audio files and produces translated text output in the target language."
+          - text: "Speech-to-text followed by Azure AI Translator followed by text-to-speech, which is the only way to achieve speech translation and must be orchestrated through three separate API calls."
+          - text: "Azure AI Language translation, which translates spoken content by first transcribing it, then translating the text, and optionally synthesizing the translated text into speech."
+        success_text: |
+          Correct! Speech translation is a dedicated capability of Azure AI Speech that
+          converts spoken language in one language into translated text or speech in another
+          language. It operates in near real-time, making it suitable for live interpretation
+          scenarios. The service handles the entire pipeline of speech recognition, translation,
+          and optionally speech synthesis in an integrated manner.
+
+          For the AI-900 exam, speech translation is the third core capability of Azure AI
+          Speech alongside speech-to-text and text-to-speech. It provides an integrated
+          solution for cross-language spoken communication. While you could theoretically chain
+          speech-to-text, text translation, and text-to-speech separately, speech translation
+          provides an optimized, integrated experience with lower latency. It supports
+          translation from one source language to multiple target languages simultaneously.
+        failure_texts:
+          1: |
+            That is incorrect. Azure AI Translator is a text translation service that does not
+            directly accept audio input. For translating spoken language, Azure AI Speech's
+            speech translation capability provides an integrated solution that handles audio
+            input directly and produces translated output in near real-time.
+          2: |
+            That is incorrect. While chaining speech-to-text, Translator, and text-to-speech
+            is technically possible, it is not the only way. Azure AI Speech provides speech
+            translation as a dedicated, integrated capability that handles the entire pipeline
+            with lower latency and better performance than manually orchestrating three
+            separate services. Speech translation exists as a first-class feature.
+          3: |
+            That is incorrect. Azure AI Language does not provide speech translation or any
+            audio processing capabilities. Language services handle text analysis tasks.
+            Speech translation is a capability of Azure AI Speech, which handles audio input
+            and output including cross-language translation of spoken content.
+
+  - id: azure_bot_service
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Azure Bot Service - Conversational AI"
+    themes:
+      standard:
+        title: "BUILDING CONVERSATIONAL BOTS"
+        narrative: |
+          You are a solutions architect at a telecommunications company called ConnectTel. The
+          customer service department handles over 50,000 calls and messages per day, and the
+          company wants to deploy an AI-powered chatbot that can handle common inquiries
+          automatically, such as billing questions, plan upgrades, service outages, and
+          technical troubleshooting.
+
+          The chatbot needs to be available across multiple channels including the company
+          website, the mobile app, Microsoft Teams for internal use, and popular messaging
+          platforms. The bot should understand natural language, maintain conversation context
+          across multiple turns, and seamlessly escalate to human agents when it cannot resolve
+          an issue.
+
+          The development team needs to identify which Azure service provides the framework
+          for building, testing, deploying, and managing intelligent conversational bots that
+          can operate across multiple communication channels.
+
+          Which Azure service provides the framework for building and deploying intelligent
+          bots that can communicate across multiple channels?
+        choices:
+          - text: "Azure AI Language with conversation features, which provides a built-in bot framework that deploys conversational models directly to messaging channels."
+          - text: "Azure Logic Apps with conversation connectors, which automates conversational workflows across multiple channels using pre-built connectors for messaging platforms."
+          - text: "Azure Bot Service, which provides a comprehensive framework for building, testing, and deploying intelligent bots that can communicate across multiple channels including web, Teams, and messaging platforms."
+          - text: "Azure Functions with bot triggers, which provides serverless bot hosting that automatically responds to messages across configured channels."
+        success_text: |
+          Correct! Azure Bot Service provides the comprehensive framework for building and
+          deploying intelligent conversational bots. It supports multiple channels including
+          web chat, Microsoft Teams, Slack, Facebook Messenger, and more. Bots built with
+          Azure Bot Service can integrate with Azure AI Language for natural language
+          understanding, Azure AI Speech for voice interactions, and other AI services.
+
+          For the AI-900 exam, Azure Bot Service is the foundational service for conversational
+          AI. Key concepts include the Bot Framework SDK for building bots with code, Power
+          Virtual Agents for building bots with a low-code interface, channel connectors that
+          enable bots to communicate across platforms, and integration with conversational
+          language understanding for natural language interpretation. The multi-channel
+          capability means you build the bot once and deploy it to many platforms.
+        failure_texts:
+          0: |
+            That is incorrect. Azure AI Language provides natural language understanding
+            capabilities but does not include a bot framework or deployment mechanism. Language
+            understanding is one component that bots use, but the bot framework itself is
+            provided by Azure Bot Service, which handles channel management, conversation
+            state, and deployment.
+          1: |
+            That is incorrect. Azure Logic Apps is a workflow automation service, not a
+            conversational bot framework. While Logic Apps can trigger actions based on events,
+            it does not provide the conversational capabilities, dialogue management, or
+            multi-channel bot deployment features that Azure Bot Service provides.
+          3: |
+            That is incorrect. Azure Functions is a serverless compute service that can host
+            bot backend logic but does not provide a bot framework. Azure Bot Service provides
+            the specialized framework including dialogue management, channel connectors, bot
+            state management, and integration with AI services that are necessary for building
+            conversational bots.
+
+  - id: clu_intents_and_utterances
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: CLU - Training with Utterances"
+    themes:
+      standard:
+        title: "TRAINING THE LANGUAGE MODEL"
+        narrative: |
+          You are building a conversational language understanding model for a smart home
+          application called HomeHub. The application controls lights, thermostats, locks,
+          and entertainment systems through voice commands. You have defined an intent called
+          SetTemperature for when users want to adjust the thermostat.
+
+          Your team has been debating how many utterance examples to provide for each intent
+          and how diverse these examples should be. One developer suggests using just three
+          carefully crafted utterances. Another suggests providing dozens of utterances that
+          show the many different ways users might express the same intent. A third developer
+          asks whether all utterances for the same intent should follow a similar structure
+          or vary significantly.
+
+          You need to explain best practices for providing training utterances to ensure the
+          model generalizes well and can handle the variety of ways real users express their
+          intentions.
+
+          What is the best practice for providing training utterances for a conversational
+          language understanding model?
+        choices:
+          - text: "Provide exactly five utterances per intent, all following the same grammatical structure, to give the model a clear and consistent pattern to learn."
+          - text: "Provide many diverse utterances per intent that vary in length, word choice, and phrasing to teach the model the different ways users might express the same goal."
+          - text: "Provide one perfect utterance per intent that represents the ideal way a user should phrase their request, and the model will handle variations automatically."
+          - text: "Provide utterances that include the intent name as a keyword, such as 'SetTemperature to 72 degrees,' so the model can match utterances to intents using keyword detection."
+        success_text: |
+          Correct! The best practice is to provide many diverse utterances for each intent.
+          Users express the same intention in many different ways. For SetTemperature, examples
+          might include "Set the thermostat to 72," "Make it warmer in here," "Turn up the
+          heat," "I'm cold, can you raise the temperature to 68," and "Change the living room
+          temperature to 70 degrees." This diversity helps the model generalize and recognize
+          new phrasings it has not seen before.
+
+          For the AI-900 exam, understanding utterance best practices is important.
+          Recommendations include providing at least 15-30 utterances per intent, varying the
+          length and complexity of utterances, using different word choices and phrasing
+          patterns, including examples with and without entities, and balancing the number of
+          utterances across intents. The more diverse the training examples, the better the
+          model can handle the natural variation in how real users communicate.
+        failure_texts:
+          0: |
+            That is incorrect. Five utterances with identical structure is insufficient and
+            would lead to a model that only recognizes one pattern of expressing the intent.
+            Users say things in many different ways. Providing many diverse utterances with
+            varied phrasing teaches the model to generalize and recognize novel expressions
+            of the same intent.
+          2: |
+            That is incorrect. One utterance per intent is far too few for the model to learn
+            effectively. Language models need many examples to understand the variety of ways
+            users express the same intention. The model cannot automatically generalize from
+            a single example. Best practice calls for at least 15-30 diverse utterances per
+            intent.
+          3: |
+            That is incorrect. CLU models use machine learning to understand meaning, not
+            keyword matching. Utterances should not artificially include the intent name.
+            Natural utterances like "Make it warmer in here" are more useful training examples
+            than "SetTemperature to 72 degrees" because they reflect how users actually speak.
+
+  - id: entity_types_in_clu
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: CLU - Entity Types"
+    themes:
+      standard:
+        title: "EXTRACTING CRITICAL DETAILS"
+        narrative: |
+          You are continuing development of the PizzaPalace virtual assistant. You have defined
+          the OrderPizza intent and provided many training utterances. Now you need to define
+          entities so the model can extract the specific details from each order.
+
+          When a customer says "I want a large pepperoni pizza with extra cheese delivered to
+          42 Oak Street at 7 PM," the model needs to extract: the size (large), toppings
+          (pepperoni, extra cheese), the delivery address (42 Oak Street), and the delivery
+          time (7 PM). Each of these pieces of information is a different entity that the
+          model must learn to identify and extract from the user's message.
+
+          The development team is defining the entity structure and needs to understand what
+          entities represent in a conversational language understanding model and how they
+          relate to intents and utterances.
+
+          In conversational language understanding, what are entities and what role do they
+          play in interpreting user messages?
+        choices:
+          - text: "Entities are specific pieces of information extracted from user messages that provide the details needed to fulfill the user's intent, such as sizes, dates, locations, and names."
+          - text: "Entities are the actions that the system performs in response to user requests, such as creating an order, looking up information, or sending a notification."
+          - text: "Entities are alternative names for intents that allow the model to recognize the same intent using different terminology or vocabulary."
+          - text: "Entities are predefined response templates that the system uses to reply to user messages after determining the intent."
+        success_text: |
+          Correct! Entities are the specific pieces of information extracted from user messages
+          that provide the parameters needed to fulfill the user's intent. In the pizza example,
+          the intent is OrderPizza, and the entities are the specific details: Size (large),
+          Topping (pepperoni, extra cheese), Address (42 Oak Street), and Time (7 PM). Without
+          entities, the system would know the user wants to order pizza but not what kind or
+          where to deliver it.
+
+          For the AI-900 exam, entities complete the picture that intents begin. Intents tell
+          you what the user wants to do, and entities provide the details needed to do it.
+          Azure AI Language supports several entity types including learned entities trained
+          from labeled examples, list entities with predefined values, pre-built entities for
+          common types like dates and numbers, and regex entities for patterns. Understanding
+          how intents and entities work together is essential for exam success.
+        failure_texts:
+          1: |
+            That is incorrect. Entities are not actions the system performs. They are pieces of
+            information extracted from the user's message. The actions taken by the system are
+            determined by application logic based on the identified intent and extracted
+            entities. Entities provide the data, such as pizza size and delivery address,
+            needed to execute those actions.
+          2: |
+            That is incorrect. Entities and intents are distinct concepts with different roles.
+            Intents represent the user's goal or action, while entities are specific data values
+            extracted from the user's message. They are not alternative names for each other.
+            For example, OrderPizza is an intent, while "large" and "pepperoni" are entities.
+          3: |
+            That is incorrect. Entities are not response templates. They are specific pieces of
+            information extracted from the user's input message, such as sizes, dates,
+            locations, and quantities. Response templates or messages are generated by the
+            application logic after the intent and entities have been identified.

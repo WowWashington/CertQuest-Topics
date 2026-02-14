@@ -1,0 +1,619 @@
+domain: 2
+domain_name: "ML Solution Architecture"
+
+scenarios:
+  - id: vertex_ai_platform_architecture
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Solution Architecture - Vertex AI Platform Architecture"
+    themes:
+      standard:
+        title: "THE PLATFORM BLUEPRINT"
+        narrative: |
+          A financial services company is migrating their ML infrastructure to Google Cloud.
+          They currently run 35 different ML models across fraud detection, credit scoring,
+          customer segmentation, and marketing optimization. Each team has built their own
+          ad hoc infrastructure using different frameworks, serving methods, and monitoring
+          tools. The resulting system is fragile, expensive, and nearly impossible to audit.
+
+          The CTO has mandated a unified ML platform that standardizes the model lifecycle
+          from experimentation through production. Requirements include centralized experiment
+          tracking, a model registry with version control and lineage tracking, standardized
+          training infrastructure that supports both TensorFlow and PyTorch, unified model
+          serving with autoscaling, and integrated monitoring for all deployed models. The
+          platform must also provide role-based access control to satisfy financial
+          regulatory requirements.
+
+          The infrastructure team is evaluating whether to build a custom platform on GKE
+          with open-source tools like MLflow, Seldon Core, and Prometheus, or to adopt a
+          managed platform. Budget allows for either approach, but the team has only four
+          ML infrastructure engineers to maintain whatever is built.
+        choices:
+          - text: "Adopt Vertex AI as the unified ML platform, leveraging Vertex AI Experiments for experiment tracking, Model Registry for versioning and lineage, custom training jobs and AutoML for model training, Vertex AI Endpoints for serving with autoscaling, and Model Monitoring for drift detection, all integrated with IAM for role-based access control."
+          - text: "Build a custom platform on GKE using MLflow for experiment tracking, Seldon Core for model serving, and Prometheus for monitoring, giving the team full control over every component and avoiding vendor lock-in."
+          - text: "Use a hybrid approach with MLflow on GKE for experiment tracking and model registry, Vertex AI for training only, and Cloud Run for model serving to minimize managed service costs."
+          - text: "Deploy AI Platform (the predecessor to Vertex AI) since it has a longer track record in production financial services environments and offers more stable APIs."
+        success_text: |
+          Solid architectural decision, Engineer. Vertex AI provides all required capabilities
+          as integrated managed services, dramatically reducing the operational burden on the
+          four-person infrastructure team. Vertex AI Experiments replaces ad hoc tracking,
+          Model Registry provides centralized version control with lineage, custom training
+          supports both TensorFlow and PyTorch with managed compute, Endpoints offer
+          autoscaling prediction serving, and Model Monitoring provides drift detection out
+          of the box. IAM integration satisfies regulatory access control requirements. The
+          managed approach means the infrastructure team focuses on ML workflows rather than
+          maintaining Kubernetes clusters, storage backends, and monitoring infrastructure.
+          For a team of four supporting 35 models, operational overhead is the critical
+          constraint.
+        failure_texts:
+          1: |
+            Building a custom platform on GKE with open-source tools provides maximum control
+            but demands significant operational expertise. With only four infrastructure
+            engineers supporting 35 models, the team would spend most of their time maintaining
+            the platform itself rather than improving ML workflows. MLflow, Seldon Core, and
+            Prometheus each require separate deployment, configuration, upgrading, and
+            troubleshooting. The total cost of ownership including engineering time typically
+            exceeds managed service costs for teams of this size.
+          2: |
+            The hybrid approach creates integration complexity without clear benefits. MLflow
+            on GKE still requires cluster management, while Vertex AI training and Cloud Run
+            serving create two different serving paradigms. Cloud Run lacks ML-specific features
+            like model versioning, traffic splitting for canary deployments, and integrated
+            drift monitoring. This architecture fragments the model lifecycle across three
+            systems with no unified view, defeating the CTO's goal of standardization.
+          3: |
+            AI Platform is the legacy predecessor to Vertex AI and is in maintenance mode.
+            Google Cloud has consolidated ML services under Vertex AI with improved integration,
+            new features, and active development. Choosing a deprecated platform for a new
+            migration creates technical debt from day one and will eventually require another
+            migration. Vertex AI provides a superset of AI Platform capabilities with better
+            integration.
+
+  - id: prebuilt_apis_vs_custom_models
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Solution Architecture - Pre-built APIs vs Custom Models"
+    themes:
+      standard:
+        title: "THE BUILD OR BUY DECISION"
+        narrative: |
+          A property management company wants to automate the processing of maintenance
+          request photos submitted by tenants. When a tenant reports an issue like a leaky
+          faucet, broken appliance, or wall damage, they upload photos through a mobile app.
+          Currently, a team manually reviews each photo to categorize the issue type, assess
+          severity, and route to the appropriate maintenance crew.
+
+          The company processes 3,000 maintenance requests per week across 15,000 rental
+          units. They want the system to identify the specific issue type from 45 categories
+          including plumbing leak, electrical outlet damage, HVAC malfunction, appliance
+          failure, and structural damage. Severity must be assessed on a 4-level scale to
+          prioritize emergency repairs. The company has accumulated 180,000 labeled photos
+          over three years with both category and severity labels.
+
+          The engineering team has tested Google Cloud Vision API and found it correctly
+          identifies broad object categories like sink, wall, or appliance in 89% of photos
+          but cannot determine issue type or severity. The team is debating whether to use
+          Cloud Vision API with additional post-processing, build a fully custom model, or
+          use AutoML Vision with their labeled dataset.
+        choices:
+          - text: "Use the Cloud Vision API with a rule-based post-processing layer that maps detected objects and labels to maintenance categories and severity levels."
+          - text: "Build a fully custom deep learning model from scratch using ResNet-50 architecture trained on the 180,000 labeled photos with custom training on Vertex AI."
+          - text: "Use a two-stage pipeline combining Cloud Vision API for initial object detection followed by a small custom classifier for issue type and severity."
+          - text: "Use AutoML Vision trained on the 180,000 labeled photos to create a custom image classification model for both issue type and severity, leveraging transfer learning from Google's pre-trained models with the domain-specific labeled data."
+        success_text: |
+          Optimal architecture choice, Engineer. AutoML Vision is the ideal solution for this
+          use case because it combines the power of transfer learning from Google's pre-trained
+          image models with the domain-specific knowledge in the 180,000 labeled maintenance
+          photos. The dataset is large enough for AutoML to learn the nuanced visual patterns
+          of specific maintenance issues that pre-built APIs cannot distinguish, like the
+          difference between a cosmetic wall stain and structural water damage. AutoML requires
+          minimal ML expertise to train and deploy, reduces time-to-production compared to
+          custom model development, and automatically handles architecture selection,
+          hyperparameter tuning, and deployment. The domain-specific labels provide the
+          supervision needed to achieve the 45-category classification that generic APIs cannot.
+        failure_texts:
+          0: |
+            Cloud Vision API with rule-based post-processing cannot bridge the gap between
+            generic object detection and domain-specific issue classification. Knowing that a
+            photo contains a sink does not indicate whether there is a plumbing leak, mineral
+            buildup, or a broken handle. The 45 maintenance categories require visual pattern
+            recognition that rules applied to broad object labels cannot achieve. This approach
+            also cannot assess severity, which requires understanding the visual extent and
+            nature of damage.
+          1: |
+            Building a custom model from scratch wastes the transfer learning opportunity. With
+            180,000 images across 45 categories, some categories may have fewer than 1,000
+            examples, which is insufficient for training a deep network from random
+            initialization. A custom ResNet-50 also requires significant ML expertise for
+            architecture design, training optimization, and hyperparameter tuning. AutoML
+            achieves comparable or better results with a fraction of the engineering effort
+            by leveraging pre-trained features.
+          2: |
+            The two-stage pipeline adds unnecessary complexity and latency. Cloud Vision API
+            in the first stage provides object-level information that is too coarse to be
+            useful for maintenance classification. The second-stage custom classifier would
+            still need to learn from the raw image anyway, making the first stage redundant.
+            A single end-to-end model like AutoML Vision that directly classifies maintenance
+            issues is simpler, faster, and more accurate than a two-stage approach.
+
+  - id: automl_vs_custom_training
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Solution Architecture - AutoML vs Custom Training"
+    themes:
+      standard:
+        title: "THE TRAINING TRADE-OFF"
+        narrative: |
+          A genomics research company is building a model to predict protein-protein
+          interactions from amino acid sequences. The model processes pairs of protein
+          sequences, each up to 2,048 amino acids long, and predicts the probability that
+          the two proteins interact physically. The training dataset contains 4.5 million
+          known interaction pairs and 20 million negative pairs curated from multiple
+          protein databases.
+
+          The research team has developed a novel architecture based on a dual-encoder
+          transformer with cross-attention layers that captures long-range dependencies
+          in protein sequences. This architecture incorporates domain-specific innovations
+          including evolutionary coupling features derived from multiple sequence alignments
+          and structural motif embeddings. The model has 340 million parameters and requires
+          custom loss functions that account for the hierarchical structure of protein
+          families.
+
+          Training requires processing variable-length sequences with custom tokenization,
+          applying specialized data augmentation through sequence masking and homolog
+          substitution, and using a multi-task learning setup that jointly predicts
+          interaction probability, binding site locations, and interaction strength. The
+          team estimates training will take 72 hours on 8 NVIDIA A100 GPUs.
+        choices:
+          - text: "Use AutoML Tables since the interaction data can be formatted as a tabular dataset with sequence features and AutoML will automatically select the best model architecture."
+          - text: "Use AutoML with custom containers to leverage AutoML's hyperparameter optimization while using the custom architecture inside the container."
+          - text: "Use Vertex AI custom training with a custom container that packages the novel architecture, specialized loss functions, and domain-specific data processing, running on a multi-GPU A100 machine type with distributed training."
+          - text: "Simplify the architecture to fit within AutoML's constraints, replacing the custom transformer with standard BERT-based embeddings, to benefit from AutoML's ease of use and automated optimization."
+        success_text: |
+          Correct choice, Engineer. This problem requires Vertex AI custom training because
+          every aspect of the pipeline is specialized. The novel dual-encoder transformer
+          architecture with cross-attention layers cannot be expressed as an AutoML
+          configuration. Custom loss functions, specialized tokenization, domain-specific
+          data augmentation, and multi-task learning all require full control over the
+          training loop. Vertex AI custom training with custom containers provides managed
+          infrastructure including A100 GPU provisioning, distributed training coordination,
+          and automatic checkpointing while giving complete freedom over the model code. The
+          340 million parameter model with 72-hour training time on 8 A100s maps directly to
+          Vertex AI's machine type offerings and training job management capabilities.
+        failure_texts:
+          0: |
+            AutoML Tables is designed for structured tabular data, not sequential biological
+            data. Protein sequences have inherent sequential and structural properties that
+            tabular representations cannot capture. Converting sequences to tabular features
+            would discard the positional and contextual information that the custom transformer
+            architecture specifically exploits. AutoML Tables also cannot handle the custom
+            loss functions or multi-task learning setup required for this problem.
+          1: |
+            AutoML does not support arbitrary custom containers in the way described. AutoML
+            provides automated model architecture search within its predefined search spaces
+            and cannot be extended with custom architectures. The concept of using AutoML's
+            hyperparameter optimization with a custom 340-million parameter transformer
+            architecture is not a feature that AutoML offers. Vertex AI Vizier for
+            hyperparameter tuning with custom training jobs would be the correct approach for
+            optimizing hyperparameters of a custom architecture.
+          3: |
+            Simplifying a novel research architecture to fit AutoML constraints defeats the
+            purpose of the domain-specific innovations. Standard BERT embeddings are pre-trained
+            on natural language, not protein sequences, and lack the evolutionary coupling
+            features and structural motif embeddings critical for protein interaction prediction.
+            The research team developed the custom architecture precisely because standard
+            approaches are insufficient for this task. Simplification would significantly
+            degrade model performance on this specialized problem.
+
+  - id: distributed_training_strategies
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Solution Architecture - Distributed Training Strategies"
+    themes:
+      standard:
+        title: "THE SCALING CHALLENGE"
+        narrative: |
+          Your team is training a large language model for specialized medical document
+          understanding. The model has 7 billion parameters and is being fine-tuned on a
+          corpus of 2.3 million medical research papers, clinical trial reports, and
+          electronic health records. A single training epoch takes 18 hours on a single
+          NVIDIA A100 GPU, and the team needs to run 5 epochs with hyperparameter sweeps,
+          making the total training time prohibitive.
+
+          The training data is 850 GB after tokenization. Each training batch requires 32 GB
+          of GPU memory for the model parameters, optimizer states, and activations. A single
+          A100 has 80 GB of memory, which can handle the model parameters and a small batch
+          size, but the per-GPU batch size is limited to 4 examples, resulting in slow
+          convergence. The team wants to effectively train with a global batch size of 256
+          to improve convergence speed and training stability.
+
+          The infrastructure budget allows for up to 64 A100 GPUs. The team needs to choose
+          the right distributed training strategy that maximizes training throughput while
+          fitting within the memory constraints.
+        choices:
+          - text: "Use model parallelism to shard the 7 billion parameter model across 64 GPUs, with each GPU holding a portion of the model layers, allowing the full model to be loaded across the cluster."
+          - text: "Use data parallelism with gradient accumulation: replicate the full model on each GPU with a local batch size of 4, accumulate gradients over multiple micro-batches, and synchronize gradients across GPUs using all-reduce to achieve the effective global batch size of 256."
+          - text: "Use pipeline parallelism to split the model into sequential stages, assigning each stage to a different GPU, and process different micro-batches through the pipeline simultaneously to maximize GPU utilization."
+          - text: "Use a single node with 8 A100 GPUs connected via NVLink using data parallelism, as the inter-node communication overhead of 64 GPUs would negate the scaling benefits."
+        success_text: |
+          Excellent distributed training design, Engineer. Data parallelism with gradient
+          accumulation is the optimal strategy here. Since the model fits on a single A100
+          with 80 GB memory, model parallelism is unnecessary. Each of the 64 GPUs holds a
+          complete model replica and processes a local batch of 4 examples. Gradient
+          accumulation over multiple micro-batches before synchronization achieves the target
+          global batch size of 256 while keeping per-GPU memory within bounds. All-reduce
+          gradient synchronization scales efficiently and is well-supported by frameworks like
+          TensorFlow and PyTorch. This approach provides near-linear scaling for this workload
+          type, reducing the 18-hour epoch time to approximately 20 minutes on 64 GPUs.
+        failure_texts:
+          0: |
+            Model parallelism shards the model across GPUs, which is necessary when a model
+            does not fit in a single GPU's memory. However, this 7 billion parameter model
+            fits within a single A100's 80 GB memory. Model parallelism introduces significant
+            inter-GPU communication overhead for activations at every layer boundary and
+            requires careful pipeline scheduling to avoid GPU idle time. Using model parallelism
+            when unnecessary adds complexity and reduces training throughput compared to data
+            parallelism.
+          2: |
+            Pipeline parallelism divides the model into sequential stages, which is useful for
+            extremely large models that do not fit on a single device. However, it introduces
+            pipeline bubbles where early and late stages are idle waiting for micro-batches to
+            fill the pipeline. For a model that fits on a single GPU, pipeline parallelism
+            adds complexity and reduces GPU utilization compared to data parallelism. The
+            sequential dependency between stages also limits scaling efficiency.
+          3: |
+            Limiting to 8 GPUs on a single node dramatically underestimates the scaling
+            efficiency of modern distributed training frameworks. With 8 GPUs and a local
+            batch of 4, the global batch is only 32, far short of the target 256. Modern
+            all-reduce implementations over high-bandwidth interconnects like InfiniBand
+            achieve near-linear scaling to 64 GPUs for data parallelism workloads. Restricting
+            to one node extends the training timeline by 8x compared to using all 64 GPUs.
+
+  - id: hardware_selection_cpu_gpu_tpu
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Solution Architecture - Hardware Selection"
+    themes:
+      standard:
+        title: "THE HARDWARE EQUATION"
+        narrative: |
+          A natural language processing team is deploying three distinct ML workloads on
+          Google Cloud and needs to select the optimal hardware accelerator for each. The
+          workloads are: a BERT-based text classification model serving 10,000 requests per
+          second with a 50-millisecond latency requirement, a large-scale training job for
+          a custom 1.5 billion parameter language model that will run for two weeks, and a
+          batch inference pipeline that processes 50 million documents nightly using a
+          lightweight gradient-boosted tree ensemble.
+
+          The team has budget for either NVIDIA T4 GPUs, NVIDIA A100 GPUs, Cloud TPU v4
+          pods, or standard CPU instances across these workloads. Each accelerator has
+          different cost profiles, throughput characteristics, and framework compatibility.
+          The BERT model is implemented in TensorFlow, the custom language model in JAX, and
+          the gradient-boosted tree ensemble in XGBoost.
+
+          The infrastructure team wants a clear recommendation for each workload that
+          balances performance, cost efficiency, and operational simplicity. They also need
+          to understand the rationale so they can make similar decisions for future workloads.
+        choices:
+          - text: "BERT serving on T4 GPUs for cost-efficient inference with sufficient throughput, the custom 1.5B parameter JAX model on TPU v4 pods for maximum training throughput and JAX's native TPU optimization, and the XGBoost batch inference on high-CPU instances since tree ensembles do not benefit from GPU or TPU acceleration."
+          - text: "All three workloads on A100 GPUs for maximum flexibility and performance, simplifying operations by standardizing on a single accelerator type across all workloads."
+          - text: "BERT serving on TPU v4 for maximum throughput, the custom language model on A100 GPUs for their flexibility, and XGBoost batch inference on T4 GPUs to accelerate the tree ensemble predictions."
+          - text: "BERT serving on CPUs with high instance count for cost savings, the custom language model on TPU v4 pods for training speed, and XGBoost batch inference on T4 GPUs."
+        success_text: |
+          Optimal hardware selection, Engineer. T4 GPUs provide excellent cost-performance
+          for BERT inference, with sufficient throughput for the 10,000 RPS requirement at
+          50-millisecond latency when properly batched. They cost significantly less than
+          A100s for inference workloads. TPU v4 pods are ideal for the two-week JAX training
+          job because JAX is designed from the ground up for TPU execution, providing superior
+          matrix operation throughput and cost efficiency for large-scale training. High-CPU
+          instances for XGBoost are correct because gradient-boosted tree inference is a
+          branching computation that does not map to the SIMD architecture of GPUs or TPUs.
+          Tree traversal is inherently sequential per tree, and CPUs handle branch-heavy
+          workloads efficiently.
+        failure_texts:
+          1: |
+            Standardizing on A100 GPUs wastes significant budget on workloads that do not
+            benefit. A100s are the most expensive GPU option and their capabilities are
+            unnecessary for BERT inference, which T4s handle efficiently at a fraction of the
+            cost. For XGBoost batch inference, A100 GPUs are entirely wasted because tree
+            ensemble predictions do not utilize GPU tensor cores or parallel execution units.
+            Over-provisioning hardware for every workload dramatically inflates infrastructure
+            costs without proportional performance gains.
+          2: |
+            TPU v4 for BERT serving introduces unnecessary complexity and cost. TPUs are
+            optimized for batch training throughput rather than low-latency serving of smaller
+            models. The minimum TPU allocation may far exceed what BERT serving needs, creating
+            waste. XGBoost on T4 GPUs is incorrect because tree-based models cannot leverage
+            GPU parallelism effectively. Tree traversal involves conditional branching that
+            maps poorly to GPU architectures designed for uniform parallel operations.
+          3: |
+            CPU-based BERT serving at 10,000 RPS with 50-millisecond latency would require a
+            very large fleet of CPU instances because transformer inference is computationally
+            intensive with matrix multiplications that GPUs handle orders of magnitude faster.
+            The total cost of the CPU fleet would likely exceed T4 GPU costs while requiring
+            more operational complexity to manage dozens of instances. XGBoost on T4 GPUs is
+            also incorrect since tree models do not benefit from GPU acceleration.
+
+  - id: batch_vs_online_prediction
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Solution Architecture - Batch vs Online Prediction"
+    themes:
+      standard:
+        title: "THE PREDICTION PATTERN"
+        narrative: |
+          An insurance company is deploying three ML models and needs to determine the
+          appropriate prediction serving pattern for each. The first model is a fraud
+          detection system that evaluates insurance claims as they are submitted through the
+          web portal, needing a decision within 2 seconds to provide an immediate response
+          to the claimant. The second model generates personalized policy renewal
+          recommendations for 5 million policyholders, which are used by the marketing team
+          to create monthly email campaigns. The third model predicts regional claim volumes
+          for the next quarter to inform staffing and reserve allocation decisions, running
+          on the first day of each month.
+
+          Each model has different latency requirements, prediction volumes, freshness needs,
+          and cost sensitivities. The team needs to select between Vertex AI online
+          prediction endpoints, Vertex AI batch prediction, and a scheduled Cloud Function
+          approach. The architecture must be cost-effective since the company is cost-conscious
+          and does not want to pay for idle prediction infrastructure.
+        choices:
+          - text: "Deploy all three models as Vertex AI online prediction endpoints with autoscaling to zero, so they only incur costs when predictions are requested."
+          - text: "Use batch prediction for all three models, running the fraud model every minute to approximate real-time and the others on their respective schedules."
+          - text: "Use Vertex AI online prediction for fraud detection to meet the 2-second latency requirement, Vertex AI batch prediction for the monthly policy renewal recommendations to process 5 million predictions cost-effectively, and a scheduled Cloud Function triggering a Vertex AI batch prediction for the quarterly claim volume forecasts."
+          - text: "Use Cloud Run with custom containers for all three models to maintain full control over serving infrastructure and minimize vendor lock-in."
+        success_text: |
+          Well-architected prediction strategy, Engineer. Online prediction is essential for
+          fraud detection because the 2-second latency requirement demands synchronous,
+          real-time inference as each claim is submitted. Batch prediction is optimal for the
+          5 million policy renewal recommendations because there is no real-time latency
+          requirement, batch processing is significantly cheaper than keeping an endpoint
+          running, and the results are consumed by a monthly campaign that does not need
+          instant availability. The quarterly claim volume forecasting is an infrequent,
+          scheduled workload that pairs naturally with a Cloud Function trigger and batch
+          prediction, avoiding any idle infrastructure costs between runs. Each pattern
+          matches the workload's latency, volume, and cost characteristics.
+        failure_texts:
+          0: |
+            While autoscaling to zero sounds cost-effective, Vertex AI online endpoints have a
+            minimum deployment cost even with autoscaling, and they do not truly scale to zero.
+            Running online endpoints for the policy renewal and quarterly forecasting models
+            wastes money on infrastructure that sits idle most of the time. The monthly renewal
+            model would need to burst to handle 5 million predictions, which is far more
+            expensive as online inference than batch processing. Online prediction should be
+            reserved for workloads that genuinely need real-time responses.
+          1: |
+            Running the fraud model every minute means claims submitted between batch runs wait
+            up to 60 seconds for a decision, violating the 2-second latency requirement.
+            Insurance claimants expect immediate feedback on their submission. Additionally,
+            running batch jobs every minute creates significant scheduling overhead, potential
+            race conditions with overlapping batches, and is more expensive than a properly
+            sized online endpoint. Batch prediction is designed for high-volume, latency-
+            tolerant workloads, not real-time decisions.
+          3: |
+            Cloud Run with custom containers adds significant operational burden without clear
+            benefits. The team would need to manage container builds, health checks, autoscaling
+            configuration, and model loading logic for each model. Cloud Run also requires the
+            model to be embedded in the container or loaded from Cloud Storage on startup,
+            which increases cold-start latency. Vertex AI's managed infrastructure handles
+            model versioning, traffic management, and scaling automatically, which is more
+            operationally efficient for an insurance company's ML team.
+
+  - id: model_serving_options
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Solution Architecture - Model Serving Options"
+    themes:
+      standard:
+        title: "THE SERVING SPECTRUM"
+        narrative: |
+          A large media company is deploying a real-time content moderation system that
+          evaluates user-generated content including text, images, and short videos across
+          their social platform. The system must process 50,000 content items per second
+          during peak hours, with a strict 100-millisecond end-to-end latency SLA. The
+          moderation pipeline consists of three models running sequentially: a text
+          classification model, an image classification model, and a video frame sampling
+          model.
+
+          The system must handle traffic spikes of up to 3x during viral events, scale down
+          during off-peak hours to control costs, and support model updates without any
+          downtime. The platform operates in three geographic regions and content must be
+          processed in the region where it is uploaded. The ML team wants to deploy new model
+          versions weekly and needs the ability to gradually shift traffic from old to new
+          versions.
+
+          The infrastructure team is evaluating Vertex AI Endpoints, Cloud Run, and GKE
+          as serving platforms. They need an architecture that satisfies all requirements
+          including throughput, latency, multi-region deployment, zero-downtime updates,
+          and gradual traffic shifting.
+        choices:
+          - text: "Deploy on Cloud Run with GPU support, using custom containers for each model, with Cloud Load Balancing for multi-region routing and traffic splitting for gradual rollouts."
+          - text: "Deploy on GKE with GPU node pools, using Kubernetes Deployments for each model with Horizontal Pod Autoscaler for scaling, Istio service mesh for traffic splitting and canary deployments, and multi-cluster deployment across three regions with Multi Cluster Ingress for global routing."
+          - text: "Deploy each model as a separate Vertex AI Endpoint with autoscaling, using traffic splitting for gradual rollouts, and deploy endpoints in each of the three regions."
+          - text: "Deploy all three models as a single Vertex AI Endpoint using a custom prediction container that runs the sequential pipeline internally, minimizing inter-service latency."
+        success_text: |
+          Excellent serving architecture, Engineer. GKE provides the fine-grained control
+          needed for this high-throughput, low-latency, multi-model pipeline. GPU node pools
+          with Horizontal Pod Autoscaler handle the 3x traffic spikes efficiently, scaling
+          GPU resources up and down based on demand. The Istio service mesh enables
+          sophisticated traffic splitting for canary deployments across model versions without
+          downtime. Multi-cluster deployment with Multi Cluster Ingress routes content to the
+          nearest regional cluster, satisfying the data locality requirement. The Kubernetes
+          architecture also allows the three sequential models to communicate with minimal
+          network latency within the same cluster, critical for meeting the 100-millisecond
+          end-to-end SLA. This level of control over networking, scaling, and deployment
+          strategy is necessary for this demanding workload.
+        failure_texts:
+          0: |
+            Cloud Run with GPU support has scaling limitations for this workload. Cloud Run's
+            request-based autoscaling may not react fast enough to handle 3x traffic spikes
+            at 50,000 requests per second, and cold start latency for GPU-enabled containers
+            can violate the 100-millisecond SLA. Cloud Run also lacks the service mesh
+            capabilities needed for sophisticated traffic management between the three
+            sequential models. The request-per-container model is less efficient than
+            persistent GPU pods for this sustained high-throughput scenario.
+          2: |
+            Separate Vertex AI Endpoints for each model in the pipeline introduces inter-service
+            network latency that threatens the 100-millisecond SLA. Each hop between endpoints
+            adds latency for serialization, network transit, and deserialization. At 50,000
+            requests per second, the three-model pipeline would generate 150,000 endpoint
+            calls per second, which is expensive and adds operational complexity. Vertex AI
+            Endpoints also provide less control over scaling behavior and networking than GKE
+            for this specialized multi-model architecture.
+          3: |
+            Packaging all three models in a single container creates a monolithic serving
+            architecture that is difficult to update independently. A new version of the image
+            model would require redeploying the entire pipeline. The container would also need
+            to load all three models into memory, requiring very large instances. Single
+            Vertex AI Endpoints do not provide the multi-region deployment, custom networking,
+            or sophisticated traffic management needed for this global platform.
+
+  - id: cost_optimization_architecture
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Solution Architecture - Cost Optimization"
+    themes:
+      standard:
+        title: "THE BUDGET CONSTRAINT"
+        narrative: |
+          A startup is running their ML workloads on Google Cloud and has received their
+          first quarterly bill of $145,000, far exceeding their $50,000 quarterly budget.
+          The cost breakdown reveals: $62,000 for Vertex AI training jobs running on A100
+          GPUs including hyperparameter tuning sweeps, $48,000 for Vertex AI prediction
+          endpoints running 24/7 for three models, $22,000 for BigQuery storage and queries
+          for feature engineering, and $13,000 for Cloud Storage for training data and model
+          artifacts.
+
+          Analysis shows that training jobs frequently fail in the first 30 minutes due to
+          data pipeline errors but continue running on expensive GPUs until manually stopped.
+          The prediction endpoints receive traffic only during business hours, 8 AM to 8 PM,
+          but run continuously. BigQuery queries repeatedly scan the same large tables for
+          feature computation with identical queries running daily. Model artifacts from
+          every experiment, including failed ones, are retained indefinitely in Cloud Storage.
+
+          The team needs to reduce costs by at least 65% without significantly impacting
+          model quality or serving availability during business hours.
+        choices:
+          - text: "Migrate all training jobs to preemptible VMs to reduce compute costs by 60-80%, and shut down prediction endpoints outside business hours using a Cloud Scheduler function."
+          - text: "Reduce the number of hyperparameter tuning trials from 100 to 10, dowgrade prediction endpoints to CPU-only, and delete all Cloud Storage data older than 30 days."
+          - text: "Switch to AutoML for all model training to eliminate custom training costs, use Vertex AI batch prediction instead of online endpoints, and move data from BigQuery to Cloud Storage for cheaper storage."
+          - text: "Implement early stopping in training jobs to detect data pipeline failures within 5 minutes, use preemptible VMs with checkpointing for training, configure prediction endpoint autoscaling with scale-down during off-hours, materialize BigQuery feature tables to avoid repeated full-table scans, and implement lifecycle policies in Cloud Storage to archive or delete old experiment artifacts."
+        success_text: |
+          Comprehensive cost optimization, Engineer. Each intervention targets a specific
+          source of waste. Early stopping for training failures prevents expensive GPUs from
+          running for hours on doomed jobs, which is the single largest waste at $62,000.
+          Preemptible VMs with checkpointing reduce training compute costs by 60-80% while
+          checkpoints ensure that preemptions do not lose progress. Autoscaling prediction
+          endpoints during off-hours reduces the $48,000 endpoint cost proportionally.
+          Materializing BigQuery feature tables eliminates redundant full-table scans,
+          significantly reducing the $22,000 query costs. Storage lifecycle policies
+          automatically clean up artifacts from failed and outdated experiments, addressing
+          the $13,000 storage costs. Together, these changes target well over 65% cost
+          reduction while maintaining quality and availability.
+        failure_texts:
+          0: |
+            Preemptible VMs alone do not address all the cost issues. Without early stopping,
+            failed training jobs still waste 30 minutes of preemptible GPU time per failure.
+            Simply shutting down endpoints outside business hours is a blunt approach that
+            loses the ability to handle occasional off-hours requests and requires careful
+            scheduling. This approach also ignores the BigQuery and Storage optimization
+            opportunities that together account for $35,000 in quarterly costs.
+          1: |
+            Reducing hyperparameter tuning from 100 to 10 trials may significantly degrade
+            model quality by under-exploring the hyperparameter space. Downgrading prediction
+            endpoints to CPU-only could violate latency requirements for models that need GPU
+            inference. Deleting all Cloud Storage data older than 30 days is dangerously
+            aggressive and could delete production model artifacts needed for rollbacks. This
+            approach applies broad cuts without understanding the specific waste patterns.
+          2: |
+            Switching to AutoML eliminates the flexibility of custom models and may not suit
+            all workloads. Batch prediction instead of online endpoints removes the ability
+            to serve real-time predictions during business hours. Moving data from BigQuery
+            to Cloud Storage loses BigQuery's analytical capabilities and would require
+            rebuilding the entire feature engineering pipeline. This approach sacrifices
+            functionality rather than optimizing costs within the existing architecture.
+
+  - id: high_availability_low_latency_architecture
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Solution Architecture - High Availability and Low Latency"
+    themes:
+      standard:
+        title: "THE RELIABILITY MANDATE"
+        narrative: |
+          A global autonomous vehicle company is deploying a cloud-based ML system that
+          provides supplementary decision support to their vehicle fleet. While the primary
+          autonomous driving models run on-vehicle, the cloud system provides map updates,
+          route optimization, and fleet-wide anomaly pattern detection. The system must
+          maintain 99.99% availability, which translates to less than 52.6 minutes of
+          downtime per year, and serve predictions with sub-200-millisecond latency from
+          any of their three operating regions: North America, Europe, and Asia Pacific.
+
+          The system serves 2 million prediction requests per minute across all regions.
+          Model updates happen weekly, and a bad model deployment caused a 45-minute outage
+          last quarter when the new model produced invalid outputs that cascaded through
+          downstream systems. The team needs an architecture that provides fault tolerance
+          across regions, fast failover, predictable low latency regardless of the requesting
+          region, and safe model deployment that cannot cause fleet-wide outages.
+
+          Budget is not the primary constraint; reliability and safety are paramount.
+        choices:
+          - text: "Deploy redundant Vertex AI Endpoints in all three regions behind a global Cloud Load Balancer with health checks and automatic failover. Implement model deployment as canary releases with automated rollback triggered by prediction quality monitors. Use Cloud CDN for cacheable prediction responses and maintain a fallback model version that is always available alongside the current production model."
+          - text: "Deploy a single primary region with the lowest-latency endpoints and use Cloud Interconnect to reduce network latency from other regions, with a warm standby in a second region that activates only during outages."
+          - text: "Deploy the model on edge devices co-located with the vehicle fleet's cellular network providers in each region, eliminating cloud dependency entirely for prediction serving."
+          - text: "Deploy on GKE Autopilot with a single global cluster spanning all three regions, using Kubernetes native health checks and pod disruption budgets to maintain availability during model updates."
+        success_text: |
+          Robust high-availability architecture, Engineer. Multi-region redundant deployment
+          behind a global load balancer ensures that a regional outage does not impact other
+          regions. Health checks with automatic failover detect endpoint failures within
+          seconds and reroute traffic. Canary releases with automated rollback address the
+          previous outage scenario by testing new models on a small percentage of traffic
+          before full rollout, with quality monitors that trigger instant rollback if
+          prediction quality degrades. Cloud CDN reduces latency for cacheable responses
+          like map data. The fallback model version provides an additional safety layer,
+          ensuring that even a catastrophic deployment failure has a known-good model to
+          revert to immediately. This architecture achieves 99.99% availability through
+          redundancy at every layer.
+        failure_texts:
+          1: |
+            A single primary region with a warm standby does not meet 99.99% availability.
+            Failover to a warm standby takes minutes, consuming a significant portion of the
+            52.6-minute annual downtime budget in a single event. Cloud Interconnect reduces
+            latency but cannot eliminate the fundamental physics of cross-region network
+            transit, meaning users in distant regions would experience higher latency than the
+            200-millisecond target. Active-active multi-region deployment is required for this
+            availability target.
+          2: |
+            Edge deployment eliminates the centralized control needed for fleet-wide anomaly
+            detection and coordinated model updates. Distributing models to edge devices at
+            cellular network providers introduces significant operational complexity for model
+            updates, monitoring, and version management across hundreds of edge locations.
+            Edge devices also have limited compute compared to cloud instances, restricting
+            model complexity. The cloud system is specifically designed for tasks that benefit
+            from centralized processing.
+          3: |
+            GKE does not support single clusters spanning multiple regions. GKE clusters
+            operate within a single region with zones for intra-region redundancy. A true
+            multi-region deployment requires separate clusters in each region with Multi
+            Cluster Ingress. Even with multi-cluster GKE, Kubernetes native health checks
+            and pod disruption budgets alone do not provide the model-specific canary
+            deployment and automated rollback capabilities needed to prevent the kind of
+            bad-model outage described in the scenario.

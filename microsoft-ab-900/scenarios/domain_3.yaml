@@ -1,0 +1,888 @@
+domain: 3
+domain_name: "Basic Administrative Tasks for Copilot and Agents"
+
+scenarios:
+  - id: copilot_license_assignment
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: License Management - Copilot License Assignment"
+    themes:
+      standard:
+        title: "PROVISIONING THE AI WORKFORCE"
+        narrative: |
+          You are Kevin O'Brien, an M365 administrator at Lakeside School District, a
+          public school system with 2,800 teachers and administrative staff. The
+          superintendent has approved the purchase of 500 Microsoft 365 Copilot licenses
+          for a phased rollout starting with school principals, curriculum coordinators,
+          and central office administrators. Your task is to assign these Copilot licenses
+          to the designated users.
+
+          The IT director wants you to explain the process for assigning Copilot licenses
+          and any prerequisites that must be verified before assignment. She also wants
+          to know whether licenses can be assigned in bulk or only individually, as
+          manually assigning 500 licenses one at a time would be time-consuming.
+
+          You review the licensing administration options available in the Microsoft 365
+          admin center and through PowerShell to determine the most efficient approach.
+
+          Which of the following best describes the process for assigning Microsoft 365
+          Copilot licenses to users?
+        choices:
+          - text: "Copilot licenses are automatically assigned to all users in the tenant when the organization purchases them, and administrators cannot control which individual users receive Copilot access."
+          - text: "Copilot licenses are assigned on a per-user basis through the Microsoft 365 admin center or PowerShell, and administrators must verify that each user has a qualifying base M365 license before assignment. Licenses can be assigned individually, in bulk through the admin center, or programmatically via group-based licensing or PowerShell scripts."
+          - text: "Copilot licenses can only be assigned by Microsoft support representatives through a service request, and tenant administrators do not have direct access to manage Copilot license assignments."
+          - text: "Copilot licenses are assigned at the device level rather than the user level, meaning each computer or mobile device requires its own Copilot license regardless of how many users share the device."
+        success_text: |
+          Correct, Administrator. Microsoft 365 Copilot license assignment is a per-user
+          administrative task that follows the standard M365 license management model.
+          Administrators assign Copilot licenses through the Microsoft 365 admin center
+          user management interface, where they can assign individually or select
+          multiple users for bulk assignment. For larger deployments like the Lakeside
+          School District's 500-user rollout, group-based licensing through Microsoft
+          Entra ID is particularly efficient: you can assign the Copilot license to a
+          security group, and all members of that group automatically receive the
+          license. PowerShell scripting provides another bulk assignment option for
+          administrators who prefer command-line management. Before assignment, each
+          user must have a qualifying base M365 license such as E3, E5, or Business
+          Premium. For the AB-900 exam, understand the per-user licensing model, the
+          prerequisite base license requirement, and the available assignment methods.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot licenses are not automatically assigned to all
+            users. They are managed on a per-user basis, giving administrators full
+            control over which users receive Copilot access. This per-user control is
+            important for phased rollouts, budget management, and ensuring that only
+            users with qualifying base licenses receive Copilot.
+          2: |
+            This is incorrect. Tenant administrators have full control over Copilot
+            license assignments through the Microsoft 365 admin center and PowerShell.
+            No Microsoft support involvement is required. License management is a
+            standard administrative task performed directly by the organization's IT
+            team using the same tools used for other M365 license management.
+          3: |
+            This is incorrect. Copilot licenses are assigned at the user level, not the
+            device level. The license follows the user across all devices they use to
+            access Microsoft 365 applications. Whether a user accesses Copilot from a
+            desktop, laptop, tablet, or phone, their single per-user Copilot license
+            covers all devices.
+
+  - id: m365_admin_center_copilot_management
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Admin Center - Copilot Management Interface"
+    themes:
+      standard:
+        title: "THE COMMAND CENTER FOR COPILOT"
+        narrative: |
+          You are Amara Johnson, a newly promoted M365 administrator at Crestview
+          Financial, a mid-sized accounting firm with 750 employees. Your predecessor
+          left limited documentation, and you need to quickly familiarize yourself with
+          where Copilot management tasks are performed within the Microsoft 365 admin
+          ecosystem. The managing partner wants a status report on the firm's Copilot
+          deployment within the week.
+
+          You know that Microsoft 365 has multiple admin centers for different services,
+          including the main Microsoft 365 admin center, Exchange admin center, SharePoint
+          admin center, and Teams admin center. You need to determine where the primary
+          Copilot management controls are located and what administrative tasks can be
+          performed there.
+
+          The IT support team also wants to know where they can view Copilot-specific
+          settings, monitor usage, and manage policies that affect how Copilot operates
+          for the firm's users.
+
+          Where are the primary administrative controls for managing Microsoft 365
+          Copilot located?
+        choices:
+          - text: "The Microsoft 365 admin center serves as the primary hub for Copilot administration, where administrators can manage Copilot licenses, access Copilot-specific settings and policies, view usage reports, and configure organizational controls for how Copilot operates across M365 applications."
+          - text: "Copilot administration requires a dedicated standalone Copilot Admin Portal at copilot.admin.microsoft.com that is completely separate from the Microsoft 365 admin center."
+          - text: "Copilot can only be managed through PowerShell commands and has no graphical admin interface, requiring all administrators to learn command-line scripting."
+          - text: "Each M365 application has its own separate Copilot admin interface, with no centralized location for managing Copilot across the organization."
+        success_text: |
+          Excellent, Administrator. The Microsoft 365 admin center at admin.microsoft.com
+          is the primary administrative hub for managing Microsoft 365 Copilot. From
+          this centralized location, administrators can perform key Copilot management
+          tasks including assigning and managing Copilot licenses, configuring Copilot
+          settings and policies that control how the AI assistant operates across the
+          organization, viewing Copilot usage reports and adoption analytics, and
+          managing organizational controls for Copilot features. The Microsoft 365 admin
+          center provides a Copilot page or section that consolidates these management
+          capabilities in one place. While some Copilot-related settings may also appear
+          in specific service admin centers like the Teams admin center or SharePoint
+          admin center, the M365 admin center is the primary and centralized management
+          location. For the AB-900 exam, know that the M365 admin center is your go-to
+          destination for Copilot administration tasks.
+        failure_texts:
+          1: |
+            This is incorrect. There is no separate standalone Copilot Admin Portal at
+            a dedicated URL. Copilot management is integrated into the existing
+            Microsoft 365 admin center at admin.microsoft.com. Microsoft has consolidated
+            Copilot administration within the existing admin infrastructure rather than
+            creating a separate portal.
+          2: |
+            This is incorrect. While PowerShell is available as an advanced management
+            option for Copilot administration, there is a full graphical admin interface
+            within the Microsoft 365 admin center. Most Copilot administrative tasks
+            can be performed through the web-based admin center without requiring any
+            PowerShell knowledge. PowerShell is an optional tool for automation and
+            bulk operations.
+          3: |
+            This is incorrect. Copilot administration is centralized in the Microsoft
+            365 admin center, not scattered across separate application-specific admin
+            interfaces. While individual service admin centers may contain some Copilot-
+            related settings, the M365 admin center provides a unified management
+            experience for core Copilot administration tasks.
+
+  - id: copilot_usage_analytics_reports
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Analytics - Copilot Usage Reports and Adoption Metrics"
+    themes:
+      standard:
+        title: "MEASURING THE AI IMPACT"
+        narrative: |
+          You are Diana Cruz, a business technology analyst at Pacifica Healthcare, a
+          hospital group with 4,000 employees. The organization deployed Microsoft 365
+          Copilot to 1,000 users three months ago and the executive sponsor wants to
+          evaluate the return on investment. The CFO needs data to justify either
+          expanding the deployment or reconsidering the investment.
+
+          You have been asked to present Copilot adoption metrics and usage data to the
+          executive leadership team. The CFO wants to know which departments are using
+          Copilot most actively, what types of Copilot features are being utilized, and
+          whether there are users who have licenses but are not using the tool at all.
+
+          You explore the reporting capabilities available in the Microsoft 365 admin
+          center to determine what data you can provide for the executive review.
+
+          Which of the following best describes the Copilot usage reporting capabilities
+          available to administrators?
+        choices:
+          - text: "Microsoft 365 does not provide any Copilot-specific usage reports, and administrators must rely on individual user surveys to estimate adoption and usage patterns."
+          - text: "Copilot usage data is only available through a premium Power BI dashboard that requires an additional license and is not included in the standard M365 admin center."
+          - text: "Copilot usage reports only show the total number of licensed users and cannot break down usage by application, feature type, or department."
+          - text: "The Microsoft 365 admin center provides Copilot usage reports that show adoption metrics including active users, usage by application such as Teams, Word, Excel, Outlook, and PowerPoint, feature utilization patterns, and trends over time, enabling administrators to track adoption progress and identify areas needing attention."
+        success_text: |
+          Correct, Administrator. The Microsoft 365 admin center provides dedicated
+          Copilot usage reports that give administrators and business leaders visibility
+          into how Copilot is being adopted across the organization. These reports
+          include data on active Copilot users versus licensed users, showing
+          adoption rates. They break down usage by M365 application, so you can see
+          whether users are primarily using Copilot in Teams meetings, Word documents,
+          Excel analysis, or Outlook emails. The reports show trends over time, helping
+          identify whether adoption is growing, stable, or declining. This data is
+          invaluable for the executive review at Pacifica Healthcare: Diana can show
+          exactly which departments are actively using Copilot, identify unused licenses
+          that could be reassigned, and demonstrate which Copilot features are providing
+          the most value. For the AB-900 exam, understand that Copilot usage analytics
+          are a built-in capability of the M365 admin center, not a separate tool, and
+          they are essential for measuring and demonstrating Copilot ROI.
+        failure_texts:
+          0: |
+            This is incorrect. Microsoft provides Copilot-specific usage reports within
+            the Microsoft 365 admin center. These built-in reports offer detailed
+            adoption metrics, application-level usage data, and trend information
+            without relying on manual surveys. Automated reporting is a core
+            administrative capability for Copilot management.
+          1: |
+            This is incorrect. Copilot usage reports are available within the standard
+            Microsoft 365 admin center and do not require a separate Power BI premium
+            license. While organizations can create custom Power BI dashboards for more
+            advanced analytics, the built-in admin center reports provide substantial
+            usage data at no additional cost.
+          2: |
+            This is incorrect. Copilot usage reports provide much more detail than just
+            total licensed users. They include active usage metrics, application-level
+            breakdowns showing usage across Teams, Word, Excel, Outlook, and other apps,
+            feature utilization data, and trend information over time. The granularity
+            of these reports enables meaningful adoption analysis.
+
+  - id: copilot_settings_policies_configuration
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Configuration - Copilot Settings and Policies"
+    themes:
+      standard:
+        title: "TUNING THE AI ASSISTANT"
+        narrative: |
+          You are Ryan Park, an M365 administrator at Evergreen University, a private
+          university with 3,500 faculty and staff. The university has deployed Microsoft
+          365 Copilot and the IT governance committee wants to configure specific policies
+          that control how Copilot operates across the organization. The provost is
+          concerned about academic integrity and wants to ensure that certain Copilot
+          features can be controlled at the organizational level.
+
+          The committee has requested that you investigate what organizational controls
+          are available for managing Copilot behavior. They want to know whether
+          administrators can enable or disable specific Copilot features, control data
+          access settings, and apply different configurations to different groups of
+          users.
+
+          You explore the Copilot management settings in the Microsoft 365 admin center
+          to determine what policy controls are available.
+
+          Which of the following best describes the administrative policy controls
+          available for Microsoft 365 Copilot?
+        choices:
+          - text: "Copilot has no configurable settings and operates identically for all users in the organization with no ability for administrators to customize its behavior."
+          - text: "Copilot policies can only be managed through Group Policy Objects on domain-joined Windows devices and cannot be configured through the cloud-based admin center."
+          - text: "Administrators can configure Copilot settings and policies through the Microsoft 365 admin center, including controls for enabling or disabling Copilot capabilities, managing data access settings, configuring web content access for Copilot, and applying different policy configurations to different user groups within the organization."
+          - text: "Copilot policies are exclusively managed by Microsoft and cannot be customized by tenant administrators, with all organizations receiving the same default configuration."
+        success_text: |
+          Correct, Administrator. Microsoft 365 Copilot provides administrators with
+          configurable settings and policies that allow organizational customization
+          of the AI assistant. Through the Microsoft 365 admin center, administrators
+          can manage several important controls including the ability to enable or
+          disable specific Copilot features for the organization, configure whether
+          Copilot can reference web content in addition to organizational data, manage
+          data access and privacy settings, and apply different configurations to
+          different groups of users using policy targeting. For Evergreen University,
+          this means the IT governance committee can implement differentiated policies,
+          for example allowing full Copilot capabilities for administrative staff while
+          restricting certain features for student-facing roles. The ability to
+          configure Copilot through organizational policies is an important
+          administrative skill for the AB-900 exam, as it demonstrates the balance
+          between enabling AI productivity and maintaining organizational governance.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot has multiple configurable settings that
+            administrators can customize. The Microsoft 365 admin center provides
+            controls for enabling and disabling features, managing data access settings,
+            configuring web content access, and targeting policies to specific user
+            groups. Copilot is designed to be configurable to meet organizational
+            requirements.
+          1: |
+            This is incorrect. Copilot policies are primarily managed through the
+            cloud-based Microsoft 365 admin center, not through Group Policy Objects.
+            This cloud-based management model is consistent with the broader M365
+            administration approach and works across all device types and platforms,
+            not just domain-joined Windows devices.
+          3: |
+            This is incorrect. Tenant administrators have the ability to customize
+            Copilot settings for their organization. While Microsoft provides default
+            configurations, administrators can modify these settings to align with their
+            organization's policies, security requirements, and governance needs. The
+            customization capability is a core administrative feature.
+
+  - id: copilot_studio_basics
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Copilot Studio - Platform Overview and Basics"
+    themes:
+      standard:
+        title: "THE AGENT CREATION WORKSHOP"
+        narrative: |
+          You are Sophia Martinez, a digital transformation lead at Valley Health
+          Partners, a network of community health clinics with 1,600 employees. The
+          organization has been using Microsoft 365 Copilot and now wants to explore
+          building custom AI agents for specific workflows like patient appointment
+          scheduling, insurance verification, and employee onboarding. The CIO has
+          heard about Microsoft Copilot Studio and wants to understand what it offers.
+
+          You are asked to prepare an overview presentation about Copilot Studio for
+          the technology steering committee. The committee includes both technical and
+          non-technical stakeholders, and they want to understand what Copilot Studio
+          is, what it can do, and whether it requires coding expertise to use.
+
+          You research Copilot Studio's capabilities and prepare to explain its role
+          in the broader Microsoft Copilot ecosystem.
+
+          Which of the following best describes Microsoft Copilot Studio?
+        choices:
+          - text: "Copilot Studio is a code-only development environment similar to Visual Studio that requires professional developers to write C# or Python code to create AI agents."
+          - text: "Microsoft Copilot Studio is a low-code platform that enables organizations to create, customize, and publish AI-powered agents and extend Copilot capabilities. It provides a visual authoring interface where users can design conversational agents, connect them to organizational data sources, and deploy them across Microsoft 365 without extensive coding expertise."
+          - text: "Copilot Studio is a monitoring and analytics tool for tracking Microsoft 365 Copilot usage and does not have any agent creation capabilities."
+          - text: "Copilot Studio is exclusively available to Microsoft partners and cannot be used directly by organizations to create their own agents or customizations."
+        success_text: |
+          Excellent, Administrator. Microsoft Copilot Studio is a powerful low-code
+          platform designed to democratize AI agent creation within organizations. It
+          provides a visual authoring environment where users can design conversational
+          AI agents without needing deep coding expertise. Through Copilot Studio,
+          organizations can create custom agents that handle specific workflows, extend
+          Microsoft 365 Copilot with custom knowledge sources and actions, connect
+          agents to organizational data through connectors, and publish agents across
+          various channels including Microsoft Teams. The low-code approach means that
+          citizen developers, business analysts, and IT professionals can all
+          participate in agent creation, not just professional developers. For Valley
+          Health Partners, this means the organization could create agents for
+          appointment scheduling, insurance verification, and onboarding workflows
+          using Copilot Studio's visual tools. For the AB-900 exam, understand that
+          Copilot Studio is the primary platform for custom agent creation and Copilot
+          extensibility.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot Studio is specifically designed as a low-code
+            platform, not a code-only development environment. It features a visual
+            authoring interface that allows users without programming expertise to
+            create AI agents. While professional developers can extend agents with
+            custom code, the platform is designed to be accessible to a much broader
+            audience than traditional developer tools.
+          2: |
+            This is incorrect. While monitoring and analytics capabilities exist within
+            the broader Copilot management ecosystem, Copilot Studio is specifically
+            an agent creation and customization platform. Its primary purpose is to
+            enable organizations to build, customize, and deploy AI-powered agents
+            that extend Copilot capabilities.
+          3: |
+            This is incorrect. Copilot Studio is available directly to organizations,
+            not exclusively to Microsoft partners. Organizations can use Copilot Studio
+            to create their own custom agents and Copilot extensions. While Microsoft
+            partners may also use the platform to build solutions for their clients,
+            direct organizational access is a core aspect of the platform.
+
+  - id: creating_publishing_agents
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Copilot Studio - Creating and Publishing Agents"
+    themes:
+      standard:
+        title: "FROM CONCEPT TO DEPLOYMENT"
+        narrative: |
+          You are Daniel Kim, an IT solutions architect at Redstone Construction, a
+          commercial construction company with 2,200 employees. The company wants to
+          create a custom AI agent that helps project managers quickly look up building
+          code requirements, safety regulations, and project specifications from the
+          company's SharePoint knowledge base. You have been assigned to build this
+          agent using Microsoft Copilot Studio.
+
+          The VP of Operations wants to understand the workflow for creating and
+          deploying a custom agent. She needs to know the general steps involved, from
+          initial design to making the agent available to project managers across the
+          organization. She also wants to understand where the agent will be accessible
+          once it is published.
+
+          You outline the agent creation and publishing workflow based on your
+          understanding of Copilot Studio.
+
+          Which of the following best describes the general workflow for creating and
+          publishing a custom agent in Microsoft Copilot Studio?
+        choices:
+          - text: "The general workflow involves defining the agent's purpose and knowledge sources, designing conversational topics and responses in the visual authoring canvas, connecting the agent to organizational data through connectors, testing the agent within Copilot Studio's built-in test environment, and then publishing the agent to channels like Microsoft Teams where users can interact with it."
+          - text: "Agents can only be published as standalone web applications hosted on Azure, and there is no way to integrate them into Microsoft Teams or other M365 applications."
+          - text: "Creating an agent requires writing custom API endpoints and deploying them to Azure before Copilot Studio can use them, making the process exclusively for professional backend developers."
+          - text: "Agents are created by Microsoft's engineering team based on customer specifications submitted through a service request, and organizations cannot build agents themselves."
+        success_text: |
+          Correct, Administrator. The agent creation workflow in Copilot Studio follows
+          a logical progression from design to deployment. First, the creator defines
+          the agent's purpose, scope, and knowledge sources, in this case the building
+          code and safety regulation documents in SharePoint. Next, they design the
+          conversational experience using the visual authoring canvas, creating topics
+          that handle different types of user queries. Connectors are configured to
+          link the agent to the relevant data sources in SharePoint. The built-in test
+          environment allows thorough testing before deployment. Finally, the agent is
+          published to one or more channels, with Microsoft Teams being a primary
+          deployment target that makes the agent accessible to project managers in their
+          daily collaboration hub. For the AB-900 exam, understand the end-to-end
+          workflow: define, design, connect, test, and publish. This lifecycle is a
+          fundamental concept for Copilot Studio administration.
+        failure_texts:
+          1: |
+            This is incorrect. Agents created in Copilot Studio can be published to
+            Microsoft Teams and other channels within the M365 ecosystem. Teams is one
+            of the primary deployment channels for custom agents. Agents are not limited
+            to standalone web applications, and integration with M365 applications is
+            a core capability of the platform.
+          2: |
+            This is incorrect. Copilot Studio's low-code platform does not require
+            custom API endpoint development or Azure deployment as prerequisites.
+            The visual authoring environment allows agent creation without backend
+            development expertise. While professional developers can add custom code
+            and API integrations for advanced scenarios, the basic agent creation
+            workflow is accessible through the visual tools.
+          3: |
+            This is incorrect. Organizations build agents themselves using Copilot
+            Studio's visual authoring tools. There is no need to submit specifications
+            to Microsoft's engineering team. The platform is designed for self-service
+            agent creation by organizational users with varying levels of technical
+            expertise.
+
+  - id: agent_connectors_data_sources
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Copilot Studio - Agent Connectors and Data Sources"
+    themes:
+      standard:
+        title: "CONNECTING AGENTS TO KNOWLEDGE"
+        narrative: |
+          You are Priya Sharma, an integration specialist at Oakmont Financial Advisors,
+          a wealth management firm with 900 employees. The firm is building a custom
+          agent in Copilot Studio to help financial advisors quickly retrieve client
+          portfolio information, regulatory guidelines, and investment research. The
+          agent needs to access data from multiple sources including SharePoint document
+          libraries, the firm's CRM system, and public financial data APIs.
+
+          The lead architect asks you about the connector and data source capabilities
+          in Copilot Studio. He wants to understand how agents access organizational
+          and external data and what options are available for connecting agents to
+          different types of information sources.
+
+          You review the connector framework in Copilot Studio to provide a comprehensive
+          answer.
+
+          Which of the following best describes how agents in Copilot Studio connect to
+          data sources?
+        choices:
+          - text: "Agents in Copilot Studio can only access data that is manually uploaded as static files within the studio and cannot connect to live data sources or external systems."
+          - text: "Agents can only connect to SharePoint and have no ability to access data from other M365 services, external databases, or third-party APIs."
+          - text: "Agent data connections require custom code written in C# that must be compiled and deployed to Azure Functions before the agent can use them."
+          - text: "Copilot Studio agents can connect to organizational data through various mechanisms including knowledge sources like SharePoint sites and uploaded documents, pre-built connectors for M365 services and popular third-party platforms, custom connectors for proprietary systems, and Power Platform connectors that extend data access to hundreds of additional services."
+        success_text: |
+          Excellent, Administrator. Copilot Studio provides a rich data connectivity
+          framework that enables agents to access information from diverse sources.
+          Agents can use knowledge sources that include SharePoint sites, uploaded
+          documents, and web pages to ground their responses in organizational content.
+          Pre-built connectors provide integration with M365 services and popular
+          third-party platforms. Custom connectors allow organizations to connect agents
+          to proprietary systems and APIs. Additionally, the Power Platform connector
+          ecosystem provides access to hundreds of additional services and data sources.
+          For Oakmont Financial Advisors, the agent could connect to SharePoint for
+          regulatory documents, use a custom connector for the CRM system, and leverage
+          Power Platform connectors for financial data APIs. For the AB-900 exam,
+          understand that Copilot Studio's connector framework provides flexible and
+          extensible data access capabilities, enabling agents to serve as unified
+          interfaces across multiple organizational data sources.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot Studio agents can connect to live data sources
+            and external systems, not just static uploaded files. The platform supports
+            dynamic connections to SharePoint, organizational data stores, external
+            APIs, and third-party platforms through various connector types. Live data
+            access is a core capability of the agent framework.
+          1: |
+            This is incorrect. While SharePoint is a primary data source for agents,
+            Copilot Studio supports connections to many other data sources including
+            other M365 services, external databases, third-party APIs, and custom
+            systems. The connector ecosystem is extensive and designed to support
+            diverse integration scenarios.
+          2: |
+            This is incorrect. Copilot Studio's connector framework is designed to be
+            accessible without custom C# code development. Pre-built connectors,
+            knowledge sources, and Power Platform connectors can be configured through
+            the visual interface. While custom development is an option for advanced
+            scenarios, it is not a requirement for basic data connectivity.
+
+  - id: managing_agent_permissions
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Copilot Studio - Managing Agent Permissions"
+    themes:
+      standard:
+        title: "WHO CONTROLS THE AGENTS"
+        narrative: |
+          You are Michael Foster, a security administrator at Brightfield Energy, a
+          renewable energy company with 2,500 employees. The company has started
+          creating custom agents in Copilot Studio, and several departments are building
+          their own agents for different use cases. The security team is concerned about
+          governance: who can create agents, who can access them, and what data
+          permissions do the agents have.
+
+          The CISO asks you to outline the permission model for Copilot Studio agents.
+          She wants to know how to control who in the organization can create and publish
+          agents, how to manage which users can interact with a published agent, and
+          how agent data access permissions are governed.
+
+          You investigate the permission and governance controls available for Copilot
+          Studio agents.
+
+          Which of the following best describes the permission model for agents in
+          Microsoft Copilot Studio?
+        choices:
+          - text: "All users in the organization automatically have permission to create, publish, and interact with all agents, with no administrative controls available to restrict these capabilities."
+          - text: "Only global administrators can create agents in Copilot Studio, and there is no way to delegate agent creation to departmental teams or business users."
+          - text: "Copilot Studio provides a layered permission model where administrators can control who can create and edit agents through maker permissions, manage which users or groups can interact with published agents through user access controls, and govern what data the agent can access through connector permissions and authentication settings."
+          - text: "Agent permissions are entirely determined by the Microsoft 365 license tier and cannot be customized by administrators, with E5 users having full access and E3 users having read-only access."
+        success_text: |
+          Correct, Administrator. Copilot Studio's permission model is designed with
+          governance in mind, providing multiple layers of control. At the creation
+          level, administrators can manage maker permissions that determine who in the
+          organization can create and edit agents in Copilot Studio. At the access
+          level, when an agent is published, the creator and administrators can control
+          which users or groups can interact with it, ensuring agents are available only
+          to their intended audience. At the data level, agent connector permissions
+          and authentication settings govern what data the agent can access on behalf
+          of users. This layered model allows Brightfield Energy to enable departmental
+          agent creation while maintaining security governance: the IT team can control
+          who creates agents, each agent's audience can be targeted appropriately, and
+          data access can be governed through connector authentication. For the AB-900
+          exam, understand the three permission layers: maker, user access, and data
+          access.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot Studio does provide administrative controls for
+            managing agent permissions. Administrators can restrict who can create
+            agents, control who can access published agents, and govern agent data
+            permissions. The platform is designed with governance controls that prevent
+            uncontrolled agent proliferation.
+          1: |
+            This is incorrect. Agent creation in Copilot Studio is not restricted to
+            global administrators only. The platform supports delegated creation where
+            business users, citizen developers, and departmental teams can be given
+            permission to create agents. The administrative control is about managing
+            who can create agents, not limiting it exclusively to global admins.
+          3: |
+            This is incorrect. Agent permissions are not solely determined by M365
+            license tier. Administrators have granular control over agent permissions
+            that goes beyond license-based access. Maker permissions, user access
+            controls, and data connector permissions can all be customized independently
+            of the underlying M365 license tier.
+
+  - id: monitoring_copilot_adoption
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Adoption - Monitoring and Driving Copilot Usage"
+    themes:
+      standard:
+        title: "DRIVING THE AI TRANSFORMATION"
+        narrative: |
+          You are Jennifer Walsh, a change management specialist at Keystone Insurance,
+          an insurance company with 3,000 employees. The company deployed Microsoft 365
+          Copilot to 800 users two months ago, but adoption has been lower than expected.
+          Only 40 percent of licensed users are actively using Copilot, and those who do
+          use it tend to stick to basic features like email summarization in Outlook.
+
+          The executive sponsor is frustrated and wants an action plan to improve
+          adoption. She asks you to identify the best approach for monitoring adoption
+          patterns and developing targeted strategies to increase engagement with
+          Copilot across the organization.
+
+          You need to recommend a comprehensive approach that combines data-driven
+          monitoring with practical adoption strategies.
+
+          Which of the following best describes a comprehensive approach to monitoring
+          and improving Microsoft 365 Copilot adoption?
+        choices:
+          - text: "Simply send a company-wide email reminding employees to use Copilot, as awareness is the only barrier to adoption and no monitoring or targeted intervention is needed."
+          - text: "Use the Copilot usage reports in the M365 admin center to identify usage patterns by application and user group, identify champion users who can share best practices, create role-specific training that shows practical use cases relevant to each department, establish feedback channels to capture user experiences and barriers, and set measurable adoption goals that are tracked regularly."
+          - text: "Remove Copilot licenses from users who are not actively using the tool after the first week and redistribute them to users who request access, relying on self-selection to drive adoption."
+          - text: "Mandate that all employees must use Copilot for every task and implement automated monitoring that reports any employee who completes work without using Copilot to their manager."
+        success_text: |
+          Excellent, Administrator. Effective Copilot adoption requires a data-driven,
+          multi-faceted approach. Starting with the usage reports in the M365 admin
+          center provides the analytical foundation: you can identify which applications
+          users are engaging with, which groups have low adoption, and where there are
+          opportunities for growth. Champion users, those who are actively and
+          enthusiastically using Copilot, are invaluable for peer-to-peer knowledge
+          sharing. Role-specific training is critical because a financial analyst's use
+          of Copilot in Excel looks very different from a project manager's use of
+          Copilot in Teams. Feedback channels help surface barriers like lack of
+          training, poor data quality, or confusion about capabilities. Measurable goals
+          create accountability and allow progress tracking. For the AB-900 exam,
+          understand that Copilot adoption is not just a technology deployment but a
+          change management initiative that requires monitoring, training, and ongoing
+          support to achieve the desired organizational outcomes.
+        failure_texts:
+          0: |
+            This is incorrect. A single company-wide email is insufficient to drive
+            meaningful Copilot adoption. Effective adoption requires ongoing monitoring,
+            targeted training, identification of barriers, and sustained support.
+            Awareness is just one component of a comprehensive adoption strategy that
+            must also address capability building, behavioral change, and organizational
+            culture.
+          2: |
+            This is incorrect. Removing licenses after one week does not address the
+            root causes of low adoption, which typically include lack of training,
+            unclear use cases, or unfamiliarity with capabilities. A more effective
+            approach involves understanding why adoption is low and addressing those
+            barriers through training, support, and targeted outreach rather than
+            punitive license removal.
+          3: |
+            This is incorrect. Mandating Copilot use for every task and implementing
+            punitive monitoring would create a negative user experience and resistance
+            to the technology. Effective adoption is built on demonstrating value and
+            empowering users, not through coercion. Users should see Copilot as a
+            helpful tool, not a compliance requirement, to achieve genuine and sustained
+            adoption.
+
+  - id: troubleshooting_common_copilot_issues
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Troubleshooting - Common Copilot Issues"
+    themes:
+      standard:
+        title: "WHEN COPILOT NEEDS A COPILOT"
+        narrative: |
+          You are Alex Dominguez, a helpdesk team lead at Riverside Manufacturing, a
+          factory automation company with 1,800 employees. Since the Microsoft 365
+          Copilot deployment, the help desk has been receiving a variety of user
+          complaints. Some users report that Copilot is not appearing in their M365
+          apps, others say that Copilot is giving irrelevant or incomplete responses,
+          and a few report that Copilot meeting recaps are not working in Teams.
+
+          The IT director wants you to create a troubleshooting guide for the helpdesk
+          team that addresses the most common Copilot issues. She wants a systematic
+          approach that the team can follow when users report Copilot problems.
+
+          You compile the most common issues and their root causes based on your
+          experience and Microsoft's troubleshooting documentation.
+
+          Which of the following represents the most comprehensive and accurate approach
+          to troubleshooting common Microsoft 365 Copilot issues?
+        choices:
+          - text: "A systematic troubleshooting approach should first verify the user has a valid Copilot license assigned and a qualifying base M365 license, confirm the user's M365 apps are updated to a version that supports Copilot, check that Copilot is enabled in organizational policies and not blocked for the user's group, verify network connectivity and any proxy or firewall configurations that might block Copilot services, and for meeting recaps specifically, confirm that meeting transcription is enabled and the user was a meeting participant."
+          - text: "The only troubleshooting step needed for any Copilot issue is to uninstall and reinstall the M365 application, as all Copilot problems are caused by corrupted local application files."
+          - text: "Copilot issues cannot be resolved by tenant administrators and all problems must be escalated to Microsoft Premier Support for resolution."
+          - text: "The only cause of Copilot issues is insufficient internet bandwidth, and upgrading the user's network connection will resolve all Copilot problems."
+        success_text: |
+          Correct, Administrator. Systematic troubleshooting of Copilot issues requires
+          checking multiple potential causes in a logical order. License verification
+          is always the first step: confirming that the user has both a qualifying base
+          M365 license and the Copilot add-on license assigned. Application version is
+          critical because Copilot features require specific minimum versions of M365
+          apps. Organizational policy checks ensure that Copilot is not disabled or
+          restricted for the user's group. Network configuration review addresses
+          connectivity issues that might prevent Copilot from communicating with cloud
+          services. For specific feature issues like meeting recaps, checking feature-
+          specific prerequisites like transcription enablement is essential. This
+          systematic approach helps the helpdesk efficiently diagnose and resolve the
+          wide range of Copilot issues they encounter. For the AB-900 exam, understand
+          the common root causes: licensing, app versions, policies, network, and
+          feature-specific prerequisites.
+        failure_texts:
+          1: |
+            This is incorrect. While application reinstallation can resolve some issues,
+            it is not the universal solution for all Copilot problems. Many Copilot
+            issues are caused by licensing, policy configuration, app version, or
+            service-side settings that reinstallation does not address. A systematic
+            troubleshooting approach that checks multiple potential causes is much more
+            effective.
+          2: |
+            This is incorrect. Many Copilot issues can be resolved by tenant
+            administrators without Microsoft support escalation. License assignment,
+            policy configuration, app version management, and network configuration
+            are all within the administrator's control. While some complex issues may
+            require support escalation, the majority of common problems have
+            administrative solutions.
+          3: |
+            This is incorrect. While network connectivity is one potential cause of
+            Copilot issues, it is far from the only cause. Licensing, app versions,
+            organizational policies, and feature-specific prerequisites are all common
+            root causes of Copilot problems. A comprehensive troubleshooting approach
+            must consider all these factors, not just bandwidth.
+
+  - id: copilot_extensibility_concepts
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Extensibility - Extending Copilot Capabilities"
+    themes:
+      standard:
+        title: "EXTENDING THE COPILOT FRONTIER"
+        narrative: |
+          You are Taylor Morgan, a solutions architect at Pinecrest Technology Group, a
+          technology services company with 1,200 employees. The company has been using
+          Microsoft 365 Copilot for six months and wants to explore how to extend
+          Copilot beyond its built-in capabilities. The CTO has heard about Copilot
+          extensibility and wants to understand the options available for customizing
+          the Copilot experience for the company's specific business needs.
+
+          The CTO's vision includes having Copilot interact with the company's project
+          management system, pull data from their custom CRM, and execute specific
+          business workflows. She wants to know what extensibility mechanisms are
+          available and whether these customizations require significant development
+          effort.
+
+          You prepare an overview of the Copilot extensibility framework to present at
+          the technology steering committee meeting.
+
+          Which of the following best describes the extensibility options available for
+          Microsoft 365 Copilot?
+        choices:
+          - text: "Microsoft 365 Copilot cannot be extended or customized beyond its built-in features, and organizations must wait for Microsoft to add any new capabilities they need."
+          - text: "Copilot extensibility requires rewriting the underlying AI model and can only be done by Microsoft's AI research team, making customization impossible for organizations."
+          - text: "Microsoft 365 Copilot supports extensibility through multiple mechanisms including Copilot Studio for creating custom agents and extending Copilot with organizational knowledge, message extensions and plugins that enable Copilot to interact with third-party services, connectors that bring external data into the Copilot experience, and Microsoft Graph connectors that make external content searchable and available to Copilot."
+          - text: "Copilot can only be extended through SharePoint web parts, limiting customization to users who are browsing SharePoint sites."
+        success_text: |
+          Excellent, Administrator. Microsoft 365 Copilot is designed with extensibility
+          as a core principle. Organizations have several pathways to customize and
+          extend the Copilot experience. Copilot Studio enables the creation of custom
+          agents that can handle specialized workflows and extend Copilot with
+          organizational knowledge and custom actions. Message extensions and plugins
+          allow Copilot to interact with third-party services directly within the M365
+          experience. Connectors bring external data into the Copilot context, and
+          Microsoft Graph connectors specifically make external content searchable and
+          available to Copilot as if it were native M365 content. For Pinecrest
+          Technology Group, these extensibility options mean the company could connect
+          their project management system and CRM to Copilot through connectors and
+          plugins, and build custom agents for specific business workflows using Copilot
+          Studio. For the AB-900 exam, understanding the extensibility framework
+          demonstrates awareness of Copilot as a platform, not just a fixed tool.
+        failure_texts:
+          0: |
+            This is incorrect. Microsoft 365 Copilot is designed to be extensible.
+            Organizations have multiple mechanisms for customizing and extending Copilot
+            capabilities including Copilot Studio, plugins, connectors, and Graph
+            connectors. The extensibility framework is a fundamental aspect of the
+            Copilot platform that enables organizations to tailor the AI experience
+            to their specific needs.
+          1: |
+            This is incorrect. Copilot extensibility does not require rewriting the
+            underlying AI model. The extensibility mechanisms, such as plugins,
+            connectors, and Copilot Studio, work on top of the existing AI platform.
+            These tools are designed for organizational use and do not require access
+            to or modification of the underlying large language model.
+          3: |
+            This is incorrect. Copilot extensibility is not limited to SharePoint web
+            parts. The extensibility framework spans multiple mechanisms including
+            Copilot Studio agents, message extensions, plugins, and various connector
+            types. These extensions work across M365 applications including Teams,
+            Outlook, Word, and the Copilot chat experience, not just SharePoint.
+
+  - id: copilot_web_content_grounding
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Configuration - Copilot Web Content Access Settings"
+    themes:
+      standard:
+        title: "GROUNDING COPILOT IN THE WEB"
+        narrative: |
+          You are Nadia Petrova, an IT governance manager at Sterling Legal Partners,
+          a law firm with 1,100 employees. The firm has deployed Microsoft 365 Copilot
+          to all attorneys and paralegals. During a governance review, the managing
+          partner raises a concern about whether Copilot can access web content when
+          generating responses, and whether this introduces risk of the firm's
+          confidential data being sent to web search services.
+
+          The partner wants to know whether administrators can control Copilot's ability
+          to reference web content, what the implications of enabling or disabling web
+          content are, and whether any user prompts or organizational data are sent to
+          web search engines when Copilot accesses web information.
+
+          You investigate the web content grounding settings available for Microsoft 365
+          Copilot to prepare your governance recommendation.
+
+          Which of the following best describes the web content access settings for
+          Microsoft 365 Copilot?
+        choices:
+          - text: "Copilot always accesses the full public internet for every response and there is no way for administrators to disable or control web content access."
+          - text: "Copilot never accesses web content under any circumstances and operates exclusively on organizational data from Microsoft Graph."
+          - text: "Copilot's web access sends the user's full prompt and all referenced organizational documents to Bing for processing, creating significant data exposure risk."
+          - text: "Administrators can configure whether Microsoft 365 Copilot can reference web content to supplement its organizational data responses. When web grounding is enabled, Copilot may use web search to enhance answers, but Microsoft has designed the system to protect organizational data. Administrators can disable web content access through Copilot settings if the organization prefers responses grounded solely in organizational data."
+        success_text: |
+          Correct, Administrator. Web content grounding is a configurable setting in
+          Microsoft 365 Copilot administration. When enabled, Copilot can supplement
+          its responses with relevant information from the web, which can be helpful
+          for questions about industry trends, general knowledge, or publicly available
+          information. When disabled, Copilot responses are grounded exclusively in
+          the organization's data from Microsoft Graph. Administrators can control this
+          setting through Copilot policies in the M365 admin center. For Sterling Legal
+          Partners, the ability to disable web grounding provides an important governance
+          control: the managing partner can choose to restrict Copilot to organizational
+          data only if the firm's risk assessment determines that web access introduces
+          unacceptable risk. Microsoft has designed the web grounding feature with data
+          protection in mind, but the administrative toggle gives organizations the
+          final say. For the AB-900 exam, understand that web content access is
+          configurable and that administrators have control over this setting.
+        failure_texts:
+          0: |
+            This is incorrect. Administrators can control whether Copilot accesses web
+            content. The web grounding setting is configurable through Copilot policies
+            in the M365 admin center. Organizations have the ability to enable or
+            disable web content access based on their governance requirements and risk
+            tolerance.
+          1: |
+            This is incorrect. When web grounding is enabled in Copilot settings,
+            Copilot can access web content to supplement responses with information
+            beyond organizational data. However, this is a configurable setting, and
+            organizations can choose to restrict Copilot to organizational data only
+            if they prefer.
+          2: |
+            This is incorrect. Microsoft's web grounding implementation is designed
+            with data protection in mind. The system does not send the user's full
+            prompt and all referenced organizational documents to Bing for processing.
+            Microsoft has implemented safeguards to protect organizational data while
+            enabling web-enhanced responses. Administrators should review Microsoft's
+            data handling documentation for the specific details of how web queries
+            are constructed.
+
+  - id: graph_connectors_external_content
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Extensibility - Microsoft Graph Connectors"
+    themes:
+      standard:
+        title: "BRINGING THE OUTSIDE IN"
+        narrative: |
+          You are Robert Chen, an enterprise architect at Apex Global Consulting, a
+          management consulting firm with 5,000 employees. The firm uses Microsoft 365
+          Copilot and wants to extend its reach beyond M365 data to include content from
+          the firm's knowledge management system, which runs on a third-party platform.
+          The firm has thousands of consulting frameworks, case studies, and methodology
+          documents stored in this external system that consultants need to reference
+          daily.
+
+          The knowledge management director asks whether it is possible to make this
+          external content available to Copilot so that consultants can query both M365
+          content and external knowledge management content through a single Copilot
+          interaction. She wants to understand what Microsoft Graph connectors are and
+          how they could solve this problem.
+
+          You research Microsoft Graph connectors and prepare your recommendation.
+
+          Which of the following best describes Microsoft Graph connectors and their
+          role in extending Copilot's content access?
+        choices:
+          - text: "Microsoft Graph connectors are physical hardware devices that must be installed in the organization's data center to bridge the connection between external systems and Microsoft Graph."
+          - text: "Microsoft Graph connectors are software integrations that ingest content from external data sources into the Microsoft Graph, making that external content searchable, discoverable, and available to Microsoft 365 Copilot alongside native M365 content, effectively extending Copilot's knowledge base beyond the Microsoft 365 ecosystem."
+          - text: "Microsoft Graph connectors only work with Microsoft products like Dynamics 365 and cannot connect to third-party or custom systems."
+          - text: "Microsoft Graph connectors replace the external data source entirely, requiring all content to be migrated into SharePoint before it can be used by Copilot."
+        success_text: |
+          Excellent, Administrator. Microsoft Graph connectors are a powerful
+          extensibility mechanism that bridges external content systems with the
+          Microsoft 365 ecosystem. They ingest content from external data sources,
+          such as the firm's knowledge management platform, into Microsoft Graph, where
+          the content is indexed and made available alongside native M365 content.
+          Once external content is ingested through Graph connectors, it becomes
+          searchable in Microsoft Search and accessible to Microsoft 365 Copilot. This
+          means consultants at Apex Global could ask Copilot a question and receive
+          answers that draw from both their M365 documents and the external knowledge
+          management system through a single, unified experience. Microsoft provides
+          pre-built Graph connectors for popular third-party platforms and supports
+          custom connector development for proprietary systems. For the AB-900 exam,
+          understand that Graph connectors extend the scope of content available to
+          Copilot beyond the native M365 boundary, enabling a more comprehensive AI
+          assistant experience.
+        failure_texts:
+          0: |
+            This is incorrect. Microsoft Graph connectors are software-based
+            integrations, not physical hardware devices. They are configured and managed
+            through the Microsoft 365 admin center or through APIs, and they operate as
+            cloud services that ingest content from external sources into Microsoft
+            Graph. No data center hardware installation is required.
+          2: |
+            This is incorrect. Microsoft Graph connectors support a wide range of data
+            sources beyond just Microsoft products. Pre-built connectors are available
+            for popular third-party platforms including ServiceNow, Salesforce, Jira,
+            and many others. Additionally, organizations can develop custom connectors
+            for proprietary systems, making the connector ecosystem highly flexible.
+          3: |
+            This is incorrect. Graph connectors do not replace external data sources
+            or require content migration into SharePoint. They create a bridge that
+            ingests and indexes external content within Microsoft Graph while the
+            source system continues to operate as the system of record. The external
+            platform remains in use; Graph connectors simply make its content
+            discoverable within the M365 ecosystem and available to Copilot.

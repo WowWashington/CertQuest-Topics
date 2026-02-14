@@ -1,0 +1,635 @@
+domain: 3
+domain_name: "Data Preparation and Processing"
+
+scenarios:
+  - id: bigquery_ml_data_preparation
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Data Preparation and Processing - BigQuery for ML Data Preparation"
+    themes:
+      standard:
+        title: "THE DATA WAREHOUSE FOUNDATION"
+        narrative: |
+          A telecommunications company wants to build a customer lifetime value prediction
+          model using data stored in BigQuery. The relevant data is spread across seven
+          tables: customer demographics (12 million rows), billing history (890 million
+          rows spanning 5 years), call detail records (15 billion rows), service tickets
+          (45 million rows), plan changes (28 million rows), network usage (200 billion
+          rows), and marketing campaign responses (18 million rows).
+
+          The data science team initially attempted to extract all data to CSV files and
+          load them into pandas DataFrames on a Vertex AI Workbench notebook with 64 GB
+          RAM. The extraction timed out after 4 hours, and even partial data overwhelmed
+          the notebook's memory. The team needs to create a feature-rich training dataset
+          by joining and aggregating these tables, computing features like average monthly
+          spend, trend in usage over 6 months, ticket frequency, plan upgrade history, and
+          campaign responsiveness.
+
+          The final training dataset should have one row per customer with approximately
+          150 engineered features and the target variable of actual lifetime value computed
+          from future billing data. Processing must complete within a reasonable time window
+          and be reproducible for monthly model retraining.
+        choices:
+          - text: "Use Dataflow to read from BigQuery, perform all joins and aggregations in Apache Beam pipelines, and write the feature table back to BigQuery for training data export."
+          - text: "Perform all feature engineering in BigQuery SQL using window functions, aggregations, and joins, materializing intermediate results as tables and the final feature table as a materialized view or table that Vertex AI can read directly for training."
+          - text: "Use Spark on Dataproc to read from BigQuery via the BigQuery connector, perform distributed joins and aggregations, and write the results to Cloud Storage as Parquet files for training."
+          - text: "Partition the data by customer ID, export each partition to Cloud Storage, and process partitions in parallel using Cloud Functions with pandas."
+        success_text: |
+          Optimal data preparation strategy, Engineer. BigQuery SQL is purpose-built for
+          exactly this type of large-scale analytical workload. Window functions efficiently
+          compute temporal features like 6-month usage trends, aggregations compute statistics
+          like average monthly spend and ticket frequency, and joins across the seven tables
+          execute within BigQuery's massively parallel engine without extracting any data.
+          Materializing intermediate results as tables avoids recomputing expensive joins.
+          The final feature table can be read directly by Vertex AI training jobs through
+          the BigQuery data source integration, eliminating data export entirely. BigQuery
+          processes petabytes of data in minutes, making this approach orders of magnitude
+          faster than extracting data to external tools.
+        failure_texts:
+          0: |
+            While Dataflow can read from BigQuery, implementing complex multi-table joins and
+            window function aggregations in Apache Beam pipelines is significantly more complex
+            and less performant than using BigQuery SQL directly. Beam's programming model is
+            optimized for streaming and transformation, not for the analytical SQL operations
+            needed here. Writing the data back to BigQuery adds unnecessary data movement when
+            BigQuery can perform the computation internally. This approach adds engineering
+            complexity without performance benefits.
+          2: |
+            Spark on Dataproc introduces an unnecessary intermediate processing layer. Reading
+            data from BigQuery into Spark, processing it, and writing to Cloud Storage involves
+            two data movement steps that BigQuery can avoid entirely. Dataproc clusters require
+            provisioning and management, and the BigQuery connector has limitations on pushdown
+            predicates. For analytical SQL workloads over BigQuery data, native BigQuery
+            processing is faster, simpler, and cheaper.
+          3: |
+            Partitioning by customer ID and processing with Cloud Functions is architecturally
+            unsound. Cloud Functions have memory limits of 32 GB and execution time limits of
+            60 minutes, which are insufficient for processing customers with extensive history.
+            The 15 billion row call detail records table alone cannot be efficiently partitioned
+            and distributed to Cloud Functions. This approach also loses the ability to perform
+            cross-customer aggregations needed for normalization and relative feature computation.
+
+  - id: dataflow_apache_beam_pipelines
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Data Preparation and Processing - Dataflow and Apache Beam"
+    themes:
+      standard:
+        title: "THE STREAMING PIPELINE"
+        narrative: |
+          An e-commerce platform needs to build a real-time feature pipeline that feeds
+          their recommendation and fraud detection models. The pipeline must process three
+          data streams simultaneously: clickstream events from the website at 50,000 events
+          per second, transaction events at 2,000 per second, and inventory update events
+          at 500 per second. Features must be computed in near-real-time and written to
+          Vertex AI Feature Store for online serving.
+
+          The required features include sliding window aggregations such as number of page
+          views in the last 5 minutes, total cart value in the last hour, and purchase
+          frequency in the last 24 hours. Session-level features like session duration and
+          pages per session require sessionization logic. Cross-stream features like the
+          ratio of views to purchases per product require joining the clickstream and
+          transaction streams.
+
+          The pipeline must handle late-arriving data since mobile app events can arrive
+          up to 10 minutes after they occur due to connectivity issues. The system must
+          also handle traffic spikes during flash sales when clickstream volume can increase
+          5x. The current batch-based feature computation runs nightly and the product team
+          wants features updated within 2 minutes of the underlying events.
+        choices:
+          - text: "Build the pipeline using Apache Beam on Dataflow with sliding windows for temporal aggregations, session windows for sessionization, and CoGroupByKey for cross-stream joins, using watermarks and allowed lateness to handle late-arriving data, with Dataflow autoscaling for traffic spikes."
+          - text: "Use Pub/Sub to collect all three streams, process them in Cloud Functions that compute features per event, and write directly to Feature Store, using Cloud Memorystore (Redis) for maintaining window state."
+          - text: "Use Apache Kafka on GKE for stream ingestion with Kafka Streams for processing, implementing custom windowing logic and state management in the Kafka Streams application."
+          - text: "Process each stream independently in separate Dataflow pipelines and use BigQuery streaming inserts to combine the streams, running scheduled BigQuery queries to compute cross-stream features every 2 minutes."
+        success_text: |
+          Well-designed streaming architecture, Engineer. Apache Beam on Dataflow is the
+          ideal choice for this multi-stream feature pipeline. Beam's windowing primitives
+          directly express the required sliding windows, session windows, and fixed windows
+          without custom implementation. CoGroupByKey enables efficient cross-stream joins
+          for features like view-to-purchase ratios. Beam's watermark and allowed lateness
+          mechanisms handle the 10-minute late-arriving mobile events gracefully, ensuring
+          features are eventually consistent without blocking the pipeline. Dataflow's
+          autoscaling automatically handles the 5x traffic spikes during flash sales by
+          adding workers and redistributing work. The pipeline outputs to Feature Store for
+          online serving with sub-2-minute feature freshness.
+        failure_texts:
+          1: |
+            Cloud Functions for stream processing cannot maintain windowed state across
+            invocations. Each function execution is stateless, requiring an external state
+            store like Redis for window aggregations. This creates race conditions when
+            multiple function instances update the same window simultaneously at 50,000
+            events per second. Session windows and cross-stream joins are extremely difficult
+            to implement correctly with stateless functions and external state. This approach
+            also lacks the built-in late data handling that Beam provides.
+          2: |
+            Running Kafka on GKE and implementing Kafka Streams introduces significant
+            operational overhead for managing the Kafka cluster, Zookeeper, and the streams
+            application. Custom windowing and state management in Kafka Streams requires more
+            code than Beam's declarative windowing primitives. GKE scaling for Kafka Streams
+            requires manual partition rebalancing, whereas Dataflow handles autoscaling
+            transparently. The operational burden of managing Kafka infrastructure detracts
+            from feature engineering work.
+          3: |
+            Separate pipelines with BigQuery as the joining layer introduces unnecessary
+            latency and complexity. BigQuery streaming inserts have a delay before data is
+            available for queries, and running scheduled queries every 2 minutes creates
+            inefficient polling. Cross-stream features computed in BigQuery lag behind the
+            individual stream features, creating inconsistency. BigQuery is also expensive
+            for high-frequency scheduled queries on streaming data compared to doing the
+            join in the streaming pipeline itself.
+
+  - id: feature_engineering_techniques
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Data Preparation and Processing - Feature Engineering"
+    themes:
+      standard:
+        title: "THE FEATURE FACTORY"
+        narrative: |
+          A ride-sharing company is building a dynamic pricing model that predicts demand
+          in real-time for each geographic zone. The raw data available includes historical
+          ride requests with timestamps and GPS coordinates, weather data from an external
+          API, local event schedules from a venue database, traffic congestion indices from
+          Google Maps, driver supply positions updated every 30 seconds, and historical
+          pricing and corresponding demand elasticity.
+
+          The current model uses basic features like hour of day, day of week, and current
+          ride request count per zone. Model accuracy is 62%, and the pricing team believes
+          feature engineering is the biggest opportunity for improvement. The challenge is
+          that demand patterns are highly nonlinear and interact across dimensions. For
+          example, a concert ending at 11 PM on a rainy Friday creates a demand spike that
+          is far larger than the sum of the individual effects of late night, rain, and
+          events.
+
+          The team needs to engineer features that capture these complex interactions while
+          keeping the feature set manageable for real-time inference. The model must generate
+          predictions within 500 milliseconds to update pricing dynamically.
+        choices:
+          - text: "Use one-hot encoding for all categorical features including hour, day, weather, and event type, creating a high-dimensional sparse feature vector that lets the model learn all interactions implicitly."
+          - text: "Use raw numerical values for all features including hour as 0-23, day as 1-7, and temperature in degrees, normalizing each to zero mean and unit variance for model stability."
+          - text: "Apply polynomial feature expansion to generate all second and third-order interaction terms between the raw features, creating thousands of interaction features that explicitly model nonlinear relationships."
+          - text: "Engineer cyclical encodings for temporal features using sine and cosine transforms, create geospatial features with hexagonal grid aggregations, build interaction features between weather severity and event proximity, compute rolling demand statistics at multiple time scales, and derive supply-demand ratio features from driver positions relative to request volume per zone."
+        success_text: |
+          Comprehensive feature engineering, Engineer. Cyclical encodings using sine and
+          cosine transforms correctly represent the circular nature of time, ensuring that
+          11 PM and 1 AM are treated as close together rather than far apart as raw hour
+          values would suggest. Hexagonal grid aggregations capture spatial demand patterns
+          at an appropriate geographic resolution. Weather-event interaction features
+          explicitly model the nonlinear demand amplification when bad weather coincides with
+          large events. Rolling statistics at multiple time scales such as 5-minute, 30-minute,
+          and 2-hour windows capture both immediate surges and sustained trends. Supply-demand
+          ratio features directly encode the market dynamics that drive pricing. This
+          feature set captures the complex interactions while remaining computationally
+          feasible for 500-millisecond inference.
+        failure_texts:
+          0: |
+            One-hot encoding temporal features like hour creates 24 independent binary features
+            that cannot represent the cyclical relationship between hours. Hour 23 and hour 0
+            are adjacent in time but have maximally different one-hot representations. The
+            high-dimensional sparse vector from one-hot encoding all categoricals creates
+            computational overhead for real-time inference and does not explicitly capture the
+            critical cross-feature interactions. The model must learn all interactions from
+            data alone, requiring exponentially more training examples.
+          1: |
+            Raw numerical values for temporal features misrepresent their cyclical nature.
+            Hour 23 and hour 0 differ by 23 numerically but by 1 hour in reality. Day 7 and
+            day 1 similarly have a large numerical gap despite being adjacent. Simple
+            normalization does not fix this fundamental representational issue. This approach
+            also provides no explicit interaction features, leaving the model to discover
+            nonlinear demand patterns entirely from raw inputs, which limits accuracy and
+            requires more training data.
+          2: |
+            Polynomial feature expansion to third order creates a combinatorial explosion of
+            features. With even 20 raw features, third-order interactions produce tens of
+            thousands of terms, most of which are meaningless noise. This creates
+            multicollinearity issues, increases overfitting risk, and dramatically increases
+            inference time, likely violating the 500-millisecond latency requirement. Domain-
+            informed interaction features are far more effective than brute-force polynomial
+            expansion because they target the interactions known to matter.
+
+  - id: handling_missing_data_outliers
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Data Preparation and Processing - Handling Missing Data and Outliers"
+    themes:
+      standard:
+        title: "THE IMPERFECT DATASET"
+        narrative: |
+          A healthcare analytics team is preparing a dataset to predict patient readmission
+          risk within 30 days of hospital discharge. The dataset contains 2.4 million
+          patient discharge records from 50 hospitals over 4 years. Data quality assessment
+          reveals significant issues across multiple features.
+
+          Lab results like blood glucose and creatinine levels are missing for 28% of records
+          because not all patients receive the same tests. These values are missing not at
+          random; sicker patients tend to have more lab tests ordered. The length of stay
+          feature has outliers with values up to 365 days from long-term care patients who
+          are clinically different from the acute care population the model targets.
+          Insurance type has 5% missing values that appear to be missing completely at random
+          due to data entry errors. Medication count shows a bimodal distribution with a
+          spike at zero from records where medication data was not transferred from the
+          pharmacy system.
+
+          The team needs a data preparation strategy that handles each issue appropriately
+          without introducing bias or losing important clinical signal. The model will be
+          used for clinical decision support, so data integrity is critical.
+        choices:
+          - text: "Drop all records with any missing values to ensure a clean dataset, and remove all records with length of stay above 30 days as outliers."
+          - text: "Impute all missing values with the column median, clip length of stay at the 99th percentile, and treat the zero-medication records as valid data points."
+          - text: "For lab results, use multiple imputation by chained equations (MICE) and add binary missingness indicators since missingness is informative. For length of stay outliers, filter to acute care discharges using diagnosis codes rather than arbitrary thresholds. For insurance type, impute with the mode since it is missing completely at random. For medication count, create a separate binary feature indicating whether pharmacy data was available and impute zeros with the conditional median for records missing pharmacy integration."
+          - text: "Use a single imputation method like k-nearest neighbors for all missing values to maintain consistency, and apply a standard z-score filter removing any values beyond 3 standard deviations for all numerical features."
+        success_text: |
+          Clinically sound data preparation, Engineer. Each issue receives a tailored strategy
+          matching its root cause. MICE for lab results captures the complex relationships
+          between lab values while the missingness indicators preserve the informative signal
+          that sicker patients have more tests, which itself predicts readmission. Filtering
+          by diagnosis codes instead of arbitrary length-of-stay thresholds correctly separates
+          the target population of acute care patients from long-term care patients whose
+          readmission patterns are clinically different. Mode imputation is appropriate for
+          the truly random insurance type missingness. Distinguishing genuine zero-medication
+          patients from data integration failures prevents systematic bias in the medication
+          feature. This approach preserves clinical signal at every step.
+        failure_texts:
+          0: |
+            Dropping all records with any missing values would eliminate at least 28% of the
+            dataset due to lab result missingness alone. Since missingness correlates with
+            patient acuity, dropping these records systematically removes the sickest patients,
+            creating severe selection bias. The resulting model would perform poorly on high-
+            risk patients, precisely the population where readmission prediction is most
+            valuable. Removing records above 30-day length of stay uses an arbitrary threshold
+            rather than a clinical criterion.
+          1: |
+            Median imputation for lab results ignores the informative missingness pattern and
+            the relationships between lab values. Imputing creatinine with the population
+            median for patients who were tested versus not tested conflates clinically different
+            groups. Clipping length of stay at the 99th percentile is an arbitrary statistical
+            threshold that does not distinguish between legitimate long stays and data quality
+            issues. Treating zero-medication records as valid when many result from data
+            integration failures introduces systematic bias into a clinically important feature.
+          3: |
+            Applying a single imputation method uniformly ignores the different missingness
+            mechanisms at play. KNN imputation for lab results does not account for the
+            informative missingness pattern and does not create missingness indicators. A
+            uniform z-score filter for all numerical features is inappropriate because some
+            features like length of stay have legitimate extreme values for specific patient
+            populations. Standardized outlier removal can discard clinically meaningful data
+            points that a domain-informed approach would correctly retain.
+
+  - id: data_validation_tfdv
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Data Preparation and Processing - Data Validation with TFDV"
+    themes:
+      standard:
+        title: "THE SILENT DATA CORRUPTION"
+        narrative: |
+          A fintech company's credit scoring model has been in production for eight months
+          and shows gradually declining performance. The model AUC-ROC has dropped from
+          0.87 to 0.79 over the past three months. The ML team suspects data quality issues
+          but the data pipeline has not been modified during this period.
+
+          Investigation reveals that the feature pipeline ingests data from 12 upstream
+          sources including credit bureaus, bank transaction feeds, employment verification
+          services, and internal application data. These sources update their schemas and
+          data formats independently without coordinating with the ML team. Historical
+          analysis shows that three months ago, one credit bureau changed their scoring
+          scale from 300-850 to 0-100, an employment verification service started returning
+          null for self-employed applicants instead of a special code, and the bank
+          transaction categorization added five new transaction types that the feature
+          pipeline maps to a catch-all category.
+
+          The team needs a proactive data validation system that detects these types of
+          changes before they corrupt model training and serving data. The system must
+          validate both batch training data and streaming serving data against expected
+          schemas and statistical properties.
+        choices:
+          - text: "Implement TensorFlow Data Validation (TFDV) to generate a schema from the training data baseline, set expected ranges and distributions for each feature, configure anomaly detection thresholds for distributional drift, validate both training datasets and serving requests against the schema, and integrate validation into the CI/CD pipeline so that schema violations block model retraining and trigger alerts."
+          - text: "Add unit tests to the feature pipeline that check for null values and verify that all features are within expected ranges using hard-coded min/max thresholds."
+          - text: "Monitor model performance metrics daily and trigger investigation when AUC-ROC drops below a threshold, addressing data issues reactively as they are discovered."
+          - text: "Implement Great Expectations library to validate data at each stage of the pipeline, defining expectation suites for schema compliance, null rates, and value ranges for each upstream source independently."
+        success_text: |
+          Proactive data validation strategy, Engineer. TFDV is specifically designed for
+          ML data validation and integrates seamlessly with the TensorFlow ecosystem and
+          Vertex AI pipelines. Schema generation from the training baseline automatically
+          captures expected feature types, ranges, and distributions. The anomaly detection
+          for distributional drift would have caught the credit bureau scale change as a
+          dramatic shift in that feature's distribution. Null rate monitoring would have
+          detected the employment verification change immediately. New categorical values
+          would be flagged as unexpected categories. Integrating validation into CI/CD
+          ensures that corrupted data never reaches model training, and validating serving
+          requests prevents silently degraded predictions. TFDV provides a unified framework
+          for training-serving skew detection that is critical for production ML.
+        failure_texts:
+          1: |
+            Hard-coded unit tests with static min/max thresholds are brittle and cannot detect
+            distributional shifts within the valid range. The credit bureau scale change from
+            300-850 to 0-100 would trigger a range check, but a more subtle shift in
+            distribution within the same range would not. Unit tests also cannot detect
+            training-serving skew or new categorical values without being updated manually.
+            This approach requires constant maintenance as data evolves and misses the
+            statistical anomaly detection that TFDV provides automatically.
+          2: |
+            Reactive monitoring based on model performance allows data corruption to impact
+            predictions for weeks or months before detection. In the described scenario, three
+            months of degraded predictions affected real customers before the team noticed.
+            Model performance metrics are lagging indicators that reflect the cumulative effect
+            of potentially multiple data issues, making root cause analysis difficult. Proactive
+            data validation detects issues at ingestion time, before they affect any predictions.
+          3: |
+            Great Expectations is a strong data validation tool but lacks TFDV's ML-specific
+            capabilities. It does not provide training-serving skew detection, which would
+            have caught differences between training data statistics and live serving data.
+            It also does not integrate natively with TFX pipelines, Vertex AI, or the broader
+            TensorFlow ecosystem. Validating each upstream source independently misses cross-
+            source consistency issues and does not provide the unified schema management that
+            TFDV offers for the complete feature set.
+
+  - id: vertex_ai_feature_store
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Data Preparation and Processing - Feature Store"
+    themes:
+      standard:
+        title: "THE FEATURE MANAGEMENT CHALLENGE"
+        narrative: |
+          A large bank operates 22 ML models in production across fraud detection, credit
+          risk, marketing personalization, and customer service routing. These models share
+          many common features: 45 features are used by 3 or more models, and 12 features
+          are used by more than 10 models. Currently, each model team computes their own
+          features independently, leading to inconsistencies, duplicated effort, and
+          training-serving skew.
+
+          Specific problems include: the fraud team and credit risk team compute average
+          monthly balance differently with different lookback periods, leading to
+          inconsistent predictions when a customer is evaluated by both models. Feature
+          computation for training uses batch SQL queries in BigQuery while serving features
+          are computed on-the-fly from cached data, causing training-serving skew. When the
+          marketing team discovers a valuable new feature, it takes three months to propagate
+          it to other teams that could benefit. Point-in-time correctness is violated in
+          several training pipelines, leading to data leakage that inflates offline metrics
+          but degrades production performance.
+
+          The platform team needs a centralized solution that addresses feature consistency,
+          reuse, training-serving parity, and point-in-time correct feature retrieval.
+        choices:
+          - text: "Create a shared BigQuery dataset with standardized feature computation views that all teams query, implementing row-level security for access control and scheduled materialization for performance."
+          - text: "Deploy Vertex AI Feature Store as the centralized feature platform, defining feature entities and feature groups with standardized computation logic, using offline serving for point-in-time correct training data retrieval and online serving for low-latency production inference, with feature monitoring for drift detection across all consuming models."
+          - text: "Build a custom feature platform using Redis for online serving and BigQuery for offline serving, with a Python library that standardizes feature computation logic shared across all teams."
+          - text: "Standardize feature computation by creating a shared Dataflow pipeline that computes all features centrally and writes them to both BigQuery for training and Cloud Memorystore for serving."
+        success_text: |
+          Strategic feature management decision, Engineer. Vertex AI Feature Store addresses
+          every identified problem as a managed service. Standardized feature definitions
+          eliminate the inconsistent computations between teams like the different balance
+          lookback periods. The dual online and offline serving modes ensure training-serving
+          parity: the same feature values served at inference time are the ones used during
+          training. Point-in-time correct retrieval for offline training data prevents data
+          leakage by returning only feature values that were available at each historical
+          prediction time. Feature sharing is built-in through the centralized registry,
+          reducing the three-month propagation time to immediate discovery. Feature monitoring
+          detects drift across all consuming models from a single dashboard.
+        failure_texts:
+          0: |
+            Shared BigQuery views address feature consistency for training but do not solve
+            the training-serving skew problem. BigQuery is not designed for the low-latency
+            online serving that production models require. Materialized views improve query
+            performance but do not provide point-in-time correct historical feature retrieval
+            for training. This approach also lacks the feature discovery, versioning, and
+            monitoring capabilities that a feature store provides. Row-level security adds
+            complexity without solving the core feature management challenges.
+          2: |
+            Building a custom feature platform with Redis and BigQuery requires significant
+            engineering investment and ongoing maintenance. The team would need to build the
+            synchronization logic between online and offline stores, implement point-in-time
+            retrieval, create monitoring infrastructure, and maintain the shared Python
+            library. This recreates much of what Vertex AI Feature Store provides as a managed
+            service. Custom platforms also tend to accumulate technical debt as teams extend
+            them in incompatible ways.
+          3: |
+            A shared Dataflow pipeline writing to both BigQuery and Memorystore is fragile and
+            creates a single point of failure. If the pipeline fails, both training and serving
+            features are affected. This approach also does not provide point-in-time correct
+            historical feature retrieval since Memorystore only stores current values. Feature
+            discovery and governance are not addressed, and adding new features requires
+            modifying a centralized pipeline that affects all downstream consumers.
+
+  - id: data_sampling_strategies
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Data Preparation and Processing - Data Sampling Strategies"
+    themes:
+      standard:
+        title: "THE SAMPLING DILEMMA"
+        narrative: |
+          A social media company is building a content recommendation model using interaction
+          data from their platform. The full dataset contains 50 billion user-content
+          interactions over the past year from 300 million users. Training on the complete
+          dataset is computationally prohibitive even with distributed training, so the team
+          must design a sampling strategy.
+
+          Several complicating factors exist. The interaction distribution follows a power
+          law: 2% of users generate 40% of all interactions, while 60% of users have fewer
+          than 50 interactions. Similarly, 1% of content items receive 35% of all
+          interactions while millions of items receive fewer than 10. Temporal patterns are
+          important since interaction patterns shift over the year with trending topics and
+          seasonal content. The platform added a new video format six months ago that now
+          accounts for 25% of interactions but has different engagement patterns than older
+          content types.
+
+          The model must perform well across all user segments including both power users and
+          casual browsers, across all content types including the new video format, and
+          across different time periods. A naive random sample of 1% would yield 500 million
+          interactions, which is computationally feasible for training.
+        choices:
+          - text: "Take a simple random 1% sample of all interactions, relying on the large absolute size of 500 million examples to ensure adequate representation of all segments."
+          - text: "Sample only the most recent 3 months of data to prioritize temporal relevance, using a random 4% sample from this period to achieve a similar dataset size."
+          - text: "Sample interactions from power users only since they provide the richest behavioral signal with the most diverse interaction patterns."
+          - text: "Use stratified sampling across user activity tiers, content types, and time periods: oversample low-activity users and rare content types to ensure representation, apply temporal weighting to prioritize recent data while maintaining historical diversity, and separately sample the new video format interactions at a higher rate to ensure the model learns the new engagement patterns."
+        success_text: |
+          Comprehensive sampling strategy, Engineer. Stratified sampling across multiple
+          dimensions ensures the model learns from all segments of the platform. Oversampling
+          low-activity users compensates for the power-law distribution that would otherwise
+          leave casual browsers underrepresented in a random sample. Oversampling rare content
+          types prevents the long tail of content from being excluded, which is critical for
+          recommendation diversity. Temporal weighting balances recency relevance with
+          historical pattern learning. Separately sampling the new video format at a higher
+          rate ensures the model has sufficient examples to learn the different engagement
+          patterns of this growing content type. This strategy produces a training set that
+          is representative of the platform's full diversity, not just its most common patterns.
+        failure_texts:
+          0: |
+            Simple random sampling from a power-law distribution severely underrepresents the
+            long tail. A 1% random sample of users with fewer than 50 interactions yields
+            less than one interaction per user, effectively excluding 60% of the user base from
+            training data. Similarly, millions of content items with fewer than 10 interactions
+            would have near-zero probability of appearing in the sample. The model would
+            overfit to power user behavior and popular content, performing poorly on the
+            majority of users and the content catalog.
+          1: |
+            Sampling only the most recent 3 months discards the seasonal patterns and long-term
+            behavioral signals present in the full year of data. This is especially problematic
+            because the new video format was introduced 6 months ago, meaning only 3 months of
+            its maturation would be captured. Seasonal content patterns for holidays, sports
+            events, and cultural moments would be entirely missing. The model would also lack
+            the historical context needed to understand user preference evolution over time.
+          2: |
+            Sampling only power users creates a severely biased training set. Power users
+            represent 2% of the user base but have fundamentally different interaction patterns
+            from the 60% of casual users. A model trained on power user behavior would over-
+            recommend niche content and high-engagement patterns that are irrelevant to casual
+            browsers. This approach also excludes the new user experience entirely, making the
+            model useless for the critical onboarding phase where content recommendation has
+            the highest impact on retention.
+
+  - id: class_imbalance_handling
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Data Preparation and Processing - Class Imbalance Handling"
+    themes:
+      standard:
+        title: "THE NEEDLE IN THE HAYSTACK"
+        narrative: |
+          A cybersecurity company is building an ML model to detect advanced persistent
+          threats in enterprise network traffic. The model analyzes network flow records
+          to identify malicious command-and-control communications. The training dataset
+          contains 2.8 billion normal network flows and only 4,200 confirmed malicious
+          flows, representing a class ratio of approximately 670,000 to 1.
+
+          The malicious flows were painstakingly labeled by security analysts over two years
+          of incident investigations. Each confirmed threat represents a sophisticated attack
+          that evaded existing signature-based detection. The malicious examples span 15
+          different attack families with varying network behavior patterns. Some attack
+          families have fewer than 50 examples.
+
+          The model must achieve extremely high recall since missing a single advanced threat
+          can compromise an entire enterprise network. However, the false positive rate must
+          remain below 0.001% because even at that rate the volume of normal traffic means
+          hundreds of false alerts per day. The team needs a strategy to handle this extreme
+          class imbalance while preserving the diversity of attack patterns.
+        choices:
+          - text: "Apply SMOTE to the malicious class to generate synthetic minority examples until the classes are balanced 50/50, then train a standard classifier on the balanced dataset."
+          - text: "Use random undersampling to reduce the majority class to 42,000 examples (10x the minority class), creating a more manageable dataset that preserves all real malicious examples."
+          - text: "Use a combination approach: apply class-weighted loss functions that heavily penalize missed threats, use targeted oversampling with SMOTE only within each attack family to preserve family diversity, train an ensemble of models each using a different random subsample of normal traffic with all malicious examples, and apply anomaly detection as a complementary first-stage filter to catch novel attack patterns not represented in the labeled data."
+          - text: "Generate synthetic malicious network flows using a generative adversarial network trained on the 4,200 real examples, creating 1 million synthetic malicious flows to better balance the dataset."
+        success_text: |
+          Excellent multi-strategy approach, Engineer. Class-weighted loss functions directly
+          address the imbalance during training by making each malicious example count
+          hundreds of thousands of times more than normal examples. SMOTE within attack
+          families preserves the diversity of attack patterns by generating synthetic examples
+          that interpolate between examples of the same attack type, rather than mixing
+          different attack families. The ensemble approach with different normal traffic
+          subsamples ensures the model sees the full diversity of normal behavior across
+          ensemble members. Anomaly detection as a first-stage filter catches novel threats
+          that are not represented in the 15 known attack families, providing defense against
+          zero-day attacks. This layered strategy addresses the imbalance from multiple
+          angles while preserving the precious diversity of malicious examples.
+        failure_texts:
+          0: |
+            SMOTE to 50/50 balance is extremely dangerous with only 4,200 real examples against
+            2.8 billion normal flows. Generating hundreds of millions of synthetic malicious
+            examples from 4,200 originals would create massive amounts of unrealistic data.
+            SMOTE interpolates between existing examples, but with some attack families having
+            fewer than 50 examples, the synthetic data would be repetitive and fail to represent
+            the true diversity of attacks. The resulting model would overfit to the synthetic
+            patterns rather than learning genuine threat signatures.
+          1: |
+            Undersampling to 42,000 normal examples discards 99.9999% of normal traffic
+            patterns. Normal network behavior is extraordinarily diverse, including internal
+            services, cloud APIs, CDN traffic, VPN connections, and thousands of legitimate
+            protocols. Keeping only 42,000 examples cannot represent this diversity, causing
+            the model to generate massive numbers of false positives on normal traffic it
+            never saw during training. At 2.8 billion flows, even 0.001% false positive rate
+            means 28,000 false alerts daily; poor normal traffic representation would make
+            this much worse.
+          3: |
+            GANs trained on only 4,200 examples with 15 different attack patterns would
+            likely produce mode collapse, generating synthetic samples that cluster around a
+            few dominant patterns rather than representing all 15 attack families. Attack
+            families with fewer than 50 real examples provide insufficient training signal for
+            a GAN to learn their distribution. The generated flows may also not capture the
+            subtle temporal and protocol-level patterns that distinguish real threats from
+            normal traffic, leading to a model that detects synthetic patterns rather than
+            real attacks.
+
+  - id: data_augmentation_techniques
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Data Preparation and Processing - Data Augmentation"
+    themes:
+      standard:
+        title: "THE AUGMENTATION ARSENAL"
+        narrative: |
+          A retail company is building a visual search system that allows customers to take
+          photos of products they see in the real world and find matching items in the
+          company's catalog. The catalog contains 500,000 products, each with 3 to 8
+          professional studio photos. The challenge is that customer-submitted photos differ
+          dramatically from studio images: they are taken with phone cameras in variable
+          lighting, often at awkward angles, with cluttered backgrounds, and sometimes
+          partially occluded by the customer's hand or other objects.
+
+          The team has collected 50,000 customer-submitted photos with product matches for
+          evaluation, but this is insufficient for training the retrieval model that needs
+          to learn invariance to all the real-world variations. The studio catalog photos
+          are abundant but do not represent the diversity of conditions in customer photos.
+          The model is an embedding network trained with contrastive learning that must
+          produce similar embeddings for studio photos and customer photos of the same product.
+
+          Training data augmentation must bridge the domain gap between studio images and
+          real-world customer photos without introducing artifacts that confuse the model.
+        choices:
+          - text: "Apply standard augmentation including random horizontal flips, rotations up to 15 degrees, color jitter, and random crops to the studio photos, which will approximate the variation in customer photos."
+          - text: "Apply domain-specific augmentation that simulates real-world conditions: random perspective transforms to mimic phone camera angles, aggressive brightness and contrast variations to simulate variable lighting, random background replacement using cutout and paste techniques, partial occlusion masks to simulate objects blocking part of the product, camera noise injection to simulate phone camera quality, and motion blur to simulate hand movement during capture."
+          - text: "Use a CycleGAN to transform studio photos into customer-photo style, generating unlimited realistic training pairs by converting every catalog image to look like it was taken by a phone camera in real-world conditions."
+          - text: "Skip augmentation and instead invest in collecting 500,000 customer-submitted photos to match the studio image count, providing real-world variation rather than synthetic approximations."
+        success_text: |
+          Targeted augmentation strategy, Engineer. Each augmentation technique directly
+          addresses a specific domain gap between studio and real-world photos. Perspective
+          transforms simulate the varied angles of phone photography. Brightness and contrast
+          variations replicate the unpredictable lighting conditions outside a studio.
+          Background replacement with cutout and paste teaches the model to focus on the
+          product rather than the background. Partial occlusion masks build robustness to
+          hands and objects blocking the product. Camera noise and motion blur simulate the
+          quality limitations of phone cameras. Together, these augmentations create a
+          continuous bridge between the studio domain and the customer photo domain, enabling
+          the contrastive learning objective to produce embeddings that are invariant to
+          acquisition conditions.
+        failure_texts:
+          0: |
+            Standard augmentation techniques are too mild to bridge the significant domain gap
+            between professional studio photos and real-world customer photos. Small rotations
+            and color jitter do not simulate the dramatic differences in perspective, lighting,
+            background clutter, and image quality. The model would still learn features tied
+            to the studio domain and fail to generalize to customer photos. The augmentation
+            must specifically target the known sources of variation between the two domains.
+          2: |
+            CycleGAN style transfer is an appealing idea but has practical limitations.
+            Training a CycleGAN to produce realistic phone-camera-style images from studio
+            photos requires a large paired or unpaired dataset of both domains, which is the
+            data scarcity problem being solved. CycleGANs also tend to introduce subtle
+            artifacts that may confuse the retrieval model, and they cannot reliably simulate
+            all the variations including partial occlusion, background clutter, and perspective
+            changes. Direct augmentation provides more controlled and diverse transformations.
+          3: |
+            Collecting 500,000 real customer photos with accurate product matches is
+            prohibitively expensive and time-consuming. Each photo requires a customer to
+            photograph a specific product and correctly identify it in the catalog, then a
+            human reviewer must verify the match. At scale, this could cost millions of dollars
+            and take years. Augmentation provides a practical and immediate solution that can
+            be refined iteratively as real customer photos are gradually collected over time.

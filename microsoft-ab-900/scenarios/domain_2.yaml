@@ -1,0 +1,916 @@
+domain: 2
+domain_name: "Data Protection and Governance for Microsoft 365 and Copilot"
+
+scenarios:
+  - id: purview_information_protection_overview
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Microsoft Purview - Information Protection Overview"
+    themes:
+      standard:
+        title: "THE PURVIEW OF DATA PROTECTION"
+        narrative: |
+          You are Sarah Chen, a compliance administrator at Northern Pacific Bank, a
+          regional banking institution with 3,200 employees. The bank is preparing to
+          deploy Microsoft 365 Copilot to relationship managers and financial analysts.
+          Before the deployment can proceed, the Chief Compliance Officer requires a
+          thorough review of the data protection framework that will govern how Copilot
+          interacts with the bank's sensitive financial data.
+
+          The CCO is particularly concerned about Microsoft Purview, the compliance and
+          governance suite within Microsoft 365. She wants to understand what Purview
+          offers for protecting sensitive information in the context of Copilot. The bank
+          handles customer financial records, loan applications, credit reports, and
+          internal risk assessments, all of which require strict data handling controls.
+
+          You have been asked to present the key components of Microsoft Purview
+          Information Protection to the compliance committee, with a focus on how these
+          capabilities help govern Copilot's access to and handling of sensitive data.
+
+          Which of the following best describes Microsoft Purview Information Protection
+          and its role in a Copilot deployment?
+        choices:
+          - text: "Microsoft Purview Information Protection is a third-party add-on tool that must be purchased separately from Microsoft 365 and installed on each endpoint before Copilot can be safely deployed."
+          - text: "Microsoft Purview Information Protection is an integrated suite of capabilities within Microsoft 365 that includes sensitivity labels, data classification, encryption, and access controls to protect sensitive content across M365 services, and these protections are respected by Copilot when it accesses organizational data."
+          - text: "Microsoft Purview Information Protection only provides compliance reporting and does not actively protect data or enforce policies on how Copilot accesses sensitive information."
+          - text: "Microsoft Purview Information Protection automatically blocks all Copilot access to any document containing financial data, making it impossible for Copilot to assist users working with regulated content."
+        success_text: |
+          Correct, Administrator. Microsoft Purview Information Protection is a built-in
+          suite of data protection capabilities within the Microsoft 365 ecosystem. It
+          provides sensitivity labels that classify and protect documents based on their
+          content and sensitivity level, data classification tools that automatically
+          identify sensitive information types, encryption that protects content at rest
+          and in transit, and access controls that restrict who can view or edit
+          protected content. Critically for the AB-900 exam, these Purview protections
+          are respected by Microsoft 365 Copilot. When Copilot accesses organizational
+          data through Microsoft Graph, it honors sensitivity labels, encryption
+          policies, and access controls. This means that a well-configured Purview
+          environment provides a governance framework that extends naturally to Copilot,
+          ensuring that the AI assistant operates within the same compliance boundaries
+          as the rest of the M365 platform.
+        failure_texts:
+          0: |
+            This is incorrect. Microsoft Purview Information Protection is not a
+            third-party add-on. It is an integrated component of the Microsoft 365
+            platform, available as part of various M365 subscription tiers including
+            E3, E5, and with certain standalone Purview licenses. It does not require
+            separate purchase or per-endpoint installation to function with Copilot.
+          2: |
+            This is incorrect. Microsoft Purview Information Protection goes far beyond
+            compliance reporting. It actively protects data through sensitivity labels,
+            encryption, access restrictions, and Data Loss Prevention policies. These
+            protections are enforced in real time and are respected by Copilot when
+            accessing organizational content. Purview is both a compliance reporting
+            and an active data protection platform.
+          3: |
+            This is incorrect. Purview does not blanketly block Copilot access to all
+            financial data. Instead, it provides granular controls through sensitivity
+            labels and policies that determine how content is protected and who can
+            access it. Copilot can still assist users with financial data as long as
+            the user has permission to access that content and the applicable Purview
+            policies allow it.
+
+  - id: sensitivity_labels_configuration
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Microsoft Purview - Sensitivity Labels"
+    themes:
+      standard:
+        title: "LABELING THE ORGANIZATION'S CROWN JEWELS"
+        narrative: |
+          You are Derek Washington, an information security analyst at Apex
+          Pharmaceuticals, a drug research company with 4,000 employees. Your
+          organization is implementing sensitivity labels across all Microsoft 365
+          content as a prerequisite for their Copilot deployment. The CISO has mandated
+          that all documents containing clinical trial data, intellectual property, and
+          patient information must be classified and protected before Copilot licenses
+          are activated.
+
+          You are designing the sensitivity label taxonomy for the organization. The
+          current plan includes labels for Public, Internal, Confidential, and Highly
+          Confidential content. Each label will carry specific protections including
+          encryption, watermarking, and access restrictions.
+
+          The CISO asks you to explain exactly what sensitivity labels do and how they
+          interact with Copilot, because several research directors are worried that
+          labeling will prevent Copilot from being useful with their most important
+          documents.
+
+          Which of the following best describes sensitivity labels and their interaction
+          with Microsoft 365 Copilot?
+        choices:
+          - text: "Sensitivity labels are persistent metadata tags applied to documents, emails, and containers that can enforce protections like encryption, watermarking, and access restrictions. Copilot respects these labels by honoring the access controls they enforce, meaning a user can only surface labeled content through Copilot if they have permission to access that content under the label's protection settings."
+          - text: "Sensitivity labels are visual indicators only, similar to colored stickers, that help users identify document sensitivity but do not enforce any technical protections or affect how Copilot accesses the labeled content."
+          - text: "Sensitivity labels automatically prevent Copilot from accessing any labeled document, regardless of the label type or the user's permissions, making Copilot incompatible with any organization that uses sensitivity labels."
+          - text: "Sensitivity labels can only be applied manually by users and there is no way to automatically classify documents, which means every document must be individually tagged before Copilot deployment."
+        success_text: |
+          Excellent, Administrator. Sensitivity labels are one of the most important
+          data governance tools for Copilot deployments. They are persistent metadata
+          tags that travel with the content wherever it goes, applied to documents,
+          emails, meetings, and even containers like SharePoint sites and Teams. Labels
+          can enforce technical protections including encryption, content marking such
+          as watermarks and headers, and access restrictions that limit who can open or
+          edit the content. When Copilot accesses organizational data, it respects
+          these label-enforced protections. If a sensitivity label encrypts a document
+          and restricts access to specific users, Copilot can only surface that content
+          for users who meet the access criteria. This means sensitivity labels provide
+          a powerful mechanism for controlling what Copilot can surface without blocking
+          its usefulness entirely. For the AB-900 exam, remember that labels are both
+          a classification tool and an enforcement mechanism that extends to Copilot.
+        failure_texts:
+          1: |
+            This is incorrect. Sensitivity labels are far more than visual indicators.
+            While they do include visual markings like watermarks and headers, they
+            also enforce technical protections including encryption, access restrictions,
+            and Data Loss Prevention policy triggers. These technical protections
+            directly affect how Copilot can access the labeled content, making them a
+            critical governance tool.
+          2: |
+            This is incorrect. Sensitivity labels do not automatically block all Copilot
+            access. The interaction between labels and Copilot is permission-based: if
+            a user has permission to access content under the label's protection
+            settings, Copilot can surface that content for them. Labels provide granular
+            control, not a blanket block. Organizations can and do use sensitivity labels
+            effectively alongside Copilot.
+          3: |
+            This is incorrect. While users can manually apply sensitivity labels,
+            Microsoft Purview also supports automatic labeling through policies that
+            classify documents based on their content. Automatic classification can
+            detect sensitive information types like credit card numbers, social security
+            numbers, and medical terms, and apply appropriate labels without manual
+            user intervention. Both manual and automatic labeling options are available.
+
+  - id: data_loss_prevention_policies
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Microsoft Purview - Data Loss Prevention"
+    themes:
+      standard:
+        title: "PREVENTING DATA FROM LEAVING THE VAULT"
+        narrative: |
+          You are Anika Johansson, a data protection officer at Sentinel Insurance, an
+          insurance company with 5,500 employees across 12 offices. Your organization
+          has an extensive Data Loss Prevention strategy that includes DLP policies
+          across Exchange Online, SharePoint, OneDrive, and Teams. With the upcoming
+          Copilot deployment, the legal team wants assurance that existing DLP policies
+          will continue to protect sensitive customer data.
+
+          The legal counsel is specifically concerned about a scenario where an employee
+          uses Copilot to draft a customer communication and Copilot inadvertently
+          includes personally identifiable information, such as a Social Security number
+          or policy number, in the generated text. She wants to know whether existing
+          DLP policies will catch and block such content even when it is generated by
+          Copilot rather than typed by the user.
+
+          You need to explain the relationship between DLP policies and Copilot-generated
+          content to the legal team.
+
+          Which of the following best describes how Data Loss Prevention policies
+          interact with Microsoft 365 Copilot?
+        choices:
+          - text: "DLP policies do not apply to Copilot-generated content because the AI output is treated as system-generated text that bypasses compliance scanning."
+          - text: "DLP policies block Copilot from functioning entirely in any environment where DLP is enabled, requiring organizations to choose between Copilot and DLP protection."
+          - text: "DLP policies continue to apply to content regardless of whether it was created by a user or generated by Copilot, meaning that if Copilot produces text containing sensitive information types that trigger DLP rules, those policies will detect and enforce restrictions on that content just as they would for user-created content."
+          - text: "DLP policies only apply to Copilot content after it has been manually reviewed and approved by a compliance officer, creating a mandatory human review step in every Copilot interaction."
+        success_text: |
+          Correct, Administrator. This is a critical point for both real-world Copilot
+          governance and the AB-900 exam. Data Loss Prevention policies in Microsoft
+          Purview apply to content based on what the content contains, not based on who
+          or what created it. This means that if Copilot generates text that includes
+          sensitive information types, such as Social Security numbers, credit card
+          numbers, or health information, the existing DLP policies will detect and
+          enforce restrictions on that content just as they would for content typed
+          directly by a user. DLP rules scan the content itself, not the source of the
+          content. This provides an important safety net for Copilot deployments: the
+          existing DLP infrastructure that protects against accidental sharing of
+          sensitive information extends automatically to AI-generated content. For the
+          legal team at Sentinel Insurance, this means their existing DLP policies
+          provide continued protection in the Copilot era.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot-generated content is not exempt from DLP policy
+            enforcement. DLP policies scan content based on what it contains, regardless
+            of its origin. Content generated by Copilot is subject to the same DLP rules
+            as content created by users. The compliance infrastructure does not
+            distinguish between human-written and AI-generated text when evaluating
+            content against DLP rules.
+          1: |
+            This is incorrect. DLP and Copilot are designed to coexist. Organizations
+            do not need to choose between them. DLP policies continue to function
+            normally when Copilot is enabled, providing a complementary layer of
+            protection that applies to all content including AI-generated content. The
+            two capabilities work together rather than being mutually exclusive.
+          3: |
+            This is incorrect. DLP policy enforcement is automated and real-time. There
+            is no mandatory human review step for Copilot-generated content. DLP
+            policies automatically scan content and enforce restrictions such as
+            blocking sharing or showing policy tips when sensitive information is
+            detected, regardless of whether the content was created by a user or by
+            Copilot.
+
+  - id: oversharing_risks_with_copilot
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Oversharing Risks - Copilot Data Access"
+    themes:
+      standard:
+        title: "THE OVERSHARING AMPLIFIER"
+        narrative: |
+          You are Marcus Lee, an M365 security architect at Redwood Capital Partners,
+          a private equity firm with 800 employees. The firm is in the final stages of
+          Copilot readiness assessment and your security review has uncovered a
+          significant concern: the SharePoint environment has years of accumulated
+          permission sprawl. Many sites have overly permissive sharing settings, and
+          several confidential deal documents are stored in libraries accessible to
+          broad groups like "All Employees."
+
+          The Chief Security Officer calls an emergency meeting after discovering that a
+          junior analyst was able to find details about a confidential acquisition by
+          asking Copilot about recent real estate transactions. The analyst did not know
+          the deal existed before using Copilot, but the AI surfaced snippets from
+          confidential documents that the analyst technically had permission to access
+          through an overly broad SharePoint permission.
+
+          The CSO wants to understand why this happened and what can be done to prevent
+          it. You need to explain the oversharing risk that Copilot introduces to
+          environments with poor permission hygiene.
+
+          Why does Microsoft 365 Copilot amplify oversharing risks in organizations
+          with poor permission governance?
+        choices:
+          - text: "Copilot ignores SharePoint permissions and grants all users access to all organizational content, which is why the analyst could find the confidential deal documents."
+          - text: "Copilot only amplifies oversharing when sensitivity labels are not applied, and properly labeled documents are always hidden from unauthorized Copilot queries."
+          - text: "Copilot stores all organizational data in a shared AI cache that bypasses the normal permission model, creating a new attack surface that did not exist before Copilot."
+          - text: "Copilot respects existing permissions but makes discoverable content that users technically had access to but were unlikely to find through normal browsing, effectively surfacing pre-existing oversharing problems that were previously hidden by obscurity."
+        success_text: |
+          Precisely right, Administrator. This scenario illustrates one of the most
+          important governance concepts for the AB-900 exam. Microsoft 365 Copilot
+          strictly respects existing permissions; it does not create new access paths.
+          However, Copilot dramatically changes the discoverability of content. Before
+          Copilot, a user might have had technical permission to access a confidential
+          document in SharePoint, but they would never find it because they did not
+          know the site existed or which library to browse. With Copilot, a natural
+          language query can surface that content instantly. This means pre-existing
+          oversharing problems that were hidden by obscurity, meaning users had access
+          but were unlikely to discover it, become active risks when Copilot makes
+          content easily discoverable. The solution is not to blame Copilot but to fix
+          the underlying permission governance: review SharePoint permissions, remove
+          overly broad access, implement proper site access controls, and use
+          sensitivity labels to add additional protection layers before deploying
+          Copilot.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot does not ignore SharePoint permissions. It
+            strictly respects the existing permission model. The analyst was able to
+            find the confidential deal documents because they already had permission
+            to access those documents through an overly broad SharePoint permission
+            setting. The issue is the permission configuration, not Copilot bypassing
+            permissions.
+          1: |
+            This is incorrect. While sensitivity labels provide an important additional
+            layer of protection, the oversharing risk exists independently of labels.
+            The core issue is that users have been granted permissions to content they
+            should not be able to access. Even without sensitivity labels, proper
+            SharePoint permission governance would prevent the oversharing problem.
+            Labels are part of the solution but not the sole factor.
+          2: |
+            This is incorrect. Copilot does not store organizational data in a shared
+            AI cache that bypasses permissions. It accesses data in real time through
+            Microsoft Graph, respecting existing permissions at query time. There is
+            no new shared cache that creates an additional attack surface. The
+            vulnerability in this scenario is the pre-existing oversharing in
+            SharePoint permissions, not a new Copilot-specific data store.
+
+  - id: entra_id_access_controls
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Microsoft Entra ID - Access Controls"
+    themes:
+      standard:
+        title: "IDENTITY AS THE SECURITY PERIMETER"
+        narrative: |
+          You are Natasha Volkov, an identity and access management specialist at
+          Continental Healthcare, a hospital network with 8,000 employees across 15
+          facilities. Your organization is deploying Microsoft 365 Copilot to physicians,
+          nurses, and administrative staff, and the CISO wants to ensure that identity-
+          based access controls are properly configured to protect patient health
+          information in the Copilot environment.
+
+          The hospital network uses Microsoft Entra ID (formerly Azure Active Directory)
+          as its identity platform. You have implemented role-based access controls,
+          security groups, and conditional access policies to manage who can access what
+          within the M365 environment.
+
+          The CISO asks you to explain how Microsoft Entra ID access controls relate to
+          Copilot's ability to access organizational data. Specifically, she wants to
+          know whether the identity controls you have already implemented will
+          effectively govern Copilot's data access.
+
+          Which of the following best describes how Microsoft Entra ID access controls
+          interact with Microsoft 365 Copilot?
+        choices:
+          - text: "Microsoft Entra ID serves as the identity foundation for Copilot's data access model. Copilot authenticates as the individual user and can only access data that the user's Entra ID identity has been granted permission to view, meaning existing role-based access controls, security group memberships, and permission assignments directly govern what Copilot can surface for each user."
+          - text: "Microsoft Entra ID controls only govern user sign-in to the Copilot application and do not affect what data Copilot can access once the user is authenticated."
+          - text: "Copilot uses a separate service account identity in Entra ID that has broad read access to all organizational data, independent of the individual user's permissions."
+          - text: "Microsoft Entra ID is not involved in Copilot's data access model because Copilot uses Microsoft Graph permissions that are configured separately from the identity platform."
+        success_text: |
+          Excellent, Administrator. Microsoft Entra ID is the foundational identity
+          layer that governs all access within the Microsoft 365 ecosystem, and this
+          extends fully to Copilot. When a user interacts with Copilot, the AI
+          assistant operates under that user's identity and permissions. Copilot does
+          not have its own elevated service account; it authenticates and authorizes
+          data access based on the individual user's Entra ID identity. This means
+          that role-based access controls, security group memberships, and permission
+          assignments that you have configured in Entra ID directly control what
+          Copilot can access for each user. For Continental Healthcare, this is
+          critical: if a nurse's Entra ID permissions restrict access to only their
+          department's patient records, Copilot will only be able to surface those
+          permitted records. For the AB-900 exam, understand that Entra ID is the
+          identity backbone of Copilot's permission model, and that investing in
+          proper identity governance pays direct dividends for Copilot security.
+        failure_texts:
+          1: |
+            This is incorrect. Entra ID controls affect far more than just sign-in.
+            They govern what data Copilot can access throughout the user's entire
+            session. The permissions, group memberships, and access controls configured
+            in Entra ID determine what organizational content Copilot can surface for
+            each user. Identity controls are the primary mechanism for governing
+            Copilot data access, not just authentication.
+          2: |
+            This is incorrect and describes a significant security concern that does
+            not exist. Copilot does not use a separate service account with broad read
+            access. It operates under the individual user's identity and permissions.
+            This per-user identity model ensures that Copilot's data access is as
+            restricted or as broad as the individual user's existing permissions allow.
+          3: |
+            This is incorrect. Microsoft Entra ID is centrally involved in Copilot's
+            data access model. Microsoft Graph and Entra ID work together: Graph
+            provides the data access layer while Entra ID provides the identity and
+            authorization layer. Graph permissions are granted based on the user's
+            Entra ID identity, making the two systems interdependent rather than
+            separate.
+
+  - id: conditional_access_policies_copilot
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Microsoft Entra ID - Conditional Access Policies"
+    themes:
+      standard:
+        title: "CONDITIONAL GATES TO AI POWER"
+        narrative: |
+          You are James Blackwell, a security engineer at Pacific Coast Logistics, a
+          supply chain management company with 3,800 employees. Your organization has
+          deployed Microsoft 365 Copilot to supply chain analysts and operations
+          managers. The security team wants to implement conditional access policies
+          that add additional controls around when and how users can access Copilot
+          capabilities.
+
+          The CISO is particularly concerned about scenarios where employees access
+          Copilot from personal devices or public Wi-Fi networks. She wants to ensure
+          that sensitive organizational data accessed through Copilot is protected even
+          when users are working remotely from potentially insecure environments.
+
+          You are designing conditional access policies in Microsoft Entra ID that will
+          apply appropriate controls to Copilot access. You need to explain to the CISO
+          how conditional access policies can be used to govern Copilot usage.
+
+          Which of the following best describes how conditional access policies can be
+          used to manage Microsoft 365 Copilot access?
+        choices:
+          - text: "Conditional access policies cannot be applied to Copilot because it is an embedded feature within M365 apps rather than a standalone application that can be targeted by access policies."
+          - text: "Conditional access policies can only block or allow Copilot access entirely, with no ability to apply granular conditions based on device state, location, or risk level."
+          - text: "Conditional access policies in Entra ID can enforce requirements like compliant device status, trusted network locations, multi-factor authentication, and risk-based controls that apply to M365 app access, which in turn governs Copilot access since Copilot runs within those M365 applications."
+          - text: "Conditional access policies for Copilot require a separate Copilot-specific policy template that is different from standard M365 conditional access policies and must be configured in a dedicated Copilot admin portal."
+        success_text: |
+          Correct, Administrator. Conditional access policies in Microsoft Entra ID
+          provide a powerful mechanism for governing how and when users can access
+          Microsoft 365 applications, and since Copilot is embedded within those
+          applications, these policies naturally extend to Copilot usage. You can
+          configure conditional access policies that require compliant or managed
+          devices, restrict access to trusted network locations, mandate multi-factor
+          authentication, evaluate sign-in risk levels, and enforce session controls.
+          When a user accesses Teams, Outlook, or any M365 app that contains Copilot
+          capabilities, the conditional access policies for that app apply to the entire
+          experience including Copilot features. For the CISO at Pacific Coast Logistics,
+          you could create policies that require managed devices for M365 app access from
+          external networks, ensuring that Copilot and the sensitive data it surfaces
+          are only accessible from secure, controlled environments. This is an important
+          AB-900 concept: conditional access provides contextual security controls that
+          protect Copilot access.
+        failure_texts:
+          0: |
+            This is incorrect. Conditional access policies absolutely apply to Copilot.
+            Since Copilot runs within M365 applications like Teams, Outlook, Word, and
+            Excel, the conditional access policies that target those applications also
+            govern Copilot access. The embedded nature of Copilot means it inherits
+            the access controls of the host application.
+          1: |
+            This is incorrect. Conditional access policies offer highly granular control
+            capabilities. They can evaluate multiple conditions including device
+            compliance state, network location, user risk level, sign-in risk, and
+            application context to make nuanced access decisions. Policies can require
+            additional authentication, restrict functionality, or block access entirely
+            based on any combination of these conditions.
+          3: |
+            This is incorrect. Copilot does not require a separate policy template or
+            a dedicated admin portal for conditional access configuration. Standard
+            conditional access policies configured in the Microsoft Entra admin center
+            apply to M365 applications, and Copilot inherits those controls. The
+            existing conditional access infrastructure is used; no special Copilot-
+            specific configuration portal is needed.
+
+  - id: retention_policies_copilot_content
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Microsoft Purview - Retention Policies"
+    themes:
+      standard:
+        title: "RETAINING THE AI RECORD"
+        narrative: |
+          You are Olivia Park, a records management specialist at Eastside Credit Union,
+          a financial institution with 1,200 employees. The credit union is subject to
+          financial regulations that require retention of business communications and
+          records for specific periods. With the deployment of Microsoft 365 Copilot,
+          the compliance team has questions about how retention policies apply to content
+          generated or modified by Copilot.
+
+          The Chief Risk Officer wants to know whether Copilot interactions are captured
+          and retained by the existing retention policies, and whether content created
+          with Copilot assistance is treated differently from content created without AI
+          assistance for retention purposes. She is also concerned about Copilot prompts
+          and responses in the context of regulatory examinations and audits.
+
+          You review the Microsoft documentation on Copilot data retention and compliance
+          to prepare your response.
+
+          Which of the following best describes how Microsoft Purview retention policies
+          apply to Microsoft 365 Copilot content and interactions?
+        choices:
+          - text: "Copilot interactions are ephemeral and are not captured by any retention or compliance systems, meaning all Copilot prompts and responses are permanently deleted immediately after the user closes the application."
+          - text: "Copilot interactions including prompts and responses are stored in the user's mailbox and are subject to the same retention policies, eDiscovery, and compliance controls that apply to other M365 content, ensuring that AI-assisted work is captured within the organization's existing records management framework."
+          - text: "Copilot interactions are retained in a separate AI compliance vault that requires a dedicated Purview license and cannot be managed through standard retention policies."
+          - text: "Only the final documents created with Copilot assistance are retained, while all intermediate Copilot prompts, responses, and drafts are automatically purged and cannot be recovered for compliance purposes."
+        success_text: |
+          Excellent, Administrator. Microsoft has designed Copilot's data retention
+          model to integrate with the existing Microsoft Purview compliance framework.
+          Copilot interactions, including the user's prompts and Copilot's responses,
+          are stored in the user's Exchange Online mailbox as part of the Microsoft 365
+          substrate. This means they are subject to the same retention policies,
+          litigation holds, eDiscovery searches, and compliance controls that apply to
+          other M365 content. For Eastside Credit Union's regulatory requirements, this
+          is significant: Copilot interactions can be retained for the required period,
+          searched during audits or examinations, and placed on hold when needed for
+          legal matters. Content created with Copilot assistance, such as documents,
+          emails, and presentations, is retained like any other M365 content based on
+          the applicable retention policies. For the AB-900 exam, understand that
+          Copilot compliance is built on the existing Purview infrastructure, not a
+          separate system.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot interactions are not ephemeral. They are captured
+            and stored within the Microsoft 365 compliance infrastructure. Prompts and
+            responses are retained in the user's mailbox and are subject to existing
+            retention policies and compliance controls. This retention capability is
+            essential for organizations with regulatory requirements.
+          2: |
+            This is incorrect. Copilot interactions are not stored in a separate AI
+            compliance vault requiring additional licensing. They are integrated into
+            the existing M365 compliance infrastructure and stored in the user's mailbox.
+            Standard Purview retention policies and compliance tools manage Copilot data
+            alongside other M365 content without requiring separate systems or licenses.
+          3: |
+            This is incorrect. Microsoft retains more than just the final documents.
+            Copilot prompts and responses are also captured and retained within the
+            M365 compliance framework. This means the full chain of AI-assisted work,
+            including the questions asked and the responses provided, is available for
+            compliance and audit purposes, not just the final output.
+
+  - id: data_classification_labeling_strategy
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Data Classification - Labeling Strategy for Copilot"
+    themes:
+      standard:
+        title: "CLASSIFYING BEFORE THE AI SEES IT"
+        narrative: |
+          You are Hassan Ibrahim, a governance consultant hired by Pinnacle Manufacturing,
+          an industrial manufacturer with 6,000 employees. Pinnacle is preparing for a
+          company-wide Microsoft 365 Copilot deployment and has engaged you to design a
+          data classification strategy that will ensure sensitive data is properly
+          identified and protected before Copilot is activated.
+
+          The company handles trade secrets related to proprietary manufacturing
+          processes, employee HR records, customer contracts, and general business
+          communications. Currently, very few documents have any classification labels
+          applied, and employees have no consistent process for identifying sensitive
+          content.
+
+          The project sponsor asks you why data classification is so important
+          specifically for a Copilot deployment, rather than just being a general
+          security best practice. She wants to understand the unique urgency that
+          Copilot creates for getting classification right.
+
+          Why is implementing a data classification and labeling strategy particularly
+          important when preparing for a Microsoft 365 Copilot deployment?
+        choices:
+          - text: "Data classification is only needed to satisfy regulatory audit requirements and has no functional impact on how Copilot accesses or presents organizational data to users."
+          - text: "Data classification is required because Copilot refuses to process any document that does not have a sensitivity label applied, making the entire deployment non-functional without labels."
+          - text: "Data classification is only important for email content in Exchange Online, as Copilot's access to SharePoint and OneDrive content is not affected by classification labels."
+          - text: "Data classification combined with sensitivity labels enables organizations to apply appropriate protections like encryption and access restrictions to content before Copilot makes that content more easily discoverable, ensuring that when Copilot surfaces sensitive information it is properly protected and only accessible to authorized users."
+        success_text: |
+          Correct, Administrator. Data classification takes on heightened urgency in
+          the context of a Copilot deployment because of the discoverability effect
+          discussed earlier. Copilot makes organizational content significantly more
+          discoverable through natural language queries, which means that unclassified
+          and unprotected sensitive content is at greater risk of being surfaced to
+          users who should not see it. By implementing a classification strategy with
+          sensitivity labels before activating Copilot, organizations can ensure that
+          sensitive content carries appropriate protections like encryption and access
+          restrictions. When Copilot then encounters this classified content, it
+          respects the label-enforced protections. For Pinnacle Manufacturing, this
+          means trade secrets should be classified as Highly Confidential with
+          encryption, HR records should carry appropriate access restrictions, and
+          customer contracts should be labeled to limit their audience. Classification
+          is the proactive governance step that makes Copilot deployment safe rather
+          than risky.
+        failure_texts:
+          0: |
+            This is incorrect. Data classification has a direct functional impact on
+            Copilot's data access behavior. Sensitivity labels applied through
+            classification can enforce encryption and access restrictions that Copilot
+            must respect. Classification is not just an audit checkbox; it actively
+            governs what Copilot can surface to each user through the protections
+            attached to the labels.
+          1: |
+            This is incorrect. Copilot does not refuse to process unlabeled documents.
+            It will access and surface any content the user has permission to view,
+            regardless of whether a sensitivity label has been applied. This is actually
+            why classification is so important: without labels, sensitive content has
+            no additional protections beyond basic permissions, leaving it fully
+            discoverable through Copilot.
+          2: |
+            This is incorrect. Data classification and sensitivity labels affect
+            Copilot's access across all M365 workloads, not just Exchange Online email.
+            Labels applied to SharePoint documents, OneDrive files, Teams messages, and
+            other content types all influence how Copilot can access and surface that
+            content. Classification is an organization-wide strategy, not limited to a
+            single workload.
+
+  - id: audit_logs_copilot_activity
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Audit Logs - Monitoring Copilot Activity"
+    themes:
+      standard:
+        title: "TRACKING THE AI TRAIL"
+        narrative: |
+          You are Wei Zhang, a compliance auditor at Quantum Financial Services, a
+          wealth management firm with 2,000 employees. The firm has been using Microsoft
+          365 Copilot for six months and the internal audit team is preparing for their
+          annual compliance review. The audit committee wants to understand what
+          visibility the organization has into how Copilot is being used and what data
+          it is accessing.
+
+          The lead auditor asks you whether there are audit logs that capture Copilot
+          interactions and whether these logs can be used to investigate potential
+          compliance issues. She is particularly interested in whether the firm can
+          determine if Copilot was used to access sensitive client portfolio information
+          and whether that access was appropriate.
+
+          You need to explain the audit logging capabilities available for Microsoft 365
+          Copilot and how they integrate with the existing compliance monitoring
+          framework.
+
+          Which of the following best describes the audit logging capabilities for
+          Microsoft 365 Copilot?
+        choices:
+          - text: "Microsoft 365 Copilot activities are captured in the Microsoft Purview unified audit log, which records Copilot interactions including user prompts and referenced content, enabling administrators and compliance teams to review Copilot usage through the same audit infrastructure used for other M365 activities."
+          - text: "Microsoft 365 Copilot does not generate any audit logs, and organizations have no visibility into how Copilot is being used or what data it accesses."
+          - text: "Copilot audit logs are only available for E5 licensed users and require a separate Microsoft Sentinel subscription to access, making them inaccessible to most organizations."
+          - text: "Copilot generates audit logs only when explicitly triggered by a compliance administrator who manually enables logging for specific users, and no logs are created by default."
+        success_text: |
+          Correct, Administrator. Microsoft 365 Copilot activities are captured in the
+          Microsoft Purview unified audit log, the same centralized audit system that
+          records other M365 activities. These logs capture information about Copilot
+          interactions, including when users interact with Copilot, the prompts they
+          submit, and references to the content Copilot accessed to generate responses.
+          This integration with the unified audit log means compliance teams can use
+          existing tools and workflows to investigate Copilot usage alongside other
+          M365 activities. For Quantum Financial Services' annual compliance review,
+          auditors can search the audit logs to review patterns of Copilot usage, verify
+          that access to sensitive client data through Copilot was appropriate, and
+          identify any concerning usage patterns. For the AB-900 exam, understand that
+          Copilot audit logging is built into the existing Purview audit infrastructure
+          and does not require separate tools or configurations.
+        failure_texts:
+          1: |
+            This is incorrect. Microsoft 365 Copilot does generate audit logs.
+            Organizations have visibility into Copilot usage through the Microsoft
+            Purview unified audit log. These logs are essential for compliance monitoring,
+            incident investigation, and governance oversight of AI-assisted activities
+            within the organization.
+          2: |
+            This is incorrect. While different M365 license tiers may offer varying
+            levels of audit log retention and advanced features, basic Copilot audit
+            logging is available through the Microsoft Purview unified audit log as
+            part of the standard M365 audit infrastructure. A separate Sentinel
+            subscription is not required to access Copilot audit logs.
+          3: |
+            This is incorrect. Copilot audit logging is enabled by default as part of
+            the standard Microsoft Purview unified audit log. Compliance administrators
+            do not need to manually enable logging for specific users. The audit logs
+            are generated automatically when users interact with Copilot, consistent
+            with how other M365 activities are logged.
+
+  - id: ediscovery_copilot_content
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: eDiscovery - Copilot Content in Legal Holds"
+    themes:
+      standard:
+        title: "DISCOVERING AI-GENERATED EVIDENCE"
+        narrative: |
+          You are Patricia Morales, a legal technology specialist at Westgate Law Firm,
+          a large law firm with 1,500 attorneys and staff. The firm represents corporate
+          clients in regulatory investigations and litigation matters. Several clients
+          have deployed Microsoft 365 Copilot and the firm needs to understand how
+          Copilot content is handled in eDiscovery scenarios.
+
+          A senior litigation partner comes to you with an urgent question. One of the
+          firm's clients is facing a regulatory investigation and the regulator has
+          issued a broad document preservation order that covers all electronic
+          communications and AI-assisted work product. The partner needs to know whether
+          Copilot interactions, including prompts and AI-generated responses, can be
+          preserved, searched, and produced through Microsoft Purview eDiscovery.
+
+          You review the eDiscovery capabilities for Copilot content and prepare your
+          advice for the litigation team.
+
+          Which of the following best describes how Microsoft 365 Copilot content is
+          handled in eDiscovery scenarios?
+        choices:
+          - text: "Copilot interactions cannot be included in eDiscovery searches or legal holds because they are classified as transient system data rather than user-generated content."
+          - text: "Copilot content can only be discovered if the organization purchased a separate AI compliance add-on license that enables Copilot data to be searchable in eDiscovery."
+          - text: "Copilot interactions stored in users' mailboxes can be placed on legal hold, searched through Microsoft Purview eDiscovery tools, and produced as part of discovery responses, because they are stored within the same M365 compliance infrastructure as other electronic communications."
+          - text: "Copilot interactions are automatically deleted after 30 days and cannot be preserved through legal holds, requiring organizations to manually export all Copilot data before the retention period expires."
+        success_text: |
+          Excellent, Administrator. Copilot interactions are stored within the Microsoft
+          365 compliance infrastructure, specifically in users' Exchange Online mailboxes
+          as part of the M365 substrate. This means they are fully integrated with
+          Microsoft Purview eDiscovery capabilities. Organizations can place Copilot
+          content on legal hold to prevent deletion during litigation or regulatory
+          matters, search through Copilot interactions using standard eDiscovery search
+          tools, review the content, and produce it as part of discovery responses. For
+          the regulatory investigation scenario, the firm can advise its client to place
+          relevant custodians on legal hold, which will preserve their Copilot
+          interactions alongside other M365 content. The regulator's broad preservation
+          order can be satisfied for Copilot data through the same eDiscovery workflows
+          used for email, documents, and Teams messages. This compliance integration
+          is an important AB-900 exam topic.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot interactions are not classified as transient
+            system data. They are stored in users' mailboxes and treated as content
+            that is subject to the same compliance controls as other M365 data. This
+            includes eDiscovery searchability, legal hold preservation, and production
+            capabilities.
+          1: |
+            This is incorrect. eDiscovery capabilities for Copilot content do not
+            require a separate AI compliance add-on license. Copilot data is stored
+            within the standard M365 compliance infrastructure and is accessible
+            through the existing Microsoft Purview eDiscovery tools included with
+            appropriate M365 licensing tiers.
+          3: |
+            This is incorrect. Copilot interactions are not automatically deleted after
+            30 days. They are subject to the retention policies configured for the
+            organization. When a legal hold is applied, Copilot content is preserved
+            regardless of any retention policy deletion schedules, ensuring compliance
+            with preservation obligations during legal and regulatory matters.
+
+  - id: information_barriers_copilot
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Information Barriers - Preventing Data Leakage"
+    themes:
+      standard:
+        title: "WALLS WITHIN THE ORGANIZATION"
+        narrative: |
+          You are Alexandra Petrov, a compliance technology manager at Meridian
+          Investment Bank, a full-service investment bank with 4,500 employees. The bank
+          has strict regulatory requirements to maintain information barriers, commonly
+          called Chinese walls, between its investment banking division and its trading
+          division to prevent insider trading based on material non-public information.
+
+          The bank is deploying Microsoft 365 Copilot and the compliance committee is
+          deeply concerned about whether Copilot could inadvertently breach information
+          barriers. Specifically, they want to know if a trader using Copilot could
+          accidentally surface confidential deal information from the investment banking
+          division's documents, even if the trader does not have direct SharePoint
+          permissions to those documents.
+
+          You need to explain how information barriers in Microsoft 365 work in
+          conjunction with Copilot to maintain the required separation between divisions.
+
+          Which of the following best describes how information barriers interact with
+          Microsoft 365 Copilot?
+        choices:
+          - text: "Information barriers only apply to Teams communications and do not affect Copilot's ability to search and surface content from SharePoint, OneDrive, or other M365 services across barrier segments."
+          - text: "Information barriers configured in Microsoft Purview define communication and collaboration boundaries between user segments, and Copilot respects these barriers by preventing users from surfacing content across barrier boundaries, even if underlying permissions might otherwise allow access."
+          - text: "Copilot bypasses information barriers because the AI service operates at a higher privilege level than individual users, requiring organizations to disable Copilot for any users subject to information barrier policies."
+          - text: "Information barriers and Copilot are mutually exclusive features that cannot be enabled simultaneously in the same Microsoft 365 tenant."
+        success_text: |
+          Correct, Administrator. Information barriers in Microsoft Purview are a
+          critical compliance tool for regulated industries like financial services.
+          They define segments of users who must be prevented from communicating with
+          or accessing content from other segments, ensuring regulatory compliance with
+          requirements like Chinese wall restrictions. Microsoft 365 Copilot is designed
+          to respect these information barriers. When a trader in the trading division
+          uses Copilot, the AI assistant will not surface content from the investment
+          banking division if an information barrier policy separates those two segments.
+          This holds true even in scenarios where underlying SharePoint permissions
+          might technically allow access, because information barriers add an additional
+          enforcement layer beyond basic permissions. For the AB-900 exam, understand
+          that information barriers provide a compliance boundary that Copilot respects,
+          making them an essential tool for organizations in regulated industries
+          deploying Copilot.
+        failure_texts:
+          0: |
+            This is incorrect. Information barriers in Microsoft 365 extend beyond just
+            Teams communications. They affect content access and collaboration across
+            M365 services including SharePoint, OneDrive, and other workloads. When
+            properly configured, information barriers restrict Copilot's ability to
+            surface content across barrier segments in any M365 application context.
+          2: |
+            This is incorrect and describes a compliance violation that does not exist.
+            Copilot does not bypass information barriers. It operates under the user's
+            identity and respects all compliance boundaries including information
+            barrier policies. Organizations do not need to disable Copilot for users
+            subject to information barriers; the two capabilities are designed to work
+            together.
+          3: |
+            This is incorrect. Information barriers and Copilot can coexist in the same
+            Microsoft 365 tenant. They are designed to work together, with Copilot
+            respecting the barrier boundaries defined in Purview. Many regulated
+            organizations deploy both capabilities simultaneously, relying on
+            information barriers to maintain required separations while still providing
+            Copilot benefits within each segment.
+
+  - id: sharepoint_permissions_copilot_access
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: SharePoint Permissions - Copilot Data Access Scope"
+    themes:
+      standard:
+        title: "THE PERMISSION PUZZLE"
+        narrative: |
+          You are Benjamin Torres, a SharePoint administrator at Horizon Media Group, a
+          media conglomerate with 7,000 employees across television, radio, and digital
+          media divisions. Your SharePoint environment contains over 5,000 sites with
+          complex permission structures including unique permissions, broken inheritance,
+          and sharing links of varying scope.
+
+          With the Copilot deployment approaching, the CTO has asked you to conduct a
+          SharePoint permission audit. During the audit, you discover several concerning
+          patterns: some confidential executive compensation documents are in a site
+          collection where the "Everyone except external users" group has read access,
+          and several project sites use "Company-wide sharing links" for document
+          distribution.
+
+          The CTO asks you to explain the specific risk these permission configurations
+          pose in a Copilot-enabled environment and what remediation steps are needed.
+
+          Which of the following best explains the risk and appropriate remediation for
+          broad SharePoint permissions before a Copilot deployment?
+        choices:
+          - text: "Broad SharePoint permissions pose no additional risk with Copilot because the AI only accesses the most recently modified documents and ignores older content with permissive sharing settings."
+          - text: "The only remediation needed is to apply sensitivity labels to the confidential documents, which will automatically override the broad SharePoint permissions and restrict Copilot access regardless of the underlying permission settings."
+          - text: "Copilot automatically identifies and quarantines overshared content, so no manual permission remediation is needed before deployment."
+          - text: "Broad SharePoint permissions like 'Everyone except external users' and company-wide sharing links mean Copilot could surface confidential content to any employee who asks relevant questions, because Copilot respects existing permissions, and the remediation requires tightening permissions to appropriate security groups, removing overly broad sharing links, and implementing a least-privilege access model before enabling Copilot."
+        success_text: |
+          Excellent, Administrator. This scenario highlights one of the most critical
+          pre-deployment tasks for Copilot: SharePoint permission remediation. When
+          confidential documents sit in sites where "Everyone except external users"
+          has access, every employee in the organization technically has permission to
+          view those documents. Before Copilot, the risk was mitigated by obscurity,
+          most employees would never navigate to those sites. But Copilot eliminates
+          that obscurity by making content discoverable through natural language queries.
+          The remediation is straightforward but essential: replace broad groups like
+          "Everyone" with targeted security groups, remove company-wide sharing links,
+          implement a least-privilege model where users only have access to content they
+          need, and audit unique permissions and broken inheritance. Sensitivity labels
+          provide an additional protection layer but do not replace the need for proper
+          permission governance. For the AB-900 exam, understand that SharePoint
+          permission remediation is a critical Copilot readiness activity.
+        failure_texts:
+          0: |
+            This is incorrect. Copilot does not limit its access to only recently
+            modified documents. It can surface content from across the full breadth of
+            the user's accessible content in SharePoint, regardless of when the document
+            was last modified. Older documents with permissive sharing settings are just
+            as discoverable through Copilot as recent ones.
+          1: |
+            This is partially correct but insufficient. While sensitivity labels provide
+            valuable protection, they do not automatically override SharePoint
+            permissions in all cases. Labels with encryption can restrict access, but
+            relying solely on labels without fixing the underlying broad permissions
+            is not a complete remediation strategy. Both permission governance and
+            sensitivity labels should be part of a comprehensive approach.
+          2: |
+            This is incorrect. Copilot does not automatically identify or quarantine
+            overshared content. It respects existing permissions as they are configured.
+            If content is overshared, Copilot will surface it to anyone who has access.
+            The responsibility for permission remediation lies with the administrators,
+            not with Copilot's automation. Manual audit and remediation is required.
+
+  - id: data_residency_compliance
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Data Residency - Compliance Boundaries for Copilot"
+    themes:
+      standard:
+        title: "WHERE YOUR DATA LIVES MATTERS"
+        narrative: |
+          You are Ingrid Svensson, a cloud compliance specialist at Nordic Shipping
+          International, a maritime logistics company headquartered in Norway with 3,000
+          employees across European offices. The company is subject to GDPR and has
+          strict requirements about where employee and customer data is stored and
+          processed. The Data Protection Officer is evaluating Microsoft 365 Copilot and
+          wants to understand the data residency implications.
+
+          The DPO's key concern is whether user prompts and Copilot responses are
+          processed and stored within the European Union, or whether the data is
+          transferred to data centers in other regions for AI processing. She also wants
+          to know whether the organization can control where Copilot data is processed
+          to maintain compliance with GDPR data residency requirements.
+
+          You research Microsoft's data handling practices for Copilot and prepare your
+          compliance assessment.
+
+          Which of the following best describes Microsoft's approach to data residency
+          for Microsoft 365 Copilot?
+        choices:
+          - text: "Microsoft processes Copilot prompts and responses within the Microsoft 365 data boundary commitments, and for EU tenants, Microsoft has committed to storing and processing M365 Copilot data within the EU Data Boundary, aligning Copilot's data handling with the organization's existing M365 data residency configuration."
+          - text: "All Copilot processing occurs exclusively in Microsoft's US-based data centers regardless of the tenant's geographic location, and organizations cannot control where Copilot data is processed."
+          - text: "Copilot data residency is determined by each individual user's physical location at the time of the query, not by the organization's tenant configuration."
+          - text: "Microsoft does not provide any data residency guarantees for Copilot processing, and organizations subject to data residency regulations cannot use Microsoft 365 Copilot."
+        success_text: |
+          Correct, Administrator. Microsoft has aligned Copilot's data residency with
+          the existing Microsoft 365 data boundary commitments. For organizations in
+          the European Union, Microsoft has committed to the EU Data Boundary, which
+          means M365 Copilot data, including prompts and responses, is stored and
+          processed within EU data centers. This alignment is critical for organizations
+          subject to GDPR and other regional data protection regulations. The data
+          residency for Copilot follows the tenant's existing M365 geographic
+          configuration, meaning organizations that have already configured their M365
+          tenant for a specific region's data residency requirements will see those
+          same commitments extend to Copilot. For the AB-900 exam, understand that
+          Copilot data residency is governed by the tenant's M365 data boundary
+          configuration and that Microsoft provides regional processing commitments
+          that help organizations meet regulatory obligations.
+        failure_texts:
+          1: |
+            This is incorrect. Microsoft does not process all Copilot data exclusively
+            in US-based data centers. Microsoft has made data residency commitments that
+            align Copilot processing with the tenant's geographic configuration. For EU
+            tenants, the EU Data Boundary commitment ensures data is processed within
+            EU data centers. Organizations have data residency options that align with
+            their regulatory requirements.
+          2: |
+            This is incorrect. Copilot data residency is determined by the
+            organization's Microsoft 365 tenant configuration, not by the individual
+            user's physical location at the time of each query. The tenant-level data
+            residency settings govern where Copilot data is processed and stored,
+            providing consistent compliance regardless of where individual users are
+            physically located.
+          3: |
+            This is incorrect. Microsoft does provide data residency commitments for
+            Copilot, including the EU Data Boundary for EU-based organizations. Many
+            organizations subject to data residency regulations are successfully using
+            Microsoft 365 Copilot while maintaining compliance. The data residency
+            framework is designed to support regulated organizations.

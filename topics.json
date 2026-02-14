@@ -20,6 +20,101 @@
         "scenarios/domain_4.yaml",
         "scenarios/domain_5.yaml"
       ]
+    },
+    {
+      "id": "microsoft-ai-900",
+      "name": "Azure AI Fundamentals",
+      "full_name": "Microsoft Azure AI Fundamentals (AI-900)",
+      "organization": "Microsoft",
+      "domain_count": 5,
+      "scenario_count": 60,
+      "themes": ["standard"],
+      "description": "AI-900 exam prep covering AI workloads, machine learning, computer vision, NLP, and generative AI on Azure.",
+      "files": [
+        "config.yaml",
+        "intros.yaml",
+        "scenarios/domain_1.yaml",
+        "scenarios/domain_2.yaml",
+        "scenarios/domain_3.yaml",
+        "scenarios/domain_4.yaml",
+        "scenarios/domain_5.yaml"
+      ]
+    },
+    {
+      "id": "microsoft-ab-900",
+      "name": "Copilot & Agent Admin",
+      "full_name": "Microsoft 365 Copilot & Agent Administration Fundamentals (AB-900)",
+      "organization": "Microsoft",
+      "domain_count": 3,
+      "scenario_count": 40,
+      "themes": ["standard"],
+      "description": "AB-900 exam prep covering M365 core services, data protection and governance for Copilot, and Copilot/agent administration.",
+      "files": [
+        "config.yaml",
+        "intros.yaml",
+        "scenarios/domain_1.yaml",
+        "scenarios/domain_2.yaml",
+        "scenarios/domain_3.yaml"
+      ]
+    },
+    {
+      "id": "microsoft-ai-102",
+      "name": "Azure AI Engineer",
+      "full_name": "Microsoft Azure AI Engineer Associate (AI-102)",
+      "organization": "Microsoft",
+      "domain_count": 6,
+      "scenario_count": 60,
+      "themes": ["standard"],
+      "description": "AI-102 exam prep covering AI solution planning, generative AI, agentic AI, computer vision, NLP, and knowledge mining on Azure.",
+      "files": [
+        "config.yaml",
+        "intros.yaml",
+        "scenarios/domain_1.yaml",
+        "scenarios/domain_2.yaml",
+        "scenarios/domain_3.yaml",
+        "scenarios/domain_4.yaml",
+        "scenarios/domain_5.yaml",
+        "scenarios/domain_6.yaml"
+      ]
+    },
+    {
+      "id": "aws-ai-practitioner",
+      "name": "AWS AI Practitioner",
+      "full_name": "AWS Certified AI Practitioner (AIF-C01)",
+      "organization": "Amazon Web Services",
+      "domain_count": 5,
+      "scenario_count": 50,
+      "themes": ["standard"],
+      "description": "AIF-C01 exam prep covering AI/ML fundamentals, generative AI, foundation models, responsible AI, and AI governance on AWS.",
+      "files": [
+        "config.yaml",
+        "intros.yaml",
+        "scenarios/domain_1.yaml",
+        "scenarios/domain_2.yaml",
+        "scenarios/domain_3.yaml",
+        "scenarios/domain_4.yaml",
+        "scenarios/domain_5.yaml"
+      ]
+    },
+    {
+      "id": "google-ml-engineer",
+      "name": "Google ML Engineer",
+      "full_name": "Google Cloud Professional Machine Learning Engineer",
+      "organization": "Google Cloud",
+      "domain_count": 6,
+      "scenario_count": 50,
+      "themes": ["standard"],
+      "description": "Professional ML Engineer exam prep covering problem framing, ML architecture, data processing, model development, pipelines, and monitoring on GCP.",
+      "files": [
+        "config.yaml",
+        "intros.yaml",
+        "scenarios/domain_1.yaml",
+        "scenarios/domain_2.yaml",
+        "scenarios/domain_3.yaml",
+        "scenarios/domain_4.yaml",
+        "scenarios/domain_5.yaml",
+        "scenarios/domain_6.yaml"
+      ]
     }
   ]
 }

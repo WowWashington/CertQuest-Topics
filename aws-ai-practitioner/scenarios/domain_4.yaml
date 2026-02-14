@@ -1,0 +1,712 @@
+domain: 4
+domain_name: "Guidelines for Responsible AI"
+
+scenarios:
+  - id: bias_detection_mitigation
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Responsible AI - Bias Detection and Mitigation"
+    themes:
+      standard:
+        title: "UNCOVERING HIDDEN BIAS"
+        narrative: |
+          A large bank has deployed a machine learning model to automate loan application
+          screening. After six months of operation, a compliance audit reveals troubling
+          patterns: the model approves loan applications from certain zip codes at
+          significantly higher rates than others, and these patterns correlate with the
+          racial demographics of those neighborhoods. The model was never given race as
+          an input feature, yet the disparate outcomes suggest that proxy variables like
+          zip code, income level, and education level encode demographic information.
+
+          The bank's chief compliance officer has ordered an immediate investigation. The
+          data science team needs to understand how bias entered the model, what types of
+          bias are present, and how to mitigate the issue. The bank's legal team warns that
+          even unintentional discrimination can violate fair lending regulations, and the
+          bank could face significant penalties.
+
+          The team reviews the model's training data and discovers that it was trained on
+          historical loan decisions made by human underwriters over the past 20 years. Those
+          historical decisions reflected the biases of the underwriters and the lending
+          policies of that era. The model has learned and perpetuated those historical biases.
+
+          What is the most comprehensive approach to addressing bias in this ML model?
+        choices:
+          - text: "Remove zip code and all demographic-correlated features from the model inputs, which will eliminate the source of bias and ensure fair outcomes for all applicants."
+          - text: "Increase the model's overall accuracy on the training data, because a more accurate model will naturally produce fairer outcomes across all demographic groups."
+          - text: "Deploy the model without changes but add a disclaimer stating that the model's outputs should not be the sole basis for lending decisions."
+          - text: "Implement a comprehensive bias mitigation strategy that includes auditing training data for historical biases, using tools like Amazon SageMaker Clarify to detect bias in data and model predictions, applying pre-processing and post-processing bias mitigation techniques, and establishing ongoing monitoring for disparate impact."
+        success_text: |
+          Correct! Addressing bias in ML models requires a comprehensive, multi-layered
+          approach. Simply removing correlated features often fails because bias can be
+          encoded through complex interactions among remaining features. A thorough strategy
+          includes auditing the training data for historical biases and representational
+          imbalances, using tools like Amazon SageMaker Clarify to measure bias metrics
+          such as disparate impact, demographic parity, and equalized odds across protected
+          groups. Pre-processing techniques can rebalance or reweight training data.
+          In-processing techniques add fairness constraints during training. Post-processing
+          techniques adjust model outputs to equalize outcomes. Continuous monitoring is
+          essential because bias can emerge over time as data distributions shift. The
+          AIF-C01 exam emphasizes that bias mitigation is an ongoing process, not a one-time
+          fix.
+        failure_texts:
+          0: |
+            That is incorrect. Removing demographic-correlated features often does not
+            eliminate bias because other features can serve as proxies. For example,
+            removing zip code still leaves income, education, and spending patterns that
+            may encode the same demographic information through complex interactions.
+            Effective bias mitigation requires auditing data, measuring bias metrics,
+            applying mitigation techniques, and establishing ongoing monitoring using
+            tools like Amazon SageMaker Clarify.
+          1: |
+            That is incorrect. Higher accuracy does not guarantee fairness. A model can
+            be highly accurate overall while systematically disadvantaging specific groups.
+            Accuracy metrics aggregate performance across all groups, potentially hiding
+            disparities. A model might be 95 percent accurate overall but 98 percent
+            accurate for one group and only 85 percent for another. Fairness requires
+            specific bias metrics and mitigation techniques beyond overall accuracy.
+          2: |
+            That is incorrect. Adding disclaimers does not address the underlying bias
+            and may not satisfy regulatory requirements. Fair lending laws require that
+            lending models do not produce discriminatory outcomes, regardless of
+            disclaimers. The bank needs to actively detect and mitigate bias in the
+            model through data auditing, bias measurement, mitigation techniques, and
+            ongoing monitoring using tools like Amazon SageMaker Clarify.
+
+  - id: fairness_in_ai_systems
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Responsible AI - Fairness in AI Systems"
+    themes:
+      standard:
+        title: "DEFINING FAIRNESS IN HIRING"
+        narrative: |
+          A technology company has built an AI-powered resume screening tool to help their
+          recruiting team process the 50,000 applications they receive annually. The tool
+          uses a foundation model to evaluate resumes and rank candidates for each open
+          position. Before deploying it, the company's ethics committee wants to ensure the
+          tool is fair.
+
+          However, the committee quickly discovers that "fairness" itself is a complex
+          concept with multiple valid definitions that can sometimes conflict. The head of
+          data science presents three different fairness criteria: demographic parity, which
+          requires equal selection rates across groups; equalized odds, which requires equal
+          error rates across groups; and individual fairness, which requires similar
+          candidates to receive similar scores regardless of group membership.
+
+          The committee members disagree on which fairness definition should take priority.
+          The legal counsel emphasizes demographic parity for compliance reasons. The
+          recruiting director favors equalized odds to ensure the best candidates are
+          selected from every group. The chief diversity officer advocates for individual
+          fairness to prevent any individual from being disadvantaged.
+
+          Which statement best captures the challenge of implementing fairness in AI
+          systems?
+        choices:
+          - text: "Fairness in AI is a solved problem. Use demographic parity as the universal standard because it ensures equal representation and is the only legally recognized fairness metric."
+          - text: "Fairness is irrelevant for AI systems because algorithms are inherently objective. Machine learning models treat all inputs equally and cannot discriminate."
+          - text: "Fairness in AI is a complex, context-dependent challenge because multiple valid fairness definitions exist, they can be mathematically incompatible with each other, and the appropriate definition depends on the specific use case, stakeholders, and regulatory requirements."
+          - text: "Fairness is best achieved by collecting no demographic data whatsoever, because if the model has no access to protected attributes, it cannot discriminate against any group."
+        success_text: |
+          Correct! Fairness in AI is genuinely complex because multiple legitimate fairness
+          definitions exist and they can be mathematically incompatible. Research has shown
+          that it is often impossible to simultaneously satisfy demographic parity,
+          equalized odds, and predictive parity except in trivial cases. This means
+          organizations must make deliberate choices about which fairness criteria to
+          prioritize based on their specific context. The appropriate fairness definition
+          depends on the application domain, regulatory requirements, stakeholder values,
+          and potential harm from different types of errors. For the AIF-C01 exam, it is
+          important to understand that fairness requires thoughtful human judgment about
+          trade-offs, not just technical implementation. Amazon SageMaker Clarify supports
+          multiple bias metrics to help organizations measure fairness across different
+          definitions.
+        failure_texts:
+          0: |
+            That is incorrect. Fairness in AI is not a solved problem, and demographic
+            parity is not the only valid or legally recognized fairness definition.
+            Different regulatory frameworks and contexts may prioritize different fairness
+            metrics. Additionally, enforcing strict demographic parity can conflict with
+            other fairness criteria like equalized odds. The challenge lies in navigating
+            these tensions thoughtfully for each specific use case.
+          1: |
+            That is incorrect. Algorithms are not inherently objective. ML models learn
+            patterns from training data, which often reflects historical human biases.
+            Even without explicit demographic features, models can discriminate through
+            proxy variables that correlate with protected attributes. Bias is a well-
+            documented challenge in AI systems that requires active detection, measurement,
+            and mitigation.
+          3: |
+            That is incorrect. Removing demographic data does not prevent discrimination.
+            As the lending scenario illustrated, models can discriminate through proxy
+            variables like zip code, education, and spending patterns that correlate with
+            protected attributes. Furthermore, you need demographic data to measure whether
+            the model's outcomes are fair across groups. Without this data, you cannot
+            even detect bias.
+
+  - id: transparency_explainability
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Responsible AI - Transparency and Explainability"
+    themes:
+      standard:
+        title: "EXPLAINING THE BLACK BOX"
+        narrative: |
+          A healthcare system has deployed a deep learning model that predicts patient
+          readmission risk within 30 days of discharge. The model achieves 89 percent
+          accuracy, significantly better than the previous rule-based system. However,
+          physicians are reluctant to use it because they cannot understand why the model
+          flags specific patients as high risk. When a physician asks "why is this patient
+          flagged?" the system can only provide the risk score, not the reasoning.
+
+          The hospital's quality committee discusses this issue. The chief medical officer
+          argues that transparency is essential for clinical adoption because physicians
+          need to understand AI recommendations to incorporate them into clinical judgment.
+          The chief information officer notes that upcoming healthcare AI regulations will
+          require explainability for clinical decision support tools.
+
+          The data science team is tasked with implementing model explainability features
+          that can provide physicians with understandable reasons for each prediction. They
+          need to show which patient factors contributed most to the risk score and in what
+          direction, enabling physicians to verify the model's reasoning against their
+          clinical expertise.
+
+          Which approach best addresses the need for model explainability in this healthcare
+          context?
+        choices:
+          - text: "Replace the deep learning model with a simple decision tree that physicians can fully understand, accepting the decrease in accuracy for complete transparency."
+          - text: "Implement feature attribution techniques like SHAP values that show which patient factors contributed most to each prediction and their direction of influence, providing local explanations for individual predictions while maintaining the deep learning model's accuracy."
+          - text: "Provide physicians with access to the model's source code and training data so they can audit the model's behavior themselves and understand its internal logic."
+          - text: "Add a general disclaimer explaining that the model was trained on historical patient data and that its predictions are statistically derived, which satisfies the transparency requirement."
+        success_text: |
+          Correct! Feature attribution techniques like SHAP (SHapley Additive exPlanations)
+          provide local, interpretable explanations for individual predictions from complex
+          models. For each patient, SHAP values show which features (like lab results, age,
+          diagnosis codes, length of stay) contributed most to the risk score and whether
+          each feature pushed the prediction toward higher or lower risk. This gives
+          physicians actionable insight like "this patient's elevated creatinine levels and
+          history of heart failure are the primary drivers of the high readmission risk."
+          Amazon SageMaker Clarify provides built-in SHAP analysis capabilities. This
+          approach maintains the deep learning model's superior accuracy while adding the
+          interpretability needed for clinical acceptance and regulatory compliance.
+          Explainability is a key topic on the AIF-C01 exam.
+        failure_texts:
+          0: |
+            That is incorrect. While decision trees are inherently interpretable, replacing
+            a high-performing deep learning model would sacrifice significant accuracy.
+            In healthcare, the difference between 89 percent and a lower accuracy directly
+            impacts patient outcomes. Feature attribution techniques like SHAP values can
+            provide interpretable explanations for complex model predictions without
+            sacrificing performance, offering the best of both worlds.
+          2: |
+            That is incorrect. Providing source code and training data does not make a
+            deep learning model explainable to physicians. Deep learning models have
+            millions of parameters, and their decision-making process cannot be understood
+            by reading code or data. Physicians need patient-level explanations showing
+            which factors drove each specific prediction, which requires feature
+            attribution techniques like SHAP values.
+          3: |
+            That is incorrect. A general disclaimer about the model's training methodology
+            does not provide the specific, patient-level explanations that physicians need.
+            Transparency in clinical AI requires showing why a specific patient was flagged,
+            including which clinical factors contributed to the prediction and their relative
+            importance. Feature attribution techniques address this need; generic
+            disclaimers do not.
+
+  - id: model_interpretability
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Responsible AI - Model Interpretability"
+    themes:
+      standard:
+        title: "INTERPRETING AI DECISIONS"
+        narrative: |
+          An insurance company uses several different types of machine learning models
+          across their business. A linear regression model predicts claim amounts. A
+          gradient-boosted tree classifier detects potentially fraudulent claims. A deep
+          neural network analyzes damage photos for automated assessment. The company's
+          regulatory compliance team needs to understand the concept of model
+          interpretability and how it varies across different model types.
+
+          The chief actuary asks the data science team to categorize their models by
+          interpretability. She needs to understand which models are inherently interpretable
+          meaning their decision logic can be directly examined and understood versus which
+          models are "black boxes" that require additional explanation techniques. This
+          categorization will determine the level of additional documentation and
+          explainability tooling needed for each model.
+
+          The team reviews the spectrum of model interpretability, from fully transparent
+          models whose decisions can be traced through human-readable rules to opaque
+          models whose internal representations are too complex for direct human
+          understanding.
+
+          Which statement correctly describes model interpretability across different model
+          types?
+        choices:
+          - text: "Linear models and small decision trees are inherently interpretable because their decision logic can be directly examined through coefficients and rules. Complex models like deep neural networks and large ensembles are less interpretable and require post-hoc explanation techniques like SHAP values or attention visualization to understand their decisions."
+          - text: "All machine learning models are equally interpretable because they all use mathematical functions to transform inputs into outputs, and these functions can always be directly examined."
+          - text: "Deep neural networks are more interpretable than linear models because they have more parameters, which provides more detailed information about how decisions are made."
+          - text: "Model interpretability is only relevant for classification models. Regression models are always fully interpretable because they output continuous numerical values."
+        success_text: |
+          Correct! Model interpretability exists on a spectrum. Linear models such as linear
+          regression and logistic regression are inherently interpretable because each
+          feature's influence on the prediction is directly captured by its coefficient.
+          Small decision trees are interpretable because their rules can be traced from root
+          to leaf. However, as model complexity increases with deep neural networks,
+          gradient-boosted forests with hundreds of trees, and large ensemble models, direct
+          interpretation becomes impractical or impossible. These models require post-hoc
+          explanation techniques. Amazon SageMaker Clarify provides SHAP-based explanations
+          that can be applied to any model regardless of complexity. Understanding this
+          interpretability spectrum helps organizations choose the right combination of
+          model complexity and explainability tooling for their regulatory and business
+          requirements.
+        failure_texts:
+          1: |
+            That is incorrect. Not all models are equally interpretable. While all ML
+            models use mathematical functions, the complexity of those functions varies
+            enormously. A linear regression with 10 features has 10 interpretable
+            coefficients. A deep neural network might have millions of interconnected
+            parameters whose collective behavior cannot be meaningfully examined by a
+            human. This difference in interpretability has real implications for
+            regulation, trust, and debugging.
+          2: |
+            That is incorrect. More parameters do not mean more interpretability; they
+            mean less. A deep neural network with millions of parameters is far harder to
+            interpret than a linear model with a handful of coefficients. The parameters
+            in a neural network interact in complex, non-linear ways that defy direct
+            human understanding. Linear models are more interpretable specifically because
+            of their simplicity and directness.
+          3: |
+            That is incorrect. Interpretability is relevant for all model types, not just
+            classifiers. A deep neural network performing regression is just as hard to
+            interpret as one performing classification. Furthermore, not all regression
+            models are interpretable. A deep learning regression model is a "black box"
+            regardless of its output type. Interpretability depends on model complexity,
+            not the type of prediction task.
+
+  - id: ai_safety_reliability
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Responsible AI - AI Safety and Reliability"
+    themes:
+      standard:
+        title: "ENSURING AI RELIABILITY IN CRITICAL SYSTEMS"
+        narrative: |
+          An autonomous vehicle company is developing an AI perception system that identifies
+          pedestrians, cyclists, and obstacles on the road. During testing, the team
+          discovers that the model performs well under normal lighting and weather conditions
+          but its accuracy drops significantly in heavy rain, fog, dense shadows, and during
+          dawn and dusk transitions. The model was primarily trained on images collected
+          during clear daylight conditions.
+
+          The safety engineering team is alarmed because autonomous vehicles must operate
+          reliably across all conditions. A failure to detect a pedestrian in rain or fog
+          could have fatal consequences. The team needs to address AI safety and reliability
+          concerns that go beyond standard accuracy metrics measured on typical test sets.
+
+          The VP of Safety asks the team to develop a comprehensive approach to ensuring the
+          AI system is safe and reliable for real-world deployment. She emphasizes that
+          safety-critical AI systems require different standards than typical software
+          applications. The approach must address model robustness, edge case coverage,
+          failure mode handling, and ongoing safety monitoring.
+
+          Which approach best ensures safety and reliability for this critical AI system?
+        choices:
+          - text: "Increase the overall accuracy of the model on the standard test set to 99.9 percent, as extremely high accuracy on benchmark data guarantees safe performance in all real-world conditions."
+          - text: "Implement a simple confidence threshold where the system disengages autonomous driving whenever the model's confidence drops below a preset level, relying entirely on this single safeguard."
+          - text: "Deploy the model as is and collect real-world failure data to improve it over time, since the only way to identify all edge cases is through actual production usage."
+          - text: "Implement a comprehensive safety strategy including adversarial testing across diverse conditions, robustness evaluation with edge cases, redundant safety systems with graceful degradation, and continuous monitoring with automated alerts for performance drops."
+        success_text: |
+          Correct! Safety-critical AI systems require a comprehensive, multi-layered safety
+          strategy. Adversarial testing systematically evaluates the model under challenging
+          conditions including rain, fog, glare, and unusual scenarios to identify
+          weaknesses before deployment. Robustness evaluation with edge cases ensures the
+          model handles rare but dangerous situations. Redundant safety systems, such as
+          multiple sensor modalities and fallback mechanisms, provide graceful degradation
+          when primary systems fail. Continuous monitoring with automated alerts detects
+          performance degradation in production. This defense-in-depth approach recognizes
+          that no single model can be perfectly reliable and builds multiple layers of
+          protection. The AIF-C01 exam emphasizes that responsible AI includes ensuring
+          safety and reliability, especially for systems where failures can cause harm.
+        failure_texts:
+          0: |
+            That is incorrect. High accuracy on a standard test set does not guarantee
+            safe performance in all real-world conditions. If the test set primarily
+            contains clear-weather images, 99.9 percent accuracy tells you nothing about
+            performance in rain, fog, or unusual lighting. Safety-critical systems need
+            comprehensive testing across diverse conditions, robustness evaluation,
+            redundant safety mechanisms, and continuous monitoring.
+          1: |
+            That is incorrect. While a confidence threshold is a useful component of a
+            safety system, relying on a single safeguard is insufficient for safety-critical
+            applications. The model's confidence scores may themselves be unreliable under
+            adverse conditions. A comprehensive safety strategy requires multiple layers
+            including diverse testing, redundant systems, graceful degradation, and
+            continuous monitoring.
+          2: |
+            That is incorrect. Deploying an unvalidated model in a safety-critical
+            application and relying on real-world failures for improvement is dangerous
+            and irresponsible. In autonomous driving, "learning from failures" could mean
+            learning from accidents that injure or kill people. Safety-critical AI systems
+            must undergo extensive pre-deployment testing, adversarial evaluation, and
+            validation before being exposed to real-world conditions.
+
+  - id: privacy_concerns_ai
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Responsible AI - Privacy Concerns"
+    themes:
+      standard:
+        title: "PROTECTING PERSONAL DATA IN AI"
+        narrative: |
+          A healthcare AI startup has trained a large language model on millions of clinical
+          notes from partner hospitals to build a medical question-answering system. During
+          internal testing, the team makes a disturbing discovery: when prompted with certain
+          medical questions, the model sometimes generates responses that include real
+          patient names, medical record numbers, and specific diagnoses from the training
+          data. Even when it does not reproduce exact records, it sometimes generates text
+          that closely resembles specific patient cases and could potentially be used to
+          identify individuals.
+
+          The chief privacy officer is gravely concerned because this constitutes a potential
+          violation of HIPAA regulations and patient privacy rights. The legal team warns
+          that the startup could face severe penalties if personally identifiable health
+          information is exposed through the AI system. The team needs to understand the
+          privacy risks inherent in training AI models on sensitive data and implement
+          appropriate safeguards.
+
+          The CTO asks the data science team to explain the privacy risks and recommend
+          mitigation strategies for protecting personal information in their AI training
+          pipeline and deployed model.
+
+          Which strategy most comprehensively addresses privacy risks when training AI
+          models on sensitive personal data?
+        choices:
+          - text: "Restrict access to the trained model to only authorized internal users, since privacy is only violated when external parties access the data."
+          - text: "Implement a comprehensive privacy strategy including data de-identification and anonymization before training, differential privacy techniques during training to limit memorization, output filtering to detect and block PII in generated responses, and regular privacy audits of model outputs."
+          - text: "Encrypt all training data at rest and in transit, which prevents the model from learning any identifiable information because it can only process encrypted data."
+          - text: "Include a privacy notice in the model's terms of service informing users that the model was trained on healthcare data and that any patient information generated is coincidental."
+        success_text: |
+          Correct! Protecting privacy in AI systems requires a multi-layered approach across
+          the entire lifecycle. Data de-identification removes or masks PII like names,
+          record numbers, and dates before training data is used. Differential privacy adds
+          calibrated noise during training to mathematically limit what the model can
+          memorize about individual records. Output filtering scans generated text for
+          patterns matching PII formats and blocks or redacts them before delivery. Regular
+          privacy audits proactively test the model with adversarial prompts designed to
+          extract memorized information. This defense-in-depth approach addresses privacy
+          at the data level, training level, inference level, and monitoring level. For the
+          AIF-C01 exam, understanding that AI privacy requires protections throughout the
+          entire pipeline, not just at one stage, is essential.
+        failure_texts:
+          0: |
+            That is incorrect. Restricting model access does not prevent the model from
+            memorizing sensitive data, and privacy violations can occur even with internal
+            users. Authorized employees accessing patient information through AI-generated
+            responses that they should not have access to still constitutes a HIPAA
+            violation. A comprehensive approach requires de-identification, differential
+            privacy, output filtering, and regular audits.
+          2: |
+            That is incorrect. Encryption protects data in storage and transmission, but
+            the model processes decrypted data during training. Once the model has learned
+            from the training data, the learned patterns, including potentially memorized
+            personal information, exist in the model's parameters regardless of whether
+            the original data was encrypted. Privacy protection requires techniques applied
+            at the data, training, inference, and monitoring stages.
+          3: |
+            That is incorrect. A privacy notice does not prevent the model from exposing
+            real patient information and does not satisfy HIPAA requirements. Healthcare
+            privacy laws require proactive protection of patient information, not mere
+            disclosure that violations might occur. The startup needs technical safeguards
+            including de-identification, differential privacy, output filtering, and
+            regular privacy audits.
+
+  - id: human_in_the_loop
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Responsible AI - Human-in-the-Loop"
+    themes:
+      standard:
+        title: "KEEPING HUMANS IN CONTROL"
+        narrative: |
+          A government benefits agency has deployed an AI system to process disability
+          benefit applications. The system reviews medical documentation, employment history,
+          and other evidence to recommend approval or denial of benefits. While the AI
+          handles initial assessment, the agency is debating how much human oversight is
+          needed in the decision pipeline.
+
+          One faction argues that the AI should make fully automated decisions to maximize
+          efficiency, as the agency is backlogged with over 200,000 pending applications.
+          The other faction argues that every decision should be reviewed by a human because
+          benefits decisions profoundly impact people's lives and livelihoods. The agency
+          director wants a balanced approach that uses AI to increase efficiency while
+          maintaining appropriate human oversight.
+
+          The data science team proposes a tiered system where the level of human involvement
+          varies based on the complexity and potential impact of each case. Simple,
+          clear-cut cases might proceed with minimal review, while complex or borderline
+          cases receive thorough human evaluation. The team explains that this approach
+          represents a "human-in-the-loop" design philosophy.
+
+          What does a human-in-the-loop approach mean for AI systems, and why is it
+          important for high-stakes decisions?
+        choices:
+          - text: "Human-in-the-loop means that human judgment and oversight are integrated into the AI decision process, with humans reviewing, validating, or overriding AI recommendations especially for high-stakes decisions where errors could significantly harm individuals. This ensures accountability, catches AI errors, and maintains public trust."
+          - text: "Human-in-the-loop means that humans design and build the AI model initially but then fully delegate decision-making to the system once it is deployed, stepping in only when the model crashes or produces errors."
+          - text: "Human-in-the-loop means that all AI outputs must be approved by a human before any action is taken, regardless of the decision's complexity or impact, ensuring zero autonomous AI decisions."
+          - text: "Human-in-the-loop means that humans provide feedback to improve the AI model during periodic retraining cycles, but the model operates autonomously between retraining intervals."
+        success_text: |
+          Correct! Human-in-the-loop (HITL) is a design philosophy where human judgment
+          and oversight are integrated into the AI system's decision process. For high-stakes
+          applications like benefits decisions, medical diagnoses, or criminal justice, HITL
+          ensures that AI serves as a tool to augment human decision-making rather than
+          replace it entirely. The level of human involvement can be calibrated based on
+          risk and complexity. Benefits of HITL include catching AI errors before they harm
+          individuals, maintaining accountability with a responsible human decision-maker,
+          building public trust in AI systems, and satisfying legal requirements for human
+          review in regulated domains. For the AIF-C01 exam, understanding when and why
+          human oversight is necessary is a key responsible AI concept.
+        failure_texts:
+          1: |
+            That is incorrect. HITL goes far beyond the initial design phase. It
+            specifically refers to ongoing human involvement in the operational
+            decision-making process, not just model development. In the benefits agency
+            scenario, HITL means human caseworkers actively review and validate AI
+            recommendations before decisions are finalized, especially for complex or
+            impactful cases.
+          2: |
+            That is incorrect. While requiring human approval for every decision is one
+            possible implementation, HITL does not mandate this extreme approach. A
+            well-designed HITL system calibrates the level of human involvement based on
+            decision complexity, uncertainty, and potential impact. Simple, clear-cut
+            cases might have streamlined review, while complex cases receive thorough
+            human evaluation. The key is appropriate oversight, not blanket approval
+            requirements.
+          3: |
+            That is incorrect. While periodic retraining with human feedback is valuable,
+            HITL refers to real-time human involvement in the decision process, not just
+            periodic model improvements. In the benefits agency scenario, HITL means
+            humans review individual case recommendations as they are processed, not just
+            provide batch feedback during retraining cycles.
+
+  - id: aws_responsible_ai_tools
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Responsible AI - AWS Tools (Clarify, Model Cards)"
+    themes:
+      standard:
+        title: "AWS TOOLS FOR RESPONSIBLE AI"
+        narrative: |
+          A financial institution is preparing to deploy a credit scoring model built on
+          Amazon SageMaker. The compliance team requires comprehensive documentation of
+          the model's behavior, including bias metrics across protected demographic groups,
+          feature importance analysis, and a permanent record of the model's intended use,
+          limitations, and evaluation results. Regulators may audit the institution at any
+          time and expect detailed model documentation.
+
+          The data science team is looking for AWS-native tools that can help them meet
+          these compliance requirements. They need a service that can detect bias in both
+          their training data and model predictions, provide feature attribution
+          explanations for individual predictions, and generate standardized documentation
+          that satisfies regulatory requirements.
+
+          The solutions architect reviews the AWS responsible AI tooling ecosystem and
+          identifies two complementary capabilities. One provides automated bias detection
+          and explainability analysis. The other provides standardized model documentation
+          that captures essential information about a model's purpose, performance, and
+          limitations.
+
+          Which AWS tools provide bias detection, model explainability, and standardized
+          documentation for responsible AI practices?
+        choices:
+          - text: "Amazon Comprehend for bias detection in text data, and Amazon CloudWatch for logging model documentation and predictions for regulatory audits."
+          - text: "AWS Trusted Advisor for model performance analysis, and AWS Config for tracking model configuration changes and generating compliance documentation."
+          - text: "Amazon SageMaker Clarify for detecting bias in data and model predictions and providing feature attribution explanations, combined with SageMaker Model Cards for creating standardized documentation of model details including intended use, performance metrics, and limitations."
+          - text: "Amazon GuardDuty for detecting anomalous model behavior indicating bias, and AWS Artifact for generating compliance documentation for AI model audits."
+        success_text: |
+          Correct! Amazon SageMaker Clarify and SageMaker Model Cards are complementary
+          AWS tools for responsible AI. SageMaker Clarify provides automated bias detection
+          and model explainability. For bias, it measures statistical metrics like
+          disparate impact and demographic parity across data features and model predictions.
+          For explainability, it uses SHAP values to compute feature attribution, showing
+          which factors drive individual predictions. SageMaker Model Cards provide a
+          standardized framework for documenting model details including intended use cases,
+          training data descriptions, evaluation results, ethical considerations, and known
+          limitations. Together, these tools help organizations meet regulatory requirements,
+          maintain transparency, and demonstrate responsible AI practices. The AIF-C01 exam
+          specifically tests knowledge of these AWS responsible AI tools.
+        failure_texts:
+          0: |
+            That is incorrect. Amazon Comprehend is an NLP service for text analysis, not
+            a bias detection tool for ML models. CloudWatch is an infrastructure monitoring
+            service, not a model documentation tool. Amazon SageMaker Clarify is the
+            purpose-built service for detecting bias in ML data and predictions, and
+            SageMaker Model Cards provide standardized model documentation.
+          1: |
+            That is incorrect. AWS Trusted Advisor provides recommendations for optimizing
+            AWS infrastructure, not model performance analysis. AWS Config tracks
+            infrastructure configuration changes, not model documentation. Amazon SageMaker
+            Clarify is designed for ML bias detection and explainability, and SageMaker
+            Model Cards provide the standardized model documentation framework.
+          3: |
+            That is incorrect. Amazon GuardDuty is a threat detection service for AWS
+            account security, not for detecting model bias. AWS Artifact provides access
+            to AWS compliance reports and certifications, not model-specific documentation.
+            Amazon SageMaker Clarify detects bias and provides explainability, while
+            SageMaker Model Cards create standardized model documentation.
+
+  - id: environmental_impact_ai
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Responsible AI - Environmental Impact"
+    themes:
+      standard:
+        title: "THE CARBON COST OF AI"
+        narrative: |
+          A sustainability-focused technology company is developing its AI strategy and
+          wants to incorporate environmental considerations into their model selection and
+          deployment decisions. The company's sustainability officer has read research
+          indicating that training large foundation models can generate carbon emissions
+          equivalent to several transatlantic flights, and she wants to understand the
+          environmental implications of their AI initiatives.
+
+          The data science team presents a report showing that the environmental impact of
+          AI comes from multiple sources: the computational resources required for training
+          models consume significant energy, large models require more energy during
+          inference for every request, and the data centers housing these computations
+          require cooling systems that add to the energy footprint. The team notes that
+          using managed cloud services can be more efficient than on-premises computation.
+
+          The sustainability officer asks what practical steps the company can take to
+          reduce the environmental impact of their AI workloads while still achieving their
+          business objectives.
+
+          Which approach best reduces the environmental impact of AI workloads?
+        choices:
+          - text: "Avoid using AI entirely and rely on traditional software solutions, since any AI usage inherently harms the environment regardless of how it is implemented."
+          - text: "Choose appropriately sized models for each task rather than always defaulting to the largest model, leverage pre-trained foundation models instead of training from scratch, optimize inference efficiency through techniques like model distillation and quantization, and use cloud providers like AWS that invest in renewable energy and energy-efficient data centers."
+          - text: "Train all models exclusively during nighttime hours when electricity demand is lower, which reduces the environmental impact by using off-peak energy that would otherwise be wasted."
+          - text: "Offset the environmental impact by purchasing carbon credits equivalent to the estimated emissions from AI training, making the AI usage carbon neutral without changing any technical practices."
+        success_text: |
+          Correct! Reducing AI's environmental impact requires practical technical decisions
+          throughout the ML lifecycle. Choosing appropriately sized models means using
+          smaller, more efficient models for simpler tasks instead of always using the
+          largest model available, which directly reduces energy consumption. Leveraging
+          pre-trained foundation models avoids the massive energy cost of training from
+          scratch. Model optimization techniques like distillation, which creates smaller
+          models that mimic larger ones, and quantization, which reduces numerical precision
+          to lower compute requirements, reduce inference energy consumption. Using cloud
+          providers like AWS, which has committed to powering operations with renewable
+          energy and designs energy-efficient data centers, further reduces the carbon
+          footprint. The AIF-C01 exam recognizes environmental considerations as part of
+          responsible AI practices.
+        failure_texts:
+          0: |
+            That is incorrect. Avoiding AI entirely is not a practical or necessary
+            approach. AI can deliver significant value and even help address environmental
+            challenges. The goal is to use AI responsibly by making energy-efficient
+            choices like selecting appropriately sized models, leveraging pre-trained
+            models, optimizing inference, and using energy-efficient cloud infrastructure.
+            These practices significantly reduce environmental impact while maintaining
+            AI benefits.
+          2: |
+            That is incorrect. While using renewable or off-peak energy is beneficial,
+            training time is not the primary lever for reducing environmental impact.
+            The total energy consumed does not change significantly based on timing. More
+            impactful approaches include choosing smaller models, leveraging pre-trained
+            models, optimizing inference efficiency, and using cloud providers with
+            renewable energy commitments and efficient data center designs.
+          3: |
+            That is incorrect. While carbon offsets can be part of an environmental
+            strategy, they should complement, not replace, technical optimizations. Simply
+            buying offsets without changing technical practices means you are still
+            consuming unnecessary energy. The most effective approach combines technical
+            optimizations like right-sized models, inference efficiency, and pre-trained
+            model leverage with the inherent efficiency advantages of cloud infrastructure.
+
+  - id: regulatory_considerations
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Responsible AI - Regulatory Considerations"
+    themes:
+      standard:
+        title: "NAVIGATING THE AI REGULATORY LANDSCAPE"
+        narrative: |
+          A multinational company is deploying AI-powered services across multiple countries
+          and industries. Their AI applications include a customer service chatbot for their
+          European operations, a hiring recommendation tool for their North American offices,
+          a credit scoring model for their financial services division, and a diagnostic
+          support tool for their healthcare subsidiary. The chief legal officer has asked the
+          AI team to understand the regulatory landscape that governs AI deployments.
+
+          The regulatory landscape is complex and evolving rapidly. Different jurisdictions
+          have different requirements, and different industries have sector-specific
+          regulations that apply to AI systems. The legal team has identified several
+          regulatory frameworks that may apply, and they need the AI team to understand how
+          these regulations affect their AI development and deployment practices.
+
+          The chief legal officer wants to ensure the company has a proactive regulatory
+          compliance strategy rather than reacting to enforcement actions. She asks the AI
+          team to characterize the current regulatory landscape and identify the key
+          compliance areas they must address.
+
+          Which statement best describes the current AI regulatory landscape and its
+          implications for organizations deploying AI?
+        choices:
+          - text: "AI is currently unregulated worldwide. Organizations can deploy any AI system without legal constraints as long as they follow general business laws and consumer protection standards."
+          - text: "A single, comprehensive global AI regulation exists that all countries follow, providing a uniform set of requirements that organizations can implement once and deploy everywhere."
+          - text: "AI regulation only applies to government and military applications. Private sector companies are exempt from AI-specific regulations and can deploy AI systems without additional compliance requirements."
+          - text: "The AI regulatory landscape is fragmented and evolving, with different jurisdictions taking different approaches. Organizations must navigate region-specific regulations like the EU AI Act, sector-specific rules in healthcare and finance, existing data protection laws like GDPR applied to AI, and emerging industry standards and best practices."
+        success_text: |
+          Correct! The AI regulatory landscape is complex, fragmented, and rapidly evolving.
+          Different jurisdictions have taken different regulatory approaches. The EU AI Act
+          establishes a risk-based framework categorizing AI systems by risk level. GDPR
+          includes provisions affecting AI, such as the right to explanation for automated
+          decisions. In the US, sector-specific regulations in healthcare (HIPAA, FDA) and
+          finance (ECOA, fair lending) apply to AI systems in those domains. Countries like
+          Canada, Brazil, and China have their own AI regulatory frameworks. Organizations
+          deploying AI globally must understand and comply with multiple overlapping
+          regulatory requirements. For the AIF-C01 exam, understanding that AI governance
+          requires awareness of this multi-layered regulatory environment is essential for
+          responsible AI deployment on AWS.
+        failure_texts:
+          0: |
+            That is incorrect. AI is subject to multiple regulatory frameworks across the
+            world. The EU AI Act specifically regulates AI systems based on risk levels.
+            GDPR applies to AI systems processing personal data. Sector-specific
+            regulations in healthcare, finance, and employment apply to AI in those domains.
+            Organizations that assume AI is unregulated face significant legal and
+            financial risk.
+          1: |
+            That is incorrect. There is no single global AI regulation. Different
+            jurisdictions have developed their own regulatory frameworks with different
+            requirements, definitions, and enforcement mechanisms. The EU AI Act, US
+            sector-specific regulations, and emerging regulations in Asia and South America
+            each impose different obligations. Organizations must navigate this fragmented
+            landscape for each jurisdiction where they operate.
+          2: |
+            That is incorrect. AI regulation applies broadly across both public and private
+            sectors. The EU AI Act covers all AI systems including commercial applications.
+            Financial regulations apply to private AI-powered lending and credit decisions.
+            Healthcare regulations govern commercial AI diagnostic tools. Employment laws
+            apply to private sector AI hiring tools. Private companies face significant
+            AI regulatory obligations.
+

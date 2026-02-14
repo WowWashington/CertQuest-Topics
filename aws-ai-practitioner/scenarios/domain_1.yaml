@@ -1,0 +1,688 @@
+domain: 1
+domain_name: "Fundamentals of AI and ML"
+
+scenarios:
+  - id: ai_ml_dl_definitions
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI/ML Fundamentals - AI vs ML vs Deep Learning"
+    themes:
+      standard:
+        title: "UNDERSTANDING THE AI HIERARCHY"
+        narrative: |
+          Your company's CTO has asked you to present an overview of artificial intelligence
+          to the executive leadership team. Many of the executives use the terms AI, machine
+          learning, and deep learning interchangeably, and the CTO wants you to clarify the
+          distinctions. During your preparation, you review AWS documentation and industry
+          standards to ensure your definitions are accurate.
+
+          The presentation needs to clearly explain how these three concepts relate to each
+          other in a hierarchical manner. Some executives have a technical background while
+          others come from business roles, so you need to choose language that is precise
+          yet accessible. You also want to provide examples of AWS services that correspond
+          to each level.
+
+          As you finalize your slides, a senior vice president sends you a question in
+          advance: "I keep hearing these terms used differently by different vendors. Can
+          you give me the clearest way to understand the relationship between AI, machine
+          learning, and deep learning?"
+
+          Which of the following best describes the relationship between artificial
+          intelligence, machine learning, and deep learning?
+        choices:
+          - text: "They are three completely separate and unrelated fields of computer science that happen to be popular at the same time."
+          - text: "AI is the broadest discipline encompassing any technique that enables machines to mimic human intelligence; ML is a subset of AI that learns from data without explicit programming; deep learning is a subset of ML that uses multi-layered neural networks."
+          - text: "Deep learning is the broadest field, machine learning is a subset of deep learning, and AI is the most specific subset focused on narrow tasks."
+          - text: "Machine learning and deep learning are identical concepts, and AI is a marketing term used to describe any software application."
+        success_text: |
+          Excellent work! You correctly identified the hierarchical relationship between
+          these three foundational concepts. Artificial intelligence is the broadest
+          umbrella term covering any technique that enables machines to simulate human
+          intelligence, from simple rule-based systems to complex neural networks. Machine
+          learning is a subset of AI that focuses on algorithms that learn patterns from
+          data rather than being explicitly programmed with rules. Deep learning is a
+          further subset of machine learning that specifically uses artificial neural
+          networks with multiple layers (hence "deep") to learn increasingly abstract
+          representations of data. Understanding this hierarchy is essential for the
+          AIF-C01 exam and for communicating effectively about AI technologies.
+        failure_texts:
+          0: |
+            That is incorrect. AI, ML, and deep learning are not separate, unrelated
+            fields. They exist in a nested, hierarchical relationship. AI is the broadest
+            concept, encompassing all techniques for machine intelligence. Machine learning
+            is a subset of AI that focuses on learning from data. Deep learning is a subset
+            of ML using multi-layered neural networks. Understanding this hierarchy is
+            fundamental to the AIF-C01 exam.
+          2: |
+            That is incorrect. The hierarchy is actually the reverse of what you described.
+            AI is the broadest field, not the most specific. Machine learning is a subset
+            of AI, and deep learning is a subset of machine learning. Deep learning uses
+            multi-layered neural networks and is the most specific of the three concepts,
+            not the broadest. This hierarchical understanding is a core concept for the exam.
+          3: |
+            That is incorrect. Machine learning and deep learning are not identical. Deep
+            learning is a specific subset of machine learning that uses multi-layered
+            neural networks. Furthermore, AI is not merely a marketing term; it is a
+            legitimate field of computer science encompassing any technique that enables
+            machines to exhibit intelligent behavior. The proper hierarchy is AI as the
+            broadest field, ML as a subset, and deep learning as a further subset.
+
+  - id: supervised_learning_classification
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI/ML Fundamentals - Supervised Learning Classification"
+    themes:
+      standard:
+        title: "DETECTING FRAUDULENT TRANSACTIONS"
+        narrative: |
+          A financial services company has hired your consulting team to build a machine
+          learning solution for detecting fraudulent credit card transactions. The company
+          has a large historical dataset containing millions of transactions, each labeled
+          as either "fraudulent" or "legitimate" by their fraud investigation team. The
+          dataset includes features such as transaction amount, merchant category, time
+          of day, geographic location, and customer spending patterns.
+
+          The company wants the model to analyze incoming transactions in real time and
+          predict whether each transaction is fraudulent or legitimate. The fraud team will
+          review flagged transactions, but they need the model to catch as many fraudulent
+          transactions as possible while minimizing false positives that inconvenience
+          legitimate customers.
+
+          Your team is discussing which type of machine learning approach to recommend.
+          The dataset is well-labeled, and the output is a discrete category. You need to
+          select the approach that best fits this problem definition and data characteristics.
+
+          Which machine learning approach is most appropriate for this fraud detection
+          use case?
+        choices:
+          - text: "Unsupervised learning with clustering, since the model needs to group transactions into natural categories without predefined labels."
+          - text: "Reinforcement learning, since the model needs to learn through trial and error by processing transactions and receiving rewards for correct predictions."
+          - text: "Supervised learning with classification, since the model will learn from labeled historical data to predict discrete categories (fraudulent or legitimate) for new transactions."
+          - text: "Unsupervised learning with dimensionality reduction, since the model needs to reduce the number of features before making any predictions."
+        success_text: |
+          Correct! This is a classic supervised learning classification problem. Supervised
+          learning is the right approach because you have labeled training data where each
+          transaction is already tagged as fraudulent or legitimate. Classification is the
+          correct task type because the output is a discrete category rather than a
+          continuous value. The model learns the relationship between input features like
+          transaction amount, location, and timing and the output label during training,
+          then applies those learned patterns to predict labels for new, unseen transactions.
+          AWS services like Amazon SageMaker provide built-in classification algorithms such
+          as XGBoost and Linear Learner that are well-suited for this type of problem.
+        failure_texts:
+          0: |
+            That is incorrect. Unsupervised learning with clustering would be used when you
+            do not have labeled data and want to discover natural groupings. In this
+            scenario, you have a well-labeled dataset with each transaction marked as
+            fraudulent or legitimate. This makes it a supervised learning problem. The
+            labeled data allows the model to learn the specific patterns that distinguish
+            fraud from legitimate transactions during training.
+          1: |
+            That is incorrect. Reinforcement learning is designed for sequential
+            decision-making problems where an agent learns by interacting with an
+            environment and receiving rewards or penalties. Fraud detection with labeled
+            historical data is a supervised learning classification problem. The model
+            learns from the existing labeled examples rather than through trial-and-error
+            exploration of an environment.
+          3: |
+            That is incorrect. While dimensionality reduction can be a useful preprocessing
+            step, it is not the primary approach for this problem. The core task is
+            predicting whether a transaction is fraudulent or legitimate using labeled
+            data, which is a supervised learning classification problem. Dimensionality
+            reduction alone does not produce predictions; it only transforms the feature
+            space.
+
+  - id: supervised_learning_regression
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI/ML Fundamentals - Supervised Learning Regression"
+    themes:
+      standard:
+        title: "PREDICTING HOME PRICES"
+        narrative: |
+          A real estate technology startup is building a platform that provides instant
+          property valuations for homeowners and buyers. They have collected a dataset of
+          over 500,000 historical home sales across the United States. Each record includes
+          features such as square footage, number of bedrooms and bathrooms, lot size, year
+          built, neighborhood characteristics, proximity to schools and transit, and the
+          actual sale price.
+
+          The startup wants their model to take in the characteristics of any home and
+          output an estimated dollar value. This estimate will be displayed on their website
+          alongside a confidence range to help users understand the expected selling price
+          of a property. The team is debating the most suitable machine learning approach.
+
+          A junior data scientist suggests using a clustering algorithm because houses
+          naturally form groups by neighborhood. A senior engineer argues for a different
+          approach based on the nature of the output variable. The CTO asks you to settle
+          the debate by identifying the correct learning paradigm and task type.
+
+          Which machine learning approach is most appropriate for predicting home sale
+          prices?
+        choices:
+          - text: "Supervised learning with regression, since the model is predicting a continuous numerical value (price) using labeled historical data with known sale prices."
+          - text: "Supervised learning with classification, since the model needs to classify homes into price categories like low, medium, and high."
+          - text: "Unsupervised learning with clustering, since houses naturally form groups based on neighborhood and features, and the cluster centroids can serve as price estimates."
+          - text: "Reinforcement learning, since the model can learn to improve its price estimates over time by receiving feedback from actual sales."
+        success_text: |
+          Correct! Predicting home sale prices is a supervised learning regression problem.
+          It is supervised because you have labeled training data with known sale prices for
+          each property. It is regression rather than classification because the output is a
+          continuous numerical value (a dollar amount) rather than a discrete category. The
+          model learns the mathematical relationship between input features like square
+          footage, location, and age and the continuous output variable of sale price.
+          Amazon SageMaker offers built-in regression algorithms such as Linear Learner and
+          XGBoost that can handle this type of prediction task effectively with large
+          datasets.
+        failure_texts:
+          1: |
+            That is incorrect. While you could discretize prices into categories, the
+            scenario explicitly asks for a dollar value estimate, which is a continuous
+            output. Classification predicts discrete categories, while regression predicts
+            continuous values. Converting a continuous prediction problem into classification
+            would lose valuable information and precision. The correct approach is supervised
+            learning with regression.
+          2: |
+            That is incorrect. Unsupervised clustering groups data points by similarity
+            without using labels. While homes do share characteristics by neighborhood, the
+            goal here is to predict a specific price value using labeled historical data.
+            Clustering cannot leverage the known sale prices in the training data and would
+            not produce the precise dollar estimates the startup needs. Supervised regression
+            is the correct approach.
+          3: |
+            That is incorrect. Reinforcement learning involves an agent making sequential
+            decisions in an environment to maximize cumulative reward. Price prediction is
+            not a sequential decision-making problem. You have a large labeled dataset of
+            historical sales, which makes this a supervised learning regression problem where
+            the model learns directly from the input features and known sale prices.
+
+  - id: unsupervised_learning_clustering
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI/ML Fundamentals - Unsupervised Learning Clustering"
+    themes:
+      standard:
+        title: "CUSTOMER SEGMENTATION STRATEGY"
+        narrative: |
+          A large e-commerce company wants to improve its marketing effectiveness by
+          dividing its customer base into distinct segments. The company has data on
+          millions of customers including purchase history, browsing behavior, average
+          order value, purchase frequency, product category preferences, and time since
+          last purchase. However, the company does not have any predefined labels or
+          categories for these customers. They do not know in advance how many segments
+          exist or what characteristics define each segment.
+
+          The marketing team has tried manually creating customer segments based on
+          intuition, but these segments do not capture the true complexity of customer
+          behavior. They want a data-driven approach that can discover natural groupings
+          within the customer data. Once segments are identified, the marketing team will
+          analyze each cluster to understand its characteristics and create targeted
+          campaigns.
+
+          The data science team needs to recommend the right machine learning approach. The
+          key constraint is that there are no predefined labels for customer segments, and
+          the team wants the algorithm to discover the structure inherent in the data.
+
+          Which machine learning approach is most appropriate for this customer segmentation
+          task?
+        choices:
+          - text: "Supervised learning with classification, since the model needs to assign each customer to a segment based on their features."
+          - text: "Supervised learning with regression, since the model needs to predict a customer's lifetime value score as a continuous number."
+          - text: "Reinforcement learning, since the model can learn optimal segmentation by receiving rewards when marketing campaigns perform well."
+          - text: "Unsupervised learning with clustering, since the model needs to discover natural groupings in the data without predefined labels or categories."
+        success_text: |
+          Correct! Customer segmentation without predefined labels is a classic unsupervised
+          learning clustering problem. Unsupervised learning is appropriate because there
+          are no labeled examples telling the algorithm which segment each customer belongs
+          to. Clustering algorithms like k-means discover natural groupings by analyzing
+          patterns and similarities in the feature space. The algorithm identifies clusters
+          of customers who share similar behaviors, and the marketing team can then interpret
+          these clusters to create meaningful segments. Amazon SageMaker provides built-in
+          k-means clustering and other unsupervised algorithms suitable for this type of
+          customer segmentation task.
+        failure_texts:
+          0: |
+            That is incorrect. Supervised classification requires labeled training data
+            where each example has a predefined category. In this scenario, the company
+            does not have predefined customer segments or labels. Without labels, you
+            cannot train a supervised classifier. The correct approach is unsupervised
+            clustering, which discovers natural groupings in the data without requiring
+            labels.
+          1: |
+            That is incorrect. The task is to segment customers into groups, not to predict
+            a continuous value like lifetime value. Regression predicts numerical outputs
+            from labeled data, but the company has no predefined segments or numerical
+            targets for segmentation. Unsupervised clustering is the appropriate approach
+            for discovering natural customer groupings without predefined labels.
+          2: |
+            That is incorrect. Reinforcement learning involves an agent making sequential
+            decisions to maximize reward in an environment. Customer segmentation is not a
+            sequential decision-making problem. The company needs to discover natural
+            groupings in their existing data without labels, which is the definition of an
+            unsupervised clustering problem.
+
+  - id: reinforcement_learning_concepts
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI/ML Fundamentals - Reinforcement Learning"
+    themes:
+      standard:
+        title: "TRAINING AN AUTONOMOUS ROBOT"
+        narrative: |
+          An AWS customer in the manufacturing sector is developing an autonomous warehouse
+          robot that needs to navigate through a dynamic warehouse environment. The robot
+          must learn to pick up items from shelves, navigate around obstacles including
+          human workers and other robots, and deliver items to packing stations. The
+          warehouse layout changes frequently as inventory levels fluctuate.
+
+          The engineering team initially considered using supervised learning by recording
+          human-operated paths and training the robot to mimic them. However, they realized
+          that the environment is too dynamic for pre-recorded paths to work reliably. The
+          robot needs to make real-time decisions and adapt to changing conditions. It should
+          also improve its navigation over time based on outcomes like successful deliveries,
+          collision avoidance, and time efficiency.
+
+          The team is evaluating machine learning paradigms and has narrowed it down to
+          approaches that allow the robot to learn from interaction with its environment.
+          They want the robot to develop optimal strategies through experience rather than
+          from labeled datasets. They are also considering AWS services that support this
+          type of training.
+
+          Which machine learning paradigm best fits this autonomous warehouse robot scenario?
+        choices:
+          - text: "Supervised learning, since the robot can learn from labeled examples of correct navigation paths recorded by experienced human operators."
+          - text: "Reinforcement learning, since the robot learns optimal behavior by interacting with the environment and receiving rewards for successful actions like completing deliveries and penalties for collisions."
+          - text: "Unsupervised learning, since the robot needs to discover patterns in warehouse layouts without any feedback signals."
+          - text: "Transfer learning, since the robot can transfer knowledge from a different warehouse to this specific environment without any additional training."
+        success_text: |
+          Correct! Reinforcement learning is the ideal paradigm for this autonomous robot
+          scenario. In reinforcement learning, an agent (the robot) interacts with an
+          environment (the warehouse), takes actions (movement decisions), and receives
+          rewards or penalties based on outcomes. The robot learns an optimal policy that
+          maximizes cumulative reward over time. This approach handles dynamic environments
+          well because the agent continuously adapts its behavior based on new experiences.
+          AWS offers services like AWS DeepRacer for reinforcement learning experimentation
+          and Amazon SageMaker for training custom RL models. The key differentiator of
+          reinforcement learning from other paradigms is the feedback loop of actions,
+          states, and rewards.
+        failure_texts:
+          0: |
+            That is incorrect. While supervised learning from recorded paths might work
+            in a static environment, the scenario explicitly states that the warehouse
+            layout changes frequently and pre-recorded paths are insufficient. Supervised
+            learning requires labeled training data and cannot adapt to dynamic conditions
+            in real time. Reinforcement learning, where the agent learns by interacting
+            with the environment and receiving rewards, is the correct paradigm for this
+            dynamic navigation problem.
+          2: |
+            That is incorrect. Unsupervised learning discovers patterns in unlabeled data
+            but does not involve learning from feedback or rewards. The robot needs to
+            learn optimal navigation strategies through interaction with its environment,
+            receiving positive signals for successful deliveries and negative signals for
+            collisions. This feedback-driven learning process is the hallmark of
+            reinforcement learning, not unsupervised learning.
+          3: |
+            That is incorrect. Transfer learning is a technique for applying knowledge
+            from one task to another, not a complete learning paradigm. While transfer
+            learning could supplement the training process, the fundamental paradigm needed
+            here is reinforcement learning, where the robot learns through environmental
+            interaction, receiving rewards and penalties. Transfer learning alone does not
+            address the need for real-time adaptation through feedback.
+
+  - id: neural_networks_basics
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI/ML Fundamentals - Neural Networks"
+    themes:
+      standard:
+        title: "NEURAL NETWORK ARCHITECTURE REVIEW"
+        narrative: |
+          You are a solutions architect at an AWS partner company. A healthcare client wants
+          to understand the basics of neural networks before committing to a deep learning
+          project for medical image analysis. The client's chief medical officer has a
+          strong science background but limited experience with artificial intelligence.
+          She has asked you to explain the fundamental structure of an artificial neural
+          network in terms she can relate to.
+
+          During your meeting, you discuss how neural networks are inspired by biological
+          neurons but function as mathematical models. You explain that understanding the
+          basic architecture is essential for making informed decisions about model
+          complexity, training requirements, and the computational resources needed on AWS.
+          The client will use Amazon SageMaker to train their models, and she wants to
+          understand what happens inside the model before entrusting patient data to it.
+
+          The chief medical officer asks you a direct question to test her understanding:
+          "Can you describe the basic structure of an artificial neural network and how
+          data flows through it?"
+
+          Which description most accurately explains the basic structure and data flow of
+          an artificial neural network?
+        choices:
+          - text: "A neural network consists of layers of interconnected nodes: an input layer that receives data, one or more hidden layers that transform the data through weighted connections and activation functions, and an output layer that produces predictions. Data flows forward through these layers during inference."
+          - text: "A neural network is a single layer of nodes where each node independently processes the entire input dataset and votes on the final output through a majority-rule mechanism."
+          - text: "A neural network consists of a database of rules created by human experts, where incoming data is matched against these rules to produce an output without any mathematical transformations."
+          - text: "A neural network is a series of if-then decision trees arranged in parallel, where each tree handles a different feature of the input data and the outputs are averaged."
+        success_text: |
+          Excellent! You accurately described the fundamental architecture of an artificial
+          neural network. The layered structure of input, hidden, and output layers is the
+          defining characteristic. In the input layer, each node represents a feature of the
+          input data. Hidden layers perform mathematical transformations using weighted
+          connections and activation functions, learning increasingly complex representations.
+          The output layer produces the final prediction. During training, the network
+          adjusts its weights using backpropagation to minimize prediction errors. During
+          inference, data flows forward through the layers to produce predictions. Deep
+          learning specifically refers to networks with multiple hidden layers, enabling them
+          to learn hierarchical feature representations.
+        failure_texts:
+          1: |
+            That is incorrect. Neural networks do not operate as independent nodes using
+            majority voting. The key architectural feature is the layered structure where
+            nodes in each layer are connected to nodes in the next layer through weighted
+            connections. Data is transformed progressively through an input layer, hidden
+            layers with activation functions, and an output layer. This interconnected
+            layer structure enables the network to learn complex patterns.
+          2: |
+            That is incorrect. Neural networks are not rule-based systems created by human
+            experts. That description matches expert systems, which are a different branch
+            of AI. Neural networks learn their own internal representations through
+            mathematical transformations using weighted connections and activation functions
+            across multiple layers. They do not require hand-crafted rules; instead, they
+            learn patterns directly from training data.
+          3: |
+            That is incorrect. Neural networks are not collections of decision trees.
+            Decision trees and neural networks are fundamentally different model
+            architectures. Neural networks consist of layers of interconnected nodes with
+            weighted connections and activation functions. Data flows through input, hidden,
+            and output layers, with each layer progressively transforming the data through
+            mathematical operations. Random forests use multiple decision trees, but that
+            is a separate algorithm.
+
+  - id: overfitting_underfitting
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI/ML Fundamentals - Training Data Concepts"
+    themes:
+      standard:
+        title: "THE MODEL PERFORMANCE PARADOX"
+        narrative: |
+          A data science team at a retail company has been training a demand forecasting
+          model using Amazon SageMaker. The model uses three years of historical sales data
+          with features including product category, seasonality indicators, promotional
+          events, pricing, and economic indicators. After several weeks of development, the
+          team runs their evaluation.
+
+          The model achieves 99.2 percent accuracy on the training dataset, predicting
+          historical sales almost perfectly. The team is initially excited, but when they
+          evaluate the model on a held-out test dataset of recent sales data, the accuracy
+          drops to 61 percent. The model fails to predict sales patterns for new time
+          periods and products it has not seen during training.
+
+          The team lead suspects the model has memorized the training data rather than
+          learning generalizable patterns. A junior data scientist suggests the model
+          might not be complex enough. The machine learning engineer argues they need to
+          investigate the training process and model complexity. The team needs to diagnose
+          the issue and determine the correct course of action.
+
+          What is the most likely issue, and what should the team do to address it?
+        choices:
+          - text: "The model is underfitting. It is too simple and needs more layers and parameters to capture the complex patterns in the sales data."
+          - text: "The training data is corrupted. The team should collect entirely new training data and retrain from scratch."
+          - text: "The test dataset is flawed. The team should evaluate only on the training data since it shows high accuracy."
+          - text: "The model is overfitting. It has memorized the training data instead of learning generalizable patterns. The team should apply regularization, reduce model complexity, use cross-validation, or increase training data diversity."
+        success_text: |
+          Correct! This is a classic case of overfitting. The telltale sign is the large
+          gap between training performance (99.2 percent) and test performance (61 percent).
+          When a model memorizes training data rather than learning generalizable patterns,
+          it performs exceptionally well on data it has seen but poorly on new data. The
+          remedies include applying regularization techniques like L1 or L2 regularization
+          to penalize excessive complexity, reducing the number of model parameters, using
+          cross-validation to detect overfitting during training, adding dropout layers,
+          early stopping, or increasing the diversity of training data through data
+          augmentation. Understanding overfitting versus underfitting is a critical concept
+          for the AIF-C01 exam.
+        failure_texts:
+          0: |
+            That is incorrect. Underfitting occurs when a model is too simple to capture
+            patterns in the data, resulting in poor performance on both training and test
+            data. In this scenario, the model achieves 99.2 percent accuracy on training
+            data, which indicates it is capturing the training patterns extremely well.
+            The problem is the large gap between training and test performance, which is
+            the signature of overfitting, not underfitting.
+          1: |
+            That is incorrect. The pattern described, high training accuracy combined with
+            low test accuracy, is the classic signature of overfitting, not data corruption.
+            If the training data were corrupted, you would expect poor performance on the
+            training set as well. The model is memorizing the training data rather than
+            learning generalizable patterns, and the solution involves regularization and
+            complexity management, not data replacement.
+          2: |
+            That is incorrect. Evaluating only on training data is a fundamental mistake
+            in machine learning. The entire purpose of a held-out test set is to measure
+            how well the model generalizes to unseen data. A model that performs well only
+            on training data has likely overfitted and will fail in production. The large
+            gap between training and test accuracy is the defining characteristic of
+            overfitting.
+
+  - id: model_evaluation_metrics
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI/ML Fundamentals - Model Evaluation Metrics"
+    themes:
+      standard:
+        title: "CHOOSING THE RIGHT METRIC"
+        narrative: |
+          A hospital is deploying a machine learning model to screen patients for a rare
+          but serious disease. The disease affects approximately 1 in 1,000 patients, and
+          early detection is critical because untreated cases can be fatal. The hospital
+          wants to use the model as a first-pass screening tool: patients flagged by the
+          model will receive additional diagnostic tests, while patients not flagged will
+          continue normal care.
+
+          The data science team has built three candidate models and is debating which
+          evaluation metric should be the primary criterion for selection. One team member
+          suggests using accuracy since it is the most straightforward metric. Another
+          suggests precision because the hospital wants to minimize unnecessary follow-up
+          tests. A third team member argues for a different metric based on the clinical
+          context.
+
+          The key clinical requirement is that the model must catch as many actual disease
+          cases as possible, because missing a true positive case could result in a patient
+          not receiving life-saving treatment. False positives are less critical because
+          they only result in additional testing, not harm. The model will be deployed on
+          Amazon SageMaker endpoints.
+
+          Which evaluation metric should be the primary selection criterion for this
+          screening model?
+        choices:
+          - text: "Accuracy, because it measures the overall percentage of correct predictions and provides the most comprehensive view of model performance."
+          - text: "Precision, because it measures how many of the model's positive predictions are correct and minimizes unnecessary follow-up tests for healthy patients."
+          - text: "Recall (sensitivity), because it measures the proportion of actual disease cases that the model correctly identifies, ensuring the fewest missed diagnoses of this serious condition."
+          - text: "Specificity, because it measures how well the model identifies healthy patients and ensures they are not subjected to unnecessary testing."
+        success_text: |
+          Correct! Recall, also known as sensitivity or true positive rate, is the most
+          appropriate primary metric for this medical screening scenario. Recall measures
+          the proportion of actual positive cases (patients with the disease) that the
+          model correctly identifies. In clinical settings where missing a true positive
+          can be life-threatening, maximizing recall is critical. The formula is recall
+          equals true positives divided by the sum of true positives and false negatives.
+          A high recall means fewer missed cases. While accuracy might seem intuitive, it
+          is misleading for rare diseases because a model that predicts "healthy" for
+          everyone would achieve 99.9 percent accuracy but miss every disease case.
+          Understanding when to use different metrics is essential for the AIF-C01 exam.
+        failure_texts:
+          0: |
+            That is incorrect. Accuracy is misleading for imbalanced datasets like this
+            one. Since the disease affects only 1 in 1,000 patients, a model that simply
+            predicts "healthy" for every patient would achieve 99.9 percent accuracy while
+            missing every single disease case. For medical screening where missing a
+            positive case can be fatal, recall (sensitivity) is the critical metric
+            because it measures how many actual disease cases are correctly identified.
+          1: |
+            That is incorrect. Precision measures how many of the model's positive
+            predictions are actually correct, which minimizes false positives. While
+            reducing unnecessary tests is desirable, the clinical priority is catching
+            every true disease case. A high-precision but low-recall model might miss
+            many actual disease cases. Recall is the critical metric here because it
+            measures the proportion of actual positive cases that are detected.
+          3: |
+            That is incorrect. Specificity measures the proportion of actual negative
+            cases (healthy patients) correctly identified. While specificity reduces false
+            alarms, the primary clinical concern is not missing true disease cases. In
+            this scenario, a missed diagnosis could be fatal, while a false positive only
+            leads to additional testing. Recall (sensitivity) is the appropriate primary
+            metric because it ensures the model catches as many true positive cases as
+            possible.
+
+  - id: aws_ai_service_overview_vision
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI/ML Fundamentals - AWS AI Services"
+    themes:
+      standard:
+        title: "AUTOMATING CONTENT MODERATION"
+        narrative: |
+          A social media startup needs to automatically moderate user-uploaded images to
+          detect inappropriate content before it is published on their platform. The
+          platform handles millions of image uploads daily, and human moderators cannot
+          keep up with the volume. The company needs a solution that can analyze images for
+          explicit content, violence, and other policy violations without building and
+          training their own computer vision models.
+
+          The engineering team is evaluating AWS AI services to find a fully managed
+          solution that can be integrated via API calls. They want a service that provides
+          pre-trained models for image analysis with capabilities like object detection,
+          facial analysis, content moderation, and text detection in images. They do not
+          have a machine learning team and need a service that works out of the box.
+
+          During a team meeting, several AWS services are suggested. One engineer recommends
+          a natural language processing service, another suggests the general machine
+          learning platform, and a third suggests a purpose-built vision service. The team
+          needs to identify the most appropriate AWS service for their image content
+          moderation use case.
+
+          Which AWS AI service is most appropriate for this automated image content
+          moderation scenario?
+        choices:
+          - text: "Amazon Comprehend, because it can analyze content and extract insights including sentiment and key phrases from uploaded images."
+          - text: "Amazon Rekognition, because it provides pre-trained computer vision capabilities including content moderation, object detection, and facial analysis through simple API calls."
+          - text: "Amazon SageMaker, because it provides a complete platform for building custom image classification models from scratch with full control over the training process."
+          - text: "Amazon Textract, because it can extract and analyze text and content from images and documents automatically."
+        success_text: |
+          Correct! Amazon Rekognition is the ideal AWS service for this image content
+          moderation use case. Rekognition is a fully managed computer vision service that
+          provides pre-trained models for image and video analysis. Its content moderation
+          feature can detect inappropriate, unwanted, or offensive content in images with
+          confidence scores, enabling automated filtering. Additional capabilities include
+          object and scene detection, facial analysis, facial recognition, text detection
+          in images, and celebrity recognition. Rekognition requires no machine learning
+          expertise and can be accessed through simple API calls, making it perfect for
+          teams without ML specialists. It integrates well with other AWS services for
+          building scalable content moderation pipelines.
+        failure_texts:
+          0: |
+            That is incorrect. Amazon Comprehend is a natural language processing (NLP)
+            service designed for text analysis, not image analysis. Comprehend can extract
+            key phrases, detect sentiment, identify entities, and classify topics from
+            text documents. For image content moderation, you need Amazon Rekognition,
+            which is the purpose-built computer vision service with content moderation
+            capabilities.
+          2: |
+            That is incorrect. While Amazon SageMaker is a powerful platform for building
+            custom ML models, the startup explicitly stated they do not have a machine
+            learning team and need an out-of-the-box solution. SageMaker requires ML
+            expertise to build and train models. Amazon Rekognition provides pre-trained
+            computer vision models including content moderation through simple API calls,
+            requiring no ML expertise.
+          3: |
+            That is incorrect. Amazon Textract is designed specifically for extracting text
+            and structured data from documents like forms and tables. While it does process
+            images, its purpose is document text extraction, not content moderation for
+            inappropriate visual content. Amazon Rekognition is the correct service for
+            image content moderation with pre-trained models for detecting explicit,
+            violent, and inappropriate content.
+
+  - id: aws_nlp_services
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI/ML Fundamentals - AWS NLP Services"
+    themes:
+      standard:
+        title: "BUILDING A CUSTOMER FEEDBACK ANALYZER"
+        narrative: |
+          A multinational consumer electronics company receives thousands of customer
+          reviews and support tickets daily across multiple channels. The product team
+          wants to automatically analyze this text data to understand customer sentiment,
+          identify commonly mentioned product features, extract key entities like product
+          names and competitor references, and detect the dominant language of each review
+          to route it to the appropriate regional team.
+
+          The company already stores all text data in Amazon S3 and processes it through
+          AWS Lambda functions. They need a fully managed NLP service that can perform
+          multiple text analysis tasks including sentiment analysis, entity recognition,
+          key phrase extraction, and language detection without training custom models.
+          The solution must handle high throughput and support multiple languages.
+
+          The engineering manager has asked each team lead to recommend an AWS service.
+          One suggests a speech service, another recommends a chatbot service, and a third
+          recommends a text analytics service. The team needs to select the AWS service
+          specifically designed for natural language processing of text documents.
+
+          Which AWS service should the company use for this multi-faceted text analysis
+          pipeline?
+        choices:
+          - text: "Amazon Comprehend, because it provides pre-trained NLP capabilities including sentiment analysis, entity recognition, key phrase extraction, language detection, and topic modeling for text documents."
+          - text: "Amazon Lex, because it can understand natural language input and is designed for processing customer communications through conversational interfaces."
+          - text: "Amazon Transcribe, because it can process customer feedback audio recordings and convert them to analyzable text with built-in sentiment detection."
+          - text: "Amazon Polly, because it can analyze text input and provide intelligent responses by understanding the meaning and context of customer reviews."
+        success_text: |
+          Correct! Amazon Comprehend is the purpose-built AWS service for natural language
+          processing of text documents. It provides multiple pre-trained NLP capabilities
+          through simple API calls, including sentiment analysis to determine if text is
+          positive, negative, neutral, or mixed; entity recognition to identify people,
+          places, organizations, and other entities; key phrase extraction to find the
+          most important phrases; language detection to identify the dominant language;
+          and topic modeling to group documents by theme. Comprehend supports multiple
+          languages, handles high throughput, and integrates seamlessly with other AWS
+          services like S3 and Lambda. For custom classification needs, Comprehend also
+          supports training custom models.
+        failure_texts:
+          1: |
+            That is incorrect. Amazon Lex is a service for building conversational
+            interfaces such as chatbots and voice assistants. While Lex does understand
+            natural language, it is designed for interactive dialog, not batch analysis of
+            text documents. For analyzing customer reviews and support tickets to extract
+            sentiment, entities, and key phrases, Amazon Comprehend is the appropriate
+            NLP service.
+          2: |
+            That is incorrect. Amazon Transcribe is an automatic speech recognition service
+            that converts audio to text. It is designed for processing audio recordings,
+            not analyzing existing text documents. The scenario describes text-based reviews
+            and tickets that need NLP analysis. Amazon Comprehend is the correct service
+            for text-based sentiment analysis, entity recognition, and key phrase extraction.
+          3: |
+            That is incorrect. Amazon Polly is a text-to-speech service that converts
+            written text into natural-sounding speech. It generates audio output from text
+            input and does not perform any text analysis or NLP tasks. For analyzing
+            customer review text to extract sentiment, entities, and key phrases, Amazon
+            Comprehend is the correct service.
+

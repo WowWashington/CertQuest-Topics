@@ -1,0 +1,666 @@
+domain: 4
+domain_name: "Implement Computer Vision Solutions"
+
+scenarios:
+  - id: image_analysis_api_features
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Computer Vision - Azure AI Vision Image Analysis"
+    themes:
+      standard:
+        title: "IMAGE ANALYSIS API CAPABILITIES"
+        narrative: |
+          You are a developer at a national parks service building a wildlife
+          monitoring application. Park rangers upload photos from trail cameras, and
+          the system must automatically identify the animal species in each photo,
+          generate a descriptive caption for the image, detect the number of
+          individual animals visible, and identify the habitat type (forest, meadow,
+          wetland) from the background. The system processes five thousand images daily.
+
+          The team considered training a custom model but prefers to start with
+          pre-built capabilities to validate the concept quickly. The photos vary
+          widely in quality, lighting conditions, and camera angles. Some images
+          contain multiple animal species, while others show only landscape with no
+          animals. The system must handle all these cases gracefully and provide
+          structured output that can be stored in a database.
+
+          Which Azure AI Vision capability set correctly addresses all four
+          requirements using pre-built features?
+        choices:
+          - text: "Use Custom Vision with pre-trained domain models for animal classification and combine with a separate landscape classification model"
+          - text: "Use the Image Analysis 4.0 API with dense captioning for image descriptions, object detection for counting and locating animals, tagging for species and habitat classification, and smart cropping for standardized thumbnail generation"
+          - text: "Use Azure AI Vision OCR to extract text labels from camera trap metadata and infer animal types from the location data"
+          - text: "Deploy a pre-trained YOLO model on Azure Container Instances for real-time object detection of wildlife"
+        success_text: |
+          Correct. The Image Analysis 4.0 API provides all required capabilities
+          through pre-built features. Dense captioning generates descriptive captions
+          for the entire image and specific regions, creating rich descriptions of
+          the scene. Object detection identifies and counts individual animals with
+          bounding boxes, handling multi-animal images naturally. Tagging generates
+          relevant tags including animal species, habitat types, and environmental
+          features. Smart cropping is a bonus feature that creates standardized
+          thumbnails for the database. This approach requires no custom training,
+          works out of the box with varied image quality, and provides structured
+          JSON output suitable for database storage.
+        failure_texts:
+          0: |
+            Custom Vision requires training data and model development, contradicting
+            the preference for pre-built capabilities. It also would require two
+            separate models for animals and landscape, adding complexity. The
+            Image Analysis API handles both animal detection and habitat
+            classification in a single API call using its multi-feature analysis
+            capability. Pre-built analysis is faster to deploy and validate.
+          2: |
+            Azure AI Vision OCR extracts printed and handwritten text from images.
+            Trail camera photos of wildlife do not contain text labels, and camera
+            metadata does not include animal species information. OCR is designed for
+            text recognition, not visual content analysis. The Image Analysis API
+            with object detection and tagging is the correct service for identifying
+            visual content in photographs.
+          3: |
+            Deploying a custom YOLO model on Azure Container Instances requires
+            model training, container management, and infrastructure maintenance.
+            This contradicts the preference for pre-built capabilities and introduces
+            significant operational overhead. The Azure AI Vision Image Analysis API
+            provides comparable object detection as a managed service with no custom
+            model deployment needed.
+
+  - id: custom_vision_classification_vs_detection
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Computer Vision - Custom Vision Classification vs Detection"
+    themes:
+      standard:
+        title: "CLASSIFICATION VERSUS OBJECT DETECTION"
+        narrative: |
+          You are a computer vision engineer at an agricultural technology company
+          building two different AI features for farmers. Feature A is a crop health
+          scanner: farmers photograph a single plant leaf and the system identifies
+          whether the leaf shows signs of disease (bacterial blight, fungal infection,
+          nutrient deficiency, or healthy). Feature B is a harvest readiness analyzer:
+          farmers photograph an entire section of their orchard and the system must
+          identify and locate each fruit in the image, classify each fruit as ripe,
+          unripe, or overripe, and count the total number of fruits in each category.
+
+          Both features use Azure Custom Vision. The team needs to select the correct
+          project type for each feature. The training data for Feature A consists of
+          one thousand labeled leaf images with a single label per image. The training
+          data for Feature B consists of five hundred orchard images with bounding
+          boxes drawn around each visible fruit and labeled with its ripeness state.
+
+          Which Custom Vision project types correctly match each feature's requirements?
+        choices:
+          - text: "Feature A: Image Classification (single-label) because each leaf image receives exactly one disease category label; Feature B: Object Detection because each orchard image must locate, classify, and count individual fruits with bounding boxes"
+          - text: "Feature A: Object Detection to locate the diseased area on the leaf; Feature B: Image Classification (multi-label) to identify all ripeness categories present in the orchard image"
+          - text: "Feature A: Image Classification (multi-label) because a leaf could have multiple diseases; Feature B: Image Classification (single-label) because each orchard section has one dominant ripeness state"
+          - text: "Both features: Object Detection, since both need to identify and classify visual elements within images"
+        success_text: |
+          Correct. Feature A is a classic single-label image classification task. Each
+          leaf image receives exactly one label (bacterial blight, fungal infection,
+          nutrient deficiency, or healthy) that describes the entire image. The system
+          does not need to locate where on the leaf the disease appears, just classify
+          the overall condition. Feature B requires object detection because it must
+          identify individual fruits within a larger scene, draw bounding boxes around
+          each one, classify each fruit independently, and count them per category.
+          Object detection provides the location, classification, and counting
+          capabilities that image classification cannot.
+        failure_texts:
+          1: |
+            Feature A does not need object detection. Locating the diseased area is
+            unnecessary when the entire image is a single leaf and the task is simply
+            to classify its condition. Object detection adds unnecessary complexity
+            and requires bounding box annotations that do not exist in the training
+            data. Feature B cannot use multi-label classification because it must
+            count individual fruits and locate them, which classification cannot do.
+          2: |
+            The scenario states each leaf receives a single label, so multi-label
+            classification is incorrect for Feature A. For Feature B, single-label
+            classification cannot count individual fruits or distinguish their
+            locations. An orchard section may contain fruits in all ripeness states,
+            and the system must identify each one individually, which requires object
+            detection with bounding boxes.
+          3: |
+            Using object detection for Feature A is unnecessary and wasteful. The
+            training data consists of single-label images without bounding boxes,
+            making object detection training impossible without re-annotating all
+            images. Image classification is simpler, requires less training data per
+            class, and perfectly matches the single-leaf, single-label requirement.
+            Using the right project type for each feature optimizes both performance
+            and training efficiency.
+
+  - id: custom_vision_training_workflow
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Computer Vision - Training and Publishing Custom Models"
+    themes:
+      standard:
+        title: "CUSTOM VISION TRAINING BEST PRACTICES"
+        narrative: |
+          You are building a manufacturing quality inspection system using Azure Custom
+          Vision. The system must detect five types of surface defects on metal parts:
+          scratches, dents, discoloration, cracks, and corrosion. You have collected
+          two thousand labeled training images. After training the first iteration, the
+          model achieves ninety-two percent precision but only sixty-eight percent
+          recall, meaning it correctly classifies defects it detects but misses many
+          actual defects.
+
+          The quality assurance manager is concerned because missed defects are more
+          costly than false positives. A defective part reaching a customer costs fifty
+          times more than unnecessarily reinspecting a good part. The team needs to
+          improve recall without significantly degrading precision. The training dataset
+          has an imbalanced distribution: scratches account for forty percent of images,
+          while cracks and corrosion each represent only five percent.
+
+          Which training strategy would most effectively improve the model's recall,
+          particularly for underrepresented defect types?
+        choices:
+          - text: "Lower the probability threshold for defect classification at prediction time to catch more defects at the cost of more false positives"
+          - text: "Remove scratch images to reduce class imbalance and retrain the model with equal representation across all defect types"
+          - text: "Switch from a Custom Vision compact model to a standard model for higher accuracy on all defect types"
+          - text: "Add more training images for underrepresented classes (cracks and corrosion) to at least fifty images per class, include images with varied lighting and angles for all classes, use Smart Labeler to identify uncertain predictions for targeted data collection, and retrain with the enriched dataset"
+        success_text: |
+          Correct. Improving recall for underrepresented classes requires addressing
+          the data imbalance through targeted data collection. Azure Custom Vision
+          requires a minimum of fifty images per tag for reliable training, and
+          underrepresented classes like cracks and corrosion need more diverse examples
+          to learn their visual patterns across different conditions. Adding varied
+          lighting and angles improves the model's ability to generalize, which
+          directly improves recall. Smart Labeler identifies images where the model
+          is uncertain, guiding data collection to the areas where additional training
+          data will have the greatest impact. This targeted approach improves recall
+          for the weakest classes without degrading performance on well-represented
+          classes.
+        failure_texts:
+          0: |
+            Lowering the probability threshold increases recall but at the cost of
+            significantly increased false positives. While the cost analysis might
+            favor some threshold adjustment, this does not address the root cause of
+            poor recall: insufficient training data for underrepresented classes. The
+            model fundamentally has not learned to recognize cracks and corrosion
+            well enough. Threshold adjustment is a workaround, not a solution to the
+            training data problem.
+          1: |
+            Removing scratch images discards valuable training data. The model needs
+            to learn to distinguish scratches from other defect types, and reducing
+            scratch representation may impair this ability. The solution is to
+            increase representation of underrepresented classes, not decrease
+            representation of well-represented ones. Custom Vision benefits from
+            having as many diverse examples as possible for each class.
+          2: |
+            Switching from compact to standard model type affects the model's
+            deployment options and may marginally improve accuracy, but it does not
+            address the fundamental data imbalance problem. Standard models cannot
+            compensate for having insufficient training examples of cracks and
+            corrosion. The model needs more diverse training data for underrepresented
+            classes regardless of which model type is used.
+
+  - id: face_api_verification_identification
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Computer Vision - Face API"
+    themes:
+      standard:
+        title: "FACE DETECTION AND VERIFICATION"
+        narrative: |
+          You are a solutions architect at a corporate campus security company
+          deploying a visitor management system. The system has two requirements. First,
+          when a visitor arrives for a pre-scheduled meeting, the receptionist takes
+          their photo and the system verifies it matches the government-issued ID photo
+          the visitor submitted during registration. This is a one-to-one comparison.
+          Second, the security team wants to identify VIP visitors automatically from
+          a pre-enrolled database of frequent guests so they can receive expedited
+          processing. This requires matching a detected face against a group of known
+          faces.
+
+          The system must comply with Microsoft's responsible AI policies for face
+          recognition. The company has obtained the necessary Azure Face API access
+          approval for identification scenarios. The visitor database contains
+          approximately two thousand VIP profiles, each with three to five enrolled
+          face images for robust matching.
+
+          Which Face API implementation correctly addresses both the one-to-one
+          verification and one-to-many identification requirements?
+        choices:
+          - text: "Use Face Detection for both scenarios, extracting face attributes and comparing feature vectors using custom similarity calculations"
+          - text: "Use Face Identification for both scenarios by creating a person group with all visitor photos and matching every new face against the entire group"
+          - text: "Use Face Verify for the one-to-one ID photo comparison which compares two specific face IDs, and use Face Identify with a Large Person Group containing VIP profiles for the one-to-many VIP recognition which matches a detected face against all enrolled persons"
+          - text: "Use Face Detect with recognition model to generate face embeddings and implement custom matching logic for both one-to-one and one-to-many scenarios"
+        success_text: |
+          Correct. Face Verify and Face Identify are purpose-built for these two
+          distinct scenarios. Face Verify performs one-to-one comparison between two
+          face IDs, returning a confidence score and boolean indicating whether the
+          faces belong to the same person. This is exactly what the ID verification
+          use case requires. Face Identify performs one-to-many matching against a
+          Person Group, finding the best match from enrolled faces. A Large Person
+          Group supports up to one million persons, easily accommodating two thousand
+          VIP profiles. Each person can have multiple enrolled images for improved
+          accuracy. This implementation uses the Face API's built-in capabilities
+          correctly for each use case.
+        failure_texts:
+          0: |
+            Face Detection only detects faces in images and extracts basic attributes
+            like age estimation and face landmarks. It does not perform identity
+            comparison. Building custom similarity calculations on detection features
+            would be unreliable and reinvents functionality that the Face Verify and
+            Face Identify APIs already provide with proven accuracy. Using the
+            purpose-built verification and identification endpoints is the correct
+            approach.
+          1: |
+            Using Face Identification for the one-to-one ID verification is
+            unnecessarily complex. Identification searches across an entire group,
+            while verification simply compares two specific faces. For the ID photo
+            check, you already know exactly which two faces to compare. Running the
+            photo against the entire VIP database wastes resources, introduces
+            potential false matches, and does not leverage the simpler, more direct
+            verification endpoint designed for this exact purpose.
+          3: |
+            Implementing custom matching logic bypasses the Face API's optimized
+            matching algorithms. The Verify and Identify endpoints use sophisticated
+            models trained specifically for face comparison that outperform custom
+            implementations. Custom matching also creates maintenance burden and may
+            not meet the accuracy requirements for security applications. The built-in
+            endpoints are optimized, tested, and supported by Microsoft.
+
+  - id: document_intelligence_models
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Computer Vision - Document Intelligence"
+    themes:
+      standard:
+        title: "DOCUMENT INTELLIGENCE MODEL SELECTION"
+        narrative: |
+          You are an automation engineer at an accounting firm that processes thousands
+          of financial documents monthly. The firm receives three types of documents:
+          standard invoices from vendors with common fields like vendor name, invoice
+          number, dates, and line items; bank statements with tabular transaction data
+          in varying layouts from different banks; and custom internal audit worksheets
+          that follow the firm's proprietary format with unique fields not found in
+          standard financial documents.
+
+          The team needs to extract structured data from all three document types with
+          high accuracy. The solution must handle the diversity of vendor invoice
+          formats, extract tabular data from various bank statement layouts, and
+          understand the firm's proprietary audit worksheet fields. Speed and accuracy
+          are critical since extracted data feeds directly into the accounting system.
+
+          Which combination of Azure Document Intelligence models correctly addresses
+          all three document types?
+        choices:
+          - text: "Use the General Document model for all three document types since it extracts key-value pairs and tables universally"
+          - text: "Use the pre-built Invoice model for vendor invoices which understands standard invoice fields, the Layout model for bank statements to extract tables and structure, and a Custom model trained on labeled audit worksheets for the proprietary format"
+          - text: "Use the Read model for all documents since it provides the highest accuracy OCR and then parse the extracted text programmatically"
+          - text: "Train three separate Custom models, one for each document type, to ensure maximum accuracy for all scenarios"
+        success_text: |
+          Correct. Each document type maps to the optimal model. The pre-built Invoice
+          model understands standard invoice semantics including vendor name, bill-to
+          address, invoice number, dates, line items, and totals across diverse
+          formats without any training. The Layout model excels at extracting tables,
+          key-value pairs, and document structure, making it ideal for bank statements
+          with varied tabular layouts. A Custom model trained on labeled examples of
+          the proprietary audit worksheet learns the firm's unique field definitions
+          and extraction rules. This combination maximizes accuracy for each document
+          type while minimizing training effort: only the proprietary format requires
+          custom training.
+        failure_texts:
+          0: |
+            The General Document model extracts generic key-value pairs and tables
+            but does not understand document-specific semantics. For invoices, it
+            would not automatically identify fields like "invoice number" or "line
+            item total" the way the pre-built Invoice model does. For the proprietary
+            audit worksheet, generic extraction cannot learn custom field definitions.
+            Using specialized models for each type provides significantly higher
+            accuracy.
+          2: |
+            The Read model performs OCR to extract text from images and documents,
+            but it does not extract structured data, tables, or key-value pairs. Raw
+            text output requires extensive custom parsing logic to identify fields,
+            table boundaries, and semantic meaning. The Layout and pre-built models
+            provide structured extraction that eliminates the need for custom text
+            parsing and delivers much higher accuracy for structured data.
+          3: |
+            Training custom models for invoices and bank statements duplicates
+            functionality that pre-built models already provide with high accuracy.
+            The pre-built Invoice model has been trained on millions of diverse
+            invoices and outperforms most custom models. The Layout model handles
+            table extraction reliably across formats. Training custom models for
+            these types wastes time and training data while likely producing inferior
+            results compared to the optimized pre-built models.
+
+  - id: spatial_analysis_retail
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Computer Vision - Spatial Analysis"
+    themes:
+      standard:
+        title: "SPATIAL ANALYSIS FOR RETAIL"
+        narrative: |
+          You are an IoT solutions developer at a retail analytics company. A major
+          shopping mall client wants to understand customer behavior patterns across
+          their food court. The requirements include counting the number of people
+          entering and exiting through each entrance in real time, detecting when queue
+          lines at food stalls exceed a threshold length, measuring how long customers
+          spend in specific zones like seating areas versus ordering areas, and
+          generating alerts when occupancy in any zone exceeds fire safety limits.
+
+          The food court has twelve existing security cameras with live video feeds.
+          The solution must process video in near-real-time and cannot store any
+          personally identifiable video footage due to privacy regulations. The
+          analytics must operate continuously during business hours with results
+          available on a dashboard within seconds of occurrence.
+
+          Which Azure AI Vision capability is designed for this type of continuous
+          video-based spatial intelligence?
+        choices:
+          - text: "Use Azure AI Vision Spatial Analysis which provides pre-built operations for people counting, zone dwell time measurement, queue monitoring, and occupancy tracking on live video streams from existing cameras"
+          - text: "Use Azure Video Indexer to process the security camera feeds and extract people insights and scene analysis"
+          - text: "Capture individual frames from the video feeds every second and send them to the Image Analysis API for people detection and counting"
+          - text: "Deploy a custom object detection model on Azure IoT Edge modules connected to each camera for real-time people tracking"
+        success_text: |
+          Correct. Azure AI Vision Spatial Analysis is purpose-built for exactly
+          these scenarios. It runs as a container on edge devices connected to existing
+          cameras and provides pre-built spatial operations: personcrossingline for
+          entry/exit counting, persondistance for social distancing monitoring,
+          personcount for zone occupancy tracking, and personcrossingpolygon for zone
+          entry/exit tracking that enables dwell time calculation. It processes video
+          in real-time without storing identifiable footage, meeting privacy
+          requirements. The operations generate events that can trigger alerts for
+          queue length and occupancy thresholds. All analytics happen at the edge for
+          low latency, with results streaming to a cloud dashboard.
+        failure_texts:
+          1: |
+            Azure Video Indexer is designed for analyzing pre-recorded video content,
+            not continuous real-time spatial analysis from live camera feeds. It
+            extracts insights like transcripts, faces, topics, and scenes from video
+            files, which is fundamentally different from real-time people counting
+            and zone monitoring. Video Indexer processes complete video files after
+            upload, not live streams.
+          2: |
+            Capturing individual frames and sending them to the Image Analysis API
+            is extremely inefficient and cannot provide continuous spatial
+            intelligence. Frame-by-frame processing cannot track individual people
+            across frames, measure dwell time, detect line crossing, or count queue
+            length accurately. Spatial Analysis uses video-based tracking that
+            maintains person identity across frames, enabling these continuous
+            analytics that still image analysis fundamentally cannot support.
+          3: |
+            Building a custom object detection model requires significant ML
+            expertise, training data of people in retail environments, and ongoing
+            model maintenance. Even with a trained model, you would still need to
+            build all the spatial analytics logic: tracking, counting, zone
+            definition, dwell time calculation, and alerting. Spatial Analysis
+            provides all of this out of the box as a managed service.
+
+  - id: video_indexer_capabilities
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Computer Vision - Video Indexer"
+    themes:
+      standard:
+        title: "VIDEO INDEXER FOR MEDIA ANALYSIS"
+        narrative: |
+          You are a solutions architect at a media production company that produces
+          hundreds of hours of video content monthly for corporate clients. The post-
+          production team spends enormous time manually reviewing footage to find
+          specific segments. They need an AI-powered system that can automatically
+          transcribe spoken content in multiple languages, identify when specific people
+          appear on screen across different videos, detect scene changes and generate
+          chapter markers, extract topics and keywords discussed in each segment, and
+          identify brands and products visible in the footage.
+
+          The solution must work with both pre-recorded video files and support re-
+          indexing when new models or features become available. The production team
+          needs a searchable interface where editors can quickly find specific moments
+          across the entire video library. Integration with the company's custom asset
+          management system through APIs is also required.
+
+          Which Azure service provides all of these video intelligence capabilities?
+        choices:
+          - text: "Azure AI Vision Image Analysis API processing video frames at one-second intervals to extract visual features and objects"
+          - text: "Azure AI Speech combined with Azure AI Language to transcribe and analyze the audio track of each video separately"
+          - text: "A custom pipeline combining Azure Media Services encoding with multiple Azure AI services for each analysis type"
+          - text: "Azure Video Indexer which provides transcription, face identification, scene detection, topic extraction, brand detection, and a searchable visual interface with full API access for custom integration"
+        success_text: |
+          Correct. Azure Video Indexer is a comprehensive video AI platform that
+          provides all required capabilities in a single service. It automatically
+          transcribes audio in multiple languages, identifies and tracks people across
+          videos using face detection, detects scene transitions and generates visual
+          chapters, extracts topics and keywords from spoken content, and identifies
+          brands both from audio mentions and visual appearances. The service
+          provides a built-in web portal with a searchable timeline interface where
+          editors can jump to specific moments. Full REST API access enables
+          integration with the custom asset management system. Videos can be
+          re-indexed when new models are released to extract additional insights from
+          existing content.
+        failure_texts:
+          0: |
+            Processing video frames at one-second intervals with the Image Analysis
+            API only captures visual features and misses all audio-based intelligence
+            like transcription, topic extraction, and audio brand mentions. It also
+            cannot track people across frames, detect scene transitions, or generate
+            chapters. This approach would be extremely expensive for hundreds of hours
+            of video and would miss half the required capabilities.
+          1: |
+            Combining Speech and Language services addresses transcription and text
+            analysis of audio but misses all visual capabilities: face identification,
+            scene detection, visual brand detection, and chapter generation. Building
+            a complete video intelligence pipeline by combining individual services
+            requires significant development effort and would still miss features
+            that Video Indexer provides natively like visual search and timeline
+            navigation.
+          2: |
+            A custom pipeline combining multiple services is technically possible but
+            introduces enormous complexity, development time, and maintenance burden.
+            Each service integration must be built, tested, and maintained
+            independently. The resulting system would lack Video Indexer's unified
+            search interface, cross-modal analysis where visual and audio insights
+            are correlated, and the ability to re-index with updated models. Video
+            Indexer provides all capabilities as a managed, integrated service.
+
+  - id: custom_vision_domain_selection
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Computer Vision - Custom Vision Domain and Model Types"
+    themes:
+      standard:
+        title: "CHOOSING CUSTOM VISION DOMAINS"
+        narrative: |
+          You are developing a plant identification app for a botanical garden using
+          Azure Custom Vision. The app runs on visitors' mobile phones and must
+          identify two hundred species of plants from photographs taken in the garden.
+          The key requirements are: the model must run entirely on the mobile device
+          for offline operation since cellular coverage in the garden is unreliable,
+          inference must be fast enough for real-time identification as visitors point
+          their camera at plants, and the model must be small enough to be bundled
+          with the mobile app without significantly increasing download size.
+
+          Your training dataset contains three thousand labeled images across the two
+          hundred species, all photographed in the garden under various conditions.
+          You need to select the appropriate Custom Vision domain and export format to
+          meet the mobile deployment requirements.
+
+          Which Custom Vision configuration correctly enables offline mobile deployment?
+        choices:
+          - text: "Use a General domain, train the model, and call the Custom Vision prediction endpoint over the internet from the mobile app"
+          - text: "Use a General (compact) domain, export to ONNX format, and deploy via a web API hosted on a nearby edge server in the garden"
+          - text: "Use a General (compact) domain optimized for mobile, export to TensorFlow Lite or CoreML format, and embed the exported model directly in the mobile app for on-device inference"
+          - text: "Use the Food domain since plants are closest to food items in visual similarity, and export to Docker format for mobile deployment"
+        success_text: |
+          Correct. Compact domains in Custom Vision are specifically designed for
+          on-device deployment with constrained resources. The General (compact)
+          domain handles diverse visual content including plants while producing
+          models small enough for mobile devices. Exporting to TensorFlow Lite for
+          Android or CoreML for iOS creates native mobile model formats optimized
+          for on-device inference with hardware acceleration. The exported model runs
+          entirely on the phone without internet connectivity, meeting the offline
+          requirement. Compact models trade a small amount of accuracy for
+          dramatically reduced model size and inference speed, making real-time
+          identification possible on mobile hardware.
+        failure_texts:
+          0: |
+            The General (non-compact) domain produces models that can only be used
+            through the Custom Vision cloud prediction endpoint. This requires
+            internet connectivity for every prediction, which is explicitly stated
+            as unreliable in the garden. Non-compact domains cannot be exported for
+            on-device deployment. The app would fail whenever the visitor is in an
+            area without cellular coverage.
+          1: |
+            Exporting to ONNX and deploying on an edge server is unnecessary when the
+            model can run directly on the mobile device. An edge server requires
+            network infrastructure in the garden, adds deployment and maintenance
+            complexity, and still requires local network connectivity between the
+            phone and the server. On-device deployment with TensorFlow Lite or CoreML
+            is simpler, more reliable, and truly offline.
+          3: |
+            The Food domain is specialized for recognizing food items and would
+            perform poorly on plant species identification. Custom Vision domains are
+            optimized for specific visual categories, and plants are not food items.
+            Docker format is designed for server-side deployment, not mobile apps.
+            Mobile devices do not run Docker containers. The General (compact) domain
+            with mobile-optimized export formats is the correct choice.
+
+  - id: document_intelligence_layout_analysis
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Computer Vision - Document Intelligence Layout Analysis"
+    themes:
+      standard:
+        title: "DOCUMENT LAYOUT ANALYSIS"
+        narrative: |
+          You are an automation developer at a government agency digitizing decades of
+          archived paper records. The records include complex multi-column forms with
+          checkboxes, handwritten notes in margins, tables spanning multiple pages, and
+          embedded photographs. Each document type has a different layout, and the
+          agency has thousands of unique form designs.
+
+          The digitization pipeline must preserve the document's spatial structure so
+          that downstream systems can reconstruct the original layout. Tables must be
+          extracted with their row and column relationships intact. Checkboxes must be
+          identified and their selection state detected. Handwritten content must be
+          recognized alongside printed text. The extracted data feeds into a new digital
+          records management system that requires structured JSON output.
+
+          Which Azure Document Intelligence approach best handles this complex layout
+          extraction requirement?
+        choices:
+          - text: "Use the Layout model which extracts text, tables with cell relationships, selection marks (checkboxes and radio buttons), and document structure including paragraphs, headers, and sections, handling both printed and handwritten content"
+          - text: "Use the Read model for OCR text extraction and then apply custom code to reconstruct the document layout from text positions"
+          - text: "Train a Custom Template model for each of the thousands of unique form designs to extract form-specific fields"
+          - text: "Use the General Document model which extracts key-value pairs and is designed for general-purpose document understanding"
+        success_text: |
+          Correct. The Layout model is specifically designed for complex document
+          structure extraction. It identifies and extracts tables with full cell
+          relationships including row spans and column spans, preserving multi-page
+          table continuity. It detects selection marks like checkboxes and radio
+          buttons with their checked or unchecked state. It handles both printed and
+          handwritten text using advanced OCR. The model understands document
+          structure including paragraphs, section headers, and page layout regions.
+          All of this is returned as structured JSON with spatial coordinates,
+          enabling downstream systems to reconstruct the original document layout.
+          The Layout model works across diverse document formats without any training.
+        failure_texts:
+          1: |
+            The Read model provides OCR text extraction but does not understand
+            document structure. It returns text in reading order without table
+            relationships, checkbox detection, or layout regions. Reconstructing
+            complex multi-column layouts, table structures, and checkbox states from
+            raw text positions using custom code is extremely difficult and
+            error-prone. The Layout model provides this structural understanding
+            natively.
+          2: |
+            Training a Custom Template model for thousands of unique form designs is
+            impractical. Each template model requires labeled training data specific
+            to that form layout. With thousands of designs, the training effort is
+            enormous. The Layout model handles diverse layouts without any training,
+            extracting tables, text, and checkboxes regardless of the specific form
+            design.
+          3: |
+            The General Document model extracts key-value pairs and tables but does
+            not provide the full layout analysis capabilities needed here. It does
+            not detect selection marks, does not preserve complex multi-page table
+            structures with the same fidelity as the Layout model, and does not
+            provide paragraph and section-level document structure. The Layout model
+            is the specialized tool for comprehensive document structure extraction.
+
+  - id: face_api_responsible_use
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: Computer Vision - Face API Responsible Use"
+    themes:
+      standard:
+        title: "RESPONSIBLE FACE RECOGNITION DEPLOYMENT"
+        narrative: |
+          You are a compliance architect reviewing a proposed face recognition
+          deployment at a large retail chain. The loss prevention team wants to use
+          Azure Face API to identify known shoplifters by matching faces detected by
+          store cameras against a database of individuals previously caught stealing.
+          The marketing team separately wants to use face recognition to estimate
+          customer demographics (age and gender) from security camera footage to
+          optimize store layout and product placement.
+
+          Your legal team has flagged several concerns: Microsoft's Limited Access
+          policy for face recognition, data protection regulations in your operating
+          jurisdictions, potential bias in facial recognition across demographic groups,
+          and the ethical implications of surveillance-based identification. You need
+          to determine which use cases are permissible and how to implement them
+          responsibly.
+
+          Which assessment correctly reflects Microsoft's Face API policies and
+          responsible AI requirements?
+        choices:
+          - text: "Both use cases are fully supported: deploy identification for loss prevention with a large face list and use face attributes for demographic analysis with no special requirements"
+          - text: "Face identification for loss prevention requires Limited Access approval and careful compliance review since identification against a watch list is a sensitive use case, while demographic attribute estimation from faces like age and gender has been retired from the Face API and is no longer available"
+          - text: "Neither use case is permitted because Microsoft prohibits all face recognition in retail surveillance scenarios"
+          - text: "The demographic analysis is permitted using face attributes, but identification against a shoplifter database is entirely prohibited by Microsoft's policies under all circumstances"
+        success_text: |
+          Correct. Microsoft has implemented a Limited Access policy for face
+          recognition capabilities. Face identification, verification, and recognition
+          features require an application and approval process to access. Using
+          identification against a watch list for loss prevention is a sensitive use
+          case that requires careful compliance review and Limited Access approval.
+          Microsoft retired face attribute analysis capabilities including age, gender,
+          emotion, smile, facial hair, hair, and makeup detection in June 2023,
+          meaning the demographic estimation use case is no longer technically
+          possible through the Face API. These changes reflect Microsoft's commitment
+          to responsible AI and preventing misuse of facial recognition technology.
+        failure_texts:
+          0: |
+            This answer ignores both Microsoft's Limited Access policy and the
+            retirement of demographic attribute features. Face identification
+            requires explicit approval through the Limited Access process and cannot
+            be deployed without it. Demographic attributes like age and gender
+            estimation were retired from the Face API and are no longer available.
+            Both claims in this answer are incorrect.
+          2: |
+            Microsoft does not categorically prohibit all face recognition in retail.
+            Identification use cases can be deployed with proper Limited Access
+            approval and compliance measures. The policy requires a review process
+            to ensure responsible use, not an outright ban. Face detection (without
+            identification) remains freely available. The key distinction is between
+            detection and identification capabilities.
+          3: |
+            This reverses the actual situation. Demographic attribute estimation has
+            been retired and is no longer available, so it is not permitted.
+            Identification against a database is not entirely prohibited but requires
+            Limited Access approval and responsible use compliance. Microsoft's
+            approach is to govern sensitive use cases through access controls and
+            review processes rather than blanket prohibitions.

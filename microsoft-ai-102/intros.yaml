@@ -1,0 +1,210 @@
+1:
+  standard:
+    narrator: "AZURE AI LEAD"
+    introduction: |
+      Welcome, Engineer. You are about to begin your preparation for the Microsoft
+      AI-102: Designing and Implementing a Microsoft Azure AI Solution certification
+      exam. This associate-level certification validates your ability to build, manage,
+      and deploy AI solutions that leverage Azure AI services including Azure AI
+      Services, Azure AI Search, and Azure OpenAI Service.
+
+      The AI-102 certification is designed for developers and engineers who build AI
+      solutions on the Azure platform. Whether you are integrating pre-built cognitive
+      services into applications, customizing models for specific business needs, or
+      orchestrating complex AI pipelines, this exam tests your hands-on ability to
+      deliver production-ready AI systems. Earning this associate-level credential
+      proves that you possess practical, implementation-focused skills that go beyond
+      theoretical knowledge.
+
+      Before attempting the AI-102, it is recommended that you hold the Azure AI
+      Fundamentals (AI-900) certification or equivalent foundational knowledge. You
+      should also have programming experience in Python or C-sharp and familiarity with
+      REST APIs and JSON. After earning the AI-102, you can pursue advanced paths such
+      as the AI-050 Developing Generative AI Solutions with Azure OpenAI Service
+      credential or specialized Azure certifications in data engineering, security, and
+      solutions architecture.
+
+      We begin with Domain 1: Plan and Manage an Azure AI Solution. This domain covers
+      the foundational decisions every AI engineer must make before writing a single
+      line of code. You will learn to select the appropriate Azure AI services for a
+      given scenario, choosing between pre-built APIs and custom model approaches. You
+      will explore resource provisioning strategies, including how to configure
+      multi-service resources versus single-service deployments.
+
+      Authentication and security are critical topics here. You must understand how to
+      secure AI services using API keys, managed identities, and Microsoft Entra ID
+      role-based access control. Network security configurations such as virtual
+      networks, private endpoints, and service firewalls protect your AI resources from
+      unauthorized access.
+
+      You will also cover operational excellence: monitoring AI services with Azure
+      Monitor and diagnostic logging, managing costs through pricing tier selection and
+      usage optimization, and deploying AI services in containers for edge and hybrid
+      scenarios. Finally, responsible AI principles underpin every decision, ensuring
+      your solutions are fair, transparent, and accountable.
+
+      Let us begin your journey toward becoming a certified Azure AI Engineer.
+
+2:
+  standard:
+    narrator: "AZURE AI LEAD"
+    introduction: |
+      Welcome to Domain 2: Implement Generative AI Solutions. This domain focuses on
+      Azure OpenAI Service, the cornerstone of generative AI on the Azure platform.
+      You will learn how to provision and configure Azure OpenAI resources, deploy
+      models, and build applications that generate text, code, and structured outputs.
+
+      Model selection is a key skill. You must understand the differences between
+      GPT-4, GPT-4o, and GPT-3.5 Turbo, including their capabilities, token limits,
+      latency characteristics, and cost profiles. Choosing the right model for a given
+      use case directly impacts both performance and budget.
+
+      Prompt engineering is the art and science of crafting effective inputs. You will
+      explore system messages that set model behavior, few-shot learning with example
+      prompts, chain-of-thought reasoning, and techniques for controlling output format.
+      Temperature, top-p, and max token parameters give you fine-grained control over
+      response creativity and length.
+
+      Content safety is non-negotiable. Azure OpenAI includes built-in content filters
+      that detect and block harmful content across categories like hate, violence, and
+      self-harm. You must know how to configure these filters and implement additional
+      safety layers.
+
+      Retrieval Augmented Generation combines the power of large language models with
+      your organization's data. By integrating Azure AI Search as a grounding data
+      source, you can build systems that generate accurate, contextually relevant
+      responses based on enterprise documents. Fine-tuning concepts round out the
+      domain, allowing you to customize model behavior for specialized tasks.
+
+3:
+  standard:
+    narrator: "AZURE AI LEAD"
+    introduction: |
+      Welcome to Domain 3: Implement Agentic AI Solutions. This is one of the newest
+      and most dynamic areas of the AI-102 exam, reflecting the rapid evolution of
+      autonomous AI systems that can reason, plan, and take actions on behalf of users.
+
+      You will explore AI agent architectures that go beyond simple request-response
+      patterns. Agents combine large language models with tools, memory, and planning
+      capabilities to accomplish complex, multi-step tasks. Azure AI Agent Service
+      provides a managed platform for building and deploying these intelligent agents.
+
+      Semantic Kernel is the orchestration framework at the heart of many agentic
+      solutions. You will learn how it enables function calling and tool use, allowing
+      agents to interact with external APIs, databases, and services. Multi-agent
+      orchestration patterns let you coordinate multiple specialized agents working
+      together on complex workflows.
+
+      Agent planning strategies determine how an agent breaks down a high-level goal
+      into executable steps. You will study approaches like ReAct (Reason and Act),
+      plan-and-execute patterns, and iterative refinement. Memory and state management
+      ensure agents maintain context across long-running conversations and multi-turn
+      interactions.
+
+      Responsible AI for agents introduces unique challenges. Autonomous systems must
+      have guardrails, human oversight mechanisms, and clear boundaries on what actions
+      they can take. Grounding agents with enterprise data ensures they provide
+      accurate, relevant responses. Finally, evaluation and testing frameworks help you
+      measure agent performance, reliability, and safety before deployment.
+
+4:
+  standard:
+    narrator: "AZURE AI LEAD"
+    introduction: |
+      Welcome to Domain 4: Implement Computer Vision Solutions. This domain covers the
+      full spectrum of visual AI capabilities available on the Azure platform, from
+      pre-built image analysis to custom-trained models and video intelligence.
+
+      Azure AI Vision provides powerful pre-built capabilities through its Image
+      Analysis API. You will learn to extract visual features, generate captions, read
+      text from images using optical character recognition, detect objects, and perform
+      spatial analysis for physical spaces like retail stores and manufacturing floors.
+
+      Custom Vision Service allows you to build specialized models when pre-built APIs
+      do not meet your needs. You must understand the difference between image
+      classification (assigning labels to entire images) and object detection (locating
+      and identifying objects within images). Training workflows, iteration management,
+      domain selection, and publishing models to prediction endpoints are all essential
+      skills.
+
+      The Face API provides face detection, verification, and identification
+      capabilities. You will learn how to detect faces and their attributes, verify
+      whether two faces belong to the same person, and identify known individuals from
+      a trained person group. Responsible use policies and access restrictions for face
+      recognition are important considerations.
+
+      Document Intelligence, formerly known as Form Recognizer, extracts structured
+      data from documents. You will work with pre-built models for invoices, receipts,
+      and identity documents, as well as custom models trained on your own document
+      formats. Layout analysis extracts tables, selection marks, and document structure.
+
+      Video Indexer rounds out the domain with capabilities for extracting insights
+      from video content, including transcripts, face detection, topic identification,
+      and scene segmentation.
+
+5:
+  standard:
+    narrator: "AZURE AI LEAD"
+    introduction: |
+      Welcome to Domain 5: Implement Natural Language Processing Solutions. This domain
+      covers the rich set of language and speech services that enable applications to
+      understand, process, and generate human language.
+
+      Azure AI Language provides a suite of pre-built and customizable NLP capabilities.
+      You will work with sentiment analysis to gauge the emotional tone of text, key
+      phrase extraction to identify important concepts, named entity recognition to
+      detect people, places, organizations, and other entities, and PII detection to
+      find and redact sensitive personal information.
+
+      Conversational Language Understanding, known as CLU, is the modern replacement
+      for the legacy LUIS service. You will learn to define intents that represent user
+      goals, create entities that capture important parameters, build training datasets
+      with labeled utterances, and deploy models for real-time intent classification.
+      CLU powers chatbots, virtual assistants, and voice-driven applications.
+
+      Custom Text Classification and Custom Named Entity Recognition extend the
+      platform's capabilities to your specific domain. You can train models to classify
+      documents according to your own categories or extract domain-specific entities
+      that pre-built models do not recognize.
+
+      Azure AI Translator provides real-time text translation across dozens of
+      languages, with support for custom terminology and domain-specific translation
+      models. Azure AI Speech encompasses speech-to-text transcription, text-to-speech
+      synthesis with neural voices, real-time speech translation across languages, and
+      speaker recognition for identifying or verifying individuals by their voice.
+      Together, these services enable truly multilingual, multimodal AI applications.
+
+6:
+  standard:
+    narrator: "AZURE AI LEAD"
+    introduction: |
+      Welcome to Domain 6: Implement Knowledge Mining and Information Extraction. This
+      final domain focuses on Azure AI Search and the broader ecosystem of services
+      that unlock insights from large volumes of unstructured and semi-structured data.
+
+      Azure AI Search, formerly known as Azure Cognitive Search, is an enterprise
+      search platform that combines full-text search with AI enrichment. You will learn
+      its core architecture: data sources that connect to Azure Blob Storage, Azure SQL
+      Database, Cosmos DB, and other repositories; indexers that crawl and extract
+      content; skillsets that apply AI transformations; and indexes that store
+      searchable content.
+
+      The enrichment pipeline is where AI meets search. Built-in skills perform tasks
+      like OCR, entity recognition, language detection, and image analysis during
+      indexing. Custom skills extend the pipeline with your own logic, connecting to
+      Azure Functions or any REST endpoint to perform specialized processing.
+
+      Knowledge stores project enriched data into tables and blob containers for
+      downstream analytics, enabling you to use AI-extracted insights in Power BI
+      dashboards, data science notebooks, and other tools beyond the search index.
+
+      Semantic ranking uses deep learning models to re-rank search results based on
+      semantic relevance rather than just keyword matching. Vector search enables
+      similarity-based retrieval using embedding vectors, powering RAG architectures
+      and hybrid search scenarios that combine traditional keyword search with vector
+      similarity.
+
+      Document Intelligence integrates with the search pipeline to extract structured
+      fields from complex documents. Index projections, search scoring profiles, and
+      advanced query techniques like filters, facets, and geospatial queries round out
+      your knowledge mining toolkit.

@@ -7,6 +7,11 @@ Community-contributed certification study packs for [CertQuest](https://github.c
 | Topic | Certification | Domains | Scenarios |
 |-------|--------------|---------|-----------|
 | `comptia-security-plus` | CompTIA Security+ (SY0-701) | 5 | 50 |
+| `microsoft-ai-900` | Microsoft Azure AI Fundamentals (AI-900) | 5 | 60 |
+| `microsoft-ab-900` | Microsoft 365 Copilot & Agent Admin (AB-900) | 3 | 40 |
+| `microsoft-ai-102` | Microsoft Azure AI Engineer Associate (AI-102) | 6 | 60 |
+| `aws-ai-practitioner` | AWS Certified AI Practitioner (AIF-C01) | 5 | 50 |
+| `google-ml-engineer` | Google Cloud Professional ML Engineer | 6 | 50 |
 
 ## How to Install
 

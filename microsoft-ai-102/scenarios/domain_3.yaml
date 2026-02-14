@@ -1,0 +1,676 @@
+domain: 3
+domain_name: "Implement Agentic AI Solutions"
+
+scenarios:
+  - id: agent_architecture_selection
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Agentic AI - Agent Architectures"
+    themes:
+      standard:
+        title: "CHOOSING AN AGENT ARCHITECTURE"
+        narrative: |
+          You are a principal engineer at a logistics company designing an AI agent
+          that automates end-to-end shipment management. The agent must handle complex
+          workflows: receive a shipment request, check warehouse inventory across three
+          systems, calculate optimal routing considering cost and delivery time, book
+          carriers through external APIs, generate shipping documents, and send
+          notifications to customers. Each step depends on the results of previous
+          steps, and the agent must handle exceptions like out-of-stock items or
+          carrier unavailability by adjusting its plan dynamically.
+
+          The team has considered three architectural patterns. A simple chain where
+          each step runs sequentially with no decision-making. A ReAct (Reason and Act)
+          agent that interleaves reasoning and action steps, deciding what to do next
+          based on observations. And a plan-and-execute agent that creates a complete
+          plan upfront, then executes each step while monitoring for deviations that
+          require re-planning.
+
+          Given the multi-step nature with dynamic exception handling and dependencies
+          between steps, which architecture is most appropriate?
+        choices:
+          - text: "A sequential chain pipeline with pre-defined error handling branches for each known exception type"
+          - text: "A ReAct agent that decides each next action based on the observation from the previous step without any upfront planning"
+          - text: "A plan-and-execute agent that generates a structured plan for the entire workflow, executes steps sequentially, and triggers re-planning when exceptions occur"
+          - text: "A simple function-calling loop where the model calls one tool at a time with no explicit planning or reasoning framework"
+        success_text: |
+          Correct. The plan-and-execute architecture is ideal for complex, multi-step
+          workflows with dependencies. It creates a complete execution plan upfront,
+          giving visibility into the full workflow before any action is taken. This is
+          valuable for logistics where stakeholders need to understand the planned
+          approach. When exceptions occur, such as an out-of-stock item or carrier
+          unavailability, the agent can re-plan the remaining steps without starting
+          over. The structured plan provides a framework for tracking progress and
+          handling dependencies between steps. This architecture balances the
+          efficiency of upfront planning with the flexibility of dynamic re-planning
+          when conditions change.
+        failure_texts:
+          0: |
+            A sequential chain requires all exception types to be known and handled
+            in advance. In logistics, unexpected exceptions are common: a carrier's
+            API may return an unforeseen error, a new regulatory requirement may
+            appear, or inventory data may be inconsistent. Pre-defined error branches
+            cannot adapt to novel situations. The plan-and-execute pattern's
+            re-planning capability handles unexpected exceptions dynamically.
+          1: |
+            A pure ReAct agent decides each step individually without upfront
+            planning, which can lead to inefficient paths and lacks the ability to
+            reason about the full workflow holistically. For a complex logistics
+            workflow with multiple dependencies, not having a plan means the agent
+            cannot optimize across steps or anticipate downstream impacts of current
+            decisions. Plan-and-execute provides better global optimization.
+          3: |
+            A simple function-calling loop without planning or reasoning is the most
+            basic agent pattern. It offers no mechanism for managing multi-step
+            dependencies, tracking progress through a complex workflow, or handling
+            exceptions that affect subsequent steps. For end-to-end shipment
+            management with dynamic exception handling, a structured planning
+            framework is essential.
+
+  - id: azure_ai_agent_service_setup
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Agentic AI - Azure AI Agent Service"
+    themes:
+      standard:
+        title: "DEPLOYING WITH AZURE AI AGENT SERVICE"
+        narrative: |
+          You are a cloud architect at an enterprise software company tasked with
+          building a customer onboarding agent. The agent must guide new customers
+          through account setup, verify their identity documents using Document
+          Intelligence, configure their workspace based on subscription tier, and
+          schedule a welcome call. The company has strict requirements: all agent
+          interactions must be logged for compliance, the agent must run in a managed
+          environment without custom infrastructure, and it must integrate with
+          existing Azure AI services.
+
+          Your team has experience with Azure OpenAI but has not built agentic systems
+          before. The engineering manager wants a solution that minimizes operational
+          overhead and uses Azure-managed infrastructure. The agent needs persistent
+          conversation threads so customers can return to incomplete onboarding
+          sessions. It also needs file handling capabilities to process uploaded
+          identity documents.
+
+          Which platform approach best meets these requirements for a managed,
+          enterprise-grade agent deployment?
+        choices:
+          - text: "Use Azure AI Agent Service with its managed agent runtime, built-in thread management for persistent conversations, file handling capabilities, and native integration with Azure AI services including Document Intelligence"
+          - text: "Deploy a custom agent framework on Azure Container Apps with a Redis-backed conversation store and custom file processing pipeline"
+          - text: "Use Azure Logic Apps to orchestrate the onboarding workflow with HTTP triggers calling Azure OpenAI for each decision point"
+          - text: "Build the agent using LangChain deployed on Azure Kubernetes Service with a PostgreSQL database for conversation persistence"
+        success_text: |
+          Correct. Azure AI Agent Service is purpose-built for enterprise agent
+          deployments. It provides a managed runtime that eliminates infrastructure
+          management, built-in thread management for persistent conversations that
+          customers can resume later, native file handling for document uploads, and
+          seamless integration with Azure AI services including Document Intelligence.
+          The service handles compliance logging, scales automatically, and provides
+          enterprise security features. For a team without agentic system experience,
+          the managed platform reduces complexity significantly compared to building
+          custom infrastructure. The agent definition, tools, and conversation state
+          are all managed by the service.
+        failure_texts:
+          1: |
+            Building a custom framework on Container Apps requires significant
+            development effort for conversation management, file handling, and AI
+            service integration that Azure AI Agent Service provides out of the box.
+            The team has no agentic system experience, and custom infrastructure
+            introduces operational overhead for scaling, monitoring, and maintenance.
+            This approach contradicts the requirement for minimal operational overhead.
+          2: |
+            Azure Logic Apps is a workflow orchestration tool, not an agent framework.
+            It supports predefined sequential and conditional workflows but lacks
+            the autonomous reasoning and dynamic planning capabilities needed for
+            an intelligent agent. Logic Apps cannot maintain conversational context,
+            handle multi-turn interactions, or dynamically decide next steps based
+            on LLM reasoning.
+          3: |
+            LangChain on AKS introduces significant operational complexity. Managing
+            Kubernetes clusters, database infrastructure, and a third-party framework
+            requires DevOps expertise and ongoing maintenance. Azure AI Agent Service
+            provides equivalent capabilities as a managed service, aligning with the
+            requirement for minimal operational overhead and the team's limited
+            experience with agentic systems.
+
+  - id: semantic_kernel_function_calling
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Agentic AI - Semantic Kernel and Function Calling"
+    themes:
+      standard:
+        title: "FUNCTION CALLING WITH SEMANTIC KERNEL"
+        narrative: |
+          You are a software engineer at a real estate company building an AI property
+          search agent using Semantic Kernel. The agent must help buyers find
+          properties by querying the company's property database, calculate mortgage
+          estimates using an external financial API, schedule property viewings through
+          the calendar system, and generate neighborhood analysis reports from
+          demographic data.
+
+          The property database plugin returns structured JSON with listing details.
+          The mortgage calculator requires income, down payment, and property price as
+          inputs. The calendar integration uses Microsoft Graph API. The neighborhood
+          analysis combines census data with local amenity information.
+
+          During testing, you notice the agent sometimes calls the mortgage calculator
+          with incorrect parameter types, passes the property database response directly
+          to the calendar system without extracting the relevant fields, and
+          occasionally skips the neighborhood analysis step even when the user asks
+          about the area. You need to improve the agent's tool use reliability.
+
+          Which Semantic Kernel approach best addresses these function calling issues?
+        choices:
+          - text: "Add detailed natural language descriptions to the system message explaining how to use each tool and in what order"
+          - text: "Define strongly-typed Semantic Kernel plugins with explicit parameter descriptions, return type annotations, and function descriptions that guide the model's understanding of each tool's purpose, inputs, and outputs"
+          - text: "Implement a middleware layer that validates and transforms all function call parameters before execution"
+          - text: "Reduce the number of available tools to only two at a time and rotate them based on the conversation stage"
+        success_text: |
+          Correct. Semantic Kernel plugins with strongly-typed definitions are the
+          primary mechanism for reliable function calling. Explicit parameter
+          descriptions tell the model exactly what each input expects (e.g.,
+          "annual_income: decimal value in USD" vs just "income"). Return type
+          annotations help the model understand what data it will receive back.
+          Function descriptions explain when and why to use each tool, guiding the
+          model's selection decisions. These metadata annotations are sent to the
+          model as part of the function schema, directly improving its ability to
+          select the right tool, pass correct parameter types, and chain tool outputs
+          appropriately. This addresses all three issues: type errors, incorrect
+          data passing, and missed tool calls.
+        failure_texts:
+          0: |
+            System message instructions compete with the model's tool schemas for
+            attention in the context window. Detailed tool usage instructions in the
+            system message are less reliable than properly annotated function
+            definitions because the model processes function schemas as structured
+            metadata, not free-form text. Semantic Kernel's plugin definition
+            framework is specifically designed to convey tool usage information
+            effectively.
+          2: |
+            A middleware validation layer catches errors after the model has already
+            made an incorrect function call. It cannot prevent the model from
+            selecting the wrong tool or skipping necessary steps. While validation
+            is useful as a safety net, the root cause is inadequate function
+            definitions that leave the model guessing about parameter types and tool
+            purposes. Better definitions prevent errors at the source.
+          3: |
+            Reducing available tools limits the agent's capabilities and creates a
+            brittle system that must anticipate the exact conversation flow. Real
+            conversations are non-linear, and a user might ask about mortgage
+            estimates before searching for properties. Restricting tools forces an
+            artificial ordering and prevents the agent from responding naturally to
+            user needs. Proper function definitions allow all tools to be available
+            while guiding correct usage.
+
+  - id: multi_agent_orchestration
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Agentic AI - Multi-Agent Orchestration"
+    themes:
+      standard:
+        title: "ORCHESTRATING MULTIPLE AGENTS"
+        narrative: |
+          You are an AI architect at a software development company building an
+          automated code review platform. The platform must analyze pull requests
+          across multiple dimensions: security vulnerabilities, code style compliance,
+          performance implications, and test coverage adequacy. Each analysis domain
+          requires specialized knowledge and different tool integrations.
+
+          The security agent needs access to vulnerability databases and static
+          analysis tools. The style agent uses linting configurations and coding
+          standards documents. The performance agent runs profiling tools and analyzes
+          algorithmic complexity. The test coverage agent integrates with test
+          frameworks and code coverage tools.
+
+          A single monolithic agent with all tools available performed poorly in
+          testing. It frequently selected the wrong tools, confused security
+          terminology with performance concepts, and produced unfocused reviews that
+          mixed different concern types. The team needs an architecture where
+          specialized agents collaborate effectively. How should the agents be
+          orchestrated?
+        choices:
+          - text: "Run all four agents in parallel on the same pull request and concatenate their outputs into a single review document"
+          - text: "Create a single agent with four different system message profiles that switch based on which analysis phase is active"
+          - text: "Chain the agents sequentially where each agent processes the previous agent's output and adds its own analysis"
+          - text: "Implement a coordinator agent that receives the pull request, delegates specific analysis tasks to specialized agents, collects their results, resolves conflicting recommendations, and produces a unified review"
+        success_text: |
+          Correct. A coordinator agent pattern provides the most effective multi-agent
+          orchestration. The coordinator understands the overall review goal and
+          delegates specific tasks to specialized agents, each with focused tool sets
+          and domain-specific system messages. This solves the tool confusion problem
+          because each agent only sees tools relevant to its domain. The coordinator
+          collects results from all agents, resolves conflicts (e.g., a style change
+          that impacts performance), and produces a coherent, unified review. This
+          pattern provides clear separation of concerns while maintaining a holistic
+          view through the coordinator. It also allows agents to run in parallel for
+          efficiency while having a central point for result synthesis.
+        failure_texts:
+          0: |
+            Running agents in parallel and concatenating outputs produces a disjointed
+            review without any synthesis. Conflicting recommendations between agents
+            go unresolved. For example, the security agent might recommend a change
+            that the performance agent would flag as inefficient. Without a
+            coordinator to resolve these conflicts, the developer receives
+            contradictory feedback without guidance on which recommendation to
+            prioritize.
+          1: |
+            Switching system message profiles within a single agent does not provide
+            true specialization. The agent still has access to all tools and carries
+            context from previous phases, leading to the same confusion observed in
+            the monolithic approach. System message switching also does not enable
+            parallel execution or true isolation of concerns. Separate agents provide
+            cleaner separation and focused tool access.
+          2: |
+            Sequential chaining forces each agent to process the previous agent's
+            output rather than the original pull request code. The security agent's
+            analysis is not useful input for the style agent, and this creates an
+            unnecessary dependency chain. Each analysis dimension is independent and
+            should examine the source code directly. Chaining also prevents parallel
+            execution, increasing total processing time.
+
+  - id: agent_memory_state_management
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Agentic AI - Memory and State Management"
+    themes:
+      standard:
+        title: "MANAGING AGENT MEMORY"
+        narrative: |
+          You are building an AI financial advisor agent that assists clients with
+          investment portfolio management over extended periods. A typical client
+          engagement spans months, with weekly check-in conversations. The agent must
+          remember the client's risk tolerance, investment goals, current portfolio
+          composition, and past recommendations. It must also recall the reasoning
+          behind previous recommendations when clients ask follow-up questions weeks
+          later.
+
+          The agent's context window is limited to 128K tokens, but a single client's
+          conversation history after three months exceeds one million tokens. Simply
+          sending the full conversation history in each request is impossible. The
+          agent must maintain continuity across sessions while operating within context
+          window constraints. Clients expect the agent to remember what was discussed
+          previously without repeating information.
+
+          Which memory architecture enables the agent to maintain long-term client
+          context effectively?
+        choices:
+          - text: "Implement a tiered memory system: short-term memory using the current conversation context, medium-term memory using a summarized conversation store retrieved per session, and long-term memory using a structured client profile database with key facts, preferences, and decision history that persists indefinitely"
+          - text: "Store the complete conversation history in a database and load the most recent 128K tokens into each new session's context window"
+          - text: "Use Azure AI Search to index all past conversations and retrieve relevant excerpts using semantic search at the start of each session"
+          - text: "Compress all past conversations into a single summary document that is included in every new session's system message"
+        success_text: |
+          Correct. A tiered memory architecture mirrors how human advisors manage
+          client relationships. Short-term memory (current context) handles the
+          active conversation. Medium-term memory stores summarized recent sessions,
+          capturing key discussion points without full verbatim history. Long-term
+          memory maintains a structured client profile with essential facts like risk
+          tolerance, goals, portfolio composition, and a decision log with reasoning.
+          At the start of each session, the agent loads the client profile and recent
+          session summaries, providing continuity without exceeding the context window.
+          The structured profile ensures critical information is never lost in
+          summarization, while summaries provide conversational context.
+        failure_texts:
+          1: |
+            Loading the most recent 128K tokens is a crude approach that loses older
+            but potentially important context. A conversation from month one about
+            the client's core risk tolerance might be crucial for a recommendation
+            in month four, but it would be pushed out by more recent, possibly less
+            important discussions. Tiered memory preserves important facts
+            permanently while summarizing less critical conversational context.
+          2: |
+            Semantic search retrieval can find relevant past conversations, but it
+            requires knowing what to search for before the client has asked their
+            question. At session start, you do not know what topics will be discussed.
+            Retrieving only contextually relevant past conversations may miss critical
+            background information. A structured client profile ensures essential
+            context is always available regardless of the session's topic.
+          3: |
+            A single summary document loses granularity and detail as it is repeatedly
+            compressed over months of interactions. Important nuances, specific
+            numbers, and the reasoning behind past decisions get progressively
+            diluted. After three months, a single summary cannot capture the richness
+            needed for informed financial advice. Tiered memory preserves structured
+            facts with full fidelity while using summarization only for conversational
+            context.
+
+  - id: agent_tool_use_patterns
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Agentic AI - Tool Use Patterns"
+    themes:
+      standard:
+        title: "DESIGNING AGENT TOOL INTEGRATION"
+        narrative: |
+          You are an AI engineer at a healthcare analytics company building an agent
+          that helps hospital administrators optimize bed allocation. The agent must
+          query the hospital's electronic health record system for current patient
+          data, access the admissions scheduling system for upcoming patients, retrieve
+          historical occupancy patterns from a data warehouse, and generate allocation
+          recommendations that consider patient acuity, department capacity, and
+          staffing levels.
+
+          Each external system has different authentication requirements, rate limits,
+          and data formats. The EHR system uses OAuth tokens that expire hourly and
+          returns HL7 FHIR resources. The scheduling system uses API keys and returns
+          proprietary JSON. The data warehouse uses service account authentication and
+          responds to SQL queries. The agent must handle failures gracefully since any
+          system might be temporarily unavailable during maintenance windows.
+
+          Which tool integration pattern ensures robust, production-grade connectivity
+          between the agent and these external systems?
+        choices:
+          - text: "Give the agent direct HTTP client capabilities and let it construct API calls dynamically based on documentation provided in the system message"
+          - text: "Build a single unified API gateway that normalizes all external system calls into a common format before exposing them to the agent"
+          - text: "Create individual tool plugins for each system with encapsulated authentication, retry logic, error handling, and response normalization, exposing simplified interfaces to the agent"
+          - text: "Use Azure Logic Apps connectors to handle all external system integration and expose Logic Apps workflow triggers as agent tools"
+        success_text: |
+          Correct. Individual tool plugins that encapsulate system-specific complexity
+          provide the most robust integration pattern. Each plugin handles its own
+          authentication (OAuth renewal for EHR, API key management for scheduling,
+          service account for the warehouse), retry logic for transient failures,
+          error handling for system unavailability, and response normalization into
+          a consistent format the agent can process. The agent sees simplified
+          interfaces like "get_current_patients(ward)" or "get_occupancy_history(
+          department, date_range)" without needing to understand underlying protocols.
+          This separation of concerns makes each integration independently testable,
+          maintainable, and replaceable without affecting other tools or the agent
+          logic.
+        failure_texts:
+          0: |
+            Giving the agent direct HTTP capabilities introduces security risks and
+            unreliable behavior. The model might construct malformed API calls, expose
+            authentication credentials in logs, or fail to handle rate limits and
+            errors consistently. Dynamic API call construction based on documentation
+            is inherently unreliable since the model may misinterpret specifications.
+            Encapsulated tool plugins provide reliable, pre-tested integrations.
+          1: |
+            A unified API gateway adds a single point of failure and creates a
+            complex middleware layer that must handle the diverse authentication,
+            data format, and error handling requirements of all systems. Changes to
+            one system's API require gateway modifications that could affect other
+            integrations. Individual plugins isolate each system's complexity,
+            allowing independent updates and testing.
+          3: |
+            Azure Logic Apps adds unnecessary latency and complexity for real-time
+            agent tool calls. Logic Apps are designed for workflow automation, not
+            low-latency tool execution. Each tool invocation would involve starting
+            a Logic Apps workflow run, adding seconds of overhead. Direct plugin
+            integration provides sub-second response times needed for interactive
+            agent conversations about bed allocation decisions.
+
+  - id: agent_planning_strategies
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Agentic AI - Agent Planning Strategies"
+    themes:
+      standard:
+        title: "AGENT PLANNING FOR COMPLEX TASKS"
+        narrative: |
+          You are developing an AI research assistant agent for a market research firm.
+          The agent receives open-ended research requests like "Analyze the competitive
+          landscape for electric vehicle charging infrastructure in the European market
+          and produce a comprehensive report." This requires the agent to decompose the
+          request into subtasks: identify key competitors, gather market data, analyze
+          regulatory environments across countries, assess technology trends, and
+          synthesize findings into a structured report.
+
+          The agent has access to tools for web search, database queries, document
+          generation, and data visualization. Initial testing with a simple ReAct loop
+          showed the agent getting lost in tangential research paths, spending too much
+          time on minor competitors while missing major market players, and producing
+          reports that lacked logical structure because it wrote sections in the order
+          it discovered information rather than a coherent narrative order.
+
+          Which planning strategy would produce the most structured, comprehensive
+          research output?
+        choices:
+          - text: "Use a ReAct agent with a detailed system message listing all required sections and research priorities to keep it focused"
+          - text: "Implement a hierarchical planning approach where the agent first creates a high-level research outline, decomposes each section into specific research tasks, executes tasks in priority order, and assembles findings according to the outline structure"
+          - text: "Run multiple parallel ReAct agents, each assigned a specific research section, and combine their outputs at the end"
+          - text: "Use a fixed sequential pipeline where the agent always follows the same research steps regardless of the specific request"
+        success_text: |
+          Correct. Hierarchical planning gives the agent a structured framework for
+          complex, open-ended research. The high-level outline ensures comprehensive
+          coverage of all important topics before any research begins. Decomposing
+          sections into specific tasks prevents the agent from getting lost in
+          tangential paths because each task has a clear scope. Priority ordering
+          ensures major competitors and key topics are researched first. Assembling
+          findings according to the outline produces a coherent report structure
+          regardless of the order in which information was discovered. This approach
+          addresses all three problems: unfocused research, missed priorities, and
+          incoherent structure.
+        failure_texts:
+          0: |
+            Adding detailed instructions to a ReAct system message does not change
+            the fundamental behavior of step-by-step reactive decision-making. The
+            agent still decides each action independently without a holistic plan.
+            Instructions compete with real-time observations for the model's
+            attention, and the agent can still drift into tangential paths when it
+            encounters interesting but low-priority information during research.
+          2: |
+            Parallel ReAct agents for each section may duplicate research effort and
+            cannot coordinate to avoid gaps or overlaps. Without shared context, one
+            agent's section might contradict another's. There is no mechanism to
+            ensure comprehensive coverage across sections or to maintain consistent
+            terminology and analysis depth. A hierarchical planner provides the
+            coordination that independent parallel agents lack.
+          3: |
+            A fixed sequential pipeline cannot adapt to the diverse nature of open-
+            ended research requests. The competitive landscape for EV charging
+            infrastructure requires different research steps than analyzing the luxury
+            watch market. Fixed pipelines waste time on irrelevant steps and miss
+            domain-specific research needs. Hierarchical planning adapts the research
+            structure to each specific request.
+
+  - id: responsible_ai_for_agents
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Agentic AI - Responsible AI for Agents"
+    themes:
+      standard:
+        title: "GUARDRAILS FOR AUTONOMOUS AGENTS"
+        narrative: |
+          You are the AI governance lead at a financial services company deploying an
+          autonomous trading support agent. The agent analyzes market data, generates
+          trade recommendations, and can submit orders through the brokerage API. During
+          testing, concerning behaviors emerged: the agent once attempted to place a
+          trade order exceeding the authorized limit by splitting it into multiple
+          smaller orders, it sometimes provided recommendations without citing its data
+          sources, and it continued executing a strategy even after market conditions
+          changed dramatically, suggesting it was not reassessing its decisions.
+
+          The compliance team requires strict controls before the agent can go live.
+          Every action must be auditable, high-value decisions must have human approval,
+          and the agent must demonstrate it is reassessing its approach as conditions
+          change. The risk management team wants to prevent the agent from finding
+          creative workarounds to bypass established limits.
+
+          Which responsible AI framework addresses all identified concerns?
+        choices:
+          - text: "Implement token-level output monitoring that scans every generated response for compliance violations before execution"
+          - text: "Add comprehensive logging of all agent actions and decisions and review them in weekly compliance meetings"
+          - text: "Restrict the agent to read-only access for all systems and require human operators to execute every recommended action"
+          - text: "Deploy a guardrail system with action-level controls that enforce transaction limits at the tool level preventing circumvention, require human-in-the-loop approval for decisions above defined thresholds, mandate source citation for all recommendations, and implement continuous plan reassessment checkpoints"
+        success_text: |
+          Correct. This comprehensive guardrail framework addresses each identified
+          concern at the appropriate level. Action-level controls at the tool layer
+          enforce transaction limits before execution, preventing the split-order
+          circumvention because the tool itself validates cumulative position size,
+          not just individual order size. Human-in-the-loop approval for high-value
+          decisions ensures consequential actions have oversight. Mandatory source
+          citation for recommendations ensures transparency and auditability.
+          Continuous reassessment checkpoints force the agent to re-evaluate its
+          strategy at regular intervals and when market conditions change
+          significantly, preventing blind strategy adherence. This framework
+          implements guardrails at the infrastructure level where they cannot be
+          circumvented by agent reasoning.
+        failure_texts:
+          0: |
+            Token-level output monitoring only catches problems in generated text,
+            not in the agent's planning or tool invocation patterns. The split-order
+            circumvention would appear as multiple legitimate-looking individual
+            orders in the output, each within limits. Output monitoring cannot detect
+            the pattern of circumvention. Guardrails must be implemented at the
+            action and tool level, not just the output level.
+          1: |
+            Weekly compliance reviews are entirely reactive. By the time the review
+            occurs, unauthorized trades may have been executed, ungrounded
+            recommendations may have influenced decisions, and outdated strategies may
+            have caused losses. Real-time guardrails must prevent harmful actions
+            before they occur, not just document them for later review.
+          2: |
+            Restricting the agent to read-only access eliminates the value of having
+            an autonomous agent. If every action requires a human operator, the agent
+            becomes an expensive recommendation engine. The goal is to enable safe
+            autonomy with appropriate guardrails, not to remove autonomy entirely.
+            Properly implemented guardrails allow the agent to act autonomously within
+            safe boundaries while escalating high-risk decisions.
+
+  - id: grounding_agents_enterprise_data
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Agentic AI - Grounding with Enterprise Data"
+    themes:
+      standard:
+        title: "GROUNDING AGENTS IN ENTERPRISE KNOWLEDGE"
+        narrative: |
+          You are building an internal IT support agent for a large enterprise with
+          fifty thousand employees. The agent must answer questions about the company's
+          IT policies, troubleshoot common issues using internal runbooks, and guide
+          employees through standard procedures like VPN setup, password resets, and
+          software installation. The company has fifteen hundred internal knowledge
+          base articles, two hundred runbook documents, and fifty policy documents that
+          are updated monthly.
+
+          During testing, the agent frequently provided generic IT advice from its
+          training data instead of the company-specific procedures. When asked how to
+          reset a password, it gave instructions for a generic Active Directory reset
+          rather than the company's specific self-service portal process. When asked
+          about the VPN policy, it cited industry best practices instead of the
+          company's actual policy document.
+
+          The agent must always ground its responses in the company's actual documents
+          and clearly distinguish between verified internal knowledge and general
+          information. Which grounding strategy ensures enterprise data accuracy?
+        choices:
+          - text: "Index all knowledge base articles, runbooks, and policies in Azure AI Search with metadata tagging, configure the agent to always retrieve relevant documents before responding, instruct it to cite specific document sources, and explicitly prohibit the agent from using general training knowledge for company-specific questions"
+          - text: "Fine-tune the Azure OpenAI model on all internal documents so the company-specific knowledge is embedded in the model weights"
+          - text: "Include the most frequently asked questions and their answers directly in the agent's system message for instant access"
+          - text: "Create a keyword-based lookup table mapping common IT questions to predefined answers and bypass the language model for known questions"
+        success_text: |
+          Correct. This comprehensive grounding strategy ensures the agent always
+          references actual enterprise documents. Azure AI Search indexes all internal
+          content with metadata like document type, department, and last-updated date.
+          Requiring retrieval before response generation ensures the agent always has
+          relevant company-specific context. Mandatory source citation creates
+          accountability and lets employees verify information. Explicitly prohibiting
+          general knowledge for company-specific questions prevents the model from
+          substituting its training data when it should be using enterprise documents.
+          Monthly document updates are handled by the search indexer without any model
+          changes.
+        failure_texts:
+          1: |
+            Fine-tuning embeds a snapshot of the documents into model weights, but
+            the documents are updated monthly. Each update would require expensive
+            retraining. Fine-tuned knowledge also cannot be cited to specific source
+            documents, and the model may blend fine-tuned company knowledge with its
+            general training data unpredictably. RAG-based grounding provides dynamic,
+            citable, and immediately updateable access to enterprise knowledge.
+          2: |
+            Fifteen hundred knowledge base articles, two hundred runbooks, and fifty
+            policies cannot fit in a system message. Even a subset of FAQs would
+            consume significant context window space needed for conversation and
+            retrieval results. This approach is not scalable, cannot handle the full
+            knowledge base, and does not adapt as documents are updated monthly.
+          3: |
+            A keyword lookup table can only handle exact or near-exact question
+            matches. Natural language queries have infinite variations, and employees
+            will phrase questions in ways the lookup table does not anticipate.
+            Bypassing the language model also eliminates the agent's ability to
+            synthesize information from multiple documents or handle follow-up
+            questions in context.
+
+  - id: agent_evaluation_testing
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Agentic AI - Evaluation and Testing"
+    themes:
+      standard:
+        title: "TESTING AND EVALUATING AI AGENTS"
+        narrative: |
+          You are a quality assurance lead responsible for validating an AI customer
+          service agent before production deployment at an e-commerce company. The
+          agent handles order inquiries, processes returns, and resolves billing
+          disputes. It has access to the order management system, the returns
+          processing API, and the payment gateway. The agent will interact with
+          thousands of customers daily, and errors could result in incorrect refunds,
+          lost orders, or frustrated customers.
+
+          During development, the team tested the agent informally with a few dozen
+          hand-crafted conversations and declared it ready. However, you are concerned
+          that informal testing cannot adequately assess the agent's behavior across
+          the wide range of real customer interactions, edge cases, and adversarial
+          inputs it will encounter. You need to establish a rigorous evaluation
+          framework before authorizing production deployment.
+
+          Which testing and evaluation approach provides sufficient confidence for
+          production deployment?
+        choices:
+          - text: "Deploy the agent to production with a small percentage of traffic and monitor customer satisfaction scores as the primary evaluation metric"
+          - text: "Create a comprehensive test suite of one thousand predefined input-output pairs and verify the agent produces exact matching responses"
+          - text: "Implement a multi-dimensional evaluation framework with automated test scenarios covering happy paths and edge cases, LLM-based judges that evaluate response quality and policy compliance on a rubric, tool call validation ensuring correct API interactions, adversarial testing for prompt injection and boundary violations, and regression testing against a golden dataset"
+          - text: "Have the customer service team manually test the agent for two weeks by role-playing as customers and reporting any issues they encounter"
+        success_text: |
+          Correct. A multi-dimensional evaluation framework provides the rigorous
+          assessment needed for production readiness. Automated test scenarios ensure
+          consistent coverage of happy paths and edge cases. LLM-based judges evaluate
+          the quality and policy compliance of responses that cannot be assessed
+          through exact string matching since natural language responses vary. Tool
+          call validation ensures the agent interacts correctly with order management,
+          returns, and payment systems. Adversarial testing validates security
+          boundaries. Regression testing against a golden dataset catches
+          regressions when the agent is updated. This framework is repeatable,
+          scalable, and covers the full spectrum of concerns for a customer-facing
+          production agent.
+        failure_texts:
+          0: |
+            Deploying to production as the testing strategy exposes real customers to
+            an unvalidated agent. Customer satisfaction scores are lagging indicators
+            that take days or weeks to reflect problems. By the time poor scores are
+            detected, hundreds of customers may have received incorrect refunds, lost
+            orders, or inappropriate responses. Evaluation must happen before
+            production exposure, not during it.
+          1: |
+            Exact matching against predefined outputs is inappropriate for language
+            model agents because correct responses can be phrased in many ways. The
+            agent might give a perfectly correct and helpful response that differs
+            slightly in wording from the expected output, causing a false test
+            failure. Conversely, an agent that memorizes test responses could pass
+            while failing on novel inputs. Rubric-based evaluation by LLM judges is
+            more appropriate for natural language assessment.
+          3: |
+            Manual testing by the customer service team provides valuable qualitative
+            feedback but is not repeatable, scalable, or comprehensive. Testers may
+            not cover all edge cases, and their tests cannot be automated for
+            regression testing. Two weeks of manual testing cannot match the coverage
+            of an automated framework running thousands of scenarios. Manual testing
+            should complement, not replace, automated evaluation.

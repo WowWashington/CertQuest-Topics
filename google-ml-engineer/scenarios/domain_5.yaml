@@ -1,0 +1,567 @@
+domain: 5
+domain_name: "ML Pipeline Automation and Orchestration"
+
+scenarios:
+  - id: vertex_ai_pipelines_kubeflow
+    domain: 5
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: ML Pipeline Automation and Orchestration - Vertex AI Pipelines"
+    themes:
+      standard:
+        title: "THE PIPELINE BLUEPRINT"
+        narrative: |
+          An e-commerce company's ML team manually retrains their product recommendation
+          model every two weeks. The process involves a data scientist running a Jupyter
+          notebook to extract and transform training data from BigQuery, another notebook
+          to train the model on a Vertex AI custom training job, a manual evaluation step
+          where the scientist checks metrics against the current production model, and a
+          deployment step where the model is uploaded and traffic is switched. The entire
+          process takes 6 to 8 hours of human time and has failed three times in the past
+          quarter due to human errors including wrong data dates, skipped evaluation, and
+          accidental deployment of an inferior model.
+
+          The ML engineering lead wants to automate this entire workflow so it runs
+          end-to-end without human intervention for the happy path, while still requiring
+          human approval for deployment when the model shows unusual behavior. The pipeline
+          must handle data extraction, feature engineering, training, evaluation against the
+          production model, conditional deployment, and post-deployment validation.
+
+          The team uses Python and TensorFlow and is already familiar with the Google Cloud
+          ecosystem. They need the solution to be maintainable, versioned, and easily
+          extended as new models are added.
+        choices:
+          - text: "Chain Cloud Functions together using Cloud Pub/Sub events, with each function handling one stage of the pipeline and passing results through Pub/Sub messages."
+          - text: "Build the pipeline using the Kubeflow Pipelines SDK (kfp) deployed on Vertex AI Pipelines, with each stage as a separate pipeline component, conditional deployment logic using dsl.Condition, and pipeline parameters for data dates and model configuration, triggered by Cloud Scheduler for bi-weekly execution."
+          - text: "Use Apache Airflow on Cloud Composer to orchestrate the workflow, with each stage as a separate Airflow operator including BigQueryOperator, VertexAITrainingOperator, and custom PythonOperators for evaluation and deployment."
+          - text: "Write a single Python script that executes all stages sequentially, deploy it as a Vertex AI custom training job triggered by Cloud Scheduler, with error handling and logging throughout the script."
+        success_text: |
+          Well-architected pipeline design, Engineer. The Kubeflow Pipelines SDK with Vertex
+          AI Pipelines is the purpose-built solution for ML workflow automation on Google
+          Cloud. Separate pipeline components ensure each stage is independently testable,
+          reusable, and has its own container environment. The dsl.Condition primitive enables
+          the conditional deployment logic where deployment only proceeds if the new model
+          exceeds the production model's metrics. Pipeline parameters for data dates and
+          configuration make the pipeline flexible without code changes. Vertex AI Pipelines
+          provides built-in lineage tracking, so every run records which data, code, and
+          parameters produced which model. Cloud Scheduler triggers ensure reliable bi-weekly
+          execution. The pipeline definition is versioned in source control, making it
+          reproducible and auditable.
+        failure_texts:
+          0: |
+            Chaining Cloud Functions through Pub/Sub creates a fragile pipeline with no unified
+            view of execution status, no built-in retry logic across the full pipeline, and no
+            lineage tracking. Each function has a maximum execution time of 60 minutes, which
+            may be insufficient for training stages. Error handling and conditional logic
+            across functions requires complex custom code for what Kubeflow provides
+            declaratively. Debugging failures across distributed functions with Pub/Sub messages
+            is significantly harder than inspecting a unified pipeline graph.
+          2: |
+            Cloud Composer with Apache Airflow is a general-purpose workflow orchestrator that
+            can run ML pipelines but lacks ML-specific features. Airflow does not provide
+            built-in ML lineage tracking, artifact management, or pipeline component caching.
+            Cloud Composer requires managing an Airflow environment with ongoing operational
+            overhead, while Vertex AI Pipelines is serverless. Airflow's UI is designed for
+            DAG monitoring, not ML experiment tracking. For ML-native workflows, Vertex AI
+            Pipelines with Kubeflow provides a more integrated experience.
+          3: |
+            A single sequential Python script is the most fragile approach. If training fails,
+            the entire script must be re-run from the beginning. There is no pipeline graph
+            for visualization, no component caching to skip successful stages on retry, no
+            artifact lineage, and no built-in conditional logic. Running it as a training
+            job conflates infrastructure concerns by using training resources for orchestration
+            logic. This approach essentially codifies the manual process without gaining any
+            pipeline automation benefits.
+
+  - id: cicd_for_ml_mlops
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: ML Pipeline Automation and Orchestration - CI/CD for ML"
+    themes:
+      standard:
+        title: "THE MLOPS MATURITY LEAP"
+        narrative: |
+          A financial services company wants to implement CI/CD for their ML systems to
+          meet regulatory requirements for auditability and reproducibility. Currently,
+          data scientists manually copy models from notebooks to production, with no
+          systematic testing, versioning, or approval workflows. Regulators have flagged
+          the lack of model governance as a compliance risk.
+
+          The company has 15 ML models in production covering fraud detection, credit
+          scoring, and regulatory reporting. Each model is updated monthly with new training
+          data. The regulatory team requires: every model change must be traceable to a
+          specific code commit and data version, all models must pass automated validation
+          tests before deployment, a human approval gate must exist between staging and
+          production, and rollback to any previous model version must be possible within
+          15 minutes.
+
+          The ML platform team needs to design a CI/CD pipeline that satisfies these
+          regulatory requirements while enabling data scientists to iterate quickly on
+          model improvements. The team uses GitHub for source control and is deploying on
+          Google Cloud.
+        choices:
+          - text: "Implement a CI/CD pipeline using Cloud Build triggered by GitHub pull requests: CI runs automated tests including unit tests for feature engineering code, integration tests for the training pipeline, model validation tests that check performance thresholds on a validation dataset, and bias and fairness checks. CD promotes validated models through staging and production environments using Vertex AI Model Registry for versioning, with a manual approval step in Cloud Build before production deployment and instant rollback through Model Registry version switching."
+          - text: "Use GitHub Actions for CI to run code linting and unit tests, then have data scientists manually trigger deployment through a custom web interface that uploads the model to Vertex AI endpoints."
+          - text: "Implement GitOps with Terraform managing all ML infrastructure, where every model change is a pull request that modifies the Terraform state, and applying the Terraform plan deploys the new model version."
+          - text: "Use Vertex AI Pipelines for both CI and CD, running the training pipeline as CI when code changes are pushed and automatically deploying the resulting model as CD if it passes the evaluation component."
+        success_text: |
+          Comprehensive MLOps pipeline, Engineer. Cloud Build triggered by GitHub pull
+          requests ensures every model change starts from a code commit, providing the
+          traceability regulators require. The multi-layer testing strategy with unit tests,
+          integration tests, model validation, and fairness checks catches issues before they
+          reach production. Vertex AI Model Registry provides version control for model
+          artifacts with lineage back to the training data and code version, satisfying the
+          versioning requirement. The manual approval gate in Cloud Build between staging and
+          production satisfies the human oversight requirement. Model Registry version
+          switching enables rollback within seconds rather than the 15-minute requirement.
+          This pipeline automates the happy path while maintaining the governance controls
+          that regulators demand.
+        failure_texts:
+          1: |
+            GitHub Actions for code linting and unit tests covers only a fraction of the
+            required validation. There are no integration tests for the training pipeline, no
+            model performance validation, and no bias checks. Manual deployment through a web
+            interface reintroduces the human error risk and lacks the audit trail that
+            regulators require. There is no staging environment, no approval workflow, and
+            no automated rollback capability. This approach fails to satisfy most of the
+            regulatory requirements.
+          2: |
+            GitOps with Terraform is well-suited for infrastructure management but is a poor
+            fit for ML model lifecycle management. Model artifacts are binary files that do
+            not belong in Terraform state. Terraform plans do not include model validation,
+            performance testing, or bias checking. Terraform applies are designed for
+            infrastructure changes, not for the nuanced deployment strategies ML models
+            require such as canary releases and traffic splitting. This approach conflates
+            infrastructure management with model deployment.
+          3: |
+            Using Vertex AI Pipelines as both CI and CD conflates training with deployment.
+            The training pipeline should produce a candidate model, but deployment should be
+            a separate process with its own approval gates, environment promotion, and rollback
+            mechanisms. Automatic deployment from the training pipeline eliminates the human
+            approval gate that regulators require. There are also no unit tests or integration
+            tests for the feature engineering code and pipeline components, only end-to-end
+            model evaluation.
+
+  - id: containerization_training_serving
+    domain: 5
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: ML Pipeline Automation and Orchestration - Containerization"
+    themes:
+      standard:
+        title: "THE CONTAINER STRATEGY"
+        narrative: |
+          An ML team is standardizing their model deployment process after experiencing
+          repeated issues with environment inconsistencies. Recent incidents include a model
+          that worked in the data scientist's notebook but failed in production due to a
+          scikit-learn version mismatch, a serving container that consumed 12 GB of RAM
+          because unnecessary training dependencies were included, and a security
+          vulnerability in an outdated TensorFlow version that was discovered in production
+          three months after the image was built.
+
+          The team develops models using three frameworks: TensorFlow 2.x, PyTorch, and
+          scikit-learn with XGBoost. Each framework has different dependency trees and
+          system requirements. Models are trained on GPU instances but some are served on
+          CPU instances where GPU drivers are unnecessary. The team needs a containerization
+          strategy that ensures reproducibility between training and serving environments,
+          minimizes container sizes for fast scaling, maintains security through dependency
+          management, and supports all three frameworks without creating unmanageable
+          container sprawl.
+        choices:
+          - text: "Create a single universal Docker image containing all three frameworks with both GPU and CPU support, used for both training and serving, ensuring complete environment consistency."
+          - text: "Use Google Cloud's pre-built containers for all training and serving, customizing them with requirements.txt files for additional dependencies."
+          - text: "Build a layered container strategy with framework-specific base images for TensorFlow, PyTorch, and scikit-learn, separate training and serving layers where training images include GPU drivers and profiling tools while serving images are optimized for minimal size with only inference dependencies, multi-stage Docker builds to exclude build-time dependencies from final images, and automated vulnerability scanning in the CI pipeline with base image updates on a monthly cadence."
+          - text: "Use Vertex AI pre-built containers for training and deploy all serving models using Cloud Run with auto-containerization from source code."
+        success_text: |
+          Well-designed container strategy, Engineer. Framework-specific base images prevent
+          the bloat of a universal container while maintaining consistency within each
+          framework's ecosystem. Separate training and serving layers address the 12 GB RAM
+          issue by excluding training dependencies like data processing libraries, profiling
+          tools, and GPU drivers from serving containers. Multi-stage builds ensure that
+          build-time tools like compilers and package managers do not inflate the final image.
+          Automated vulnerability scanning catches security issues like the outdated
+          TensorFlow during CI, not three months later in production. Monthly base image
+          updates ensure security patches are applied systematically. This strategy produces
+          lean, secure, reproducible containers for each use case without creating
+          unmanageable complexity.
+        failure_texts:
+          0: |
+            A universal image containing all three frameworks with GPU support would be
+            enormous, likely exceeding 15 GB. This directly causes the serving bloat problem
+            the team experienced. Container pull times during autoscaling would be slow,
+            delaying the provisioning of new serving instances. The image includes unnecessary
+            attack surface from frameworks not used by a particular model. Any update to one
+            framework requires rebuilding and redeploying the entire image for all models.
+            This approach trades container sprawl for container bloat.
+          1: |
+            Google Cloud's pre-built containers are a good starting point but do not provide
+            the fine-grained control needed to address the identified issues. Pre-built
+            containers may include unnecessary dependencies that inflate serving container
+            sizes. Requirements.txt customization does not control system-level dependencies,
+            GPU driver inclusion, or security scanning. Pre-built containers are updated on
+            Google's schedule, not the team's security requirements. This approach provides
+            convenience at the cost of the specific controls the team needs.
+          3: |
+            Cloud Run auto-containerization from source code provides minimal control over
+            the container environment. The resulting containers include the full build
+            environment, which creates bloated serving images. There is no separation between
+            training and serving dependencies, no multi-stage build optimization, and no
+            framework-specific base image selection. Cloud Run also has limitations for ML
+            serving including limited GPU support and cold start latency that may not meet
+            real-time serving requirements.
+
+  - id: model_versioning_registry
+    domain: 5
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: ML Pipeline Automation and Orchestration - Model Versioning and Registry"
+    themes:
+      standard:
+        title: "THE VERSION CONTROL CRISIS"
+        narrative: |
+          A large technology company operates 45 ML models across multiple product teams.
+          A critical incident occurred when the search ranking team deployed what they
+          believed was version 12 of their model but was actually version 10, which had been
+          retrained three months earlier on stale data. The error was discovered only after
+          a 4% drop in search relevance metrics over two weeks.
+
+          The root cause was a lack of centralized model management. Models were stored as
+          files in Cloud Storage buckets with naming conventions like model_v12_final_v2.h5
+          that each team maintained independently. There was no link between model artifacts
+          and the training data, code, or hyperparameters that produced them. Rollback
+          required finding the correct file in Cloud Storage and updating endpoint
+          configurations manually.
+
+          The platform team needs a model management solution that provides unambiguous
+          version identification, complete lineage from training data and code to deployed
+          model, support for model lifecycle stages such as development, staging, and
+          production, team-based access controls, and fast rollback capabilities.
+        choices:
+          - text: "Implement a naming convention standard with semantic versioning in Cloud Storage paths (gs://models/search-ranking/v12.1.0/model.h5) and maintain a metadata JSON file alongside each model recording the training data version, code commit, and hyperparameters."
+          - text: "Use a relational database to create a custom model registry that stores model metadata, versions, and lifecycle stages, with Cloud Storage paths as foreign keys to the actual model artifacts."
+          - text: "Use Git LFS to version control model artifacts alongside their training code in the same repository, with Git tags marking production-ready versions."
+          - text: "Deploy Vertex AI Model Registry as the centralized model management platform, registering all models with version identifiers, automatically captured lineage metadata from Vertex AI Pipelines linking each model version to its training data, code commit, pipeline run, and hyperparameters, with lifecycle stage labels for development, staging, and production, IAM-based access controls per model, and deployment directly from the registry to Vertex AI Endpoints with one-click rollback to any previous version."
+        success_text: |
+          Comprehensive model management solution, Engineer. Vertex AI Model Registry directly
+          addresses every identified problem. Automatic version numbering eliminates the
+          ambiguous naming conventions that caused the deployment error. Lineage metadata
+          captured automatically from Vertex AI Pipelines creates an unbreakable chain from
+          training data and code to the deployed model, so the team can always verify exactly
+          what produced any model version. Lifecycle stage labels provide clear visibility
+          into which version is in development, staging, or production. IAM-based access
+          controls prevent unauthorized teams from modifying models they do not own.
+          Deployment directly from the registry with one-click rollback means reverting to a
+          previous version takes seconds, not the manual Cloud Storage search and endpoint
+          reconfiguration that allowed the incident to persist for two weeks.
+        failure_texts:
+          0: |
+            Naming conventions and metadata JSON files are exactly the informal system that
+            failed. Human-maintained naming conventions drift over time as team members
+            interpret standards differently. Metadata JSON files can become inconsistent with
+            actual model artifacts if not updated atomically. There is no enforcement mechanism
+            to ensure metadata is complete or accurate. Lifecycle management and access controls
+            are absent. This approach formalizes the current broken process without addressing
+            its fundamental weaknesses.
+          1: |
+            A custom relational database model registry requires significant development and
+            maintenance effort. The team would need to build the metadata schema, lineage
+            tracking, lifecycle management, access controls, deployment integration, and
+            rollback capabilities from scratch. This recreates functionality that Vertex AI
+            Model Registry provides as a managed service. Custom registries tend to accumulate
+            technical debt and fall behind in features as the team's needs evolve.
+          2: |
+            Git LFS for model artifacts has severe limitations. ML model files can be
+            gigabytes, and Git LFS is not designed for the volume and frequency of ML
+            experiment artifacts. Every failed experiment would be stored in Git history
+            forever. Git does not provide lifecycle management, deployment integration, or
+            the lineage tracking needed to connect models to their training data. Git tags
+            for production versions do not provide the rich metadata or rollback capabilities
+            that a model registry offers.
+
+  - id: tfx_components_pipeline
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: ML Pipeline Automation and Orchestration - TFX Components"
+    themes:
+      standard:
+        title: "THE TFX ASSEMBLY LINE"
+        narrative: |
+          A telecommunications company is building an end-to-end ML pipeline for predicting
+          network equipment failures. The pipeline must ingest new telemetry data daily,
+          validate data quality, perform feature engineering including time-series
+          aggregations, train a TensorFlow model, evaluate the new model against the
+          currently deployed version, and conditionally push the new model to production
+          if it meets performance criteria.
+
+          The team has chosen TensorFlow Extended (TFX) as their pipeline framework because
+          they need production-grade data validation, consistent feature preprocessing
+          between training and serving, automated model analysis, and a well-defined
+          deployment gate. The pipeline will run on Vertex AI Pipelines.
+
+          However, the team is new to TFX and is struggling with the ordering and
+          responsibilities of TFX components. They need to understand which components
+          handle which stages and how they connect to ensure data flows correctly through
+          the pipeline while maintaining the data validation and model evaluation safeguards
+          that motivated their TFX choice.
+        choices:
+          - text: "Configure the pipeline with ExampleGen to ingest telemetry data from BigQuery and split into train/eval, StatisticsGen and SchemaGen to generate data statistics and schema, ExampleValidator to detect anomalies against the schema, Transform to apply feature engineering that is consistent between training and serving, Trainer to train the TensorFlow model, Evaluator to compare the new model against the blessed production model on fairness and performance metrics, and Pusher to deploy the model to Vertex AI only if the Evaluator blesses it."
+          - text: "Configure the pipeline with ExampleGen for data ingestion, Trainer for model training, and Pusher for deployment, skipping the validation and evaluation components to simplify the pipeline and reduce execution time."
+          - text: "Configure the pipeline with ExampleGen, Transform for all data preprocessing, Trainer for model training, then a custom Python component that evaluates and deploys the model, bypassing the standard Evaluator and Pusher for more flexibility."
+          - text: "Configure the pipeline with ExampleGen for ingestion, SchemaGen for schema generation, Transform for feature engineering, Tuner for hyperparameter optimization, Trainer for model training, Evaluator for model comparison, and InfraValidator to test the model on serving infrastructure before Pusher deploys it."
+        success_text: |
+          Correct TFX pipeline configuration, Engineer. Each component serves a specific
+          purpose in the production ML lifecycle. ExampleGen standardizes data ingestion and
+          train/eval splitting. StatisticsGen computes feature statistics that SchemaGen uses
+          to infer the expected data schema. ExampleValidator compares new data against this
+          schema to detect anomalies like missing features, out-of-range values, or
+          distribution shifts, which is critical for catching upstream data issues before they
+          corrupt training. Transform applies feature engineering in a way that generates a
+          transform graph used identically at serving time, eliminating training-serving skew.
+          Trainer runs the model training with the transformed features. Evaluator performs
+          a rigorous comparison against the currently deployed model, preventing model
+          regression. Pusher deploys only if the Evaluator blesses the model, creating an
+          automated quality gate. This is the canonical TFX pipeline for production ML.
+        failure_texts:
+          1: |
+            Skipping StatisticsGen, SchemaGen, ExampleValidator, Transform, and Evaluator
+            removes the core value propositions of TFX. Without data validation, corrupt data
+            silently degrades the model. Without Transform, feature engineering is implemented
+            separately for training and serving, creating training-serving skew. Without the
+            Evaluator, inferior models can be deployed automatically. This minimal pipeline
+            provides no more value than a custom script and defeats the purpose of choosing
+            TFX for its production safeguards.
+          2: |
+            Replacing the Evaluator and Pusher with a custom Python component loses the
+            standardized evaluation framework that TFX provides. The Evaluator performs
+            comprehensive model analysis including per-slice metrics, fairness evaluation,
+            and comparison against the production model baseline. A custom component would
+            need to reimplement all of this functionality. The Pusher's conditional deployment
+            logic is tightly integrated with the Evaluator's blessing mechanism, and replacing
+            both increases the risk of deploying models that have not been properly validated.
+          3: |
+            While this pipeline includes many correct components, it is missing StatisticsGen
+            and ExampleValidator, which are essential for data quality monitoring. Without
+            StatisticsGen, there are no computed statistics for SchemaGen to use for schema
+            inference, and SchemaGen alone does not validate incoming data. InfraValidator is
+            a useful addition for serving infrastructure testing but does not compensate for
+            the missing data validation layer. The Tuner component adds hyperparameter
+            optimization, which adds value but does not replace the critical data quality
+            safeguards.
+
+  - id: pipeline_triggers_scheduling
+    domain: 5
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: ML Pipeline Automation and Orchestration - Pipeline Triggers and Scheduling"
+    themes:
+      standard:
+        title: "THE TRIGGER LOGIC"
+        narrative: |
+          A retail analytics company runs ML pipelines for three distinct use cases: a
+          demand forecasting model that should retrain weekly on Sunday nights using the
+          latest week of sales data, a real-time fraud detection model that should retrain
+          whenever model monitoring detects that AUC-ROC drops below 0.85 or data drift
+          exceeds a configured threshold, and a seasonal promotions model that should
+          retrain on an ad hoc basis when the marketing team uploads new promotional
+          campaign data to a Cloud Storage bucket.
+
+          Each pipeline has different trigger requirements: time-based, metric-based, and
+          event-based respectively. The team wants a unified triggering architecture that
+          handles all three patterns without requiring manual intervention. The system must
+          also prevent concurrent runs of the same pipeline, log all trigger events for
+          auditability, and handle failures with appropriate retry and notification logic.
+
+          The current setup requires a data engineer to manually trigger each pipeline,
+          which has led to delayed retraining, forgotten updates during holidays, and
+          inconsistent execution timing.
+        choices:
+          - text: "Use Cloud Scheduler for all three pipelines, scheduling the demand model weekly, the fraud model hourly to check metrics, and the promotions model daily to check for new uploads."
+          - text: "Use Pub/Sub topics for all trigger types, publishing messages on schedule for the demand model, from the monitoring system for the fraud model, and from Cloud Storage notifications for the promotions model, with a single Cloud Function subscriber that starts the appropriate pipeline."
+          - text: "Use Cloud Scheduler with a cron expression for the weekly demand forecasting pipeline, Vertex AI Model Monitoring integrated with Cloud Functions to trigger the fraud model retraining when drift or performance thresholds are breached, and Cloud Storage event notifications through Eventarc to trigger the promotions pipeline when new data files are uploaded, with all triggers writing to a pipeline orchestration Cloud Function that checks for concurrent runs before starting a pipeline and logs all trigger events to BigQuery for audit."
+          - text: "Build a custom scheduling microservice on Cloud Run that polls all three trigger conditions every minute and starts pipelines when conditions are met."
+        success_text: |
+          Comprehensive triggering architecture, Engineer. Each trigger type uses the most
+          appropriate Google Cloud service for its pattern. Cloud Scheduler with cron is the
+          natural fit for the weekly demand forecasting schedule, providing reliable time-
+          based execution. Vertex AI Model Monitoring with Cloud Functions creates a closed-
+          loop system where model degradation automatically triggers retraining, which is
+          the gold standard for production ML. Eventarc with Cloud Storage notifications
+          provides instant event-driven triggering when the marketing team uploads data,
+          eliminating polling delays. The orchestration Cloud Function provides the critical
+          concurrency control and audit logging layer. Writing trigger events to BigQuery
+          creates a queryable audit trail that satisfies the compliance requirement and
+          enables analysis of retraining patterns over time.
+        failure_texts:
+          0: |
+            Using Cloud Scheduler for metric-based triggers requires polling, which means the
+            fraud model retraining is delayed by up to one hour when performance degrades.
+            In fraud detection, an hour of degraded performance can cost significant money.
+            Polling for new file uploads daily means the promotions model retraining is delayed
+            by up to 24 hours after the marketing team uploads data. This approach converts
+            event-driven and metric-driven triggers into time-based polling, losing the
+            responsiveness that each use case requires.
+          1: |
+            While Pub/Sub can unify the messaging layer, it adds unnecessary indirection for
+            the time-based trigger where Cloud Scheduler can directly invoke the pipeline.
+            More critically, this approach does not specify how the monitoring system publishes
+            to Pub/Sub when metrics degrade, which is the most complex integration. A single
+            Cloud Function handling all three pipeline types becomes a maintenance bottleneck
+            and single point of failure. Concurrency control and audit logging are not
+            addressed in this architecture.
+          3: |
+            A custom polling microservice that checks all conditions every minute is
+            inefficient and fragile. It wastes compute resources checking conditions that
+            rarely change, like the weekly schedule or file uploads. Every-minute polling for
+            model metrics generates unnecessary API calls to the monitoring system. The custom
+            service requires ongoing maintenance, health monitoring, and failover logic. Cloud-
+            native event-driven services like Eventarc and Model Monitoring provide more
+            responsive and reliable triggers without the operational overhead of a custom
+            service.
+
+  - id: infrastructure_as_code_ml
+    domain: 5
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: ML Pipeline Automation and Orchestration - Infrastructure as Code"
+    themes:
+      standard:
+        title: "THE INFRASTRUCTURE MAZE"
+        narrative: |
+          An ML platform team manages infrastructure for 8 product teams running ML
+          workloads on Google Cloud. Each team needs: a Vertex AI Workbench instance for
+          development, a set of service accounts with appropriate IAM roles, Cloud Storage
+          buckets for training data and model artifacts, BigQuery datasets with access
+          controls, Vertex AI endpoint configurations for model serving, and networking
+          configurations for VPC peering with their data sources.
+
+          Currently, the platform team provisions infrastructure manually through the
+          console, which takes two to three days per new team and has led to inconsistencies.
+          Some teams have overly permissive IAM roles, others lack proper network isolation,
+          and cost allocation is impossible because resources are not consistently tagged.
+          When the security team mandated encryption-at-rest for all storage, manually
+          updating 48 Cloud Storage buckets and 16 BigQuery datasets took three weeks.
+
+          The platform team needs to standardize infrastructure provisioning so that new
+          teams are onboarded consistently, security policies are enforced uniformly, and
+          infrastructure changes can be applied across all teams simultaneously.
+        choices:
+          - text: "Create detailed runbooks with step-by-step console instructions for each infrastructure component, and train platform engineers to follow the runbooks exactly for each new team onboarding."
+          - text: "Implement Terraform modules for each infrastructure component with a team-level module that composes them, using Terraform workspaces for team isolation, a CI/CD pipeline that validates and applies Terraform changes, policy-as-code with Sentinel or Open Policy Agent to enforce security constraints, and consistent resource tagging for cost allocation."
+          - text: "Write custom Python scripts using the Google Cloud client libraries to provision all infrastructure, with a configuration file per team specifying their requirements."
+          - text: "Use Google Cloud Deployment Manager templates to define the infrastructure, with YAML configuration files for each team's specific requirements."
+        success_text: |
+          Infrastructure as code best practice, Engineer. Terraform modules provide reusable,
+          composable infrastructure definitions that ensure consistency across all 8 teams.
+          The team-level module composes individual components, guaranteeing that every team
+          gets the same baseline infrastructure. Terraform workspaces provide environment
+          isolation so that changes to one team's infrastructure do not affect others. The
+          CI/CD pipeline applies changes systematically, and the plan-apply workflow provides
+          review before execution. Policy-as-code with Sentinel or OPA enforces security
+          constraints like encryption-at-rest at the infrastructure definition level,
+          preventing non-compliant resources from being created. Consistent tagging enables
+          cost allocation by team. When the security team mandates a new policy, a single
+          Terraform module change can be applied across all 8 teams simultaneously.
+        failure_texts:
+          0: |
+            Manual runbooks are exactly the current process that has failed. Human execution
+            of step-by-step instructions inevitably leads to inconsistencies, especially
+            across multiple platform engineers. Runbooks cannot enforce security policies;
+            they can only document them. When policies change, runbooks must be updated and
+            all previously provisioned infrastructure must be manually modified. The two-to-
+            three-day provisioning time would persist, and the three-week effort for
+            encryption updates would recur with every security policy change.
+          2: |
+            Custom Python scripts provide automation but lack the declarative state management
+            that Terraform provides. Scripts execute imperatively, meaning they create
+            resources but do not track the desired state versus actual state. Modifying
+            infrastructure requires writing update logic, not just changing the desired
+            configuration. There is no built-in plan-apply workflow for reviewing changes
+            before execution, no state locking for concurrent modifications, and no drift
+            detection. Custom scripts become a maintenance burden as infrastructure complexity
+            grows.
+          3: |
+            Google Cloud Deployment Manager is limited to Google Cloud resources only and has
+            a smaller ecosystem than Terraform. It lacks the policy-as-code integration for
+            security enforcement, does not support workspaces for team isolation, and has a
+            less mature module system for reusable infrastructure components. Deployment
+            Manager also has limited community support and fewer third-party integrations
+            compared to Terraform. For a multi-team platform with evolving requirements,
+            Terraform's broader ecosystem provides more flexibility.
+
+  - id: ab_testing_canary_deployments
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: ML Pipeline Automation and Orchestration - A/B Testing and Canary Deployments"
+    themes:
+      standard:
+        title: "THE SAFE DEPLOYMENT"
+        narrative: |
+          A search engine company is deploying a new ranking model that showed 5% improvement
+          in offline NDCG metrics over the current production model. The previous deployment
+          of a new ranking model three months ago caused a 12% drop in click-through rate
+          that was not caught by offline evaluation. That incident took 4 hours to detect
+          and another 2 hours to roll back, affecting 100% of users during that period.
+
+          The search team wants a deployment strategy that prevents a repeat of the
+          previous incident. The requirements are: the new model must be validated on real
+          traffic before full rollout, the impact on user metrics must be measured with
+          statistical rigor, any degradation must be detected and rolled back within 30
+          minutes, and the rollout must be gradual enough that a maximum of 10% of users
+          are affected if the model is problematic.
+
+          The production system serves 50 million queries per day through Vertex AI
+          endpoints. The team has identified click-through rate, time to first result click,
+          query abandonment rate, and queries per session as the key online metrics.
+        choices:
+          - text: "Implement a canary deployment starting at 1% traffic, with automated metric monitoring that compares the canary against the control using sequential testing, automated rollback triggered if any key metric degrades beyond a significance threshold within the first 2 hours, and gradual traffic ramp through 1%, 5%, 10%, 25%, 50%, and finally 100% with statistical validation at each stage before proceeding."
+          - text: "Run a traditional A/B test with a 50/50 traffic split for one week, measuring all key metrics with statistical significance testing, then deploy 100% if the new model wins."
+          - text: "Deploy the new model to 100% of traffic during a low-traffic period late at night, monitor metrics closely for the first hour, and roll back if any degradation is observed."
+          - text: "Deploy the new model as a shadow system that receives all queries and generates predictions without serving them to users, comparing shadow predictions to production predictions for one week before switching traffic."
+        success_text: |
+          Safe deployment strategy, Engineer. The canary approach with progressive traffic
+          ramp directly addresses every requirement. Starting at 1% limits initial exposure
+          to 500,000 queries per day, which is sufficient for statistical detection while
+          keeping the blast radius small. Sequential testing enables continuous monitoring
+          with valid statistical inference, detecting degradation faster than fixed-sample-
+          size tests. Automated rollback within 2 hours meets the 30-minute detection target
+          by monitoring continuously rather than waiting for a test to complete. The gradual
+          ramp through 1%, 5%, 10%, 25%, and 50% ensures the 10% maximum impact constraint
+          is satisfied in the early stages when the model is least validated. Each stage
+          requires statistical validation before proceeding, providing multiple quality gates
+          with increasing confidence.
+        failure_texts:
+          1: |
+            A 50/50 traffic split immediately exposes 50% of users to the untested model,
+            violating the 10% maximum impact requirement. If the new model has problems
+            similar to the previous incident, 25 million queries per day would be affected
+            for the full week of testing. Traditional A/B testing with fixed sample sizes
+            also cannot provide the rapid detection needed for the 30-minute rollback
+            requirement because the test must run for the full planned duration to achieve
+            statistical validity.
+          2: |
+            Deploying to 100% during low traffic violates the maximum 10% impact requirement
+            and the gradual validation requirement. Low-traffic periods have different query
+            distributions than peak hours, so metrics observed at night may not represent
+            daytime performance. A one-hour monitoring window is insufficient for statistical
+            confidence in metric comparisons. If degradation is detected at night, the rollback
+            still affects all overnight users, and the model may behave differently during
+            peak hours the next morning.
+          3: |
+            Shadow testing compares predictions but cannot measure actual user interaction
+            metrics like click-through rate, time to first click, and query abandonment.
+            These metrics require real users to interact with the search results. A shadow
+            system can verify that predictions are reasonable and latency is acceptable, but
+            it cannot detect the kind of engagement degradation that caused the previous 12%
+            CTR drop. Shadow testing is a useful pre-deployment validation step but cannot
+            replace live traffic testing for user-facing metric validation.

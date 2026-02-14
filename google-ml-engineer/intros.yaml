@@ -1,0 +1,134 @@
+1:
+  standard:
+    narrator: "ML ARCHITECT"
+    introduction: |
+      Welcome, Engineer, to the Google Cloud Professional Machine Learning Engineer
+      certification preparation. This is Google Cloud's professional-level certification
+      designed to validate your ability to design, build, and productionize machine
+      learning models using Google Cloud technologies. It is intended for experienced
+      ML engineers who have hands-on GCP experience and want to demonstrate their
+      expertise in building end-to-end ML solutions at scale.
+
+      This certification matters because it proves you can translate business challenges
+      into ML solutions, architect scalable ML systems, and manage production ML
+      workloads on Google Cloud Platform. Organizations seeking to adopt ML at scale
+      rely on certified professionals who can bridge the gap between data science
+      experimentation and production-grade ML systems.
+
+      To succeed, Google recommends at least three years of industry experience in
+      machine learning and data engineering, plus one or more years of hands-on
+      experience designing and managing solutions on Google Cloud. Familiarity with
+      TensorFlow, Vertex AI, BigQuery ML, and the broader GCP data ecosystem is
+      expected.
+
+      After earning this certification, you may consider pursuing the Google Cloud
+      Professional Cloud Architect certification to deepen your infrastructure design
+      skills, or the Professional Data Engineer certification to strengthen your
+      expertise in building and maintaining data processing systems that feed ML
+      pipelines.
+
+      We begin with Domain 1: ML Problem Framing. This domain tests your ability to
+      translate business objectives into well-defined machine learning problems. You
+      will need to determine when ML is the right approach versus rule-based systems,
+      select the appropriate ML task type such as classification, regression, clustering,
+      or recommendation, and define meaningful success metrics and KPIs. You must also
+      assess data requirements, conduct feasibility analysis, consider bias implications
+      in problem framing, and gather stakeholder requirements to ensure the ML solution
+      aligns with business goals. Mastering this domain ensures you can set every ML
+      project up for success from the very beginning.
+
+2:
+  standard:
+    narrator: "ML ARCHITECT"
+    introduction: |
+      Welcome to Domain 2: ML Solution Architecture. This domain evaluates your ability
+      to design scalable, reliable, and cost-effective ML systems on Google Cloud
+      Platform. You will need to understand the Vertex AI platform architecture and
+      determine when to use pre-built APIs versus custom models. You must choose
+      between AutoML and custom training approaches based on project requirements.
+
+      Key topics include distributed training strategies across multiple GPUs and TPUs,
+      hardware selection considerations for different workload types, and the trade-offs
+      between batch and online prediction. You will need to evaluate model serving
+      options including Vertex AI endpoints, Cloud Run, and Google Kubernetes Engine.
+      Cost optimization strategies and architecture patterns for high availability and
+      low-latency inference are essential knowledge areas. Your architectural decisions
+      will determine whether an ML system can scale from prototype to production
+      successfully.
+
+3:
+  standard:
+    narrator: "ML ARCHITECT"
+    introduction: |
+      Welcome to Domain 3: Data Preparation and Processing. This domain focuses on
+      building robust data pipelines that reliably feed ML workloads. High-quality
+      data is the foundation of every successful ML system, and this domain tests your
+      ability to prepare, validate, and transform data at scale using Google Cloud
+      tools.
+
+      You will work with BigQuery for large-scale ML data preparation and Dataflow
+      powered by Apache Beam for building streaming and batch data pipelines. Feature
+      engineering techniques, handling missing data and outliers, and data validation
+      using TensorFlow Data Validation are critical skills. You must understand how to
+      leverage Vertex AI Feature Store for feature management, apply appropriate data
+      sampling strategies, address class imbalance through techniques like SMOTE and
+      various sampling methods, implement data augmentation, and apply privacy-preserving
+      data techniques. Mastering data preparation ensures your models are trained on
+      clean, representative, and well-engineered features.
+
+4:
+  standard:
+    narrator: "ML ARCHITECT"
+    introduction: |
+      Welcome to Domain 4: ML Model Development. This domain tests your ability to
+      build, train, tune, and evaluate machine learning models effectively using
+      Google Cloud tools and industry-standard frameworks. Model development is where
+      data science meets engineering discipline.
+
+      You will need expertise in building models with TensorFlow and Keras, conducting
+      hyperparameter tuning using Vertex AI Vizier, and applying cross-validation
+      techniques to ensure generalization. Regularization methods including L1, L2, and
+      dropout are essential for preventing overfitting. You must select and interpret
+      appropriate evaluation metrics such as precision, recall, F1 score, AUC-ROC, and
+      RMSE depending on the problem type. Transfer learning with pre-trained models,
+      ensemble methods, debugging model performance issues, and tracking experiments
+      with Vertex AI Experiments round out this domain. Your ability to develop
+      high-performing models efficiently separates professional ML engineers from
+      novice practitioners.
+
+5:
+  standard:
+    narrator: "ML ARCHITECT"
+    introduction: |
+      Welcome to Domain 5: ML Pipeline Automation and Orchestration. This domain
+      evaluates your ability to automate ML workflows and implement MLOps best
+      practices on Google Cloud. Moving from manual experimentation to automated,
+      reproducible pipelines is a hallmark of production-grade ML engineering.
+
+      You will work with Vertex AI Pipelines built on the Kubeflow Pipelines SDK to
+      orchestrate complex ML workflows. CI/CD practices for ML systems, containerization
+      of training and serving workloads, and model versioning through Vertex AI Model
+      Registry are key topics. You must understand TFX components including Transform,
+      Trainer, Evaluator, and Pusher for building end-to-end ML pipelines. Pipeline
+      triggers and scheduling, infrastructure as code for ML resources, and deployment
+      strategies such as A/B testing and canary deployments for models are all critical
+      to ensuring your ML systems are reliable, repeatable, and production-ready.
+
+6:
+  standard:
+    narrator: "ML ARCHITECT"
+    introduction: |
+      Welcome to Domain 6: ML Solution Monitoring and Maintenance. This final domain
+      tests your ability to keep ML systems healthy and performant in production over
+      time. Deploying a model is only the beginning; maintaining its quality requires
+      continuous monitoring and proactive intervention.
+
+      You will need to monitor for data drift and concept drift that can degrade model
+      performance, track prediction quality metrics, and leverage Vertex AI Model
+      Monitoring for automated drift detection. Feature attribution drift analysis
+      helps identify which inputs are shifting. You must design retraining strategies
+      with appropriate triggers, detect model degradation before it impacts business
+      outcomes, and implement comprehensive logging and alerting for ML services.
+      Troubleshooting latency and throughput issues for prediction endpoints and
+      monitoring costs associated with serving infrastructure ensure your ML solutions
+      remain reliable, performant, and cost-effective throughout their lifecycle.

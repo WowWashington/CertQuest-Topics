@@ -1,0 +1,536 @@
+domain: 1
+domain_name: "ML Problem Framing"
+
+scenarios:
+  - id: translate_business_objective_to_ml
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: ML Problem Framing - Translating Business Objectives"
+    themes:
+      standard:
+        title: "THE EXECUTIVE MANDATE"
+        narrative: |
+          A retail company's Chief Revenue Officer approaches your ML team with a mandate:
+          reduce customer churn by 15% within the next fiscal quarter. The company has a
+          loyalty program with 2.3 million members and collects transaction data, browsing
+          behavior, customer service interactions, and demographic information. The CRO
+          wants a solution deployed within eight weeks.
+
+          Your team needs to translate this business objective into a concrete ML problem.
+          The data science team has identified that customers who stop purchasing within a
+          90-day window are classified as churned. Historical data shows approximately 18%
+          quarterly churn. You have three years of historical customer data available in
+          BigQuery, with purchase records, app engagement metrics, email open rates, and
+          customer support ticket history.
+
+          The CRO is expecting a system that proactively identifies at-risk customers so
+          the marketing team can intervene with targeted retention campaigns. Budget is
+          available for both the ML system and the marketing interventions. The question
+          is how to frame this business problem as a machine learning task that delivers
+          actionable results within the timeline.
+        choices:
+          - text: "Frame as an unsupervised clustering problem to segment customers into behavioral groups and target the cluster with the highest historical churn rate with retention offers."
+          - text: "Frame as a recommendation system that suggests the best retention offer for each customer based on their purchase history and preferences."
+          - text: "Frame as a binary classification problem that predicts the probability of churn within 90 days for each customer, ranked by risk score, enabling the marketing team to prioritize interventions for the highest-risk customers."
+          - text: "Frame as a time-series forecasting problem that predicts the exact date each customer will churn, allowing the marketing team to schedule interventions precisely."
+        success_text: |
+          Excellent framing, Engineer. Binary classification is the correct approach here
+          because the business objective directly maps to a yes/no prediction: will this
+          customer churn within 90 days? By outputting probability scores, you create a
+          ranked list that allows the marketing team to prioritize their limited intervention
+          budget on the highest-risk customers. This approach is actionable because each
+          prediction directly triggers a marketing workflow. The 90-day churn definition
+          provides a clear label for supervised learning, and three years of historical data
+          gives sufficient positive and negative examples. The probability scores also enable
+          threshold tuning to balance intervention costs against retention value.
+        failure_texts:
+          0: |
+            Clustering would group customers by behavior patterns but does not directly predict
+            individual churn risk. Targeting an entire cluster is less precise than individual
+            risk scores and wastes marketing budget on low-risk members within that cluster.
+            Clustering also cannot leverage the clear churn labels available in historical data,
+            missing the opportunity for supervised learning which typically outperforms
+            unsupervised approaches when labeled data is available.
+          1: |
+            A recommendation system for retention offers addresses the downstream action but
+            skips the critical first step of identifying who needs an offer. Without a churn
+            prediction component, you would either send offers to everyone, which is wasteful,
+            or lack a principled way to prioritize customers. The recommendation system would
+            be a valuable second phase after churn prediction identifies at-risk customers.
+          3: |
+            Predicting the exact churn date is unnecessarily complex and likely infeasible.
+            Customer churn is not a deterministic event with a precise date. Framing it as
+            time-series forecasting introduces significant noise and reduces model accuracy
+            compared to a simpler binary classification within a defined window. The marketing
+            team needs to know who is at risk, not the exact day they might leave.
+
+  - id: choose_ml_task_type
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: ML Problem Framing - Choosing ML Task Types"
+    themes:
+      standard:
+        title: "THE CONTENT DISCOVERY CHALLENGE"
+        narrative: |
+          A major streaming media company wants to improve content discovery on their
+          platform. They have 45 million subscribers who collectively watch over 200,000
+          hours of content daily across a catalog of 15,000 titles. User engagement metrics
+          show that subscribers who cannot find appealing content within 90 seconds of
+          browsing are 40% more likely to cancel their subscription.
+
+          The company currently uses a simple popularity-based system that shows trending
+          content on the home page. They want to personalize the experience so each
+          subscriber sees content tailored to their preferences. The data available includes
+          viewing history, search queries, ratings, time of day patterns, device type,
+          content metadata including genre, cast, director, and release year, and implicit
+          signals like pause, rewind, and skip behaviors.
+
+          The product team wants a system that populates the home page with rows of
+          recommended titles, each row representing a different theme or reason for
+          recommendation. They need the system to handle new subscribers with limited
+          history as well as long-time users with rich behavioral data. The system must
+          also promote new content that lacks viewing history.
+        choices:
+          - text: "Frame as a multi-class classification problem where the model predicts which single title a user will watch next from the entire catalog of 15,000 titles."
+          - text: "Frame as a recommendation system using collaborative filtering combined with content-based filtering in a hybrid approach, generating ranked lists of titles per user with strategies for cold-start users and new content."
+          - text: "Frame as a regression problem predicting the exact number of minutes each user will spend watching each title, then sort by predicted watch time."
+          - text: "Frame as a clustering problem that groups users into taste segments and assigns each segment a curated list of recommended titles."
+        success_text: |
+          Correct, Engineer. A hybrid recommendation system is the right framing for this
+          problem. Collaborative filtering leverages the rich behavioral signals from 45
+          million subscribers to identify patterns like users who watched X also watched Y.
+          Content-based filtering uses metadata to recommend similar titles and critically
+          solves the cold-start problem for new content that lacks viewing history. The hybrid
+          approach also addresses new subscriber cold-start by initially relying more on
+          content-based signals and gradually incorporating collaborative signals as viewing
+          history accumulates. This framing naturally produces ranked lists suitable for the
+          row-based home page layout the product team requires.
+        failure_texts:
+          0: |
+            Multi-class classification across 15,000 titles is computationally impractical and
+            conceptually flawed. Users do not watch a single next title; they browse and select
+            from options. Classification also cannot produce the ranked lists needed for the
+            home page rows. The extreme class count would lead to sparse training signals and
+            poor generalization, especially for less popular titles.
+          2: |
+            Predicting exact watch time in minutes introduces unnecessary complexity and noise.
+            Users may watch a title for various reasons unrelated to preference, such as
+            falling asleep or background viewing. Watch time prediction also fails to address
+            cold-start for new users or new content and does not naturally produce the themed
+            recommendation rows the product team specified.
+          3: |
+            Clustering users into taste segments loses individual preference nuances. Users
+            have complex, multi-dimensional tastes that rarely fit neatly into a single
+            segment. A user who enjoys both documentaries and action films would be poorly
+            served by a single cluster assignment. This approach also cannot handle the
+            cold-start problem for new content or new users effectively.
+
+  - id: define_success_metrics_kpis
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: ML Problem Framing - Defining Success Metrics and KPIs"
+    themes:
+      standard:
+        title: "THE METRICS THAT MATTER"
+        narrative: |
+          Your team has built a fraud detection model for an online payment processing
+          company that handles 3 million transactions per day. The model classifies each
+          transaction as fraudulent or legitimate in real-time. Fraudulent transactions
+          represent approximately 0.2% of all transactions. The company loses an average
+          of $450 per undetected fraudulent transaction and spends approximately $12 in
+          operational costs per false positive due to customer friction, manual review,
+          and lost legitimate transactions when customers abandon the payment.
+
+          The model is ready for evaluation, and you need to define the primary success
+          metric that will drive model selection and threshold tuning. The business
+          stakeholders want to minimize financial losses while maintaining a smooth
+          customer experience. The compliance team requires that at least 95% of
+          fraudulent transactions be caught. The customer experience team insists that
+          the false positive rate stays below 1% to avoid excessive customer friction.
+
+          Multiple models have been trained with different architectures, and you need
+          to select the metric that best captures the business trade-off between catching
+          fraud and minimizing customer disruption.
+        choices:
+          - text: "Use the area under the precision-recall curve (AUPRC) as the primary metric, as it focuses on the model's ability to balance fraud detection against false alarms across all thresholds in the highly imbalanced dataset, then tune the operating threshold to meet the specific recall and false positive rate constraints."
+          - text: "Use accuracy as the primary metric since it gives an overall measure of correctness across all transactions and is the most intuitive metric for business stakeholders."
+          - text: "Use recall at 95% as the sole metric to satisfy the compliance team's requirement, selecting the model with the highest recall regardless of false positive rate."
+          - text: "Use the F1 score as the primary metric because it balances precision and recall equally, which is appropriate for any classification problem."
+        success_text: |
+          Outstanding metric selection, Engineer. AUPRC is the ideal primary metric for this
+          highly imbalanced fraud detection scenario. Unlike AUC-ROC, AUPRC focuses on the
+          positive class performance and is not inflated by the overwhelming number of true
+          negatives. It evaluates model quality across all possible operating thresholds,
+          allowing you to compare model architectures independently of threshold choice. Once
+          the best model is selected via AUPRC, you then tune the classification threshold to
+          simultaneously satisfy the 95% recall constraint from compliance and the sub-1%
+          false positive rate constraint from the customer experience team. This two-step
+          approach separates model selection from threshold optimization.
+        failure_texts:
+          1: |
+            Accuracy is deeply misleading for imbalanced datasets. A naive model that labels
+            every transaction as legitimate would achieve 99.8% accuracy since only 0.2% of
+            transactions are fraudulent, yet it would catch zero fraud. Accuracy does not
+            differentiate between types of errors and cannot capture the asymmetric costs of
+            missed fraud versus false positives in this scenario.
+          2: |
+            Optimizing solely for recall at 95% ignores the precision side of the trade-off
+            entirely. A model could trivially achieve 100% recall by flagging every transaction
+            as fraudulent, but this would create an unacceptable false positive rate. The
+            compliance requirement is a constraint to satisfy, not the optimization objective
+            itself. You need a metric that evaluates overall model quality.
+          3: |
+            The F1 score weights precision and recall equally, but in fraud detection the costs
+            are highly asymmetric. Missing a fraudulent transaction costs $450 while a false
+            positive costs $12. The F1 score also evaluates performance at a single threshold
+            rather than across all thresholds, making it less suitable for model comparison.
+            The equal weighting does not reflect the business reality.
+
+  - id: ml_vs_rule_based_systems
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: ML Problem Framing - ML vs Rule-Based Systems"
+    themes:
+      standard:
+        title: "THE AUTOMATION DECISION"
+        narrative: |
+          A large hospital network is evaluating how to automate the routing of incoming
+          patient messages in their electronic health record portal. Patients send
+          approximately 8,000 messages per day through the portal, and these messages need
+          to be routed to the appropriate department: pharmacy refills, appointment
+          scheduling, billing inquiries, lab result questions, urgent medical concerns,
+          and general questions.
+
+          Currently, a team of 15 staff members manually reads and routes each message,
+          with an average handling time of 2 minutes per message. The error rate for
+          manual routing is approximately 8%, which leads to delayed responses and patient
+          dissatisfaction. The IT team has proposed two approaches: a rule-based system
+          using keyword matching and regular expressions, or a machine learning classifier
+          trained on two years of historical routing data comprising 4.2 million labeled
+          messages.
+
+          The rule-based prototype handles pharmacy and appointment messages well using
+          keywords like refill, medication, schedule, and appointment, achieving 85%
+          accuracy on those categories. However, it struggles with urgent medical concerns
+          and general questions where the language is highly variable and context-dependent.
+          The overall rule-based accuracy across all categories is 72%.
+        choices:
+          - text: "Deploy the rule-based system for all categories since it is simpler to maintain, more interpretable for healthcare compliance, and the 72% accuracy can be improved by adding more rules over time."
+          - text: "Deploy the ML classifier for all categories since it will outperform rule-based systems across every category given the large volume of labeled training data."
+          - text: "Skip both approaches and instead hire more routing staff to reduce the error rate through better training and quality assurance."
+          - text: "Deploy a hybrid system that uses the rule-based approach for pharmacy and appointment routing where keywords are reliable, and the ML classifier for urgent medical concerns, general questions, and other categories where language variability makes rules inadequate."
+        success_text: |
+          Excellent decision, Engineer. The hybrid approach leverages the strengths of each
+          method where they perform best. Rule-based systems excel when the language patterns
+          are predictable and well-defined, as with pharmacy refills and appointment keywords.
+          They are also more transparent for healthcare compliance audits. The ML classifier
+          handles the nuanced categories where language variability defeats keyword matching,
+          such as patients describing urgent symptoms in countless different ways. This hybrid
+          approach maximizes overall accuracy while maintaining interpretability where it
+          matters most. It also provides a graceful degradation path: if the ML component has
+          issues, the rule-based categories continue to function independently.
+        failure_texts:
+          0: |
+            While rule-based systems are simpler and more interpretable, 72% overall accuracy
+            is insufficient for patient message routing, especially for urgent medical
+            concerns where misrouting could delay critical care. Adding more rules to handle
+            variable natural language leads to exponential rule complexity and maintenance
+            burden. Rule-based systems fundamentally struggle with the semantic understanding
+            needed for ambiguous messages.
+          1: |
+            Deploying ML for all categories ignores that rule-based systems already perform
+            well for pharmacy and appointment routing. Using ML everywhere adds unnecessary
+            complexity and reduces interpretability for straightforward categories. In
+            healthcare, maintaining explainability where possible is valuable for compliance.
+            The ML classifier also requires ongoing retraining infrastructure for categories
+            where simple rules suffice.
+          2: |
+            Hiring more staff does not address the fundamental routing accuracy problem. The
+            8% error rate stems from the inherent difficulty of categorizing ambiguous messages,
+            not from insufficient staffing. More staff increases operational costs linearly
+            without improving the consistency or scalability of routing. Automation combined
+            with human review for edge cases is more cost-effective and accurate.
+
+  - id: data_requirements_assessment
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: ML Problem Framing - Data Requirements Assessment"
+    themes:
+      standard:
+        title: "THE DATA REALITY CHECK"
+        narrative: |
+          A manufacturing company wants to build a predictive maintenance model for their
+          fleet of 200 industrial CNC machines. The goal is to predict machine failures
+          24 to 48 hours in advance so maintenance can be scheduled proactively rather than
+          reactively. Currently, unplanned downtime costs the company $15,000 per hour per
+          machine.
+
+          The data engineering team reports the following data availability: sensor readings
+          including vibration, temperature, pressure, and spindle speed collected every 5
+          seconds for the past 18 months from IoT devices on each machine, maintenance logs
+          recorded manually by technicians with free-text descriptions of repairs performed,
+          production schedules showing machine utilization patterns, and a parts inventory
+          database. However, upon investigation, you discover several issues. Sensor data
+          has 12% missing values due to network connectivity problems. Only 47 actual failure
+          events have been recorded across all machines in 18 months. The maintenance logs
+          are inconsistent, with different technicians using different terminology for the
+          same types of repairs. There is no standardized failure categorization system.
+
+          The business team is eager to start model development immediately. You need to
+          assess whether the data is sufficient and recommend the path forward.
+        choices:
+          - text: "Proceed with model development immediately using the available data, applying SMOTE to address the low failure count and imputing missing sensor values, since 18 months of high-frequency sensor data provides a large volume of training examples."
+          - text: "Recommend a phased approach: first standardize failure categorization and maintenance logging, implement a data quality program to reduce missing sensor values, collect additional failure events for 6 to 12 more months, and build anomaly detection models as an interim solution while sufficient labeled failure data accumulates."
+          - text: "Abandon the ML approach entirely since 47 failure events across 200 machines is statistically insufficient, and recommend investing in a traditional time-based preventive maintenance schedule instead."
+          - text: "Use transfer learning from a pre-trained predictive maintenance model from another manufacturing domain, fine-tuning on the 47 available failure events to overcome the small sample size."
+        success_text: |
+          Smart assessment, Engineer. The phased approach correctly identifies that the data
+          has critical gaps that would undermine model quality if development proceeded
+          immediately. With only 47 failure events across 200 machines, there is insufficient
+          diversity of failure modes for supervised learning. Standardizing maintenance logging
+          and failure categorization creates the foundation for quality labels going forward.
+          Reducing missing sensor data improves feature reliability. The anomaly detection
+          interim solution is clever because it operates in an unsupervised manner, detecting
+          deviations from normal patterns without requiring labeled failure events. This
+          delivers value immediately while the labeled dataset grows to support supervised
+          predictive maintenance models.
+        failure_texts:
+          0: |
+            Proceeding immediately with SMOTE on 47 failure events is risky. SMOTE generates
+            synthetic examples by interpolating between existing ones, but with so few real
+            failures, the synthetic examples may not represent the true diversity of failure
+            modes. The 12% missing sensor data also creates unreliable features. Volume of
+            sensor readings does not compensate for the lack of positive failure labels needed
+            for supervised learning. This approach would likely produce a model with poor
+            generalization and low trust.
+          2: |
+            Abandoning ML entirely is premature. While 47 failures are insufficient for robust
+            supervised learning now, the data collection infrastructure is already in place.
+            Anomaly detection can provide value immediately without labeled failures, and the
+            dataset will grow over time. Time-based preventive maintenance is wasteful because
+            it replaces parts on a fixed schedule regardless of actual condition, missing the
+            opportunity for condition-based maintenance that sensor data enables.
+          3: |
+            Transfer learning from another manufacturing domain is unlikely to succeed for
+            predictive maintenance because failure signatures are highly specific to machine
+            type, operating conditions, and component configurations. Unlike image or language
+            domains where features transfer well, vibration and temperature patterns from
+            different machines in different environments share little transferable structure.
+            Fine-tuning on only 47 events would likely result in overfitting.
+
+  - id: feasibility_analysis
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: ML Problem Framing - Feasibility Analysis"
+    themes:
+      standard:
+        title: "THE FEASIBILITY FRONTIER"
+        narrative: |
+          A logistics company wants to build an ML system that predicts the exact delivery
+          time of packages to within a 15-minute window. They operate in 50 metropolitan
+          areas with a fleet of 12,000 delivery drivers handling 800,000 packages daily.
+          The system would replace the current 4-hour delivery windows shown to customers.
+
+          Available data includes historical delivery records with timestamps over the past
+          three years, real-time GPS tracking of delivery vehicles, traffic data from Google
+          Maps APIs, weather data, package dimensions and weight, driver performance metrics,
+          and building access information like apartment complexes requiring lobby access.
+          The data engineering team estimates that approximately 15% of deliveries have
+          inaccurate timestamps due to drivers scanning packages before or after actual
+          delivery.
+
+          An initial analysis shows that delivery times are influenced by at least 40
+          significant factors including traffic conditions that change minute-by-minute,
+          parking availability which is unobserved in the data, customer availability for
+          signature packages, elevator wait times in high-rise buildings, and route
+          deviations for driver breaks. Many of these factors are either unobservable or
+          highly stochastic. The VP of Customer Experience is championing this project and
+          has promised customers 15-minute windows in upcoming marketing materials.
+        choices:
+          - text: "Recommend reframing the problem with realistic accuracy targets: predict delivery within a 1-hour window with 90% confidence rather than 15 minutes, present analysis of irreducible uncertainty from unobservable factors, and propose a phased approach starting with 2-hour windows and narrowing as the model improves with better data collection."
+          - text: "Proceed with the 15-minute prediction window as specified, using deep learning with all available features including real-time traffic and GPS data, since modern neural networks can capture complex nonlinear relationships that traditional analysis might miss."
+          - text: "Build the system targeting 15-minute windows but add a confidence score to each prediction so customers can see how reliable the estimate is, which effectively transfers the uncertainty to the customer."
+          - text: "Reject the project entirely because the 15% timestamp inaccuracy makes the training labels too noisy for any useful prediction, and recommend the company fix data quality before attempting any ML project."
+        success_text: |
+          Excellent feasibility analysis, Engineer. You correctly identified that the
+          15-minute window target likely exceeds the theoretical lower bound of prediction
+          accuracy given the irreducible uncertainty from unobservable factors like parking
+          availability, elevator waits, and route deviations. Rather than committing to an
+          infeasible target or rejecting the project outright, reframing with realistic
+          accuracy targets demonstrates professional judgment. The phased approach manages
+          stakeholder expectations while delivering incremental value. Starting with 2-hour
+          windows and narrowing over time also allows data collection improvements, such as
+          capturing previously unobserved factors, to feed into progressively better models.
+          This protects the company from overpromising to customers.
+        failure_texts:
+          1: |
+            Proceeding with the 15-minute window ignores the fundamental feasibility constraints.
+            No amount of model sophistication can overcome the irreducible uncertainty from
+            unobservable factors like parking availability and elevator wait times. Deep learning
+            can capture complex patterns in observed data, but it cannot predict events that are
+            inherently unpredictable. Committing to an infeasible target sets the project up for
+            failure and damages stakeholder trust when the system cannot deliver as promised.
+          2: |
+            Adding confidence scores to 15-minute predictions does not solve the core problem.
+            If the model cannot reliably predict within 15 minutes, the confidence scores will
+            be consistently low, which undermines the customer experience rather than improving
+            it. Showing customers a 15-minute window with 30% confidence is worse than showing
+            a 1-hour window with 90% confidence. This approach also shifts blame to customers
+            for trusting unreliable predictions.
+          3: |
+            Rejecting the project entirely is too extreme. While 15% timestamp inaccuracy is
+            a problem, it is addressable through data cleaning, robust loss functions, and
+            improved driver scanning processes. The underlying prediction task is feasible at
+            a wider window. A professional ML engineer should reframe the problem with
+            achievable targets rather than abandoning a project that could deliver significant
+            business value with realistic expectations.
+
+  - id: bias_considerations_problem_framing
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: ML Problem Framing - Bias Considerations"
+    themes:
+      standard:
+        title: "THE FAIRNESS IMPERATIVE"
+        narrative: |
+          A large bank is developing an ML model to automate personal loan approval
+          decisions. The model will process 50,000 applications per month and needs to
+          predict the probability of default within 36 months. Training data consists of
+          five years of historical loan decisions and outcomes covering 2.8 million
+          applications.
+
+          During exploratory data analysis, your team discovers several concerning patterns.
+          Historical approval rates vary significantly across zip codes that correlate
+          strongly with racial demographics, even after controlling for income and credit
+          score. The training data only contains outcomes for approved loans, meaning you
+          have no default information for the 35% of applications that were historically
+          rejected. Additionally, the bank introduced a new credit product two years ago
+          that attracted a younger demographic with different financial profiles, creating a
+          distribution shift in recent data.
+
+          The compliance team requires the model to meet fair lending regulations, and the
+          risk team requires accurate default prediction. You need to frame this problem in
+          a way that addresses both requirements from the outset, before any model training
+          begins.
+        choices:
+          - text: "Remove zip code and all demographic-related features from the model inputs to ensure the model cannot discriminate based on protected characteristics, then train on the full historical dataset."
+          - text: "Train the model on the full historical dataset including all features, then apply post-hoc fairness adjustments by setting different classification thresholds for different demographic groups to equalize approval rates."
+          - text: "Address the bias in problem framing by first correcting for survivorship bias through reject inference techniques for historically rejected applications, removing proxy features that correlate with protected attributes, defining fairness constraints as part of the model optimization objective, and evaluating disparate impact across demographic groups during development rather than after deployment."
+          - text: "Train separate models for each demographic group so that each population is evaluated against its own baseline, ensuring that the model is optimized for accuracy within each group independently."
+        success_text: |
+          Comprehensive bias mitigation, Engineer. You correctly identified that fairness must
+          be addressed at the problem framing stage, not as an afterthought. Reject inference
+          corrects the survivorship bias from only having outcomes for approved loans, which
+          otherwise would perpetuate historical biases. Removing proxy features that correlate
+          with protected attributes addresses indirect discrimination that persists even when
+          protected attributes are excluded. Incorporating fairness constraints into the
+          optimization objective ensures the model balances accuracy with equity during
+          training. Evaluating disparate impact during development enables iterative
+          improvement before deployment. This holistic approach treats fairness as a
+          first-class design requirement rather than a compliance checkbox.
+        failure_texts:
+          0: |
+            Simply removing demographic features is insufficient because other features like
+            zip code, education level, and employment type can serve as proxies for protected
+            attributes. This approach, called fairness through unawareness, is well-documented
+            as ineffective. Additionally, training on the full historical dataset without
+            addressing survivorship bias means the model learns from biased historical decisions,
+            perpetuating discrimination through the outcomes of previously biased approvals.
+          1: |
+            Post-hoc threshold adjustments are a band-aid that does not address the root causes
+            of bias. Training on biased historical data produces a model with biased internal
+            representations. Adjusting thresholds per group can equalize approval rates but may
+            not equalize other fairness metrics like false positive rates or predictive parity.
+            This approach also does not address the survivorship bias from missing outcomes for
+            rejected applications and may violate fair lending regulations that prohibit
+            using demographic group membership in decision-making.
+          3: |
+            Training separate models per demographic group raises serious legal and ethical
+            concerns. In most jurisdictions, using demographic group membership to route
+            applicants to different decision models violates fair lending laws. Even if the
+            intent is to improve accuracy within each group, this approach explicitly treats
+            people differently based on protected characteristics and creates a system that
+            is inherently discriminatory by design.
+
+  - id: stakeholder_requirement_gathering
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: ML Problem Framing - Stakeholder Requirement Gathering"
+    themes:
+      standard:
+        title: "THE STAKEHOLDER MAZE"
+        narrative: |
+          You are the lead ML engineer for a healthcare technology company building a
+          clinical decision support system that assists radiologists in detecting
+          pulmonary nodules in chest CT scans. The system will be deployed across 30
+          hospitals in a network. Multiple stakeholder groups have expressed requirements
+          that appear to conflict.
+
+          The radiologists want a system with extremely high sensitivity that never misses
+          a true nodule, even at the cost of more false positives, because missed nodules
+          could mean missed early-stage lung cancer. The hospital administrators want high
+          specificity to minimize unnecessary follow-up procedures that cost $2,500 each
+          and create patient anxiety. The IT department requires inference latency under
+          200 milliseconds per scan to integrate with the existing PACS workflow. The
+          regulatory affairs team needs the model to provide explainable outputs with
+          heatmaps showing which regions influenced the detection.
+
+          The radiology department chair has suggested deploying the model with the highest
+          possible sensitivity and letting radiologists manually filter false positives.
+          The CFO argues that the cost of false positives makes this approach financially
+          unsustainable. You need to reconcile these requirements into a coherent ML
+          problem specification.
+        choices:
+          - text: "Prioritize the radiologists' requirement for maximum sensitivity since patient safety is paramount, deploy with the highest sensitivity threshold, and accept the financial impact of false positives as a necessary cost of patient care."
+          - text: "Prioritize the administrators' requirement for high specificity to control costs, setting the threshold to minimize false positives, and add a disclaimer that the system is an assistive tool and radiologists remain responsible for final diagnosis."
+          - text: "Build two separate models, one optimized for sensitivity and one for specificity, and let each hospital choose which version to deploy based on their local priorities and risk tolerance."
+          - text: "Design a tiered detection system with high sensitivity as the primary screen, followed by a high-specificity secondary classifier that filters the initial detections, with explainable heatmap outputs at each stage, meeting latency requirements through model architecture optimization and serving on GPU-equipped endpoints."
+        success_text: |
+          Masterful stakeholder reconciliation, Engineer. The tiered approach satisfies all
+          stakeholder requirements without forcing a single-threshold compromise. The high-
+          sensitivity first stage ensures no nodules are missed, addressing the radiologists'
+          primary concern about patient safety. The high-specificity second stage reduces
+          false positives to manageable levels, addressing the administrators' cost concerns.
+          Heatmap explanations at each stage satisfy regulatory requirements for transparency.
+          By optimizing the architecture for inference speed and using GPU-equipped endpoints,
+          the combined system can meet the 200-millisecond latency requirement. This cascade
+          architecture is a well-established pattern in medical imaging that balances clinical
+          safety with operational efficiency.
+        failure_texts:
+          0: |
+            Maximizing sensitivity without addressing specificity creates an operationally
+            unsustainable system. If the false positive rate is too high, radiologists will
+            develop alert fatigue and begin ignoring the system's recommendations, which
+            paradoxically reduces the safety benefit. The financial burden of unnecessary
+            follow-up procedures across 30 hospitals could reach millions annually, potentially
+            leading to the system being discontinued entirely.
+          1: |
+            Prioritizing specificity over sensitivity in a cancer detection system is ethically
+            problematic. Missing a pulmonary nodule could mean a delayed cancer diagnosis with
+            life-threatening consequences. Adding a disclaimer does not mitigate the harm of
+            a missed detection. The legal and ethical liability of a system designed to minimize
+            cost at the expense of detection sensitivity would expose the hospitals to
+            significant malpractice risk.
+          2: |
+            Building two separate models fragments the solution and creates inconsistent care
+            quality across the hospital network. Patients at hospitals that chose the
+            specificity-optimized model would receive different quality of screening than those
+            at sensitivity-optimized hospitals. This approach also doubles the development and
+            maintenance burden and does not actually reconcile the conflicting requirements;
+            it merely delegates the difficult trade-off to individual hospital administrators.

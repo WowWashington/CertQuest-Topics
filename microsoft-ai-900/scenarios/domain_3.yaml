@@ -1,0 +1,799 @@
+domain: 3
+domain_name: "Computer Vision on Azure"
+
+scenarios:
+  - id: image_analysis_capabilities
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Azure AI Vision - Image Analysis"
+    themes:
+      standard:
+        title: "ANALYZING VISUAL CONTENT"
+        narrative: |
+          You are a software developer at a travel technology company called Wanderlust Digital.
+          The company operates a popular travel review platform where users upload millions of
+          photos from their trips. The content moderation team currently reviews photos manually
+          to ensure they are appropriate and to generate descriptive tags that help other users
+          search for relevant content.
+
+          The product manager wants to automate this process using Azure AI Vision. The system
+          should be able to generate natural language descriptions of uploaded photos, identify
+          objects and landmarks in the images, detect inappropriate content, and generate
+          relevant tags for searchability. The team needs a pre-built service that works out
+          of the box without requiring custom model training.
+
+          The engineering lead asks you to identify which specific capability of Azure AI Vision
+          would allow the platform to automatically generate captions and tags for user-uploaded
+          travel photos without building custom models.
+
+          Which Azure AI Vision capability provides pre-built image analysis features including
+          generating descriptions, detecting objects, and producing tags for images?
+        choices:
+          - text: "Image Analysis, which provides pre-built capabilities for generating captions, detecting objects, extracting tags, and identifying content types in images."
+          - text: "Custom Vision classification, which requires training a custom model on travel photos before it can generate descriptions and tags."
+          - text: "Azure AI Video Indexer, which is designed to analyze both images and video content to produce descriptions and metadata."
+          - text: "Face API, which can analyze the visual content of any image and produce descriptions of scenes, objects, and landmarks."
+        success_text: |
+          Correct! Azure AI Vision's Image Analysis capability provides pre-built features for
+          analyzing images without requiring custom model training. It can generate natural
+          language captions describing the content of an image, detect and locate objects,
+          extract relevant tags, identify content types, detect brands and landmarks, and
+          moderate content for adult or violent material.
+
+          For the AI-900 exam, Image Analysis is a core capability of Azure AI Vision. Key
+          features include image description and captioning, object detection with bounding
+          boxes, tag generation for searchability, content moderation, and spatial analysis.
+          These capabilities work out of the box through REST APIs and SDKs. Understanding the
+          distinction between pre-built Image Analysis features and Custom Vision, which
+          requires training your own models, is essential for the exam.
+        failure_texts:
+          1: |
+            That is incorrect. Custom Vision is a separate service that requires you to train
+            your own models using labeled images specific to your domain. It does not provide
+            pre-built image description or general tag generation capabilities. Image Analysis
+            in Azure AI Vision provides these pre-built features without the need for custom
+            model training.
+          2: |
+            That is incorrect. Azure AI Video Indexer is specifically designed for extracting
+            insights from video content, not for analyzing individual images. For image analysis
+            tasks like generating descriptions, detecting objects, and producing tags, the
+            Image Analysis capability within Azure AI Vision is the appropriate service.
+          3: |
+            That is incorrect. The Face API is specifically designed for face detection and
+            facial analysis tasks, not for general image description or object detection. It
+            detects faces, analyzes facial attributes, and can perform facial recognition. For
+            generating descriptions and tags of general image content, Image Analysis in Azure
+            AI Vision is the correct capability.
+
+  - id: custom_vision_classification
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Custom Vision - Image Classification"
+    themes:
+      standard:
+        title: "CLASSIFYING CUSTOM IMAGES"
+        narrative: |
+          You are an AI developer at a wildlife conservation organization called WildGuard. The
+          organization has set up hundreds of motion-activated cameras in national parks to
+          monitor wildlife populations. These cameras capture thousands of images daily, and
+          researchers need to identify which species appears in each photo.
+
+          The generic Azure AI Vision service can identify common animals, but it cannot
+          distinguish between the specific subspecies that WildGuard tracks, such as different
+          types of wolves, bears, and eagles that are unique to their regions. The researchers
+          have a collection of 10,000 labeled images where each image is tagged with the
+          specific subspecies it contains.
+
+          The project lead wants to build a custom model that can classify camera trap images
+          into one of fifteen specific subspecies categories. Each image should receive a single
+          label indicating which species is present. The team does not need to know where in
+          the image the animal is located, just what species it is.
+
+          Which Azure service and task type should be used to build a model that assigns a
+          species label to each wildlife camera image?
+        choices:
+          - text: "Azure AI Vision Image Analysis with custom tags, because you can configure the pre-built service to recognize specific subspecies by adding custom tag definitions."
+          - text: "Custom Vision with image classification, because this service allows you to train a custom model that assigns category labels to entire images using your own labeled training data."
+          - text: "Custom Vision with object detection, because this service locates and identifies specific species within images by drawing bounding boxes around detected animals."
+          - text: "Azure Machine Learning with a computer vision pipeline, because Custom Vision cannot handle the complexity of distinguishing between fifteen different subspecies categories."
+        success_text: |
+          Correct! Custom Vision with image classification is the right choice. Custom Vision
+          allows you to upload your own labeled images and train a model tailored to your
+          specific classification needs. Image classification assigns a category label to an
+          entire image. In this case, each camera trap image would receive a label indicating
+          which subspecies is present.
+
+          For the AI-900 exam, understanding the distinction between classification and object
+          detection in Custom Vision is critical. Image classification answers the question of
+          what is in the image by assigning labels to the entire image. Object detection
+          answers the question of where things are in the image by drawing bounding boxes
+          around specific objects. Since WildGuard only needs to know which species is present
+          and does not need location information, image classification is the appropriate task
+          type.
+        failure_texts:
+          0: |
+            That is incorrect. Azure AI Vision's pre-built Image Analysis does not support
+            adding custom tag definitions for domain-specific classification like subspecies
+            identification. For custom classification tasks that require domain-specific
+            knowledge, you need Custom Vision, which allows you to train your own classification
+            model using your labeled images.
+          2: |
+            That is incorrect. Object detection is used when you need to locate specific objects
+            within an image by drawing bounding boxes around them. The scenario states that the
+            team only needs to identify which species is present, not where the animal is
+            located in the image. Image classification assigns a category label to the entire
+            image, which is what this scenario requires.
+          3: |
+            That is incorrect. Custom Vision is fully capable of handling multi-class
+            classification with fifteen or more categories. It is specifically designed for
+            building custom image classification and object detection models without requiring
+            deep ML expertise. Using Azure Machine Learning would be unnecessarily complex for
+            this use case when Custom Vision provides a streamlined experience.
+
+  - id: custom_vision_object_detection
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Custom Vision - Object Detection"
+    themes:
+      standard:
+        title: "LOCATING OBJECTS IN IMAGES"
+        narrative: |
+          You are a computer vision engineer at a construction safety company called SafeSite
+          Technologies. The company is building an automated safety compliance system for
+          construction sites. Cameras installed around the site capture images of workers
+          throughout the day, and the system needs to verify that workers are wearing the
+          required personal protective equipment including hard hats, safety vests, and
+          safety goggles.
+
+          The system must not only determine whether safety equipment is present in an image
+          but also identify the precise location of each piece of equipment within the image.
+          This is essential because the system needs to verify that the equipment is being
+          worn by workers rather than simply sitting on a table nearby. The system draws
+          bounding boxes around each detected item to show exactly where each piece of
+          equipment is located.
+
+          The team has assembled a training dataset of 8,000 images from construction sites
+          where each piece of safety equipment has been labeled with its type and location in
+          the image using bounding box coordinates.
+
+          Which Custom Vision task type should be used to build a model that identifies both
+          what objects are present and where they are located in each image?
+        choices:
+          - text: "Image classification with multi-label support, because the model needs to identify multiple types of safety equipment in a single image."
+          - text: "Image classification with tags, because the model assigns tags for each type of safety equipment detected anywhere in the image."
+          - text: "Object detection, because the model needs to identify specific objects and their precise locations within images using bounding boxes."
+          - text: "Spatial analysis, because the model needs to understand the spatial relationships between workers and their safety equipment."
+        success_text: |
+          Correct! Object detection is the Custom Vision task type that identifies objects and
+          their precise locations within images using bounding boxes. Each detected object is
+          labeled with its class (hard hat, safety vest, safety goggles) and surrounded by a
+          bounding box indicating its coordinates in the image. This allows the system to
+          verify not just that equipment is present but where it is.
+
+          For the AI-900 exam, object detection is distinguished from image classification by
+          its ability to locate objects within images. Classification assigns labels to entire
+          images, while object detection provides both labels and bounding box coordinates for
+          each detected object. Object detection can identify multiple objects of the same or
+          different types in a single image. Training object detection models requires labeled
+          images with bounding box annotations, which is more detailed than the simple category
+          labels used for classification.
+        failure_texts:
+          0: |
+            That is incorrect. Multi-label image classification can identify multiple types of
+            objects in an image, but it does not provide location information. It tells you
+            what is in the image but not where each item is located. The scenario requires
+            bounding boxes around each piece of equipment, which is an object detection
+            capability, not classification.
+          1: |
+            That is incorrect. Image classification with tags assigns labels to the entire
+            image indicating what types of content are present, but does not provide location
+            information. The scenario specifically requires identifying where each piece of
+            safety equipment is located within the image using bounding boxes, which is
+            object detection.
+          3: |
+            That is incorrect. Spatial analysis in Azure AI Vision refers to analyzing the
+            movement and position of people in video feeds, not detecting specific objects with
+            bounding boxes in images. For identifying and locating specific objects like safety
+            equipment within images, object detection in Custom Vision is the correct approach.
+
+  - id: custom_vision_training_publishing
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Custom Vision - Training and Publishing"
+    themes:
+      standard:
+        title: "FROM TRAINING TO PRODUCTION"
+        narrative: |
+          You are a developer at a food inspection agency called SafePlate. The agency wants
+          to build a mobile application that food inspectors can use to photograph restaurant
+          kitchen equipment and automatically identify hygiene violations. You have been working
+          with Custom Vision to train an image classification model that can categorize kitchen
+          conditions as clean, needs attention, or violation.
+
+          After training the model with 5,000 labeled images and achieving satisfactory
+          performance metrics during evaluation, you are ready to make the model available for
+          the mobile application to use. The mobile app developer asks you what the next step
+          is after training to make the model accessible for the app to send images and receive
+          predictions.
+
+          She also wants to understand the deployment process so she can plan the app's
+          architecture and knows what endpoint or resource to integrate with. The project is
+          on a tight timeline, so she needs to know the correct workflow.
+
+          After training a Custom Vision model and achieving acceptable performance, what is
+          the required next step to make the model available for applications to consume
+          predictions?
+        choices:
+          - text: "Export the model as a Docker container and deploy it to Azure Kubernetes Service, as Custom Vision models cannot be consumed directly through the cloud."
+          - text: "Submit the model for Microsoft review and approval, which typically takes 48 to 72 hours before the model can be used in production applications."
+          - text: "Retrain the model using Azure Machine Learning for production deployment, as Custom Vision is only intended for prototyping and cannot serve production traffic."
+          - text: "Publish the trained model to a prediction endpoint, which creates a URL and prediction key that applications can use to submit images and receive classification results."
+        success_text: |
+          Correct! After training a Custom Vision model, you must publish it to a prediction
+          endpoint before applications can use it. Publishing creates a prediction URL and
+          prediction key that client applications use to submit images via REST API calls and
+          receive classification or detection results. You specify a name for the published
+          iteration, and the model becomes available at the prediction endpoint.
+
+          For the AI-900 exam, understanding the Custom Vision workflow is important: you
+          create a project, upload and tag images, train the model, evaluate performance, and
+          then publish to a prediction endpoint. The published model can be consumed via REST
+          API or SDK. Additionally, Custom Vision supports exporting models in compact formats
+          for edge deployment on mobile devices, IoT devices, or containers, but publishing to
+          the cloud endpoint is the standard deployment method.
+        failure_texts:
+          0: |
+            That is incorrect. While Custom Vision does support exporting models as containers
+            for edge deployment, this is not the only or required deployment method. Custom
+            Vision models can be consumed directly through the cloud by publishing them to a
+            prediction endpoint. This creates a REST API endpoint that applications can call
+            to submit images and receive predictions.
+          1: |
+            That is incorrect. Custom Vision models do not require Microsoft review before
+            deployment. After training and achieving satisfactory performance, you can
+            immediately publish the model to a prediction endpoint. This makes the model
+            available for applications to use through a REST API with a prediction key.
+          2: |
+            That is incorrect. Custom Vision is a full production service, not just a
+            prototyping tool. Models trained in Custom Vision can be published to prediction
+            endpoints and used in production applications. There is no requirement to retrain
+            in Azure Machine Learning. Custom Vision provides an end-to-end workflow from
+            training to deployment.
+
+  - id: face_detection_capabilities
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Facial Analysis - Face Detection"
+    themes:
+      standard:
+        title: "DETECTING FACES IN IMAGES"
+        narrative: |
+          You are a developer at a photography software company called SnapEnhance. The company
+          is building a photo editing application that automatically enhances portrait photos.
+          The first step in the editing pipeline is to detect all faces present in a photo so
+          the enhancement algorithms can focus on facial features.
+
+          For each detected face, the application needs to determine the face's location in the
+          image using a bounding rectangle, estimate the person's age and facial attributes,
+          and identify the head pose orientation. The application does not need to recognize who
+          the person is or match faces against a database of known individuals.
+
+          The product manager asks you to clarify what the Azure AI Face service provides for
+          this use case and to distinguish between face detection and face recognition, since
+          the development team has been conflating these two capabilities in their planning
+          documents.
+
+          What is the fundamental difference between face detection and face recognition in
+          Azure AI services?
+        choices:
+          - text: "Face detection locates faces in an image and analyzes facial attributes like age, emotion, and head pose, while face recognition identifies or verifies the identity of a specific person by comparing faces."
+          - text: "Face detection determines whether an image contains a human face or not as a simple yes or no answer, while face recognition provides the bounding box coordinates of detected faces."
+          - text: "Face detection and face recognition are the same capability, with detection being the older term and recognition being the current Azure terminology."
+          - text: "Face detection requires a database of known faces to work correctly, while face recognition works on any image without prior training data."
+        success_text: |
+          Correct! Face detection and face recognition are distinct capabilities. Face detection
+          locates faces in an image and returns bounding rectangles along with optional facial
+          attributes such as estimated age, emotion, head pose, glasses, facial hair, and blur
+          level. Face recognition goes further by comparing detected faces to identify who the
+          person is through identification or verify if two faces belong to the same person
+          through verification.
+
+          For the AI-900 exam, this distinction is important. Face detection is a general
+          capability that works on any image without prior setup. Face recognition requires
+          creating person groups with enrolled faces to compare against. Microsoft has
+          implemented responsible AI access controls for face recognition capabilities,
+          requiring customers to apply for access and demonstrate responsible use cases. Face
+          detection for attributes like age and emotion is more broadly available.
+        failure_texts:
+          1: |
+            That is incorrect. Face detection does much more than a simple yes or no answer. It
+            returns bounding rectangle coordinates for each detected face along with optional
+            facial attributes including estimated age, emotion, head pose, and more. Face
+            recognition identifies or verifies the identity of detected faces by comparing
+            them against known individuals. You have the bounding box capability assigned to
+            the wrong service.
+          2: |
+            That is incorrect. Face detection and face recognition are distinct capabilities
+            with different functions. Detection finds and analyzes faces in images, while
+            recognition identifies who those faces belong to by comparing against known
+            individuals. They are not the same capability with different names. Both are
+            available through Azure AI Face service but serve different purposes.
+          3: |
+            That is incorrect. You have the requirements reversed. Face detection works on any
+            image without requiring a database, it simply locates faces and analyzes their
+            attributes. Face recognition is the capability that requires a database of known
+            faces (person groups) to compare against for identification or verification purposes.
+
+  - id: facial_recognition_ethics
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Facial Analysis - Responsible AI"
+    themes:
+      standard:
+        title: "RESPONSIBLE FACIAL RECOGNITION"
+        narrative: |
+          You are a solutions architect at a technology company that has been approached by
+          a government agency wanting to implement a facial recognition system for public
+          surveillance in city centers. The agency wants to use Azure AI Face service to
+          automatically identify individuals by matching faces captured by street cameras
+          against a database of persons of interest.
+
+          During your initial assessment, you review Microsoft's policies on facial recognition
+          technology. You discover that Microsoft has implemented specific access restrictions
+          and responsible use requirements for certain Face API capabilities. Your team needs
+          to understand these restrictions before preparing a proposal.
+
+          The project sponsor asks you to explain what access controls Microsoft has put in
+          place for facial recognition capabilities in Azure AI services, as this will
+          determine whether and how the project can proceed.
+
+          What access restrictions has Microsoft implemented for facial recognition capabilities
+          in Azure AI Face service?
+        choices:
+          - text: "There are no special restrictions. Facial recognition capabilities are available to all Azure subscribers and can be used for any purpose without additional approval."
+          - text: "Microsoft requires customers to apply for access to facial recognition capabilities through a gated approval process, demonstrating responsible use cases aligned with Microsoft's responsible AI principles."
+          - text: "Facial recognition is only available to government agencies and law enforcement organizations, and all commercial use cases are prohibited."
+          - text: "Microsoft has completely removed all facial recognition capabilities from Azure AI services and no longer offers them to any customers."
+        success_text: |
+          Correct! Microsoft has implemented a Limited Access policy for facial recognition
+          capabilities in Azure AI Face service. Customers must apply through a gated approval
+          process and demonstrate that their use cases align with Microsoft's responsible AI
+          principles. This includes facial identification, face verification against a database,
+          and certain attribute analysis capabilities.
+
+          For the AI-900 exam, understanding Microsoft's responsible AI approach to facial
+          recognition is important. Microsoft retired certain facial analysis capabilities like
+          emotion detection from facial expressions and introduced access restrictions for
+          identification and verification features. This reflects the broader responsible AI
+          principles of fairness, accountability, and transparency. The Limited Access policy
+          ensures that powerful facial recognition technology is used responsibly and not for
+          purposes that could harm individuals or vulnerable groups.
+        failure_texts:
+          0: |
+            That is incorrect. Microsoft has implemented significant access restrictions for
+            facial recognition capabilities. These features are not freely available to all
+            subscribers. Customers must apply through a Limited Access program and demonstrate
+            responsible use cases. This gated approach reflects Microsoft's commitment to
+            responsible AI principles for sensitive technologies.
+          2: |
+            That is incorrect. Facial recognition through the Limited Access program is not
+            restricted solely to government agencies. Commercial organizations can also apply
+            for access by demonstrating responsible use cases that align with Microsoft's AI
+            principles. The approval process evaluates the proposed use case rather than
+            restricting by organization type.
+          3: |
+            That is incorrect. Microsoft has not removed all facial recognition capabilities.
+            Face detection and basic facial analysis remain available, while more sensitive
+            capabilities like facial identification and verification require applying through
+            a Limited Access program. Microsoft maintains these services under responsible AI
+            guidelines rather than eliminating them entirely.
+
+  - id: ocr_capabilities
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: OCR - Optical Character Recognition"
+    themes:
+      standard:
+        title: "READING TEXT FROM IMAGES"
+        narrative: |
+          You are a developer at an accounting firm called NumbersCrunch. The firm receives
+          thousands of paper receipts from clients each month for expense reporting. Currently,
+          accounting staff manually review each receipt and type the information into the
+          expense management system, including vendor name, date, item descriptions, and total
+          amount.
+
+          The firm wants to build a system that can photograph receipts and automatically
+          extract the printed and handwritten text from them. The extracted text should maintain
+          the structural layout of the receipt so that vendor names, line items, and totals
+          can be parsed programmatically. Some receipts also contain handwritten notes from
+          clients indicating the business purpose of the expense.
+
+          The development team asks you to identify the Azure AI capability that can read both
+          printed and handwritten text from receipt images and return the extracted text with
+          positional information.
+
+          Which Azure AI capability extracts printed and handwritten text from images and
+          documents, returning the text content along with its position in the image?
+        choices:
+          - text: "Azure AI Language text analytics, which can extract key phrases, entities, and structured data from text content in images."
+          - text: "Custom Vision image classification, which can be trained to recognize different types of text content in receipt images."
+          - text: "Azure AI Vision image tagging, which generates descriptive tags including any text visible in the image."
+          - text: "Optical Character Recognition (OCR) in Azure AI Vision, which reads printed and handwritten text from images and returns the text with bounding box coordinates and confidence scores."
+        success_text: |
+          Correct! Optical Character Recognition (OCR) in Azure AI Vision extracts both
+          printed and handwritten text from images. The Read API returns extracted text
+          organized by pages, lines, and words, with bounding polygon coordinates for each
+          element and confidence scores indicating recognition certainty. This allows
+          applications to understand both the content and layout of text in images.
+
+          For the AI-900 exam, OCR is a key capability of Azure AI Vision. The Read API
+          supports extracting text from photographs, scanned documents, and handwritten notes.
+          It handles multiple languages, mixed print and handwriting, and varied image quality.
+          For structured documents like receipts and invoices, Azure AI Document Intelligence
+          provides even more specialized extraction with pre-built models that understand
+          document-specific fields. Understanding when to use general OCR versus Document
+          Intelligence is an important exam distinction.
+        failure_texts:
+          0: |
+            That is incorrect. Azure AI Language text analytics processes existing text data
+            to extract key phrases, entities, and sentiment. It does not read text from images.
+            To extract text from images of receipts, you need Optical Character Recognition
+            (OCR) capabilities in Azure AI Vision, which converts visual text in images into
+            machine-readable text.
+          1: |
+            That is incorrect. Custom Vision is designed for image classification and object
+            detection, not for reading text from images. It could potentially classify receipt
+            types but cannot extract the actual text content. OCR in Azure AI Vision is the
+            capability designed to read printed and handwritten text from images.
+          2: |
+            That is incorrect. Image tagging generates descriptive labels about the content of
+            an image, such as identifying that the image contains a receipt. It does not extract
+            the actual text characters from the image. OCR in Azure AI Vision specifically reads
+            and extracts the printed and handwritten text content from images.
+
+  - id: spatial_analysis
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Azure AI Vision - Spatial Analysis"
+    themes:
+      standard:
+        title: "UNDERSTANDING SPACE AND MOVEMENT"
+        narrative: |
+          You are an IoT solutions architect at a smart building company called BuildingSense.
+          A large shopping mall has hired your company to implement a system that monitors
+          customer movement patterns throughout the mall using existing security cameras. The
+          mall management wants to understand how many people are in different zones at any
+          given time, track foot traffic patterns to determine popular routes, detect when
+          areas become overcrowded, and monitor queue lengths at food court counters.
+
+          The system must analyze live video feeds from multiple cameras and provide real-time
+          insights about people's positions and movements within the physical space. It should
+          not identify who specific individuals are but rather understand how people move
+          through and occupy the space.
+
+          The development team needs to know which Azure AI Vision capability is specifically
+          designed for analyzing the presence and movement of people in physical spaces
+          through video feeds.
+
+          Which Azure AI Vision capability analyzes video feeds to detect and track the
+          presence and movement of people in physical spaces?
+        choices:
+          - text: "Azure AI Video Indexer, which extracts comprehensive insights from video including people detection, sentiment, and movement patterns."
+          - text: "Custom Vision object detection, which can be trained to detect and locate people in video frames captured from security cameras."
+          - text: "Spatial analysis in Azure AI Vision, which processes video from cameras to detect the presence and movement of people in physical spaces and generates events based on configured zones and rules."
+          - text: "Face API with live video processing, which detects and tracks individual faces through video feeds to monitor movement patterns in the mall."
+        success_text: |
+          Correct! Spatial analysis is an Azure AI Vision capability specifically designed to
+          analyze video feeds from cameras to understand how people move through and occupy
+          physical spaces. It can count people in zones, detect when people enter or exit
+          defined regions, monitor distances between people, and track movement patterns, all
+          in real time.
+
+          For the AI-900 exam, spatial analysis is distinct from other video and image
+          capabilities. It operates on live video feeds and is designed for physical space
+          understanding rather than content analysis. Key features include people counting,
+          zone monitoring, dwell time analysis, and queue detection. It works with edge
+          computing containers deployed near the cameras for real-time processing. Importantly,
+          spatial analysis does not perform facial recognition, aligning with privacy-conscious
+          design principles.
+        failure_texts:
+          0: |
+            That is incorrect. Azure AI Video Indexer is designed to extract insights from
+            recorded video content, such as identifying speakers, extracting topics, and
+            detecting scenes. It is not designed for real-time spatial monitoring of people in
+            physical spaces. Spatial analysis in Azure AI Vision is the capability specifically
+            built for detecting and tracking people's presence and movement through camera feeds.
+          1: |
+            That is incorrect. While Custom Vision could potentially detect people in individual
+            video frames, it is not designed for real-time spatial analysis tasks like zone
+            monitoring, people counting, and movement tracking across continuous video feeds.
+            Spatial analysis in Azure AI Vision provides purpose-built capabilities for
+            understanding how people occupy and move through physical spaces.
+          3: |
+            That is incorrect. The Face API is designed for detecting and analyzing faces in
+            images, not for monitoring movement patterns in physical spaces through video
+            feeds. Using facial recognition for general space monitoring would also raise
+            significant privacy concerns. Spatial analysis in Azure AI Vision monitors people
+            presence and movement without performing facial recognition.
+
+  - id: video_indexer_capabilities
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Video Indexer - Video Analysis"
+    themes:
+      standard:
+        title: "EXTRACTING VIDEO INSIGHTS"
+        narrative: |
+          You are a media technology consultant working with a large news organization called
+          GlobalNews Network. The organization has an archive of over 500,000 hours of video
+          content spanning decades of news broadcasts. Researchers and journalists frequently
+          need to find specific segments within this vast archive, such as interviews with
+          particular topics, segments mentioning certain locations, or footage showing specific
+          visual scenes.
+
+          Currently, only a small fraction of the archive is manually cataloged with timestamps
+          and topics. Finding specific content often requires watching hours of footage. The
+          news director wants an AI solution that can automatically analyze the video archive
+          and extract rich metadata including transcribed speech, identified speakers, detected
+          topics and keywords, recognized faces, visual scene descriptions, and sentiment
+          of speakers.
+
+          The technology team needs to select the Azure service that can process video content
+          and produce this comprehensive set of metadata and insights automatically.
+
+          Which Azure service automatically extracts comprehensive insights from video content
+          including transcribed speech, topic identification, visual scenes, and speaker
+          recognition?
+        choices:
+          - text: "Azure AI Video Indexer, which analyzes video content to extract insights including transcripts, speaker identification, topics, sentiments, visual scenes, and searchable metadata."
+          - text: "Azure AI Vision spatial analysis, which processes video feeds to extract metadata about visual content, spoken words, and people appearing in videos."
+          - text: "Azure Media Services with AI enrichment, which transcodes video content and automatically generates searchable metadata during the encoding process."
+          - text: "Azure AI Speech combined with Azure AI Vision, which together provide speech transcription and visual analysis but must be orchestrated manually through custom code."
+        success_text: |
+          Correct! Azure AI Video Indexer is the service designed to extract comprehensive
+          insights from video content. It combines multiple AI capabilities to produce rich
+          metadata including speech transcription, speaker identification, topic detection,
+          keyword extraction, sentiment analysis, face detection, scene detection, visual
+          label extraction, and more. All of these insights are indexed and searchable.
+
+          For the AI-900 exam, Video Indexer is a key service in the computer vision domain.
+          It provides a comprehensive set of video AI capabilities in a single service
+          including audio insights like transcription and speaker diarization, visual insights
+          like face detection and scene segmentation, and combined insights like topic
+          extraction and content moderation. The service produces a searchable index that makes
+          large video archives navigable and discoverable.
+        failure_texts:
+          1: |
+            That is incorrect. Spatial analysis in Azure AI Vision is designed for real-time
+            monitoring of people in physical spaces through camera feeds, not for extracting
+            comprehensive metadata from recorded video content. Azure AI Video Indexer is the
+            service that analyzes video content to produce transcripts, topic identification,
+            speaker recognition, and visual insights.
+          2: |
+            That is incorrect. Azure Media Services provides video encoding, streaming, and
+            content protection capabilities but does not automatically generate the rich AI
+            insights described in the scenario. Azure AI Video Indexer is the dedicated service
+            for extracting AI-powered insights from video content including transcription,
+            speaker identification, and topic detection.
+          3: |
+            That is incorrect. While Azure AI Speech and Vision could individually handle
+            transcription and visual analysis, Azure AI Video Indexer combines these and many
+            additional capabilities into a single, integrated service. It provides a unified
+            experience for extracting comprehensive video insights without requiring custom
+            orchestration of multiple separate services.
+
+  - id: image_classification_vs_object_detection
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Custom Vision - Classification vs Detection"
+    themes:
+      standard:
+        title: "WHAT VS WHERE"
+        narrative: |
+          You are an AI consultant working with two different clients who both want to use
+          Custom Vision but for different purposes. Client A operates a plant nursery and wants
+          to build a mobile app where customers can take a photo of a plant and receive the
+          plant's species name. Each photo contains a single plant, and the app just needs to
+          identify what kind of plant it is.
+
+          Client B operates a warehouse and wants a system that analyzes images from overhead
+          cameras showing the warehouse floor. Each image contains multiple pallets, and the
+          system needs to identify each pallet's contents and draw a box around each pallet to
+          show its exact position on the warehouse floor. Multiple pallets of different types
+          appear in each image.
+
+          Your project manager asks you to determine the correct Custom Vision task type for
+          each client and explain the key difference that determines which one to use.
+
+          Which Custom Vision task types are appropriate for Client A and Client B respectively?
+        choices:
+          - text: "Client A should use object detection because identifying a specific plant requires locating it precisely, and Client B should use image classification to categorize each warehouse image."
+          - text: "Client A should use image classification because the goal is to identify what is in the image, and Client B should use object detection because the goal is to identify and locate multiple objects within each image."
+          - text: "Both clients should use image classification because both tasks involve identifying objects in images, which is always a classification task in Custom Vision."
+          - text: "Both clients should use object detection because it is more advanced and can handle both single-object and multi-object scenarios better than classification."
+        success_text: |
+          Correct! Client A's use case is image classification: given a photo of a single
+          plant, assign a species label to the image. No location information is needed.
+          Client B's use case is object detection: given a photo of a warehouse floor, identify
+          multiple pallets, classify their contents, and draw bounding boxes showing each
+          pallet's location within the image.
+
+          For the AI-900 exam, the distinction between classification and object detection is
+          fundamental. Image classification assigns one or more labels to the entire image and
+          is best when you want to know what is in the image. Object detection identifies
+          individual objects within an image, classifies each one, and provides bounding box
+          coordinates showing where each object is located. The deciding factor is whether you
+          need location information and whether multiple objects must be individually identified
+          within a single image.
+        failure_texts:
+          0: |
+            That is incorrect. Client A's scenario is a straightforward classification task
+            where a photo of a single plant needs a species label. Object detection would be
+            unnecessary since location information is not required. Client B needs object
+            detection because multiple pallets must be individually identified and located
+            within each image.
+          2: |
+            That is incorrect. Image classification and object detection are different task
+            types designed for different scenarios. Client B specifically needs to identify and
+            locate multiple individual objects in each image with bounding boxes, which requires
+            object detection. Classification only assigns labels to the entire image without
+            locating individual objects.
+          3: |
+            That is incorrect. While object detection is more feature-rich, it is not always
+            the better choice. For Client A's simple plant identification task, classification
+            is appropriate and more efficient because only a species label is needed without
+            location information. Using object detection when classification suffices adds
+            unnecessary complexity and requires more detailed training data with bounding box
+            annotations.
+
+  - id: emotion_detection_limitations
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Facial Analysis - Emotion Detection Limitations"
+    themes:
+      standard:
+        title: "THE LIMITS OF READING FACES"
+        narrative: |
+          You are a product manager at an HR technology company called TalentView. The CEO
+          has proposed building an AI-powered interview assessment tool that uses facial
+          expression analysis to determine candidates' emotional states during video interviews.
+          The tool would analyze micro-expressions and assign scores for confidence, anxiety,
+          enthusiasm, and deceptiveness, then factor these scores into hiring recommendations.
+
+          You have been asked to evaluate the feasibility and appropriateness of this proposal
+          using Azure AI services. During your research, you discover that Microsoft has made
+          significant changes to its facial analysis capabilities based on responsible AI
+          research findings about the reliability and ethical implications of emotion recognition
+          from facial expressions.
+
+          The CEO asks you to present your findings to the executive team, explaining what
+          Microsoft's current position is on emotion detection from facial expressions and why
+          they have taken this stance.
+
+          What is Microsoft's current position on emotion detection capabilities through
+          facial expression analysis in Azure AI services?
+        choices:
+          - text: "Microsoft offers comprehensive emotion detection that can reliably identify seven distinct emotions from facial expressions, making it suitable for interview assessment applications."
+          - text: "Microsoft offers emotion detection but restricts it to entertainment and accessibility use cases, prohibiting its use in hiring, law enforcement, or education."
+          - text: "Microsoft has enhanced emotion detection with improved accuracy and now supports detecting over twenty distinct emotional states from facial expressions."
+          - text: "Microsoft has retired emotion detection features that infer emotional states from facial expressions, citing research that facial expressions alone are not reliable indicators of internal emotional states across different people and cultures."
+        success_text: |
+          Correct! Microsoft retired certain emotion detection capabilities from Azure AI Face
+          service. This decision was based on growing research evidence showing that facial
+          expressions alone are not reliable indicators of a person's internal emotional state.
+          Research has demonstrated that the same facial expression can have very different
+          meanings across cultures, individuals, and contexts.
+
+          For the AI-900 exam, understanding Microsoft's responsible AI approach to facial
+          analysis is important. The retirement of emotion detection features reflects the
+          reliability and fairness principles of responsible AI. Labels like happy, sad, or
+          angry based on facial expressions can be inaccurate and harmful, especially when used
+          in high-stakes scenarios like hiring or law enforcement. Microsoft continues to offer
+          face detection and basic attribute analysis but has limited capabilities that could
+          lead to unreliable or biased inferences about people.
+        failure_texts:
+          0: |
+            That is incorrect. Microsoft does not offer comprehensive emotion detection that
+            would be suitable for interview assessment. In fact, Microsoft has retired emotion
+            detection capabilities that infer emotional states from facial expressions,
+            recognizing that facial expressions are not reliable indicators of actual emotional
+            states across different people and cultural contexts.
+          1: |
+            That is incorrect. Microsoft has not restricted emotion detection to certain use
+            cases; it has retired these capabilities more broadly. The decision was based on
+            research showing that facial expressions alone do not reliably indicate internal
+            emotional states. This applies across all use cases, not just high-stakes scenarios.
+          2: |
+            That is incorrect. Microsoft has not enhanced emotion detection capabilities. On
+            the contrary, Microsoft has retired emotion detection features that infer emotional
+            states from facial expressions. Research has demonstrated that facial expressions
+            are not reliable indicators of a person's actual internal emotional state across
+            different individuals and cultures.
+
+  - id: vision_service_selection
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Azure AI Vision - Service Selection"
+    themes:
+      standard:
+        title: "SELECTING THE RIGHT VISION SERVICE"
+        narrative: |
+          You are an Azure solutions architect preparing recommendations for three different
+          clients. Client X wants to automatically generate alt-text descriptions for images on
+          their website to improve accessibility. Client Y wants to build a quality control
+          system that can identify specific defect types unique to their automotive parts
+          manufacturing process. Client Z wants to extract text from scanned legal contracts.
+
+          Each client needs a different Azure AI Vision capability. Your task is to match each
+          client with the most appropriate service. You need to consider which tasks can be
+          accomplished with pre-built models versus which require custom training, and which
+          capabilities are specialized for specific types of content.
+
+          The clients are meeting with you next week and need clear recommendations for which
+          Azure AI Vision capabilities match their specific requirements.
+
+          Which combination correctly matches each client with the most appropriate Azure AI
+          Vision capability?
+        choices:
+          - text: "Client X needs Custom Vision, Client Y needs Image Analysis, and Client Z needs Face API."
+          - text: "Client X needs OCR, Client Y needs Image Analysis with custom tags, and Client Z needs Custom Vision classification."
+          - text: "Client X needs Image Analysis for caption generation, Client Y needs Custom Vision for domain-specific defect classification, and Client Z needs OCR to extract text from scanned documents."
+          - text: "All three clients should use Azure AI Vision Image Analysis since it provides captioning, object detection, and text extraction in a single pre-built service."
+        success_text: |
+          Correct! Each client maps to a different Azure AI Vision capability. Client X needs
+          Image Analysis, which provides pre-built caption generation that can describe images
+          in natural language for alt-text. Client Y needs Custom Vision because identifying
+          specific defect types unique to their manufacturing process requires training a custom
+          model on their domain-specific images. Client Z needs OCR to extract text from
+          scanned legal documents.
+
+          For the AI-900 exam, knowing when to use each Azure AI Vision service is essential.
+          Image Analysis provides pre-built capabilities for general image understanding.
+          Custom Vision allows you to train models for domain-specific tasks not covered by
+          pre-built models. OCR extracts text from images and documents. The key decision
+          factors are whether the task can be handled by pre-built models or requires custom
+          training, and whether the focus is on visual content understanding, domain-specific
+          classification, or text extraction.
+        failure_texts:
+          0: |
+            That is incorrect. Client X needs alt-text descriptions, which is a pre-built
+            caption generation feature of Image Analysis, not a custom training task. Client Y
+            needs domain-specific defect detection that requires Custom Vision, not generic
+            Image Analysis. Client Z needs OCR for text extraction, not Face API which is
+            designed for facial analysis.
+          1: |
+            That is incorrect. Client X needs image captioning, not OCR. Image Analysis
+            provides pre-built caption generation for creating alt-text descriptions. Client Y
+            cannot use Image Analysis with custom tags because Image Analysis does not support
+            custom tag definitions for domain-specific defects. Client Y needs Custom Vision
+            for training a model specific to their defect types.
+          3: |
+            That is incorrect. While Image Analysis is versatile, it cannot handle all three
+            scenarios. Client Y needs to identify defect types specific to their manufacturing
+            process, which requires Custom Vision for training a custom model. Pre-built Image
+            Analysis cannot recognize domain-specific defects it has never been trained to
+            identify. Each client needs the most appropriate specialized capability.

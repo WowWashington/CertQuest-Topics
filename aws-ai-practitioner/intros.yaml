@@ -1,0 +1,130 @@
+1:
+  standard:
+    narrator: "AWS INSTRUCTOR"
+    introduction: |
+      Welcome to the AWS Certified AI Practitioner exam preparation program. The AIF-C01
+      certification is designed for professionals who want to validate their understanding
+      of artificial intelligence and machine learning concepts within the AWS ecosystem.
+      This certification is ideal for cloud practitioners, developers, business analysts,
+      and anyone exploring how AI and ML can transform their organizations. Whether you
+      are building intelligent applications, advising on AI strategy, or evaluating AWS
+      AI services for your team, this credential demonstrates your cloud AI literacy to
+      employers and peers.
+
+      The AWS AI Practitioner certification matters because it establishes a foundational
+      benchmark for AI knowledge in the cloud. As organizations increasingly adopt AI-driven
+      solutions, professionals who understand both the technical concepts and the practical
+      AWS services gain a significant competitive advantage. There are no formal prerequisites
+      for this exam, though basic familiarity with cloud computing concepts and the AWS
+      platform will be helpful. After earning the AIF-C01, you can advance to the AWS
+      Machine Learning Specialty certification for deeper technical expertise, or pursue
+      the AWS Solutions Architect certifications to broaden your overall cloud architecture
+      skills.
+
+      We begin with Domain 1: Fundamentals of AI and ML. This domain covers the core
+      building blocks you need to understand before diving into more advanced topics. You
+      will explore the distinctions between artificial intelligence, machine learning, and
+      deep learning. You will learn about the major learning paradigms, including supervised
+      learning for classification and regression tasks, unsupervised learning for clustering
+      and dimensionality reduction, and reinforcement learning for decision-making agents.
+
+      We will examine neural network basics, the critical role of training data including
+      features and labels, and common challenges like overfitting and underfitting. You will
+      also learn about model evaluation metrics that help you assess how well your models
+      perform. Finally, you will gain an overview of key AWS AI and ML services such as
+      Amazon SageMaker, Rekognition, Comprehend, Textract, Polly, Lex, and Transcribe.
+
+      Let us begin your certification journey with the fundamentals.
+
+2:
+  standard:
+    narrator: "AWS INSTRUCTOR"
+    introduction: |
+      Welcome to Domain 2: Fundamentals of Generative AI. This domain explores one of the
+      most transformative areas in modern artificial intelligence. Generative AI represents
+      a paradigm shift from traditional ML models that classify or predict, to models that
+      can create entirely new content including text, images, code, and more.
+
+      You will learn about foundation models and how they are pre-trained on massive datasets
+      to develop broad capabilities. We will explore large language models and the transformer
+      architecture that powers them, along with key concepts like tokens and tokenization
+      that determine how these models process text. You will understand fine-tuning and
+      transfer learning, which allow you to adapt pre-trained models for specific tasks.
+
+      This domain also covers Amazon Bedrock, the AWS service that provides access to
+      leading foundation models through a unified API. You will learn criteria for selecting
+      the right model for your use case, explore diffusion models for image generation, and
+      understand the critical challenge of hallucination in generative AI systems.
+
+      Prepare to explore the foundations of this revolutionary technology.
+
+3:
+  standard:
+    narrator: "AWS INSTRUCTOR"
+    introduction: |
+      Welcome to Domain 3: Applications of Foundation Models. Now that you understand the
+      fundamentals of generative AI, this domain focuses on how to put foundation models
+      to practical use in real-world applications.
+
+      You will master prompt engineering techniques including zero-shot prompting, few-shot
+      prompting, and chain-of-thought reasoning that help you get the best results from
+      foundation models. We will explore Retrieval Augmented Generation, or RAG, which
+      combines the power of foundation models with your organization's own data sources
+      to produce more accurate and contextual responses.
+
+      This domain covers Amazon Bedrock features in depth, including the model playground
+      for experimentation, knowledge bases for RAG implementations, and agents for
+      autonomous task completion. You will also learn about Amazon Q for business
+      applications, text and code generation use cases, summarization techniques, embedding
+      models for semantic search, model customization approaches, and strategies for
+      optimizing the cost of foundation model inference.
+
+      Let us explore how to harness the power of foundation models effectively.
+
+4:
+  standard:
+    narrator: "AWS INSTRUCTOR"
+    introduction: |
+      Welcome to Domain 4: Guidelines for Responsible AI. As AI systems become more
+      powerful and pervasive, ensuring they are developed and deployed responsibly is
+      not just an ethical imperative but a business necessity.
+
+      This domain covers the critical principles and practices that guide responsible AI
+      development. You will learn about bias detection and mitigation strategies to ensure
+      your AI systems treat all users fairly. We will explore transparency and explainability
+      requirements that help stakeholders understand how AI systems make decisions, along
+      with model interpretability techniques.
+
+      You will examine AI safety and reliability concerns, privacy considerations around
+      training data and personally identifiable information, and the importance of
+      human-in-the-loop workflows for high-stakes decisions. This domain also covers AWS
+      tools for responsible AI, including Amazon SageMaker Clarify for bias detection and
+      model cards for documentation. We will discuss the environmental impact of training
+      large AI models and the evolving regulatory landscape that shapes how organizations
+      deploy AI.
+
+      Responsible AI is everyone's responsibility. Let us begin.
+
+5:
+  standard:
+    narrator: "AWS INSTRUCTOR"
+    introduction: |
+      Welcome to Domain 5: Security, Compliance, and Governance for AI. This final domain
+      addresses the essential practices for securing, governing, and maintaining compliance
+      in your AI workloads on AWS.
+
+      You will learn how the AWS shared responsibility model applies specifically to AI
+      services, and how to implement data encryption for machine learning workloads both
+      at rest and in transit. We will cover IAM policies for controlling access to Amazon
+      SageMaker and Amazon Bedrock, and how to use VPC endpoints to keep AI service
+      traffic within your private network.
+
+      This domain explores model governance and versioning practices that ensure
+      reproducibility and accountability. You will learn about compliance frameworks
+      including SOC, HIPAA, and GDPR as they relate to AI deployments, along with data
+      privacy requirements throughout AI pipelines. We will examine model monitoring and
+      drift detection to maintain model performance over time, audit logging with AWS
+      CloudTrail for tracking AI operations, and best practices for securing AI endpoints
+      in production.
+
+      Let us ensure your AI deployments are secure and compliant from day one.

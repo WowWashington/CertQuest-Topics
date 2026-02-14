@@ -1,0 +1,92 @@
+certification:
+  id: microsoft-ai-102
+  name: "Azure AI Engineer"
+  full_name: "Microsoft Azure AI Engineer Associate (AI-102)"
+  organization: "Microsoft"
+
+domains:
+  count: 6
+  list:
+    - id: 1
+      name: "Plan and Manage an Azure AI Solution"
+      short_name: "Plan & Manage"
+      themes:
+        standard:
+          title: "PLAN AND MANAGE AN AZURE AI SOLUTION"
+          subtitle: "Select resources, plan deployment, and manage AI services"
+    - id: 2
+      name: "Implement Generative AI Solutions"
+      short_name: "Generative AI"
+      themes:
+        standard:
+          title: "IMPLEMENT GENERATIVE AI SOLUTIONS"
+          subtitle: "Build with Azure OpenAI Service and prompt engineering"
+    - id: 3
+      name: "Implement Agentic AI Solutions"
+      short_name: "Agentic AI"
+      themes:
+        standard:
+          title: "IMPLEMENT AGENTIC AI SOLUTIONS"
+          subtitle: "Design and deploy autonomous AI agent architectures"
+    - id: 4
+      name: "Implement Computer Vision Solutions"
+      short_name: "Computer Vision"
+      themes:
+        standard:
+          title: "IMPLEMENT COMPUTER VISION SOLUTIONS"
+          subtitle: "Image analysis, custom vision, and video intelligence"
+    - id: 5
+      name: "Implement Natural Language Processing Solutions"
+      short_name: "NLP Solutions"
+      themes:
+        standard:
+          title: "IMPLEMENT NATURAL LANGUAGE PROCESSING SOLUTIONS"
+          subtitle: "Text analytics, language understanding, and speech"
+    - id: 6
+      name: "Implement Knowledge Mining and Information Extraction"
+      short_name: "Knowledge Mining"
+      themes:
+        standard:
+          title: "IMPLEMENT KNOWLEDGE MINING AND INFORMATION EXTRACTION"
+          subtitle: "Azure AI Search, document intelligence, and indexing"
+
+presentation:
+  themes:
+    standard:
+      display_name: "Azure AI Engineer Training"
+      game_title: "AI-102 Certification Training"
+      subtitle: "Microsoft Azure AI Engineer Associate Preparation"
+      player_term: "Engineer"
+      domain_term: "Domain"
+      narrator: "AZURE AI LEAD"
+      victory_message: |
+        Exceptional work, Engineer! You have proven your expertise across all six
+        domains of the Microsoft AI-102 exam. From planning and managing AI solutions
+        to building generative AI, agentic systems, computer vision, NLP, and
+        knowledge mining solutions on Azure, you have demonstrated the skills of a
+        true Azure AI Engineer. Continue pushing the boundaries of what is possible
+        with artificial intelligence on the Azure platform!
+
+scoring:
+  scenarios_per_domain: 10
+  xp_per_correct: 50
+  hp_penalty_wrong: 20
+  max_hp: 100
+  starting_hp: 100
+  titles:
+    - threshold: 0
+      standard: "Junior AI Engineer"
+    - threshold: 50
+      standard: "AI Developer"
+    - threshold: 100
+      standard: "AI Engineer"
+    - threshold: 200
+      standard: "Senior AI Engineer"
+    - threshold: 300
+      standard: "AI Solutions Architect"
+    - threshold: 400
+      standard: "AI-102 Expert"
+
+performance:
+  excellent: 85
+  passing: 70

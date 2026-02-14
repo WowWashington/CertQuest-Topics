@@ -1,0 +1,630 @@
+domain: 4
+domain_name: "ML Model Development"
+
+scenarios:
+  - id: tensorflow_keras_model_building
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: ML Model Development - TensorFlow and Keras Model Building"
+    themes:
+      standard:
+        title: "THE ARCHITECTURE DECISION"
+        narrative: |
+          A healthcare AI team is building a model to predict patient deterioration in
+          hospital intensive care units. The model must process multimodal inputs: time-
+          series vital signs sampled every minute for up to 72 hours including heart rate,
+          blood pressure, oxygen saturation, and respiratory rate, static patient features
+          like age, weight, and pre-existing conditions, and free-text clinical notes from
+          nursing assessments entered at irregular intervals.
+
+          The model must output a deterioration risk score every 15 minutes, enabling
+          nurses to prioritize attention. The output must be calibrated so that a risk score
+          of 0.8 means 80% probability of deterioration within the next 4 hours. The team
+          has 180,000 patient stays with labeled outcomes and wants to build the model using
+          TensorFlow and Keras.
+
+          The challenge is designing an architecture that handles the heterogeneous input
+          types: continuous time-series data with temporal dependencies, fixed-length static
+          features, and variable-length text sequences. The inputs arrive at different
+          frequencies and the text notes contain critical clinical context that vital signs
+          alone cannot capture.
+        choices:
+          - text: "Flatten the time-series data into statistical features like mean, max, and trend, concatenate with static features and a bag-of-words representation of clinical notes, and feed everything into a dense feed-forward network."
+          - text: "Use a single LSTM network that processes a concatenation of all input types at each time step, encoding clinical notes as TF-IDF vectors and repeating static features at every time step."
+          - text: "Use a 1D CNN over the time-series data for pattern extraction, concatenate the CNN output with static features, and ignore clinical notes since vital signs contain sufficient clinical signal."
+          - text: "Build a multi-input Keras functional model with a bidirectional LSTM branch for time-series vital signs processing temporal dependencies, a dense branch for static patient features, and a pre-trained clinical BERT encoder branch for clinical notes, merging the three branches through concatenation and dense layers with a sigmoid output calibrated using temperature scaling."
+        success_text: |
+          Excellent architecture design, Engineer. The Keras functional API is specifically
+          designed for multi-input models with heterogeneous data types. The bidirectional
+          LSTM captures temporal patterns in vital signs including trends, periodicity, and
+          sudden changes from both past and future context within the input window. The dense
+          branch processes static features without the overhead of recurrent computation. The
+          clinical BERT encoder leverages pre-trained language understanding to extract meaning
+          from nursing notes, capturing context that vital signs cannot convey such as patient
+          complaints and clinical observations. Merging through concatenation preserves each
+          branch's learned representations. Temperature scaling calibrates the sigmoid output
+          to produce reliable probability estimates, which is critical when nurses must
+          trust the risk scores for clinical decision-making.
+        failure_texts:
+          0: |
+            Flattening time-series data into statistical features destroys the temporal
+            structure that is essential for predicting deterioration. A patient whose heart
+            rate is slowly trending upward has a different risk profile than one with a stable
+            high heart rate, but both may have the same mean value. Bag-of-words for clinical
+            notes loses word order, negation handling, and clinical context. A dense network
+            on flattened features cannot model the sequential dependencies in vital sign
+            trajectories that indicate developing clinical instability.
+          1: |
+            A single LSTM processing concatenated inputs conflates the different modalities
+            and their temporal characteristics. Vital signs arrive every minute while clinical
+            notes arrive irregularly, creating alignment problems. TF-IDF vectors are high-
+            dimensional and sparse, which LSTMs handle poorly compared to dense embeddings.
+            Repeating static features at every time step wastes capacity and can create
+            training instabilities. This monolithic approach does not leverage the distinct
+            structure of each data type.
+          2: |
+            Ignoring clinical notes discards critical information that vital signs alone cannot
+            provide. A patient reporting sudden chest pain or difficulty breathing represents
+            an immediate deterioration risk that may precede vital sign changes. Clinical notes
+            often contain early warning observations by experienced nurses that predict
+            deterioration before quantitative measurements show changes. A 1D CNN also has a
+            limited receptive field for capturing long-term temporal dependencies compared to
+            recurrent architectures.
+
+  - id: hyperparameter_tuning_vizier
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: ML Model Development - Hyperparameter Tuning with Vertex AI Vizier"
+    themes:
+      standard:
+        title: "THE OPTIMIZATION MAZE"
+        narrative: |
+          A natural language processing team is fine-tuning a large transformer model for
+          legal document classification. The model has 12 hyperparameters that need tuning:
+          learning rate, batch size, number of training epochs, warmup steps, weight decay,
+          dropout rate, number of unfrozen encoder layers, attention head dropout, classifier
+          hidden dimension, label smoothing factor, gradient accumulation steps, and learning
+          rate scheduler type.
+
+          Each training run takes 4 hours on 4 A100 GPUs, costing approximately $120. The
+          team has a budget of $6,000 for hyperparameter tuning, allowing approximately 50
+          training runs. The hyperparameter space is vast with complex interactions. For
+          example, the optimal learning rate depends on batch size and warmup steps, and the
+          ideal dropout rate depends on the number of unfrozen layers. Previous grid search
+          attempts with 3 values per hyperparameter would require 531,441 combinations,
+          which is obviously infeasible.
+
+          The team needs a tuning strategy that efficiently explores the 12-dimensional
+          space within the 50-trial budget while being more sophisticated than random search.
+        choices:
+          - text: "Use Vertex AI Vizier with Bayesian optimization, defining the 12 hyperparameters with appropriate search spaces and constraints, configuring early stopping with median stopping rule to terminate underperforming trials early, and using Vizier's ability to suggest multiple trials in parallel to maximize GPU utilization across 4 to 8 concurrent trials."
+          - text: "Use random search with 50 trials since research has shown that random search outperforms grid search and is competitive with Bayesian optimization for most hyperparameter spaces."
+          - text: "Manually tune hyperparameters one at a time, optimizing learning rate first, then batch size, then dropout, and so on, using domain expertise to set initial values and adjust based on validation loss curves."
+          - text: "Use a two-phase approach: first run a grid search with 2 values per hyperparameter on the 4 most important parameters to identify a promising region, then refine with random search in that region for the remaining budget."
+        success_text: |
+          Optimal tuning strategy, Engineer. Vertex AI Vizier with Bayesian optimization
+          is specifically designed for this type of expensive, multi-dimensional optimization
+          problem. Bayesian optimization builds a surrogate model of the objective function
+          and uses acquisition functions to balance exploration of unknown regions with
+          exploitation of promising areas, significantly outperforming random search when
+          trials are expensive. Early stopping with the median rule automatically terminates
+          trials performing below the median of completed trials, potentially saving half the
+          compute budget for additional exploration. Parallel trial execution across 4 to 8
+          concurrent runs maximizes the GPU utilization within the 50-trial budget. Vizier
+          handles the complex hyperparameter interactions through its learned surrogate model,
+          capturing that the optimal learning rate depends on batch size without requiring
+          explicit specification of these relationships.
+        failure_texts:
+          1: |
+            While random search is better than grid search, it is significantly less efficient
+            than Bayesian optimization when each trial is expensive. With only 50 trials in
+            a 12-dimensional space, random search explores blindly without learning from
+            previous results. Bayesian optimization uses the outcomes of completed trials to
+            guide the selection of subsequent hyperparameter configurations, extracting more
+            information per trial. Research shows that Bayesian optimization consistently
+            finds better configurations than random search given the same budget for expensive
+            evaluations.
+          2: |
+            Sequential one-at-a-time tuning ignores the interactions between hyperparameters.
+            The optimal learning rate found in isolation may be suboptimal when batch size or
+            weight decay changes. This greedy approach converges to a local optimum in the
+            joint hyperparameter space because it cannot explore configurations where multiple
+            parameters change simultaneously. With 12 interacting hyperparameters, the one-
+            at-a-time approach would also consume most of the 50-trial budget on early
+            parameters, leaving little room to optimize later ones.
+          3: |
+            A grid search over 4 parameters with 2 values each uses 16 trials, a third of
+            the budget, but only evaluates extreme points of a low-dimensional subspace. This
+            misses the 8 parameters not included in the grid and the nuanced interactions
+            within the grid parameters. The identified region may be suboptimal because the
+            other 8 parameters were fixed at arbitrary values during the grid phase. Bayesian
+            optimization explores all 12 dimensions simultaneously and adapts its exploration
+            based on observed results from the first trial onward.
+
+  - id: cross_validation_techniques
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: ML Model Development - Cross-Validation Techniques"
+    themes:
+      standard:
+        title: "THE VALIDATION TRAP"
+        narrative: |
+          A fintech company is developing a credit risk model that predicts loan defaults.
+          The dataset contains 500,000 loan applications from 2019 to 2024, with features
+          including borrower demographics, financial history, employment data, and loan
+          characteristics. The target variable is whether the loan defaulted within 24 months.
+
+          The team initially used standard 5-fold cross-validation and achieved a consistent
+          AUC-ROC of 0.91 across all folds. However, when the model was deployed, its
+          performance dropped to 0.78 within the first quarter. Investigation revealed two
+          issues: the cross-validation randomly split data across time, so the model was
+          trained on 2023-2024 data and tested on 2019-2020 data in some folds, creating
+          temporal leakage. Additionally, some borrowers appear multiple times in the dataset
+          with different loan applications, and these borrowers were split across training
+          and validation sets.
+
+          The team needs a validation strategy that accurately estimates production
+          performance for a model that will score new applications going forward in time
+          from borrowers who may or may not have prior applications in the historical data.
+        choices:
+          - text: "Use stratified k-fold cross-validation with stratification on the default label to ensure balanced positive and negative examples in each fold."
+          - text: "Use a single temporal holdout split, training on 2019-2022 data and testing on 2023-2024 data, to simulate the production scenario of predicting future defaults."
+          - text: "Use grouped time-series cross-validation with expanding windows: group by borrower ID to prevent data leakage from repeat borrowers, and split temporally so that each fold trains on earlier data and validates on later data, with multiple expanding window splits to assess performance stability across different time periods."
+          - text: "Use leave-one-out cross-validation to maximize the use of available data, excluding each loan application one at a time and training on the remaining 499,999 applications."
+        success_text: |
+          Rigorous validation design, Engineer. Grouped time-series cross-validation addresses
+          both sources of leakage simultaneously. Grouping by borrower ID ensures that all
+          applications from the same borrower are in either the training or validation set,
+          never both, preventing the model from memorizing borrower-specific patterns. Temporal
+          splitting with expanding windows ensures the model is always tested on data from a
+          later time period than its training data, mimicking the production scenario of
+          predicting future outcomes. Multiple expanding window splits from 2019-2020 train
+          and 2021 test through to 2019-2023 train and 2024 test provide robust estimates
+          of how the model performs across different economic conditions and reveal whether
+          performance is stable or degrading over time.
+        failure_texts:
+          0: |
+            Stratified k-fold cross-validation does not address either of the identified
+            issues. It still allows temporal leakage by mixing data across time periods and
+            still allows the same borrower to appear in both training and validation sets.
+            Stratification on the default label only ensures class balance, which is a separate
+            concern. The inflated AUC-ROC from temporal leakage and borrower leakage would
+            persist, and the model would again underperform when deployed.
+          1: |
+            A single temporal split provides one estimate of production performance but lacks
+            the robustness of multiple validation windows. The 2023-2024 test period may
+            coincide with specific economic conditions that are not representative. A single
+            split also does not reveal whether performance is stable across time or if there
+            are specific periods where the model struggles. Additionally, the single split
+            does not address the borrower grouping issue since the same borrower could have
+            loans in both the training and test periods.
+          3: |
+            Leave-one-out cross-validation is computationally prohibitive with 500,000 samples,
+            requiring 500,000 separate model trainings. It also does not address either of the
+            identified issues: it still mixes temporal data and does not group by borrower ID.
+            Furthermore, leave-one-out has been shown to have high variance in its performance
+            estimates, making it unreliable even if it were computationally feasible.
+
+  - id: regularization_techniques
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: ML Model Development - Regularization"
+    themes:
+      standard:
+        title: "THE OVERFITTING BATTLE"
+        narrative: |
+          A computer vision team is training a deep neural network for medical image
+          classification that distinguishes 8 types of skin lesions from dermoscopy images.
+          The dataset contains 45,000 labeled images, with significant class imbalance
+          ranging from 12,000 images for the most common type to only 800 for the rarest.
+          The model achieves 97% training accuracy but only 78% validation accuracy after
+          30 epochs, with the validation loss increasing after epoch 12 while training loss
+          continues to decrease.
+
+          The team has tried reducing the model size from ResNet-101 to ResNet-50, but the
+          training accuracy dropped to 89% without meaningfully improving validation accuracy
+          at 76%. They also tried increasing the dataset with basic augmentation including
+          flips and rotations, which improved validation accuracy to 80% but the overfitting
+          gap remains significant. The learning rate is 0.001 with Adam optimizer.
+
+          The team needs a comprehensive regularization strategy that reduces the 17-point
+          overfitting gap while maintaining the model's capacity to distinguish between
+          visually similar lesion types, especially for the underrepresented classes.
+        choices:
+          - text: "Apply aggressive dropout of 0.7 after every convolutional block and reduce the learning rate to 0.0001 to slow down training and prevent the model from memorizing training examples."
+          - text: "Apply a multi-pronged regularization strategy: use L2 weight decay of 0.01 to penalize large weights, add dropout of 0.3 to 0.5 in the classifier head, implement early stopping based on validation loss with patience of 10 epochs, use cosine learning rate annealing for smoother convergence, apply mixup and cutmix augmentation for additional regularization through training data interpolation, and add label smoothing of 0.1 to prevent overconfident predictions on the training set."
+          - text: "Switch to a much smaller model like MobileNet that has fewer parameters and is inherently less prone to overfitting, accepting lower training accuracy for better generalization."
+          - text: "Add batch normalization after every layer if not already present, as this is the most effective single regularization technique and should resolve the overfitting gap."
+        success_text: |
+          Comprehensive regularization strategy, Engineer. This multi-pronged approach
+          attacks overfitting from multiple angles simultaneously. L2 weight decay constrains
+          the magnitude of learned weights, preventing the model from relying on any single
+          feature too heavily. Dropout in the classifier head forces the model to learn
+          redundant representations rather than fragile feature combinations. Early stopping
+          halts training at epoch 12 where validation loss starts increasing, preventing
+          further memorization. Cosine annealing provides a smoother learning rate decay that
+          helps the model settle into flatter minima with better generalization. Mixup and
+          cutmix create virtual training examples that smooth the decision boundaries between
+          classes. Label smoothing prevents the model from becoming overconfident, which is
+          especially important for the rare classes where few training examples make
+          memorization easy.
+        failure_texts:
+          0: |
+            Dropout of 0.7 after every convolutional block is excessively aggressive and will
+            severely degrade the model's ability to learn spatial feature hierarchies.
+            Convolutional layers build upon each other's representations, and dropping 70% of
+            activations at every stage prevents meaningful feature propagation. Dropout in
+            convolutional layers is generally used sparingly, if at all, because spatial
+            features have strong local correlations. Simply reducing the learning rate slows
+            training but does not address the fundamental overfitting mechanism.
+          2: |
+            Switching to MobileNet is the wrong trade-off. The team already tried reducing
+            model capacity from ResNet-101 to ResNet-50 without success, suggesting that the
+            overfitting is not primarily driven by excess capacity. MobileNet was designed for
+            mobile deployment efficiency, not for fine-grained medical image classification
+            where distinguishing between visually similar lesion types requires significant
+            representational capacity. The rare classes with only 800 examples need a powerful
+            model with proper regularization, not a weak model.
+          3: |
+            Batch normalization is already included in ResNet architectures by default. Adding
+            it redundantly would have no effect. While batch normalization provides some
+            regularization through mini-batch statistics, it is not sufficient to close a
+            17-point overfitting gap. Relying on a single regularization technique is unlikely
+            to address the multi-faceted overfitting problem that includes memorization of
+            small-class examples, overconfident predictions, and insufficient training data
+            diversity.
+
+  - id: evaluation_metrics_selection
+    domain: 4
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: ML Model Development - Evaluation Metrics"
+    themes:
+      standard:
+        title: "THE METRIC MINEFIELD"
+        narrative: |
+          A manufacturing company has built three candidate models for predicting product
+          defects on an assembly line. The defect rate is 3%, and each missed defect costs
+          $5,000 in warranty claims and reputation damage, while each false positive costs
+          $50 for unnecessary inspection. The models have the following test set performance:
+
+          Model A: Precision 0.85, Recall 0.70, F1 0.77, AUC-ROC 0.92.
+          Model B: Precision 0.60, Recall 0.95, F1 0.74, AUC-ROC 0.94.
+          Model C: Precision 0.75, Recall 0.80, F1 0.77, AUC-ROC 0.90.
+
+          The quality assurance director argues for Model A because of its highest precision.
+          The data scientist argues for Model B because of its highest AUC-ROC. The product
+          manager argues for Model C because it balances both metrics with the highest F1.
+          The team needs to select the model that minimizes total business cost across both
+          types of errors.
+        choices:
+          - text: "Select Model B because the extreme cost asymmetry of $5,000 per missed defect versus $50 per false positive means the model with 95% recall minimizes total business cost, as catching nearly all defects is worth the additional false positive inspection costs given the 100:1 cost ratio."
+          - text: "Select Model A because high precision means fewer wasted inspection resources, and the production team cannot handle a high volume of false positive inspections without disrupting the assembly line."
+          - text: "Select Model C because it has the best F1 score, which properly balances precision and recall, making it the safest overall choice for production deployment."
+          - text: "Select Model B because it has the highest AUC-ROC, which is the most comprehensive single metric for comparing binary classifiers regardless of the operating threshold."
+        success_text: |
+          Cost-optimal model selection, Engineer. The extreme cost asymmetry is the decisive
+          factor. With missed defects costing $5,000 and false positives costing $50, the
+          cost ratio is 100:1. Model B with 95% recall catches 25% more defects than Model A
+          at 70% recall. For every 1,000 products with 30 defects at 3% defect rate, Model B
+          catches 28.5 defects versus Model A catching 21 defects, preventing 7.5 additional
+          warranty claims worth $37,500. The extra false positives from lower precision cost
+          far less. Model B's lower precision means more inspections, but at $50 each, even
+          doubling false positives costs a fraction of the savings from catching more defects.
+          When costs are highly asymmetric, optimizing for the metric corresponding to the
+          expensive error type is the correct approach.
+        failure_texts:
+          1: |
+            Model A's high precision minimizes wasted inspections but misses 30% of defects.
+            At a 3% defect rate with $5,000 per missed defect, this is extremely costly. For
+            every 10,000 products, Model A misses 90 defects costing $450,000, while Model B
+            misses only 15 defects costing $75,000. The inspection cost savings from higher
+            precision are trivial compared to the warranty claim costs from lower recall. The
+            production disruption argument does not hold when false positive inspections cost
+            $50 each versus $5,000 per missed defect.
+          2: |
+            F1 score weights precision and recall equally, but the business costs are not
+            equal. When a missed defect costs 100 times more than a false positive, equal
+            weighting is inappropriate. Model C's balanced F1 of 0.77 hides the fact that its
+            80% recall still misses 20% of defects, each costing $5,000. The correct metric
+            for this cost structure would weight recall approximately 100 times more heavily
+            than precision, not equally. F1 is a default metric choice that ignores the
+            specific business context.
+          3: |
+            While Model B does have the highest AUC-ROC, selecting it for this reason is
+            correct by coincidence, not by sound reasoning. AUC-ROC evaluates performance
+            across all possible thresholds, but the model will operate at a specific threshold
+            in production. The AUC-ROC does not account for the cost asymmetry between error
+            types or the specific operating point. Model B is the right choice because of its
+            high recall given the extreme cost of missed defects, not because of its AUC-ROC.
+
+  - id: transfer_learning_pretrained_models
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: ML Model Development - Transfer Learning"
+    themes:
+      standard:
+        title: "THE TRANSFER STRATEGY"
+        narrative: |
+          A wildlife conservation organization wants to build an image classifier that
+          identifies 120 species of endangered birds from camera trap photos. The dataset
+          contains only 15,000 labeled images total, averaging 125 images per species, with
+          some species having as few as 30 images. The photos are taken in natural habitats
+          with varying lighting, occlusion by vegetation, and motion blur from flying birds.
+
+          The team has access to several pre-trained models on Google Cloud: a ResNet-152
+          trained on ImageNet with 1,000 general object classes, an EfficientNet-B4 trained
+          on ImageNet, and a specialized bird classification model trained on 500 North
+          American bird species using iNaturalist data. The target species overlap partially
+          with the iNaturalist model: 45 of the 120 target species are represented in the
+          iNaturalist training data.
+
+          Given the small dataset size and the availability of these pre-trained models, the
+          team needs to determine the optimal transfer learning strategy to maximize
+          classification accuracy across all 120 species while being especially careful about
+          performance on species with very few training examples.
+        choices:
+          - text: "Use the ImageNet-trained ResNet-152 as a fixed feature extractor, removing the classification head and training only a new 120-class softmax layer on top of the frozen convolutional features."
+          - text: "Train a model from scratch on the 15,000 images using aggressive data augmentation to compensate for the small dataset, avoiding transfer learning to prevent negative transfer from domains that do not include these specific species."
+          - text: "Start with the iNaturalist bird classification model, replace the final classification layer with a new 120-class head, first fine-tune only the new head for 10 epochs with the base frozen, then gradually unfreeze the top layers and fine-tune with a very low learning rate using discriminative learning rates that apply smaller updates to earlier layers and larger updates to later layers."
+          - text: "Use an ensemble of all three pre-trained models, fine-tuning each independently on the 15,000 images and averaging their predictions, to benefit from the diverse feature representations learned by each model."
+        success_text: |
+          Strategic transfer learning approach, Engineer. The iNaturalist bird model is the
+          optimal starting point because its learned features are closest to the target domain.
+          It has already learned bird-specific visual features including plumage patterns,
+          body shapes, beak morphology, and habitat-related context that ImageNet models
+          represent more weakly. The 45 overlapping species provide direct knowledge transfer,
+          and the remaining bird species features transfer much better from a bird-specific
+          model than from a general object model. The two-phase fine-tuning strategy protects
+          pre-trained features from destructive updates: freezing the base while training the
+          new head prevents catastrophic forgetting during initial adaptation, then gradual
+          unfreezing with discriminative learning rates allows gentle refinement of earlier
+          layers while adapting later layers more aggressively. This is especially critical
+          with only 30 examples for some species.
+        failure_texts:
+          0: |
+            Using the ImageNet model as a fixed feature extractor wastes the opportunity to
+            adapt the convolutional features to the bird classification domain. ImageNet
+            features are generic and include many representations for cars, furniture, and
+            other irrelevant categories that occupy capacity without helping bird species
+            discrimination. Furthermore, the ImageNet ResNet-152 is not the closest domain
+            match when a bird-specific model is available. Fixed feature extraction is the
+            most conservative transfer strategy and is typically suboptimal when some fine-
+            tuning data is available.
+          1: |
+            Training from scratch on 15,000 images across 120 classes is insufficient for a
+            deep neural network. With 125 average images per species and some species having
+            only 30, the model cannot learn the complex visual features needed for fine-grained
+            species discrimination. Data augmentation helps but cannot substitute for the rich
+            feature representations learned from millions of images during pre-training.
+            Negative transfer is a legitimate concern for unrelated domains, but a pre-trained
+            bird model is the most closely related domain possible.
+          3: |
+            Ensembling all three models triples the computational cost for training and
+            inference without clear benefits over using the best single transfer source. The
+            ImageNet models contribute weaker features for bird classification than the
+            specialized bird model, and their inclusion may dilute the ensemble's performance.
+            Fine-tuning three separate models on 15,000 images also increases overfitting
+            risk, especially for rare species where each model independently has too few
+            examples. The ensemble approach uses resources better spent on careful fine-tuning
+            of the best base model.
+
+  - id: ensemble_methods
+    domain: 4
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: ML Model Development - Ensemble Methods"
+    themes:
+      standard:
+        title: "THE ENSEMBLE ENGINEERING"
+        narrative: |
+          A weather forecasting company is building an ML model to predict severe weather
+          events including thunderstorms, hailstorms, and tornadoes for the next 6 hours.
+          The team has developed five individual models: a gradient-boosted tree model using
+          XGBoost trained on structured meteorological features, a convolutional neural
+          network processing radar imagery, an LSTM model processing time-series data from
+          weather station sensors, a random forest model using atmospheric profile features,
+          and a transformer model processing satellite imagery sequences.
+
+          Individual model performance on the test set shows AUC-ROC scores ranging from
+          0.82 to 0.88, with each model making different types of errors. The XGBoost model
+          excels at predicting thunderstorms but struggles with tornado prediction. The radar
+          CNN is excellent for hailstorms but has higher false positive rates for all event
+          types. The LSTM captures developing weather patterns well but is slow to react to
+          rapidly changing conditions. The correlation between model errors ranges from 0.3
+          to 0.6, indicating moderate diversity.
+
+          The team needs an ensemble strategy that maximizes prediction accuracy while
+          maintaining the ability to output well-calibrated probability estimates for each
+          severe weather event type.
+        choices:
+          - text: "Use simple majority voting across the five models, predicting severe weather if 3 or more models agree, for maximum simplicity and robustness."
+          - text: "Use simple averaging of predicted probabilities across all five models, weighting each model equally to avoid overfitting the weight selection."
+          - text: "Select only the best-performing individual model (AUC-ROC 0.88) and deploy it alone, since the gain from ensembling rarely justifies the operational complexity of running five models."
+          - text: "Train a meta-learner (stacking) that takes the predicted probabilities from all five models as input features, using logistic regression with out-of-fold predictions as the meta-training data to learn optimal model combination weights that vary by event type, with calibration of the final ensemble output using isotonic regression."
+        success_text: |
+          Sophisticated ensemble strategy, Engineer. Stacking with a meta-learner is superior
+          to simple voting or averaging because it learns the optimal way to combine the
+          diverse model predictions. The meta-learner can discover that the XGBoost model
+          should be weighted heavily for thunderstorm prediction while the radar CNN should
+          dominate for hailstorm detection, creating event-type-specific combination weights.
+          Using out-of-fold predictions for meta-training prevents overfitting by ensuring
+          the meta-learner never sees predictions on data that the base models were trained
+          on. Logistic regression as the meta-learner is appropriate because it learns
+          interpretable weights without adding excessive complexity. Isotonic regression
+          calibration ensures the final probability outputs are reliable, which is critical
+          for weather warnings where both false alarms and missed events have serious
+          consequences.
+        failure_texts:
+          0: |
+            Majority voting discards the probability information from each model, reducing
+            continuous confidence estimates to binary votes. This is especially problematic
+            when models have different strengths by event type. If the two models best at
+            tornado prediction are outvoted by three models that are worse at it, the ensemble
+            makes a worse decision than using the two specialist models alone. Majority
+            voting also cannot produce calibrated probability estimates since it only outputs
+            the fraction of models voting yes.
+          1: |
+            Simple averaging treats all models as equally reliable across all conditions and
+            event types, which contradicts the known performance differences. The XGBoost
+            model's superior thunderstorm predictions are diluted by equal weighting with
+            models that perform worse on thunderstorms. The radar CNN's higher false positive
+            rate affects the average equally for all event types. Simple averaging is a
+            reasonable baseline but leaves significant accuracy on the table compared to
+            learned combination strategies that exploit model specialization.
+          2: |
+            Deploying only the best individual model wastes the diversity in the other four
+            models. With error correlations of only 0.3 to 0.6, the models make substantially
+            different errors, meaning their combination can correct each other's mistakes.
+            The moderate diversity level is actually ideal for ensembling because it indicates
+            the models capture complementary information from their different input types.
+            Research consistently shows that ensembles of diverse models outperform the best
+            individual model, especially when base models have complementary strengths.
+
+  - id: debugging_model_performance
+    domain: 4
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: ML Model Development - Debugging Model Performance"
+    themes:
+      standard:
+        title: "THE PERFORMANCE PUZZLE"
+        narrative: |
+          A recommendation team deployed a new model that showed 15% improvement in offline
+          evaluation metrics but is underperforming the previous model by 8% in online A/B
+          tests. The offline evaluation used a held-out test set with AUC-ROC, precision@k,
+          and NDCG metrics, all of which showed consistent improvement. The online metrics
+          including click-through rate, conversion rate, and user engagement time all show
+          degradation compared to the control group running the old model.
+
+          The team has verified that the model is serving correctly, the feature pipeline is
+          functioning as expected, and the A/B test infrastructure is properly randomized.
+          The new model was trained on the same data as the old model plus an additional six
+          months of recent interaction data. The model architecture was changed from a matrix
+          factorization approach to a deep neural network with attention mechanisms.
+
+          The discrepancy between strong offline results and poor online performance has
+          stalled the model launch. The product team needs an explanation and a fix within
+          two weeks or they will revert to the old model permanently.
+        choices:
+          - text: "The A/B test likely has a bug in its randomization or metric computation. Re-run the A/B test with a new test group and verify the instrumentation for the online metrics."
+          - text: "Investigate training-serving skew and offline-online evaluation gaps: check for popularity bias in the offline evaluation where the model predicts popular items that would have been clicked regardless, examine whether the offline metrics weight position bias correctly, analyze whether the deep neural model's increased confidence reduces recommendation diversity leading to filter bubbles that decrease engagement, and compare the feature distributions at training time versus serving time for the new six months of data."
+          - text: "The deep neural network is overfitting to the training data. Reduce the model complexity by removing the attention layers and add stronger regularization to close the gap between offline and online performance."
+          - text: "The additional six months of training data introduced distribution shift. Retrain the model using only the original training data that the previous model used to ensure a fair comparison."
+        success_text: |
+          Thorough diagnostic approach, Engineer. The offline-online discrepancy has multiple
+          potential root causes that require systematic investigation. Popularity bias in
+          offline evaluation is a common culprit: the model may rank popular items higher,
+          which inflates precision@k because popular items are likely in the test set, but
+          online users already know popular items and want novel recommendations. Position
+          bias in offline evaluation may incorrectly credit the model for items that were
+          clicked primarily because of their screen position. The attention-based deep model
+          may produce overconfident predictions that reduce diversity, creating filter bubbles
+          where users see increasingly narrow recommendations. Training-serving skew from the
+          new data could cause feature distributions to differ between training and serving.
+          Each of these requires specific analysis and targeted fixes.
+        failure_texts:
+          0: |
+            The team already verified that the A/B test infrastructure is properly randomized
+            and the model is serving correctly. Dismissing a consistent 8% degradation across
+            multiple online metrics as an instrumentation bug wastes the two-week deadline.
+            The discrepancy between offline and online performance is a well-known phenomenon
+            in recommendation systems caused by fundamental differences between static offline
+            evaluation and dynamic online user behavior, not measurement errors.
+          2: |
+            Overfitting typically manifests as poor offline test set performance, not good
+            offline and poor online performance. The model shows strong generalization on the
+            held-out test set, suggesting it learned meaningful patterns from the training
+            data. The issue is that offline evaluation does not capture the same dynamics as
+            online user behavior. Simplifying the model would likely degrade both offline and
+            online performance rather than fixing the offline-online gap.
+          3: |
+            Removing the additional six months of data would eliminate potential training-
+            serving skew but also remove valuable recent behavioral signals. The distribution
+            shift hypothesis is worth investigating, but the solution should not be discarding
+            useful data. Instead, the team should analyze whether the new data creates feature
+            distribution differences at serving time and, if so, apply appropriate techniques
+            like temporal weighting or serving-time feature normalization.
+
+  - id: experiment_tracking_vertex_ai
+    domain: 4
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 4: ML Model Development - Experiment Tracking"
+    themes:
+      standard:
+        title: "THE EXPERIMENT CHAOS"
+        narrative: |
+          An ML team of eight data scientists has been working on a document understanding
+          model for six months. During this period, they have collectively run over 2,000
+          experiments with different architectures, hyperparameters, training data versions,
+          and preprocessing pipelines. The team is experiencing severe reproducibility and
+          collaboration problems.
+
+          Specific issues include: a model version that showed breakthrough performance three
+          months ago cannot be reproduced because the scientist who ran it left the company
+          and their Jupyter notebook history was lost. Two scientists independently spent
+          three weeks running nearly identical experiments because they did not know about
+          each other's work. The team cannot determine which data preprocessing version
+          corresponds to which model checkpoint. A model promoted to production was discovered
+          to have been trained on a dataset that included test set examples, but the team
+          cannot identify which other experiments share this contamination.
+
+          The team lead needs an experiment management system that prevents these issues
+          going forward and enables systematic model development across the team.
+        choices:
+          - text: "Implement a shared Google Sheet where each scientist logs their experiments with columns for hyperparameters, metrics, and notes, combined with a standardized naming convention for model checkpoints in Cloud Storage."
+          - text: "Use Git to version control all training code and Jupyter notebooks, with each experiment as a separate branch, creating a pull request when results are worth sharing with the team."
+          - text: "Deploy Vertex AI Experiments integrated with Vertex AI Pipelines for automated experiment tracking, logging all hyperparameters, metrics, data versions, and model artifacts automatically with each training run, using experiment comparison dashboards for team-wide visibility and lineage tracking from data through model to deployment."
+          - text: "Use MLflow on a shared GKE cluster for experiment tracking, with a custom wrapper library that enforces logging of all required metadata for each training run."
+        success_text: |
+          Robust experiment management, Engineer. Vertex AI Experiments solves each identified
+          problem as an integrated managed service. Automated tracking of all parameters,
+          metrics, and artifacts means no experiment can be lost when a team member leaves,
+          because the system records everything regardless of individual documentation
+          practices. Team-wide dashboards with experiment comparison prevent duplicated
+          work by making all ongoing experiments visible. Data version tracking and lineage
+          from data through training to model artifacts allows the team to trace which data
+          was used for any model and identify contaminated experiments. Integration with
+          Vertex AI Pipelines ensures that the tracking is automatic and comprehensive rather
+          than relying on scientists remembering to log information. The managed service
+          requires no infrastructure maintenance by the team.
+        failure_texts:
+          0: |
+            Shared spreadsheets for experiment tracking are fundamentally unreliable. They
+            depend on scientists manually entering information, which is inconsistent, error-
+            prone, and often forgotten under time pressure. Spreadsheets cannot store model
+            artifacts, reproduce training environments, or link experiments to specific data
+            versions. The naming convention approach fails because names cannot encode the
+            full provenance including data version, preprocessing pipeline, and training
+            configuration that is needed for reproducibility.
+          1: |
+            Git version control for training code is necessary but insufficient for experiment
+            management. Git tracks code changes but does not automatically log hyperparameters,
+            training metrics, model artifacts, or data versions. Creating a branch per
+            experiment generates thousands of branches that are unmanageable and do not
+            support metric comparison or artifact browsing. The pull request workflow adds
+            overhead that discourages sharing intermediate results. Git also cannot store
+            large model checkpoints efficiently.
+          3: |
+            MLflow on GKE provides experiment tracking capabilities but requires the team to
+            deploy, configure, maintain, and upgrade the MLflow server and its backing
+            database on GKE. A custom wrapper library adds development and maintenance burden,
+            and any gaps in the wrapper mean metadata is not captured. MLflow also does not
+            integrate natively with Vertex AI Pipelines, Feature Store, or Model Registry,
+            requiring custom integration code that the team must build and maintain. The managed
+            Vertex AI Experiments service eliminates this operational overhead.

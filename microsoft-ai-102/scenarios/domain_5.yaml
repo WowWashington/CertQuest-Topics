@@ -1,0 +1,680 @@
+domain: 5
+domain_name: "Implement Natural Language Processing Solutions"
+
+scenarios:
+  - id: sentiment_analysis_multilingual
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: NLP - Sentiment Analysis"
+    themes:
+      standard:
+        title: "MULTILINGUAL SENTIMENT ANALYSIS"
+        narrative: |
+          You are a data engineer at a global hotel chain with properties in thirty
+          countries. The guest experience team wants to analyze customer reviews from
+          multiple platforms including TripAdvisor, Google Reviews, and the hotel's own
+          feedback forms. Reviews come in twelve different languages, and the team needs
+          to understand overall sentiment trends, identify specific aspects guests
+          complain about most (room cleanliness, staff friendliness, food quality), and
+          detect emerging negative sentiment patterns before they become widespread.
+
+          The current process involves manual translation and review by regional teams,
+          which creates a two-week delay in identifying trends. The solution must
+          process reviews in their original language without translation, provide both
+          document-level and sentence-level sentiment scores, and identify the specific
+          aspects and opinions expressed in each review. The system processes
+          approximately ten thousand reviews per day across all properties.
+
+          Which Azure AI Language feature set correctly addresses the multilingual
+          sentiment and opinion mining requirements?
+        choices:
+          - text: "Use Azure AI Language sentiment analysis with opinion mining enabled, which provides document-level and sentence-level sentiment in the original language, extracts aspect-opinion pairs identifying specific targets like room cleanliness and associated sentiments, and supports multilingual input natively without requiring prior translation"
+          - text: "Use Azure AI Translator to convert all reviews to English first, then apply Azure AI Language sentiment analysis on the translated text"
+          - text: "Deploy a custom text classification model trained separately for each of the twelve languages to classify reviews as positive, negative, or neutral"
+          - text: "Use Azure AI Language key phrase extraction to identify important terms and infer sentiment from the frequency of positive versus negative keywords"
+        success_text: |
+          Correct. Azure AI Language sentiment analysis with opinion mining is the
+          comprehensive solution. It natively supports multiple languages without
+          requiring translation, which preserves linguistic nuance that translation
+          might lose. It provides both document-level and sentence-level sentiment
+          (positive, negative, neutral, mixed) with confidence scores. Opinion mining
+          extends sentiment analysis by identifying specific aspects (targets) and
+          the opinions expressed about them, such as "room cleanliness: negative" or
+          "staff friendliness: positive." This directly addresses the requirement to
+          identify specific aspect-based complaints. The API handles the ten thousand
+          daily reviews efficiently through batch processing.
+        failure_texts:
+          1: |
+            Translating all reviews to English before analysis adds latency, cost,
+            and potential accuracy loss. Translation can alter sentiment-carrying
+            nuances, idioms, and cultural expressions. A sarcastic review in French
+            might lose its sarcastic tone in translation, leading to incorrect
+            sentiment classification. Azure AI Language sentiment analysis supports
+            multilingual input natively, eliminating the need for and risks of
+            pre-translation.
+          2: |
+            Training twelve separate custom classification models requires labeled
+            training data in each language, ongoing model maintenance, and separate
+            training and deployment pipelines. This approach only provides document-
+            level classification without sentence-level sentiment or aspect-based
+            opinion mining. The pre-built sentiment analysis API already supports
+            all twelve languages with aspect-based opinion mining at no training cost.
+          3: |
+            Key phrase extraction identifies important terms in text but does not
+            assess sentiment. A phrase like "room cleanliness" tells you the topic
+            but not whether the review is positive or negative about it. Inferring
+            sentiment from keyword frequency is unreliable because context matters
+            greatly in sentiment. Dedicated sentiment analysis with opinion mining
+            provides accurate sentiment assessment for each identified aspect.
+
+  - id: pii_detection_redaction
+    domain: 5
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: NLP - PII Detection"
+    themes:
+      standard:
+        title: "PII DETECTION AND REDACTION"
+        narrative: |
+          You are a compliance engineer at a healthcare technology company that
+          processes patient support chat transcripts. The transcripts must be analyzed
+          for quality improvement, but they frequently contain personally identifiable
+          information including patient names, dates of birth, social security numbers,
+          medical record numbers, phone numbers, and email addresses. HIPAA regulations
+          require that all PII be removed before the transcripts can be shared with
+          the quality improvement team.
+
+          The current manual redaction process takes an average of fifteen minutes per
+          transcript and misses PII approximately eight percent of the time. The company
+          processes two hundred transcripts daily, and the compliance team needs an
+          automated solution that detects and redacts PII with higher accuracy than
+          manual review. The solution must identify specific PII entity types so the
+          compliance team can verify that all required categories are being caught.
+
+          Which Azure AI Language capability automates PII detection and redaction for
+          this healthcare compliance use case?
+        choices:
+          - text: "Use Azure AI Language named entity recognition (NER) to detect all entities and then filter for person-related categories"
+          - text: "Use Azure AI Language text analytics for health to extract medical entities and redact patient information"
+          - text: "Use Azure AI Language PII detection which identifies and categorizes specific PII entity types including names, SSNs, dates of birth, phone numbers, emails, and medical IDs, and returns redacted text with PII replaced by entity category placeholders"
+          - text: "Use custom named entity recognition trained on labeled healthcare transcripts to detect domain-specific PII patterns"
+        success_text: |
+          Correct. Azure AI Language PII detection is purpose-built for identifying
+          and redacting personally identifiable information. It detects a comprehensive
+          set of PII categories including person names, social security numbers, dates
+          of birth, phone numbers, email addresses, and more. Critically, the API
+          returns both the detected entities with their categories and confidence
+          scores AND a redacted version of the text where each PII instance is
+          replaced with its category placeholder (e.g., "My name is [PERSON] and my
+          SSN is [US_SSN]"). The category-level identification lets the compliance
+          team verify that all required PII types are being detected. This is more
+          accurate and comprehensive than manual review and processes transcripts
+          in seconds rather than fifteen minutes.
+        failure_texts:
+          0: |
+            Named entity recognition detects general entities like people, locations,
+            organizations, and dates, but it is not specifically designed for PII
+            detection. NER does not detect PII-specific entities like social security
+            numbers, medical record numbers, or credit card numbers. It also does not
+            provide redacted text output. The PII detection API includes all NER-like
+            entities plus specialized PII patterns and built-in redaction capability.
+          1: |
+            Text analytics for health is designed to extract medical entities like
+            conditions, medications, procedures, and anatomical terms from clinical
+            text. It is not a PII detection service and does not specifically identify
+            or redact personally identifiable information like SSNs, phone numbers,
+            or email addresses. Healthcare entity extraction and PII detection serve
+            different purposes.
+          3: |
+            Custom NER requires labeled training data and model training effort, which
+            is unnecessary when the pre-built PII detection API already covers all
+            standard PII categories. Custom NER also does not provide built-in
+            redaction functionality. Training a custom model to detect patterns that
+            the pre-built service already handles wastes time and likely produces
+            inferior results for standard PII types.
+
+  - id: clu_intent_entity_design
+    domain: 5
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: NLP - Conversational Language Understanding"
+    themes:
+      standard:
+        title: "DESIGNING CLU INTENTS AND ENTITIES"
+        narrative: |
+          You are a conversational AI developer building a virtual assistant for a
+          restaurant chain using Conversational Language Understanding. The assistant
+          must handle table reservations, menu inquiries, order modifications, and
+          complaint submissions. During the design phase, you need to define the intent
+          and entity schema.
+
+          The team has identified these sample utterances: "Book a table for four
+          people at 7 PM on Friday," "What vegetarian options do you have," "I want
+          to change my order to add extra cheese," and "The food arrived cold and I
+          want a refund." Each utterance represents a different customer goal, and
+          the system must extract relevant parameters like party size, time, date,
+          menu category, order modifications, and complaint details.
+
+          A junior developer proposed creating twenty intents including separate intents
+          for "book_table_for_two," "book_table_for_four," and "book_table_for_six."
+          You need to correct this approach and design an optimal intent-entity schema.
+          Which CLU schema design follows best practices?
+        choices:
+          - text: "Create twenty granular intents as proposed to maximize classification accuracy for each specific scenario"
+          - text: "Create four high-level intents (MakeReservation, InquireMenu, ModifyOrder, SubmitComplaint) with entities for variable parameters like party_size (number), reservation_time (datetime), reservation_date (datetime), menu_category (list), modification_type (list), and complaint_category (list)"
+          - text: "Create a single intent called CustomerRequest and use entity extraction to determine the request type from the extracted parameters"
+          - text: "Create four intents with no entities and use follow-up prompts to collect all parameters through a guided conversation flow"
+        success_text: |
+          Correct. Four high-level intents correctly represent the four distinct
+          customer goals: making a reservation, asking about the menu, modifying an
+          order, and submitting a complaint. Entities capture the variable parameters
+          within each intent. The reservation intent always means "book a table" but
+          the party size, time, and date vary, so these are entities, not separate
+          intents. This follows CLU best practice: intents represent what the user
+          wants to do, and entities capture the specific details of how they want to
+          do it. The schema is scalable (adding a party size of eight does not require
+          a new intent), maintainable, and trains effectively because each intent has
+          a clear, distinct purpose with diverse utterance examples.
+        failure_texts:
+          0: |
+            Creating twenty granular intents like "book_table_for_two" and
+            "book_table_for_four" confuses variable parameters with user goals. The
+            intent is always "make a reservation" regardless of party size. Granular
+            intents fragment the training data, making each intent harder to train
+            accurately. They also create maintenance problems: adding support for
+            a party of five requires a new intent. Entities should capture variable
+            parameters, not intents.
+          2: |
+            A single intent cannot distinguish between fundamentally different
+            customer goals. The system must know whether the user wants to make a
+            reservation, ask about the menu, modify an order, or submit a complaint
+            to route the request to the correct business logic. Entity extraction
+            alone cannot reliably determine request type because different intents
+            may share entity types. Intents are the primary mechanism for classifying
+            user goals in CLU.
+          3: |
+            Creating intents without entities forces the system to use multi-turn
+            prompts for every parameter, even when the user provides them upfront.
+            "Book a table for four at 7 PM on Friday" contains all needed
+            information in a single utterance. Ignoring these pre-filled parameters
+            and asking follow-up questions for each one creates a frustrating user
+            experience. Entities enable single-turn extraction of all available
+            parameters.
+
+  - id: custom_text_classification
+    domain: 5
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: NLP - Custom Text Classification"
+    themes:
+      standard:
+        title: "CUSTOM TEXT CLASSIFICATION"
+        narrative: |
+          You are an NLP engineer at a legal services company that receives thousands
+          of incoming legal documents daily. The documents must be automatically routed
+          to the correct department: litigation, corporate law, intellectual property,
+          employment law, real estate, or tax law. Some documents span multiple practice
+          areas, such as a merger agreement that involves both corporate law and tax
+          law implications.
+
+          The pre-built Azure AI Language classification does not include legal
+          department categories since these are specific to the firm's organizational
+          structure. The team has assembled a labeled training dataset of five thousand
+          documents with expert annotations indicating one or more applicable practice
+          areas per document. Twenty percent of documents have multiple labels.
+
+          The routing system must assign all applicable practice areas to each document
+          so it can be routed to every relevant department. Missing a relevant
+          department could delay case handling and affect client service. Which
+          classification approach correctly handles multi-label legal document routing?
+        choices:
+          - text: "Use Azure AI Language pre-built text classification with custom categories added through the API configuration"
+          - text: "Train a single-label custom text classification model and route documents to the department with the highest confidence score"
+          - text: "Use sentiment analysis with custom categories mapped to legal departments based on document tone"
+          - text: "Train a multi-label custom text classification model in Azure AI Language using the five thousand labeled documents, which assigns all applicable practice area labels to each document with independent confidence scores per label"
+        success_text: |
+          Correct. Multi-label custom text classification is designed for exactly this
+          scenario where documents can belong to multiple categories simultaneously.
+          Unlike single-label classification which assigns one category per document,
+          multi-label classification evaluates each label independently and can assign
+          multiple labels with individual confidence scores. A merger document would
+          receive both "corporate_law" and "tax_law" labels, ensuring it is routed to
+          both departments. The five thousand labeled training documents provide
+          sufficient training data, and the twenty percent multi-label annotations
+          teach the model to recognize documents spanning multiple practice areas.
+          Azure AI Language supports multi-label custom classification natively through
+          the Language Studio training workflow.
+        failure_texts:
+          0: |
+            Azure AI Language pre-built text classification does not support adding
+            custom categories through API configuration. Pre-built classification
+            provides fixed category taxonomies that cannot be extended with firm-
+            specific legal department categories. Custom text classification requires
+            training a model with labeled data specific to your categorization needs,
+            which is exactly what the custom classification feature provides.
+          1: |
+            Single-label classification assigns only one category per document, even
+            if it outputs confidence scores for other categories. For the merger
+            document that spans corporate law and tax law, single-label would assign
+            only the highest-scoring department, potentially missing the other
+            relevant one. The requirement explicitly states that all applicable
+            practice areas must be identified. Multi-label classification is
+            necessary for documents spanning multiple departments.
+          2: |
+            Sentiment analysis determines the emotional tone of text (positive,
+            negative, neutral) and has no connection to legal practice area
+            classification. Document tone does not correlate with practice area.
+            A positive employment law document and a positive tax law document
+            would both be classified as "positive sentiment" with no indication
+            of their legal subject matter. This is a fundamentally incorrect tool
+            for the task.
+
+  - id: custom_ner_domain_entities
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: NLP - Custom Named Entity Recognition"
+    themes:
+      standard:
+        title: "CUSTOM NAMED ENTITY RECOGNITION"
+        narrative: |
+          You are building an information extraction system for a pharmaceutical
+          regulatory affairs team. The team reviews clinical trial publications and
+          regulatory submissions that contain domain-specific entities the pre-built
+          NER models do not recognize: drug compound codes (like ABC-1234-X), clinical
+          trial phase designations in non-standard formats, adverse event
+          classifications using the MedDRA hierarchy, and regulatory submission
+          identifiers specific to different countries' health authorities.
+
+          The pre-built Azure AI Language NER model recognizes general entities like
+          person names, organizations, and locations, but returns no results for these
+          domain-specific entities. The team has annotated four hundred documents with
+          the custom entity types they need to extract. Each document is a multi-page
+          regulatory filing with entities appearing in complex sentence structures,
+          tables, and figure captions.
+
+          Which approach enables extraction of these domain-specific pharmaceutical
+          entities?
+        choices:
+          - text: "Train a custom NER model in Azure AI Language using the four hundred annotated documents, defining custom entity types for drug compound codes, trial phases, adverse event classifications, and regulatory identifiers"
+          - text: "Use the pre-built NER model with post-processing regex patterns to match the domain-specific entity formats"
+          - text: "Fine-tune Azure OpenAI GPT-4 on the annotated documents to extract pharmaceutical entities through prompt-based extraction"
+          - text: "Use Azure AI Language entity linking to connect domain-specific terms to a pharmaceutical knowledge base"
+        success_text: |
+          Correct. Custom NER in Azure AI Language is designed for exactly this
+          scenario: extracting domain-specific entities that pre-built models do not
+          recognize. You define custom entity types (drug_compound_code, trial_phase,
+          adverse_event_class, regulatory_id) and train the model using the four
+          hundred annotated documents. The model learns to recognize these entities
+          in context, handling variations in formatting, sentence structure, and
+          document sections. Custom NER returns each detected entity with its type,
+          text span, confidence score, and position in the document. This approach
+          leverages the team's expert annotations to create a specialized extraction
+          model that understands the pharmaceutical domain's unique entity patterns.
+        failure_texts:
+          1: |
+            Regex patterns can match predictable formats like drug compound codes
+            (ABC-1234-X) but fail for entities that require contextual understanding.
+            Adverse event classifications, trial phase designations in non-standard
+            formats, and regulatory identifiers vary widely in how they appear in
+            text. Regex cannot understand that "the Phase IIb/III adaptive study"
+            refers to a trial phase. Custom NER uses contextual understanding to
+            extract entities regardless of surface format variations.
+          2: |
+            Fine-tuning GPT-4 for entity extraction is expensive, requires significant
+            compute resources, and produces unstructured output that must be parsed.
+            GPT-4 is a generative model, not a purpose-built extraction model. It may
+            hallucinate entities, miss some occurrences, or format results
+            inconsistently. Custom NER is specifically designed for entity extraction,
+            produces structured output with confidence scores, and trains efficiently
+            on hundreds of documents.
+          3: |
+            Entity linking connects recognized entities to entries in a knowledge
+            base, but it requires the entities to be detected first. The problem is
+            that the pre-built NER model does not detect these domain-specific
+            entities at all. Entity linking cannot help if the entities are not
+            recognized in the first place. Custom NER must first detect the entities
+            before any linking or normalization can occur.
+
+  - id: translator_custom_terminology
+    domain: 5
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: NLP - Azure AI Translator"
+    themes:
+      standard:
+        title: "CUSTOM TRANSLATION FOR TECHNICAL CONTENT"
+        narrative: |
+          You are a localization engineer at a medical device manufacturer. The company
+          needs to translate technical documentation, user manuals, and regulatory
+          filings from English into German, French, Japanese, and Mandarin. Standard
+          translation services produce poor results for the company's domain-specific
+          terminology. Medical device names, proprietary procedure descriptions, and
+          industry-specific acronyms are translated literally or incorrectly.
+
+          For example, the product name "CardioFlow Stent System" must remain
+          untranslated in all languages. The term "balloon expandable" must use the
+          specific German medical term "ballonexpandierbar" rather than a literal
+          translation. Regulatory terms must match the official terminology used by
+          each country's health authority. The translation system processes fifty
+          thousand words per week across all four language pairs.
+
+          The company already has translation memories from twenty years of professional
+          translations containing approved term pairs. Which Azure AI Translator
+          approach ensures accurate, terminology-consistent translations?
+        choices:
+          - text: "Use the standard Azure AI Translator API and add a post-translation step that searches and replaces incorrect terminology with approved terms"
+          - text: "Build a custom machine translation model from scratch using the company's parallel document corpus"
+          - text: "Use Azure AI Translator with Custom Translator to train custom translation models using the company's existing translation memories and parallel documents, combined with a dynamic dictionary for product names and terms that must never be translated"
+          - text: "Use Azure AI Translator with glossary files only, uploading term lists for each language pair without any custom model training"
+        success_text: |
+          Correct. Custom Translator in Azure AI Translator allows you to train
+          specialized translation models using your existing parallel document corpus
+          and translation memories. The model learns domain-specific terminology,
+          style, and phrasing from twenty years of approved translations. The dynamic
+          dictionary feature ensures that specific terms like product names
+          ("CardioFlow Stent System") are passed through untranslated, and
+          mandatory term pairs enforce specific translations like "balloon
+          expandable" to "ballonexpandierbar" in German. This combination provides
+          both the broad domain adaptation from custom training and the precise
+          terminology control from the dictionary. The existing translation memories
+          provide high-quality training data that aligns the model with the company's
+          established terminology standards.
+        failure_texts:
+          0: |
+            Post-translation search and replace is fragile and error-prone. It
+            requires maintaining comprehensive dictionaries for every term in every
+            language, cannot handle grammatical variations caused by different sentence
+            structures, and may introduce errors when replacing terms that appear in
+            different contexts. Custom Translator trains the model to produce correct
+            translations from the start rather than fixing them after the fact.
+          1: |
+            Building a translation model completely from scratch ignores Azure AI
+            Translator's powerful pre-trained base models. Custom Translator builds
+            on top of Microsoft's neural machine translation foundation, which
+            already handles general language translation well. Starting from scratch
+            would require far more training data and produce inferior results for
+            general language compared to fine-tuning the existing base models.
+          3: |
+            Glossary files alone handle specific term substitutions but do not adapt
+            the model's overall translation style, sentence structure, or domain-
+            specific phrasing patterns. Medical device documentation has a specific
+            technical writing style that glossaries cannot teach. Custom Translator
+            training with parallel documents teaches the model the full context of
+            how the company's documentation should be translated, not just individual
+            term substitutions.
+
+  - id: speech_to_text_real_time
+    domain: 5
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: NLP - Azure AI Speech (Speech-to-Text)"
+    themes:
+      standard:
+        title: "REAL-TIME SPEECH TRANSCRIPTION"
+        narrative: |
+          You are developing a real-time meeting transcription system for a consulting
+          firm. The system must transcribe meetings with multiple speakers, identify
+          who is speaking at each moment, handle industry-specific terminology used in
+          management consulting, and produce punctuated, formatted transcripts in near
+          real-time. Meetings are conducted in English but participants have diverse
+          accents from around the world.
+
+          The firm's consultants use specialized vocabulary including proprietary
+          methodology names, client company abbreviations, and industry frameworks
+          that the base speech recognition model frequently misrecognizes. For example,
+          "MECE analysis" (Mutually Exclusive, Collectively Exhaustive) is consistently
+          transcribed as "messy analysis." The system must correctly transcribe these
+          terms while maintaining real-time performance.
+
+          Which Azure AI Speech configuration provides accurate real-time transcription
+          with speaker identification and domain-specific vocabulary?
+        choices:
+          - text: "Use speech-to-text batch transcription with speaker diarization to process meeting recordings after they end"
+          - text: "Use real-time speech-to-text with continuous recognition, enable speaker diarization to identify individual speakers, and deploy a custom speech model trained with domain-specific phrases and pronunciation to correctly recognize consulting terminology"
+          - text: "Use real-time speech-to-text with a custom display form list that maps misrecognized terms to correct spellings"
+          - text: "Use Azure AI Language text analytics on the default speech-to-text output to correct terminology errors through entity recognition"
+        success_text: |
+          Correct. This configuration addresses all requirements comprehensively.
+          Real-time speech-to-text with continuous recognition provides near-instant
+          transcription as the meeting proceeds. Speaker diarization identifies and
+          labels individual speakers, attributing each utterance to the correct
+          participant. A custom speech model trained with domain-specific phrases
+          teaches the recognition engine to correctly identify consulting terminology
+          like "MECE analysis" by learning the phonetic patterns of these specialized
+          terms. Custom models can be trained with specific phrases, pronunciation
+          data, and acoustic adaptations to handle diverse accents. This combination
+          delivers accurate, real-time, speaker-attributed transcription with domain-
+          specific vocabulary support.
+        failure_texts:
+          0: |
+            Batch transcription processes audio after the meeting ends, not in real
+            time. The requirement explicitly states near-real-time transcription so
+            participants can see the transcript during the meeting. Batch
+            transcription is designed for processing recorded audio files
+            asynchronously and cannot provide the instant feedback needed for a live
+            meeting transcription system.
+          2: |
+            A display form list maps recognized phrases to alternate display text,
+            which handles surface-level spelling corrections. However, it does not
+            improve the underlying speech recognition. If the model transcribes
+            "messy" instead of "MECE," a display form list for "MECE" would not
+            trigger because the model never recognized "MECE" in the first place.
+            A custom speech model actually teaches the recognizer to hear and
+            transcribe the correct term from the audio.
+          3: |
+            Using text analytics to correct errors after transcription is a reactive
+            approach that cannot reliably fix speech recognition errors. Entity
+            recognition identifies known entities in text but cannot determine that
+            "messy analysis" should be "MECE analysis" because "messy analysis" is
+            valid English text. The correction must happen at the speech recognition
+            level where audio is converted to text, not after the incorrect text has
+            already been produced.
+
+  - id: text_to_speech_neural_voices
+    domain: 5
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: NLP - Azure AI Speech (Text-to-Speech)"
+    themes:
+      standard:
+        title: "NEURAL TEXT-TO-SPEECH SYNTHESIS"
+        narrative: |
+          You are an audio production engineer at an e-learning company that produces
+          courses in fifteen languages. The company currently uses voice actors for all
+          audio narration, which costs approximately two hundred thousand dollars per
+          year and creates a three-month production bottleneck for new courses. The
+          product team wants to use AI-generated speech to accelerate course production
+          while maintaining natural, engaging audio quality.
+
+          The requirements are specific: the speech must sound natural with appropriate
+          intonation, pacing, and emotion for educational content; pronunciation of
+          technical terms must be controllable; specific words and phrases must be
+          emphasizable for pedagogical effect; and the company wants a consistent voice
+          identity across all courses in each language rather than generic robotic
+          speech.
+
+          Which Azure AI Speech text-to-speech approach delivers broadcast-quality
+          educational narration with the required control over speech characteristics?
+        choices:
+          - text: "Use standard text-to-speech voices with rate and pitch adjustments through the Speech SDK"
+          - text: "Use neural text-to-speech with default voices and add pauses between sentences for a more natural cadence"
+          - text: "Pre-record common phrases with voice actors and use neural TTS only for filler content between pre-recorded segments"
+          - text: "Use neural text-to-speech with SSML (Speech Synthesis Markup Language) to control emphasis, pronunciation, prosody, and speaking style, and create a Custom Neural Voice for a unique, consistent brand voice across all courses"
+        success_text: |
+          Correct. Neural text-to-speech produces highly natural, human-quality speech
+          that is suitable for educational content. SSML provides fine-grained control
+          over every aspect of speech synthesis: emphasis tags highlight important
+          terms for pedagogical effect, phoneme tags control pronunciation of
+          technical terms, prosody tags adjust rate, pitch, and volume for engaging
+          narration, and speaking style attributes set the emotional tone (educational,
+          friendly, professional). Custom Neural Voice creates a unique voice identity
+          from training audio, ensuring brand consistency across all courses and
+          languages. This combination delivers broadcast-quality audio with full
+          creative control, replacing voice actors while maintaining or exceeding
+          the quality and consistency of human narration.
+        failure_texts:
+          0: |
+            Standard voices use older concatenative synthesis technology that sounds
+            robotic and unnatural, unsuitable for educational narration that must
+            be engaging. Rate and pitch adjustments on standard voices create
+            mechanical-sounding variations rather than natural speech patterns. Neural
+            voices use deep learning to produce human-quality speech with natural
+            intonation and prosody that standard voices cannot match.
+          1: |
+            Default neural voices without SSML control provide natural-sounding speech
+            but offer no mechanism for emphasizing specific words, controlling
+            pronunciation of technical terms, or adjusting speaking style. Adding
+            pauses between sentences is a crude approximation of natural cadence.
+            SSML provides the precise control over emphasis, pronunciation, and
+            prosody that educational content production requires.
+          2: |
+            Mixing pre-recorded voice actor segments with AI-generated filler creates
+            noticeable quality and voice inconsistencies. The transition between human
+            and AI voices would be jarring for learners. This approach also does not
+            eliminate the voice actor dependency or production bottleneck for the
+            pre-recorded segments. A fully neural TTS solution with Custom Neural
+            Voice provides consistent quality throughout.
+
+  - id: speech_translation_realtime
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: NLP - Speech Translation"
+    themes:
+      standard:
+        title: "REAL-TIME SPEECH TRANSLATION"
+        narrative: |
+          You are a product developer at a multinational corporation building a real-
+          time communication bridge for factory floor workers across plants in Germany,
+          Mexico, and Japan. Workers need to communicate during shift handoffs, and each
+          group speaks only their native language: German, Spanish, and Japanese. The
+          system must allow a German-speaking worker to speak in German and have their
+          message heard in Spanish and Japanese by workers at the other plants
+          simultaneously.
+
+          The communication happens over factory intercoms with industrial background
+          noise. Latency must be under three seconds for effective real-time
+          communication. The system must handle informal spoken language, including
+          incomplete sentences and manufacturing-specific terminology. Both text
+          transcripts for compliance logging and spoken audio output in the target
+          languages are needed.
+
+          Which Azure AI Speech service capability enables this multilingual real-time
+          spoken communication?
+        choices:
+          - text: "Use Azure AI Speech Translation which provides real-time speech-to-speech translation accepting spoken input in one language and producing both translated text and synthesized speech output in multiple target languages simultaneously with low latency"
+          - text: "Chain three services: speech-to-text for the source language, Azure AI Translator for text translation, and text-to-speech for each target language"
+          - text: "Use Azure AI Translator's speech endpoints which handle real-time audio translation natively"
+          - text: "Deploy a custom translation model on Azure IoT Edge at each factory for offline speech translation"
+        success_text: |
+          Correct. Azure AI Speech Translation is a dedicated service for real-time
+          speech-to-speech translation. It accepts spoken audio input, performs
+          simultaneous speech recognition and translation, and outputs both translated
+          text and synthesized speech in the target languages. The service is optimized
+          for low-latency scenarios, meeting the three-second requirement. It handles
+          informal spoken language patterns better than text translation services
+          because it is trained on spoken language corpora rather than written text.
+          The service supports multiple simultaneous target languages from a single
+          input stream, enabling the one-to-many translation needed for three-way
+          factory communication. Text transcripts are produced alongside audio for
+          compliance logging.
+        failure_texts:
+          1: |
+            Chaining three separate services introduces cumulative latency from each
+            processing step: speech recognition, text translation, and speech
+            synthesis must each complete before the next begins. This sequential
+            pipeline typically exceeds the three-second latency requirement. Azure
+            AI Speech Translation integrates all three steps into a single optimized
+            pipeline with parallel processing, achieving much lower latency than
+            separate service chaining.
+          2: |
+            Azure AI Translator is a text translation service. It does not have native
+            speech endpoints for real-time audio translation. Translator handles
+            text-to-text translation. For speech-to-speech translation, Azure AI
+            Speech Translation is the correct service. Confusing these two services
+            is a common mistake on the AI-102 exam.
+          3: |
+            Azure IoT Edge does not support offline speech translation models. Speech
+            Translation requires cloud processing for the complex multi-model pipeline
+            of recognition, translation, and synthesis. The factories have network
+            connectivity (they are communicating between plants across countries), so
+            cloud-based processing with low latency is the appropriate architecture.
+
+  - id: speaker_recognition_verification
+    domain: 5
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: NLP - Speaker Recognition"
+    themes:
+      standard:
+        title: "SPEAKER RECOGNITION FOR AUTHENTICATION"
+        narrative: |
+          You are a security engineer at a banking call center implementing voice-based
+          customer authentication. When a customer calls, the system must verify their
+          identity before allowing access to account information. The current knowledge-
+          based authentication (mother's maiden name, last four digits of SSN) is being
+          phased out due to social engineering vulnerabilities.
+
+          The requirements are: customers must enroll by providing voice samples during
+          their first call, subsequent calls must verify the caller's identity by
+          comparing their voice to the enrolled sample, the verification must work with
+          any spoken phrase (not requiring the customer to say a specific passphrase),
+          and the system must handle varied phone audio quality and background noise.
+          The verification result must provide a confidence score so the system can
+          require additional authentication for low-confidence matches.
+
+          Which Azure AI Speech speaker recognition approach meets these banking
+          authentication requirements?
+        choices:
+          - text: "Use text-dependent speaker verification which requires customers to repeat a specific passphrase during each call for maximum security"
+          - text: "Use speaker identification to match the caller's voice against the database of all enrolled customer voiceprints"
+          - text: "Use text-independent speaker verification which compares the caller's voice characteristics against their enrolled voiceprint regardless of what words they speak, returning a confidence score for the match"
+          - text: "Use speech-to-text with custom voice profiles to identify the speaker from their transcribed speech patterns and vocabulary"
+        success_text: |
+          Correct. Text-independent speaker verification is the ideal approach for
+          this banking scenario. During enrollment, the customer provides voice
+          samples that create a voiceprint based on their unique vocal
+          characteristics like pitch, tone, cadence, and resonance. During subsequent
+          calls, the system compares the caller's voice against their specific
+          enrolled voiceprint, regardless of what words they speak. This means the
+          customer can naturally discuss their banking needs while being verified in
+          the background, without being interrupted to say a passphrase. The API
+          returns accept, reject, or needs more audio results with a confidence score,
+          allowing the banking system to require additional authentication for low-
+          confidence matches. Text-independent verification is designed to work with
+          varied audio quality conditions.
+        failure_texts:
+          0: |
+            Text-dependent speaker verification requires the customer to repeat a
+            specific passphrase during each call, which the requirements explicitly
+            state should not be necessary. Requiring a passphrase interrupts the
+            natural conversation flow and is a less convenient customer experience.
+            The requirement specifies verification "with any spoken phrase,"
+            pointing to text-independent verification.
+          1: |
+            Speaker identification determines which person from a group is speaking,
+            returning the best match from all enrolled speakers. For banking with
+            potentially millions of customers, identification would need to compare
+            against the entire customer database, which is slow and may produce false
+            matches. Verification is a one-to-one comparison against a specific
+            customer's voiceprint, which is faster, more accurate, and appropriate
+            when the caller has already identified themselves by account number.
+          3: |
+            Speech-to-text transcription captures what someone says, not who is
+            saying it. Speech patterns and vocabulary are not reliable biometric
+            identifiers since anyone could use the same words. Speaker recognition
+            analyzes the physical characteristics of the voice itself, like vocal
+            tract shape and pitch patterns, which are unique to each individual
+            regardless of the words spoken.

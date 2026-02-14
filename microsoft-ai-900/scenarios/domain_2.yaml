@@ -1,0 +1,795 @@
+domain: 2
+domain_name: "Machine Learning on Azure"
+
+scenarios:
+  - id: supervised_vs_unsupervised_learning
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Concepts - Supervised vs Unsupervised Learning"
+    themes:
+      standard:
+        title: "CHOOSING THE LEARNING APPROACH"
+        narrative: |
+          You are a data scientist at a retail analytics company called ShopInsight. The
+          company has been hired by a large department store chain to analyze their customer
+          purchase data. The store has transaction records for millions of customers over the
+          past three years, but the data does not include any predefined customer categories
+          or segments.
+
+          The marketing team wants to discover natural groupings among their customers based
+          on purchasing patterns, visit frequency, average spend, and product preferences. They
+          do not have predefined labels for what these groups should be. Instead, they want the
+          AI to find meaningful patterns and clusters in the data that can inform targeted
+          marketing campaigns.
+
+          Your project lead asks you to determine the appropriate machine learning approach
+          for this task. The team needs to understand whether to use supervised learning,
+          unsupervised learning, or reinforcement learning, and why.
+
+          Which machine learning approach is most appropriate for discovering natural customer
+          groupings in unlabeled data?
+        choices:
+          - text: "Supervised learning, because the model needs to learn from the historical transaction data to predict which customer group each person belongs to."
+          - text: "Unsupervised learning, because the data has no predefined labels and the goal is to discover natural patterns and groupings within the data."
+          - text: "Reinforcement learning, because the model needs to try different grouping strategies and learn which ones produce the most useful marketing segments."
+          - text: "Supervised learning with a regression model, because the model needs to predict the numeric value of each customer's lifetime spending to determine their group."
+        success_text: |
+          Correct! Unsupervised learning is the appropriate approach when you want to discover
+          patterns and groupings in data that does not have predefined labels. In this scenario,
+          there are no existing customer categories. The goal is for the algorithm to find
+          natural clusters based on similarities in the data.
+
+          For the AI-900 exam, the key distinction is that supervised learning requires labeled
+          training data where the correct answer is known, while unsupervised learning works
+          with unlabeled data to find hidden patterns. Clustering is the most common unsupervised
+          learning task, where algorithms like K-means group similar data points together.
+          Reinforcement learning, by contrast, involves an agent learning through trial and
+          error with rewards, which is not applicable to this data analysis task.
+        failure_texts:
+          0: |
+            That is incorrect. Supervised learning requires labeled training data where each
+            example has a known correct answer. In this scenario, there are no predefined
+            customer categories or labels. The goal is to discover natural groupings, which
+            requires unsupervised learning. You would use supervised learning if you already
+            had defined customer segments and wanted to classify new customers into those
+            existing categories.
+          2: |
+            That is incorrect. Reinforcement learning involves an agent that learns by taking
+            actions in an environment and receiving rewards or penalties. It is used for tasks
+            like game playing, robotics, and autonomous navigation. Discovering natural customer
+            groupings in a dataset is a data analysis task best suited for unsupervised learning,
+            specifically clustering algorithms.
+          3: |
+            That is incorrect. Regression is a supervised learning technique that predicts
+            numeric values using labeled training data. The scenario does not ask for predicting
+            spending values but rather for discovering natural customer groupings without
+            predefined labels. This requires unsupervised learning, specifically clustering,
+            not supervised regression.
+
+  - id: regression_vs_classification
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Concepts - Regression vs Classification"
+    themes:
+      standard:
+        title: "PREDICTING THE RIGHT OUTPUT"
+        narrative: |
+          You are a machine learning engineer at a real estate technology company called
+          HomeVista. The company is building an AI-powered property valuation tool that will
+          help homebuyers and sellers estimate the market value of residential properties.
+          The tool will consider features such as square footage, number of bedrooms and
+          bathrooms, lot size, age of the home, neighborhood, proximity to schools, and
+          recent comparable sales.
+
+          The training dataset contains 500,000 historical property sales with all of these
+          features and the actual sale prices. The goal is to build a model that can predict
+          the expected sale price for a property given its characteristics.
+
+          Your team lead asks you to determine whether this is a regression problem or a
+          classification problem, as this decision will determine which algorithms and
+          evaluation metrics the team uses. She wants a clear explanation that ties back
+          to the fundamental difference between these two supervised learning task types.
+
+          Based on the goal of predicting property sale prices, which type of supervised
+          learning task is this?
+        choices:
+          - text: "Regression, because the model is predicting a continuous numeric value, specifically the sale price of a property."
+          - text: "Classification, because the model is categorizing properties into different price ranges such as affordable, mid-range, and luxury."
+          - text: "Clustering, because the model is grouping similar properties together based on their characteristics."
+          - text: "Classification, because the model is determining whether a property is overpriced or underpriced relative to the market."
+        success_text: |
+          Correct! This is a regression task because the model is predicting a continuous
+          numeric value, the sale price. Regression models output a number on a continuous
+          scale, such as a price, temperature, or quantity. In contrast, classification models
+          predict a discrete category or class label.
+
+          For the AI-900 exam, the distinction between regression and classification is
+          fundamental. Regression predicts continuous numeric values, for example predicting
+          house prices, stock prices, or temperatures. Classification predicts discrete
+          categories, for example determining whether an email is spam or not, or identifying
+          the type of flower from measurements. The key question to ask is whether the output
+          is a number on a continuous scale (regression) or a category from a predefined set
+          (classification).
+        failure_texts:
+          1: |
+            That is incorrect. The scenario asks the model to predict the actual sale price,
+            which is a continuous numeric value, not a category. Categorizing properties into
+            price ranges like affordable, mid-range, and luxury would be classification, but
+            that is not what the scenario describes. Predicting a specific dollar amount is a
+            regression task.
+          2: |
+            That is incorrect. Clustering is an unsupervised learning technique used to group
+            similar data points without labels. This scenario uses labeled training data with
+            known sale prices and aims to predict a specific numeric price for new properties.
+            This is a supervised learning task, specifically regression, not unsupervised
+            clustering.
+          3: |
+            That is incorrect. While classifying properties as overpriced or underpriced would
+            be a classification task, the scenario specifically asks the model to predict the
+            expected sale price, which is a continuous numeric value. Predicting a specific
+            dollar amount requires regression, not classification.
+
+  - id: features_and_labels
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Concepts - Features and Labels"
+    themes:
+      standard:
+        title: "THE BUILDING BLOCKS OF TRAINING DATA"
+        narrative: |
+          You are mentoring a junior data analyst at a healthcare company called HealthBridge
+          Analytics. The team is building a machine learning model to predict whether patients
+          are at high risk of developing Type 2 diabetes within the next five years. The
+          training dataset includes patient records with the following columns: age, BMI, blood
+          pressure, glucose level, insulin level, family history of diabetes, physical activity
+          level, and a column indicating whether the patient actually developed diabetes within
+          five years (yes or no).
+
+          The junior analyst is confused about machine learning terminology and asks you to
+          explain the difference between features and labels in the context of this dataset.
+          She has heard both terms used in meetings but is not sure which columns in the dataset
+          correspond to which concept.
+
+          You decide to use this real dataset as a teaching example to clarify these
+          fundamental concepts that she will encounter throughout her machine learning career.
+
+          In this diabetes prediction dataset, which statement correctly identifies the
+          features and the label?
+        choices:
+          - text: "The label is the patient's age because it is the most important predictor, and all other columns are features."
+          - text: "The features are the columns the model creates during training, and the label is the original dataset before any processing."
+          - text: "Features and labels are interchangeable terms that both refer to the input columns used to train the model."
+          - text: "The features are the input variables like age, BMI, blood pressure, glucose level, and activity level, while the label is the target outcome the model predicts, which is whether the patient developed diabetes."
+        success_text: |
+          Correct! In supervised machine learning, features are the input variables that the
+          model uses to make predictions, and the label is the target variable that the model
+          is trained to predict. In this dataset, features include age, BMI, blood pressure,
+          glucose level, insulin level, family history, and physical activity level. The label
+          is the diabetes outcome column (yes or no).
+
+          For the AI-900 exam, understanding features and labels is essential. Features are
+          sometimes called predictors, attributes, or independent variables. The label is
+          sometimes called the target, response, or dependent variable. During training, the
+          model learns the relationship between features and labels. During inference, the
+          model uses the learned relationships to predict labels for new data where only the
+          features are known. This is the foundation of all supervised learning.
+        failure_texts:
+          0: |
+            That is incorrect. The label is not determined by importance but by what the model
+            is trying to predict. In this case, the model predicts whether a patient develops
+            diabetes. Age is one of several input features used to make that prediction. The
+            label is the diabetes outcome column, and all other columns including age are
+            features.
+          1: |
+            That is incorrect. Features are not created by the model during training. Features
+            are the input variables present in the dataset that the model uses to learn patterns.
+            The label is the target variable the model learns to predict. Features are columns
+            like age, BMI, and blood pressure, while the label is the diabetes outcome column.
+          2: |
+            That is incorrect. Features and labels are distinct concepts that serve different
+            roles in supervised learning. Features are the input variables used to make
+            predictions, such as age and BMI. The label is the target output the model is
+            trained to predict, in this case whether the patient developed diabetes. They
+            are not interchangeable terms.
+
+  - id: training_validation_test_splits
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Concepts - Data Splits"
+    themes:
+      standard:
+        title: "SPLITTING DATA FOR SUCCESS"
+        narrative: |
+          You are a data scientist at an e-commerce company called QuickCart. The company
+          wants to build a model that predicts customer churn, identifying which customers
+          are likely to stop shopping within the next quarter. You have a dataset of 100,000
+          customer records with features and labels indicating whether each customer actually
+          churned.
+
+          During a team planning meeting, your manager asks you to explain the proper approach
+          to preparing the data for model development. A product manager on the team questions
+          why you cannot simply use all 100,000 records to train the model, since more training
+          data should produce a better model. Another team member suggests using the same data
+          for both training and evaluation to save time.
+
+          You need to explain why splitting data into separate subsets is a critical practice
+          in machine learning and what role each subset plays in the model development process.
+
+          Which statement best explains why data should be split into training, validation,
+          and test sets, and what each set is used for?
+        choices:
+          - text: "Data is split to reduce storage costs. The training set is the largest because it costs the most to store, the validation set is used for backup, and the test set is a compressed version of the data."
+          - text: "Data is split randomly with equal portions to each set. The training set teaches the model, the validation set is used by the customer to validate business logic, and the test set is for quality assurance testers."
+          - text: "The training set is used to teach the model, the validation set is used to tune hyperparameters and prevent overfitting during development, and the test set provides a final unbiased evaluation of model performance on data it has never seen."
+          - text: "The training set contains only the features, the validation set contains only the labels, and the test set combines both features and labels to verify the model learned the correct mapping."
+        success_text: |
+          Correct! Data splitting is essential to build reliable ML models. The training set,
+          typically 60-80 percent of the data, is used to train the model by learning patterns
+          from features and labels. The validation set, typically 10-20 percent, is used during
+          development to tune hyperparameters and detect overfitting, where a model memorizes
+          training data but fails to generalize. The test set, typically 10-20 percent, is held
+          out entirely and used only for final evaluation to provide an unbiased measure of how
+          the model will perform on new, unseen data.
+
+          For the AI-900 exam, understanding why we split data is critical. If you train and
+          evaluate on the same data, you cannot tell whether the model has truly learned general
+          patterns or has simply memorized the training examples. The test set must remain
+          untouched during development to provide a trustworthy final performance assessment.
+        failure_texts:
+          0: |
+            That is incorrect. Data splitting has nothing to do with storage costs. The purpose
+            is to ensure the model can generalize to new, unseen data. The training set teaches
+            the model, the validation set helps tune the model and detect overfitting during
+            development, and the test set provides an unbiased final evaluation on data the
+            model has never seen.
+          1: |
+            That is incorrect. The sets are not typically split into equal portions, and the
+            validation set is not for business logic validation. Typically the training set is
+            the largest at 60-80 percent. The validation set is used during model development
+            to tune hyperparameters and detect overfitting. The test set provides a final
+            unbiased evaluation of model performance on unseen data.
+          3: |
+            That is incorrect. Each split contains both features and labels. The difference
+            between the sets is their role in the development process, not their content. The
+            training set teaches the model, the validation set tunes and monitors the model
+            during development, and the test set evaluates final performance on unseen data.
+
+  - id: reinforcement_learning_concept
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Concepts - Reinforcement Learning"
+    themes:
+      standard:
+        title: "LEARNING THROUGH EXPERIENCE"
+        narrative: |
+          You are an AI engineer at a robotics company called AutoNav Systems. The company
+          is developing an autonomous warehouse robot that needs to learn how to navigate
+          through a dynamic warehouse environment, pick up packages from storage locations,
+          and deliver them to shipping stations. The warehouse layout changes frequently as
+          new inventory arrives and is rearranged.
+
+          The robot cannot simply be programmed with fixed navigation rules because the
+          environment is constantly changing. Instead, it needs to learn through experience,
+          trying different routes and strategies, receiving positive feedback when it
+          successfully delivers packages quickly and negative feedback when it collides with
+          obstacles or takes inefficient paths.
+
+          Your project manager is preparing a technical presentation for the executive team
+          and asks you to identify which machine learning paradigm best fits this scenario.
+          She wants to explain why traditional supervised or unsupervised approaches are not
+          ideal for this dynamic navigation and decision-making task.
+
+          Which machine learning approach is most appropriate for training an agent that
+          learns optimal behavior through trial and error with rewards and penalties in a
+          dynamic environment?
+        choices:
+          - text: "Supervised learning, because the robot can learn from labeled examples of correct navigation paths through the warehouse."
+          - text: "Reinforcement learning, because the agent learns by interacting with the environment, taking actions, and receiving rewards or penalties based on the outcomes."
+          - text: "Unsupervised learning, because the robot needs to discover the optimal navigation patterns without any predefined labels."
+          - text: "Transfer learning, because the robot can use knowledge learned in one warehouse to navigate a different warehouse."
+        success_text: |
+          Correct! Reinforcement learning is the ideal approach for this scenario. In
+          reinforcement learning, an agent interacts with an environment by taking actions and
+          receiving rewards or penalties based on the outcomes. Over time, the agent learns a
+          policy that maximizes cumulative rewards. The warehouse robot learns through trial
+          and error, receiving positive rewards for successful deliveries and negative penalties
+          for collisions or inefficiency.
+
+          For the AI-900 exam, reinforcement learning is characterized by three key components:
+          an agent that takes actions, an environment that responds to those actions, and a
+          reward signal that provides feedback. Unlike supervised learning, there is no labeled
+          dataset of correct answers. Unlike unsupervised learning, there is an explicit
+          objective function being optimized through rewards. Reinforcement learning excels in
+          sequential decision-making tasks where the environment is dynamic and the optimal
+          strategy must be discovered through experience.
+        failure_texts:
+          0: |
+            That is incorrect. Supervised learning requires labeled training data with correct
+            answers. In a dynamic warehouse where the layout constantly changes, you cannot
+            create a comprehensive labeled dataset of all possible correct navigation paths.
+            The robot needs to learn by interacting with the environment and receiving feedback,
+            which is reinforcement learning.
+          2: |
+            That is incorrect. Unsupervised learning discovers hidden patterns in data without
+            labels, such as clustering similar data points. The robot's task involves sequential
+            decision-making with clear success and failure outcomes, not pattern discovery.
+            Reinforcement learning is designed for tasks where an agent learns optimal behavior
+            through interaction with an environment and reward feedback.
+          3: |
+            That is incorrect. Transfer learning is a technique for applying knowledge from
+            one task to another, not a fundamental learning paradigm. While transfer learning
+            might eventually help the robot adapt to new warehouses, the core learning approach
+            for training the agent through trial and error with rewards is reinforcement
+            learning.
+
+  - id: azure_ml_workspace
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Azure ML - Workspace"
+    themes:
+      standard:
+        title: "SETTING UP THE ML ENVIRONMENT"
+        narrative: |
+          You are a cloud architect at a financial technology company called FinForward. The
+          data science team has been developing machine learning models on their local laptops
+          using various tools and libraries. This has created challenges with reproducibility,
+          collaboration, and deploying models to production. The CTO wants to move all machine
+          learning development to a centralized cloud platform on Azure.
+
+          You have been asked to set up the Azure Machine Learning environment for the team.
+          The data science team needs a centralized location where they can manage their
+          datasets, run training experiments, track model versions and metrics, manage compute
+          resources, and deploy models as web services. They also need to collaborate on
+          projects while maintaining proper access controls.
+
+          The CTO asks you to identify the top-level Azure resource that serves as the central
+          hub for all machine learning activities and provides the organizational structure
+          the team needs.
+
+          What is the top-level Azure resource that provides a centralized environment for
+          managing all aspects of the machine learning lifecycle?
+        choices:
+          - text: "Azure Machine Learning workspace, which provides a centralized hub for managing datasets, experiments, models, compute resources, and deployments."
+          - text: "Azure Machine Learning compute cluster, which provides the centralized processing power needed for all machine learning training and deployment tasks."
+          - text: "Azure Machine Learning designer, which provides a centralized visual interface where the team can manage all aspects of the ML lifecycle."
+          - text: "Azure Resource Group, which is the top-level container for organizing all Azure Machine Learning components and access controls."
+        success_text: |
+          Correct! The Azure Machine Learning workspace is the top-level resource that serves
+          as the central hub for all machine learning activities in Azure. It provides a
+          unified environment for managing datasets, running experiments, tracking model
+          metrics and versions, managing compute resources, and deploying models. Team members
+          can collaborate within the workspace while role-based access control manages
+          permissions.
+
+          For the AI-900 exam, the workspace is a foundational concept. It contains or
+          connects to all the assets needed for ML work including data stores, compute targets,
+          environments, experiments, registered models, and endpoints. The workspace is created
+          within an Azure resource group and subscription, and it integrates with other Azure
+          services like Azure Storage and Azure Container Registry. Understanding the workspace
+          as the organizational center of Azure ML is essential.
+        failure_texts:
+          1: |
+            That is incorrect. Compute clusters are resources within an Azure Machine Learning
+            workspace that provide processing power for training jobs. They are not the top-level
+            organizational resource. The workspace is the centralized hub that contains and
+            manages compute clusters along with datasets, experiments, models, and deployments.
+          2: |
+            That is incorrect. Azure Machine Learning designer is a tool within the workspace
+            that provides a visual drag-and-drop interface for building ML pipelines. It is one
+            component of the workspace, not the top-level organizational resource. The workspace
+            itself is the centralized hub that contains the designer along with all other ML
+            assets and tools.
+          3: |
+            That is incorrect. While Azure Resource Groups are containers for Azure resources,
+            the specific top-level resource for machine learning is the Azure Machine Learning
+            workspace. The workspace is created within a resource group and provides
+            ML-specific capabilities like experiment tracking, model management, and deployment
+            that a generic resource group does not provide.
+
+  - id: automated_ml
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Azure ML - Automated ML"
+    themes:
+      standard:
+        title: "AUTOMATING MODEL SELECTION"
+        narrative: |
+          You are a business analyst at a supply chain company called LogiFlow. You have strong
+          data analysis skills but limited experience with machine learning algorithms. Your
+          manager has tasked you with building a model that predicts shipping delays based on
+          historical shipment data including origin, destination, carrier, weight, season,
+          weather conditions, and whether the shipment arrived late.
+
+          You have clean, labeled data ready, but you are unsure which machine learning
+          algorithm to use. Should you try logistic regression, decision trees, random forests,
+          gradient boosted trees, or neural networks? You also do not know the optimal
+          hyperparameter settings for whichever algorithm you choose. Manually testing each
+          combination would take weeks.
+
+          A colleague suggests using a feature of Azure Machine Learning that can automatically
+          try many different algorithms and configurations to find the best performing model
+          for your data. This would save significant time and leverage machine learning
+          expertise you do not yet have.
+
+          Which Azure Machine Learning capability automatically tests multiple algorithms
+          and hyperparameter configurations to identify the best model for a given dataset?
+        choices:
+          - text: "Azure ML designer, which provides a visual interface for manually building and testing different algorithm configurations through a drag-and-drop pipeline."
+          - text: "Azure ML compute clusters, which automatically distribute model training across multiple nodes to find the optimal algorithm faster."
+          - text: "Azure ML data labeling, which automatically assigns labels to your data to prepare it for training with the best algorithm."
+          - text: "Automated ML (AutoML), which automatically tries multiple algorithms and hyperparameter configurations, evaluates their performance, and recommends the best model."
+        success_text: |
+          Correct! Automated ML, also known as AutoML, is an Azure Machine Learning capability
+          that automates the process of selecting the best algorithm and hyperparameters for
+          your data. You provide a labeled dataset and specify the task type (classification,
+          regression, or time-series forecasting), and AutoML systematically trains and
+          evaluates many different models to identify the best performer.
+
+          For the AI-900 exam, AutoML is an important concept because it democratizes machine
+          learning by enabling users without deep ML expertise to build high-quality models.
+          AutoML handles algorithm selection, hyperparameter tuning, feature engineering, and
+          model evaluation automatically. It also provides explanations of the recommended
+          model, including feature importance, which supports the responsible AI principle of
+          transparency. AutoML is available through the Azure ML studio interface, SDK, and
+          CLI.
+        failure_texts:
+          0: |
+            That is incorrect. Azure ML designer provides a visual drag-and-drop interface for
+            building ML pipelines, but it requires you to manually select and configure
+            algorithms. It does not automatically test multiple algorithms to find the best one.
+            Automated ML is the capability that automatically evaluates many algorithms and
+            hyperparameter combinations to recommend the best model.
+          1: |
+            That is incorrect. Compute clusters provide the processing infrastructure for
+            training models but do not automatically select algorithms. They execute whatever
+            training job is submitted to them. Automated ML is the capability that automatically
+            tries different algorithms and configurations to find the best model for your data.
+          2: |
+            That is incorrect. Data labeling is a feature that helps create labeled training
+            data, not select algorithms. It assists in annotating data with labels needed for
+            supervised learning. Automated ML is the capability that takes already-labeled data
+            and automatically tests multiple algorithms and configurations to find the best
+            performing model.
+
+  - id: azure_ml_designer
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Azure ML - Designer"
+    themes:
+      standard:
+        title: "VISUAL ML PIPELINE BUILDING"
+        narrative: |
+          You are leading a team of business analysts at an energy company called GreenPower
+          Analytics. The team has been asked to build a machine learning model that predicts
+          daily energy consumption for commercial buildings based on weather data, building
+          characteristics, and historical usage patterns.
+
+          Your analysts have strong domain expertise in energy management but varied levels of
+          coding experience. Some are comfortable with Python, but several team members have
+          limited programming skills. You need a tool that allows the entire team to
+          collaborate on building ML pipelines, where team members can visually construct
+          workflows by connecting data processing steps, algorithm selection, and evaluation
+          components without writing extensive code.
+
+          The IT team has provisioned an Azure Machine Learning workspace and asks which tool
+          within the workspace would be most suitable for your team's needs, given the mix
+          of technical and non-technical team members.
+
+          Which Azure Machine Learning tool provides a visual drag-and-drop interface for
+          building machine learning pipelines without requiring extensive coding?
+        choices:
+          - text: "Azure ML Notebooks, which provide an interactive coding environment similar to Jupyter notebooks for building ML workflows."
+          - text: "Automated ML, which automatically selects the best algorithm and hyperparameters without any manual pipeline construction."
+          - text: "Azure ML designer, which provides a visual drag-and-drop canvas for building end-to-end ML pipelines by connecting pre-built components."
+          - text: "Azure ML CLI, which provides a command-line interface for defining ML pipelines using YAML configuration files."
+        success_text: |
+          Correct! Azure ML designer is the visual drag-and-drop tool within Azure Machine
+          Learning that allows users to build end-to-end ML pipelines by connecting pre-built
+          components on a canvas. Users can add data sources, apply transformations, select
+          algorithms, configure training, and evaluate models, all through a visual interface
+          without writing code.
+
+          For the AI-900 exam, the designer is positioned as the tool that makes ML accessible
+          to users with limited coding experience. It provides a library of pre-built components
+          for data preprocessing, feature engineering, model training, and evaluation. Pipelines
+          created in the designer can be published as REST endpoints for real-time or batch
+          inference. While it requires more manual setup than AutoML, it offers more control
+          over the pipeline architecture and is ideal for teams with mixed technical backgrounds.
+        failure_texts:
+          0: |
+            That is incorrect. Azure ML Notebooks provide an interactive coding environment
+            that requires Python or R programming skills. While powerful for experienced
+            developers, notebooks are not the best choice for team members with limited
+            coding experience. Azure ML designer provides a visual drag-and-drop interface
+            that does not require writing code.
+          1: |
+            That is incorrect. While Automated ML does minimize manual effort, it does not
+            provide a visual interface for constructing custom pipelines. AutoML automatically
+            runs experiments to find the best model, but does not let users visually design
+            their own workflow. Azure ML designer is the tool that provides a visual
+            drag-and-drop canvas for building custom ML pipelines.
+          3: |
+            That is incorrect. The Azure ML CLI is a command-line tool for managing Azure ML
+            resources and running experiments, which requires technical expertise with command
+            lines and YAML configuration. For team members with limited programming skills,
+            Azure ML designer's visual drag-and-drop interface is the appropriate tool.
+
+  - id: classification_evaluation_metrics
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Model Evaluation - Classification Metrics"
+    themes:
+      standard:
+        title: "MEASURING CLASSIFICATION PERFORMANCE"
+        narrative: |
+          You are a data scientist at a cybersecurity company called ShieldNet. Your team has
+          built a classification model that detects fraudulent network transactions. In a test
+          of 10,000 transactions, 200 were actually fraudulent. The model correctly identified
+          150 of the 200 fraudulent transactions, but it also incorrectly flagged 300
+          legitimate transactions as fraudulent.
+
+          The security operations team is concerned about two things: first, they want to
+          catch as many actual fraud cases as possible because missed fraud causes financial
+          losses. Second, they do not want to overwhelm their investigators with too many
+          false alarms from legitimate transactions being flagged incorrectly.
+
+          Your manager asks you to calculate and explain two key metrics: recall, which
+          measures how many actual fraud cases the model catches, and precision, which measures
+          how reliable the model's fraud alerts are. She wants to know which metric is higher
+          for this model so the team can decide if adjustments are needed.
+
+          Given the results described, what are the approximate recall and precision values
+          for this fraud detection model?
+        choices:
+          - text: "Recall is 50 percent and precision is 95 percent, because the model catches half the fraud but is very accurate when it flags a transaction."
+          - text: "Recall is 75 percent and precision is approximately 33 percent, because the model catches most fraud cases but generates many false alarms."
+          - text: "Recall is 33 percent and precision is 75 percent, because the model misses most fraud but is accurate when it does flag a transaction."
+          - text: "Recall is 95 percent and precision is 50 percent, because the model catches nearly all fraud with moderate accuracy."
+        success_text: |
+          Correct! Recall (also called sensitivity or true positive rate) measures the
+          proportion of actual positive cases that were correctly identified. Here, 150 out of
+          200 actual fraud cases were caught, so recall is 150 divided by 200, which equals
+          75 percent. Precision measures the proportion of positive predictions that were
+          actually correct. The model flagged 150 true fraud plus 300 false alarms, totaling
+          450 flagged transactions, so precision is 150 divided by 450, approximately 33
+          percent.
+
+          For the AI-900 exam, understanding precision and recall is essential. Recall answers
+          the question of how many actual positives were found. Precision answers the question
+          of how reliable the positive predictions are. These metrics often have an inverse
+          relationship, where improving one can reduce the other. The F1 score is the harmonic
+          mean of precision and recall, providing a balanced measure. In fraud detection, high
+          recall is often prioritized to minimize missed fraud cases.
+        failure_texts:
+          0: |
+            That is incorrect. Recall is calculated as true positives divided by total actual
+            positives, which is 150 divided by 200, equaling 75 percent, not 50 percent.
+            Precision is true positives divided by total predicted positives, which is 150
+            divided by 450, approximately 33 percent, not 95 percent. The model has good recall
+            but poor precision due to many false alarms.
+          2: |
+            That is incorrect. You have the values reversed. Recall is 150 divided by 200
+            actual fraud cases, equaling 75 percent. Precision is 150 divided by 450 total
+            flagged transactions, approximately 33 percent. The model actually catches most
+            fraud cases (high recall) but generates many false alarms (low precision), not
+            the other way around.
+          3: |
+            That is incorrect. Recall is 150 divided by 200, which equals 75 percent, not
+            95 percent. Precision is 150 divided by 450, approximately 33 percent, not 50
+            percent. With 50 of 200 fraud cases missed and 300 false alarms out of 450 total
+            flags, these are the correct values.
+
+  - id: regression_evaluation_metrics
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Model Evaluation - Regression Metrics"
+    themes:
+      standard:
+        title: "MEASURING PREDICTION ACCURACY"
+        narrative: |
+          You are a data scientist at a weather technology company called ClimaPredict. Your
+          team has built two regression models that predict daily high temperatures for cities
+          across the country. Both models have been evaluated on the same test dataset of 1,000
+          days of weather data.
+
+          Model A has a Mean Absolute Error of 2.3 degrees Fahrenheit and a Root Mean Squared
+          Error of 3.8 degrees. Model B has a Mean Absolute Error of 2.5 degrees and a Root
+          Mean Squared Error of 5.1 degrees. Your team lead notices that the gap between RMSE
+          and MAE is much larger for Model B than for Model A.
+
+          She asks you to explain what the difference between MAE and RMSE tells us about the
+          models and why this distinction matters. She specifically wants to understand what it
+          means when a model's RMSE is significantly higher than its MAE and which model would
+          be better for their needs.
+
+          What does it indicate when a regression model's RMSE is significantly higher than
+          its MAE?
+        choices:
+          - text: "It indicates the model makes some very large errors because RMSE penalizes larger errors more heavily than MAE, so a large gap means the model has outlier predictions that are far from actual values."
+          - text: "It indicates the model is underfitting because RMSE measures the training error while MAE measures the test error, and a large gap means the model is too simple."
+          - text: "It indicates the model has high bias because RMSE measures the systematic error while MAE measures the random error in predictions."
+          - text: "It indicates the model is overfitting because RMSE is always calculated on training data while MAE is calculated on test data, and a large gap means poor generalization."
+        success_text: |
+          Correct! When RMSE is significantly higher than MAE, it indicates that the model
+          makes some large prediction errors. This is because RMSE squares the errors before
+          averaging, which disproportionately penalizes larger errors. If all errors were
+          roughly the same size, RMSE and MAE would be similar. A large gap between them
+          signals that while the average error may be reasonable, there are some predictions
+          that are far off from the actual values.
+
+          For the AI-900 exam, understanding regression metrics is important. MAE (Mean
+          Absolute Error) is the average of the absolute differences between predicted and
+          actual values, treating all errors equally. RMSE (Root Mean Squared Error) squares
+          errors before averaging and then takes the square root, giving more weight to larger
+          errors. Model A is likely better because it has both a lower MAE and a much lower
+          RMSE, indicating more consistent predictions without large outlier errors.
+        failure_texts:
+          1: |
+            That is incorrect. RMSE and MAE are not measures of training versus test error.
+            Both metrics can be calculated on any dataset. The difference between them relates
+            to how they weight errors: RMSE penalizes large errors more heavily because it
+            squares them. A large gap indicates the presence of outlier predictions, not
+            underfitting.
+          2: |
+            That is incorrect. RMSE does not specifically measure systematic error, and MAE
+            does not specifically measure random error. Both metrics measure prediction error,
+            but in different ways. RMSE penalizes larger errors more heavily due to squaring.
+            A large gap between RMSE and MAE indicates the presence of some very large
+            prediction errors, not a bias-variance distinction.
+          3: |
+            That is incorrect. RMSE and MAE are not inherently tied to training and test data
+            respectively. Both can be calculated on any dataset. The difference reflects how
+            each metric weights errors. RMSE squares errors, amplifying the impact of large
+            errors. A large gap signals that some predictions are significantly off, not that
+            the model is overfitting.
+
+  - id: clustering_concepts
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: ML Concepts - Clustering"
+    themes:
+      standard:
+        title: "DISCOVERING HIDDEN SEGMENTS"
+        narrative: |
+          You are a data analyst at a music streaming service called TuneWave. The product
+          team wants to improve the personalization of their recommendation engine. Currently,
+          the platform uses basic genre preferences that users select during signup, but these
+          categories are too broad and do not capture the nuanced listening habits of users.
+
+          The product manager wants to use the detailed listening history data, which includes
+          tempo preferences, genre mixtures, listening times, skip rates, and playlist creation
+          patterns, to discover natural groups of listeners who share similar behaviors. These
+          groups could then be used to create more targeted playlists and recommendations.
+
+          The key requirement is that these groups should emerge from the data itself rather
+          than being predefined by the product team. Nobody knows in advance how many groups
+          exist or what characteristics define them.
+
+          The engineering team asks you which specific machine learning technique is most
+          appropriate for discovering these natural groupings in the user data.
+
+          Which machine learning technique discovers natural groupings in data without
+          predefined labels or categories?
+        choices:
+          - text: "Binary classification, because the model needs to classify users into groups based on their listening patterns."
+          - text: "Linear regression, because the model needs to predict a continuous score that represents how similar each user is to different listener profiles."
+          - text: "Anomaly detection, because the model needs to identify unusual listening patterns that define unique listener segments."
+          - text: "Clustering, because the algorithm groups similar data points together based on their characteristics without requiring predefined labels or knowing the number of groups in advance."
+        success_text: |
+          Correct! Clustering is the unsupervised machine learning technique designed to
+          discover natural groupings in data without predefined labels. Algorithms like K-means
+          analyze the similarities between data points based on their features and assign them
+          to clusters, where data points within a cluster are more similar to each other than
+          to those in other clusters.
+
+          For the AI-900 exam, clustering is the primary unsupervised learning technique you
+          need to understand. Key concepts include that clustering does not require labeled
+          data, it discovers groups based on feature similarity, and common algorithms include
+          K-means clustering. Clustering is distinct from classification, which requires
+          predefined categories and labeled training data. In this scenario, the listener
+          segments emerge from the data rather than being predetermined, making clustering
+          the ideal approach.
+        failure_texts:
+          0: |
+            That is incorrect. Classification is a supervised learning technique that requires
+            predefined categories and labeled training data. The scenario specifically states
+            that the groups should emerge from the data itself without predefined labels.
+            Clustering is the unsupervised learning technique that discovers natural groupings
+            without requiring labels.
+          1: |
+            That is incorrect. Linear regression is a supervised learning technique that
+            predicts a continuous numeric value based on labeled training data. It does not
+            discover natural groupings. The task of finding natural groups of similar listeners
+            without predefined labels is clustering, an unsupervised learning technique.
+          2: |
+            That is incorrect. Anomaly detection identifies unusual data points that deviate
+            significantly from the norm. While it may find outlier listeners, it is not designed
+            to discover multiple natural groupings or segments within data. Clustering is the
+            technique specifically designed to group similar data points into meaningful segments
+            without predefined labels.
+
+  - id: model_accuracy_metric
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Model Evaluation - Accuracy"
+    themes:
+      standard:
+        title: "THE ACCURACY TRAP"
+        narrative: |
+          You are a junior data scientist at a healthcare analytics company called MedInsight.
+          You have built a binary classification model to predict whether patients will be
+          readmitted to the hospital within 30 days. In your test dataset of 10,000 patients,
+          only 300 were actually readmitted, while 9,700 were not readmitted.
+
+          Your model predicts that no patients will be readmitted. It simply classifies every
+          patient as not at risk of readmission. When you calculate the accuracy, you find that
+          it is 97 percent because 9,700 out of 10,000 predictions are correct.
+
+          Excited by the high accuracy score, you present the results to your manager. She
+          immediately identifies a critical problem and tells you that accuracy alone can be
+          misleading. She asks you to explain why a 97 percent accurate model can be completely
+          useless and what characteristic of the dataset causes this issue.
+
+          Why can a classification model with 97 percent accuracy be considered useless, and
+          what dataset characteristic causes accuracy to be misleading?
+        choices:
+          - text: "Because 97 percent is below the minimum threshold for healthcare models, which require at least 99 percent accuracy to be considered useful."
+          - text: "Because the model was evaluated on the test set instead of the validation set, which would give a more accurate measurement of true performance."
+          - text: "Because the dataset is highly imbalanced with only 3 percent positive cases, so a model that always predicts the majority class achieves high accuracy while failing to identify any actual positive cases."
+          - text: "Because accuracy should be calculated on training data, not test data, and the 97 percent score on test data indicates overfitting."
+        success_text: |
+          Correct! This is the classic accuracy paradox with imbalanced datasets. When one
+          class heavily dominates the dataset, in this case 97 percent of patients are not
+          readmitted, a model can achieve high accuracy by simply predicting the majority
+          class every time. The model has 97 percent accuracy but zero recall for readmissions,
+          meaning it fails to identify any of the 300 patients who actually need intervention.
+
+          For the AI-900 exam, understanding why accuracy can be misleading with imbalanced
+          data is important. In such cases, metrics like precision, recall, F1 score, and
+          the confusion matrix provide much more meaningful evaluation. A model that catches
+          zero actual positive cases is useless regardless of its accuracy percentage. This
+          is why the AI-900 exam covers multiple evaluation metrics and why understanding when
+          to use each one is essential for building effective ML solutions.
+        failure_texts:
+          0: |
+            That is incorrect. There is no universal minimum accuracy threshold for healthcare
+            models. The problem is not that 97 percent is too low but that the metric is
+            misleading. The model achieves 97 percent accuracy by predicting every patient as
+            not at risk, missing all 300 actual readmission cases. Accuracy is misleading
+            because the dataset is imbalanced with only 3 percent positive cases.
+          1: |
+            That is incorrect. The choice of validation versus test set does not cause this
+            problem. The issue is that accuracy as a metric is misleading when the dataset is
+            highly imbalanced. With only 3 percent positive cases, always predicting the
+            majority class yields 97 percent accuracy while catching zero actual readmission
+            cases. Other metrics like recall would reveal this failure.
+          3: |
+            That is incorrect. Accuracy should be evaluated on test data, not training data.
+            Evaluating on training data would actually give an inflated view of performance.
+            The real problem is that with a highly imbalanced dataset, accuracy is misleading
+            because predicting the majority class for every case achieves high accuracy while
+            completely failing to identify positive cases.

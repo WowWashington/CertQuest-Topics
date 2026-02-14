@@ -1,0 +1,679 @@
+domain: 6
+domain_name: "Implement Knowledge Mining and Information Extraction"
+
+scenarios:
+  - id: search_architecture_components
+    domain: 6
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: Knowledge Mining - Azure AI Search Architecture"
+    themes:
+      standard:
+        title: "AZURE AI SEARCH ARCHITECTURE"
+        narrative: |
+          You are a search architect at a law firm building a legal research platform.
+          The firm has millions of documents stored across Azure Blob Storage (case
+          files, contracts), Azure SQL Database (client records, case metadata), and
+          SharePoint (internal memos, policy documents). Attorneys need to search
+          across all these sources from a single interface, finding relevant documents
+          based on complex legal queries.
+
+          The platform must support full-text search with legal terminology, faceted
+          navigation by practice area, client, and date range, and real-time updates
+          when new documents are added to any source. The previous search solution was
+          a simple SQL full-text index that only covered the SQL Database and performed
+          poorly on complex queries.
+
+          Your team needs to design the Azure AI Search architecture that connects all
+          three data sources and provides a unified search experience. Which
+          architectural design correctly leverages Azure AI Search's components?
+        choices:
+          - text: "Create a single indexer connected to all three data sources simultaneously that populates one unified index"
+          - text: "Create separate indexers for each data source (Blob Storage indexer, SQL Database indexer, SharePoint indexer), all populating a single unified search index with a common schema, and configure indexer schedules for near-real-time updates"
+          - text: "Create three separate search indexes, one per data source, and merge results at query time using a federated search pattern"
+          - text: "Export all documents from Blob Storage and SharePoint into the SQL Database first, then create a single SQL indexer"
+        success_text: |
+          Correct. Azure AI Search supports multiple indexers feeding into a single
+          unified index. Each indexer is configured for its specific data source type:
+          the Blob Storage indexer handles document extraction from blobs, the SQL
+          Database indexer maps table columns to index fields, and the SharePoint
+          indexer connects to SharePoint content. All three indexers populate the same
+          search index using a common schema that maps fields from each source to
+          unified index fields. Scheduled indexer runs detect changes in each source
+          and update the index accordingly. The unified index provides a single query
+          endpoint for attorneys, supporting full-text search, faceted navigation,
+          and filtering across all document sources without any query-time federation
+          complexity.
+        failure_texts:
+          0: |
+            A single indexer cannot connect to multiple data sources simultaneously.
+            Each indexer in Azure AI Search is configured for one specific data source.
+            To index content from Blob Storage, SQL Database, and SharePoint, you
+            need separate indexers for each source. Multiple indexers can populate the
+            same search index, which is the correct pattern for multi-source
+            scenarios.
+          2: |
+            Three separate indexes require query-time federation, which Azure AI
+            Search does not natively support. You would need to build custom
+            application logic to query all three indexes, merge results, handle
+            relevance scoring across indexes, and implement unified faceting. This
+            adds significant complexity. A single unified index with multiple indexers
+            provides a single query endpoint with consistent scoring and faceting.
+          3: |
+            Exporting all documents into SQL Database is impractical and loses the
+            benefits of native indexers. Blob Storage documents are often unstructured
+            files (PDFs, Word documents) that cannot be meaningfully stored in SQL
+            tables. SharePoint content would lose its metadata and structure. Azure
+            AI Search indexers are designed to connect directly to each source type,
+            handling format-specific extraction natively.
+
+  - id: indexer_data_source_configuration
+    domain: 6
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: Knowledge Mining - Indexers and Data Sources"
+    themes:
+      standard:
+        title: "CONFIGURING INDEXERS FOR DOCUMENT EXTRACTION"
+        narrative: |
+          You are configuring an Azure AI Search indexer to process a collection of
+          fifty thousand PDF documents stored in Azure Blob Storage. The documents
+          include scanned contracts that are image-based PDFs without searchable text,
+          digital contracts with embedded text and tables, and mixed documents with
+          both typed text and handwritten annotations. The documents range from one
+          page to five hundred pages each.
+
+          The current indexer configuration uses the default parsing mode, which
+          extracts text from digital PDFs but returns empty content for scanned
+          documents. The search team reports that approximately thirty percent of
+          documents are returning no searchable content because they are scanned
+          images. The extracted text also lacks any table structure, with table data
+          appearing as jumbled text.
+
+          You need to configure the indexer to handle all document types and extract
+          meaningful content from both scanned and digital PDFs. Which indexer
+          configuration resolves the extraction issues?
+        choices:
+          - text: "Add an AI enrichment skillset to the indexer pipeline that includes OCR skill for scanned document text extraction and a document layout skill for table structure extraction, while keeping the default PDF parsing mode for digital documents"
+          - text: "Switch the indexer to use image parsing mode which extracts images from all PDFs and processes them through a vision pipeline"
+          - text: "Pre-process all PDFs through Azure Document Intelligence before indexing and store the extracted text in a separate blob container"
+          - text: "Enable the built-in PDF text extraction advanced setting that automatically handles both scanned and digital PDFs"
+        success_text: |
+          Correct. An AI enrichment skillset added to the indexer pipeline solves both
+          problems. The OCR skill processes image-based content within scanned PDFs,
+          extracting text that the default text extraction cannot retrieve. This
+          handles the thirty percent of documents returning empty content. The default
+          PDF parsing mode continues to handle digital document text extraction. The
+          enrichment pipeline processes each document, applying OCR when image content
+          is detected and preserving native text when available. Table structure
+          extraction through layout skills improves the quality of tabular data
+          extraction. The skillset runs as part of the indexing pipeline,
+          automatically processing all documents without requiring separate
+          pre-processing steps.
+        failure_texts:
+          1: |
+            Image parsing mode treats the entire PDF as images, which would also
+            process digital PDFs through OCR even though they already have extractable
+            text. This is slower, more expensive, and may reduce accuracy for digital
+            documents where direct text extraction is more reliable than OCR. The
+            correct approach uses OCR selectively through skillsets while leveraging
+            native text extraction for digital PDFs.
+          2: |
+            Pre-processing through Document Intelligence is a valid extraction
+            approach but creates a complex multi-step pipeline outside the indexer.
+            It requires separate orchestration to process documents, store results,
+            and then index the extracted text. Azure AI Search's built-in skillset
+            pipeline handles this within the indexer workflow, providing a simpler,
+            more maintainable architecture with automatic change detection and
+            incremental processing.
+          3: |
+            There is no single "built-in PDF text extraction advanced setting" that
+            automatically handles both scanned and digital PDFs. Default PDF parsing
+            extracts embedded text but cannot perform OCR on scanned pages. OCR
+            capability must be explicitly added through an AI enrichment skillset.
+            Azure AI Search provides the OCR skill as a built-in cognitive skill
+            that must be configured in the skillset definition.
+
+  - id: skillset_enrichment_pipeline
+    domain: 6
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: Knowledge Mining - Skillsets and Enrichment Pipeline"
+    themes:
+      standard:
+        title: "DESIGNING AN AI ENRICHMENT PIPELINE"
+        narrative: |
+          You are building a knowledge mining solution for a museum's digital archive.
+          The archive contains one hundred thousand items including scanned historical
+          documents, photographs, audio recordings of oral histories, and video footage
+          of artifacts. The museum wants to create a searchable index that includes
+          extracted text from documents, descriptions of photograph content, transcripts
+          of audio recordings, and extracted text from video footage.
+
+          The enrichment pipeline must process each content type differently: documents
+          need OCR and language detection, photographs need image captioning and object
+          detection, audio needs speech-to-text transcription, and video needs both
+          visual analysis and audio transcription. All extracted content must be
+          normalized into a common searchable format with consistent metadata fields.
+
+          Which Azure AI Search skillset design handles this multi-modal enrichment?
+        choices:
+          - text: "Create four separate indexers, each with a specialized skillset for one content type, populating four separate search indexes"
+          - text: "Build a single skillset with all skills enabled and let Azure AI Search automatically apply the appropriate skills based on content type"
+          - text: "Design a skillset with conditional skills that detect content type and route to appropriate skill branches: OCR and language detection for documents, image analysis skills for photographs, speech-to-text for audio, and combined visual and audio skills for video, with output mappings that normalize all enrichments into common index fields"
+          - text: "Process all content types through the same OCR skill since it handles text extraction from any content format"
+        success_text: |
+          Correct. Conditional skills in Azure AI Search skillsets enable content-type-
+          aware processing within a single pipeline. The conditional skill evaluates
+          the content type (document, image, audio, video) and routes each item to
+          the appropriate skill branch. Documents are processed through OCR and
+          language detection. Photographs go through image captioning and object
+          detection. Audio recordings are processed by speech-to-text transcription.
+          Videos receive both visual and audio enrichment. Output field mappings
+          normalize the diverse enrichment outputs into common index fields (e.g.,
+          "extracted_content," "detected_language," "generated_description") regardless
+          of the source content type. This single-pipeline approach with conditional
+          routing is more maintainable than separate indexers and more reliable than
+          applying all skills indiscriminately.
+        failure_texts:
+          0: |
+            Four separate indexers and indexes fragment the museum's collection,
+            making it impossible to search across content types in a single query.
+            An attorney searching for all materials related to a historical event
+            could not find both documents and photographs in one search. A unified
+            index with content-type-aware enrichment provides the cross-collection
+            search experience the museum needs.
+          1: |
+            Azure AI Search does not automatically detect content types and apply
+            appropriate skills. If all skills are enabled, they run on every document
+            regardless of type. Running image analysis on audio files or speech-to-
+            text on photographs produces errors or meaningless results, wastes
+            processing resources, and may cause indexer failures. Content-type routing
+            through conditional skills must be explicitly configured.
+          3: |
+            OCR is designed for extracting text from images and scanned documents.
+            It cannot transcribe audio recordings, generate image captions, or
+            analyze video content. Each content type requires its own specialized
+            skill. OCR only works on visual text content and would return nothing
+            useful for audio files or photographs that do not contain text.
+
+  - id: custom_skills_azure_functions
+    domain: 6
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: Knowledge Mining - Custom Skills"
+    themes:
+      standard:
+        title: "IMPLEMENTING CUSTOM SKILLS"
+        narrative: |
+          You are extending an Azure AI Search enrichment pipeline for a pharmaceutical
+          company. The pipeline processes clinical trial documents, and the built-in
+          cognitive skills handle OCR, entity recognition, and language detection.
+          However, the research team needs two additional enrichments that built-in
+          skills do not provide: identification of drug interaction pairs mentioned in
+          the text (e.g., "Drug A may interact with Drug B") and classification of each
+          document's regulatory status based on proprietary business rules that reference
+          the company's internal compliance database.
+
+          The drug interaction detection requires calling an external pharmacological
+          knowledge graph API. The regulatory classification requires executing custom
+          business logic that queries the compliance database and applies a decision
+          tree. Both enrichments must integrate seamlessly into the indexing pipeline,
+          receiving enriched document content as input and writing their outputs to
+          the search index.
+
+          Which approach enables these custom enrichments within the Azure AI Search
+          pipeline?
+        choices:
+          - text: "Use Azure AI Language custom entity recognition trained on drug interaction patterns and custom text classification for regulatory status"
+          - text: "Post-process indexed documents after indexing completes by querying the index and updating records with additional fields"
+          - text: "Configure the indexer to call the external APIs directly using built-in HTTP request skills"
+          - text: "Implement custom skills as Azure Functions that conform to the Web API custom skill interface, accepting the enrichment pipeline's JSON input format and returning enriched output, then add these custom skills to the skillset definition"
+        success_text: |
+          Correct. Custom skills in Azure AI Search allow you to extend the
+          enrichment pipeline with any custom logic accessible via a REST endpoint.
+          Azure Functions are the ideal hosting platform for custom skills because
+          they conform to the Web API custom skill interface contract: they accept
+          JSON input containing the enriched document content from previous pipeline
+          stages and return JSON output with the custom enrichment results. One
+          function calls the pharmacological knowledge graph API to detect drug
+          interactions, and another implements the regulatory classification business
+          logic with compliance database access. These custom skills integrate
+          seamlessly into the skillset alongside built-in skills, running
+          automatically during indexing. Output field mappings write the custom
+          enrichments to search index fields.
+        failure_texts:
+          0: |
+            Azure AI Language custom entity recognition cannot detect drug interaction
+            pairs, which are relationship patterns between two entities, not single
+            entities. Interaction detection requires understanding the relationship
+            between two drugs mentioned in context. Custom text classification cannot
+            implement business rules that query an external compliance database. Both
+            enrichments require custom logic beyond what Azure AI Language models can
+            provide.
+          1: |
+            Post-processing after indexing breaks the enrichment pipeline's
+            integrated workflow. It requires building separate orchestration for
+            querying indexed documents, calling external services, and updating
+            records. This approach cannot leverage the enrichment pipeline's built-in
+            change detection, incremental processing, or error handling. Custom skills
+            run within the pipeline, ensuring enrichments are applied consistently
+            during indexing.
+          2: |
+            Azure AI Search does not include a built-in HTTP request skill for
+            calling arbitrary external APIs. The enrichment pipeline supports built-in
+            cognitive skills and custom Web API skills. Custom logic must be wrapped
+            in a Web API endpoint (typically Azure Functions) that conforms to the
+            custom skill interface contract. Direct HTTP calls to external APIs
+            are not a supported skill type.
+
+  - id: knowledge_store_projections
+    domain: 6
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: Knowledge Mining - Knowledge Store"
+    themes:
+      standard:
+        title: "PROJECTING ENRICHMENTS TO A KNOWLEDGE STORE"
+        narrative: |
+          You are a data architect at an energy company that uses Azure AI Search to
+          process technical reports about oil well inspections. The enrichment pipeline
+          extracts entities (well names, equipment types, safety violations), generates
+          key phrases, and classifies document severity levels. While the search index
+          serves the operations team's search needs, the data science team needs access
+          to the enriched data for trend analysis, anomaly detection, and predictive
+          modeling.
+
+          The data science team works primarily in Python notebooks and Power BI
+          dashboards. They need the enriched data in a format suitable for analytics
+          workloads: tabular data for statistical analysis, structured JSON for complex
+          entity relationships, and the original documents with enrichment annotations
+          for deep analysis. They cannot query the search index directly because search
+          APIs are optimized for relevance-ranked retrieval, not bulk data analysis.
+
+          Which Azure AI Search feature enables the enriched data to be available for
+          downstream analytics?
+        choices:
+          - text: "Configure a knowledge store in the skillset that projects enriched data into three formats: table projections for entity and key phrase data in Azure Table Storage suitable for Power BI, object projections for complex enrichment structures in Azure Blob Storage as JSON documents, and file projections for enriched document images in Blob Storage"
+          - text: "Export the search index to Azure Data Lake Storage on a scheduled basis using Azure Data Factory"
+          - text: "Grant the data science team direct query access to the search index using the Search REST API with bulk retrieval queries"
+          - text: "Store all enrichment outputs in a separate Azure Cosmos DB database using a custom skill that writes to Cosmos DB during indexing"
+        success_text: |
+          Correct. A knowledge store is a feature of Azure AI Search skillsets that
+          projects enriched data to Azure Storage for downstream analytics. Table
+          projections write structured entity and key phrase data to Azure Table
+          Storage, which Power BI can connect to directly for dashboard visualization
+          and trend analysis. Object projections write complex enrichment structures
+          as JSON documents to Blob Storage, ideal for Python notebook analysis of
+          entity relationships and nested data structures. File projections store
+          enriched document images and normalized representations in Blob Storage for
+          deep document analysis. The knowledge store is populated automatically
+          during indexing alongside the search index, requiring no separate ETL
+          pipeline. The data science team accesses enriched data through storage
+          APIs optimized for bulk retrieval and analytics.
+        failure_texts:
+          1: |
+            Exporting the search index through Data Factory requires building and
+            maintaining a separate ETL pipeline. The search index may not contain all
+            the enrichment details that the data science team needs since index
+            schemas are optimized for search, not analytics. The knowledge store is
+            specifically designed for projecting enrichment data to analytics-friendly
+            storage formats as part of the indexing pipeline, without requiring
+            external ETL.
+          2: |
+            The Search REST API is designed for relevance-ranked information
+            retrieval, not bulk data export. It returns a limited number of results
+            per query, applies relevance scoring, and does not support the tabular
+            or bulk access patterns that data science workloads require. Attempting
+            to use search APIs for analytics creates performance issues and does not
+            provide the structured projections that Power BI and Python notebooks
+            need.
+          3: |
+            Writing to Cosmos DB through a custom skill adds complexity and cost
+            without the built-in projection capabilities of a knowledge store. You
+            would need to build custom mapping logic, handle Cosmos DB partitioning,
+            and create separate projections for Power BI and Python. The knowledge
+            store feature provides this projection capability natively as part of
+            the skillset configuration with no custom code required.
+
+  - id: semantic_ranking_configuration
+    domain: 6
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: Knowledge Mining - Semantic Ranking"
+    themes:
+      standard:
+        title: "IMPLEMENTING SEMANTIC RANKING"
+        narrative: |
+          You are a search engineer at a technical publishing company. The search
+          index contains two hundred thousand technical articles, tutorials, and
+          documentation pages. Users complain that keyword searches often return
+          irrelevant results at the top of the list. For example, searching for "how
+          to handle errors in Python" returns articles about Python snakes handling
+          prey because they rank higher on keyword frequency for "python" and "handle."
+
+          The BM25 text ranking algorithm scores documents based on term frequency
+          and inverse document frequency, which works well for exact keyword matches
+          but cannot understand the semantic meaning of queries. The team wants to
+          improve search relevance so that results are ranked by how well their
+          content actually answers the user's query, not just by keyword overlap.
+
+          The solution must work without changing the existing index schema or
+          reindexing any documents. Which Azure AI Search feature improves ranking
+          by understanding query intent and document meaning?
+        choices:
+          - text: "Implement custom scoring profiles with boosted fields for title and heading matches to prioritize structural relevance"
+          - text: "Add vector search with text embeddings to replace BM25 ranking entirely for all queries"
+          - text: "Enable semantic ranking which applies a deep learning model to re-rank the top BM25 results based on semantic relevance to the query, producing more meaningful result ordering without requiring index changes"
+          - text: "Configure synonym maps to expand queries with related terms so BM25 can match more relevant documents"
+        success_text: |
+          Correct. Semantic ranking is a re-ranking feature that applies a Microsoft
+          language understanding model to the top results from BM25 retrieval. It
+          reads the query and the content of each candidate document, understands the
+          semantic relationship between them, and re-ranks results based on how well
+          the document's content actually answers the query. For "how to handle errors
+          in Python," semantic ranking understands the programming context and promotes
+          error-handling tutorials over snake articles. Critically, semantic ranking
+          works as a post-retrieval re-ranker, requiring no changes to the index
+          schema, no re-indexing, and no embeddings. It is enabled through a simple
+          configuration on the search service and activated by adding a query type
+          parameter to search requests.
+        failure_texts:
+          0: |
+            Custom scoring profiles boost specific fields but still rely on keyword
+            matching. Boosting title matches might help in some cases but cannot
+            understand that "handle errors in Python" is a programming query, not
+            a biology query. If both articles have "Python" and "handle" in their
+            titles, the scoring profile cannot distinguish semantic intent. Semantic
+            ranking uses deep learning to understand meaning, which field boosting
+            cannot replicate.
+          1: |
+            Adding vector search requires generating embeddings for all two hundred
+            thousand documents and storing them in new vector fields in the index.
+            This requires significant index changes and reindexing, which the
+            requirements explicitly exclude. Replacing BM25 entirely with vector
+            search also loses the precision of exact keyword matching. Semantic
+            ranking achieves improved relevance without any index modifications.
+          3: |
+            Synonym maps expand queries with related terms but still rely on keyword
+            matching. They might help "errors" match "exceptions" but cannot resolve
+            the fundamental ambiguity between Python the programming language and
+            python the snake. Synonym maps are useful for vocabulary gaps but do not
+            provide semantic understanding of query intent.
+
+  - id: vector_search_implementation
+    domain: 6
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: Knowledge Mining - Vector Search"
+    themes:
+      standard:
+        title: "IMPLEMENTING VECTOR SEARCH"
+        narrative: |
+          You are building a product discovery system for an online fashion retailer.
+          The catalog contains three hundred thousand products with descriptions,
+          specifications, and customer reviews. The merchandising team wants customers
+          to search using natural language descriptions like "comfortable summer dress
+          for a beach wedding" rather than traditional keyword filters. The system must
+          understand the conceptual similarity between the query and product descriptions
+          even when they use completely different words.
+
+          Traditional keyword search fails because a product described as "lightweight
+          floral maxi dress ideal for seaside celebrations" should match the query
+          about beach wedding dresses, but they share very few keywords. The system
+          must also support combining semantic similarity with traditional filters like
+          price range, size, and availability.
+
+          Which Azure AI Search implementation enables this conceptual product
+          discovery experience?
+        choices:
+          - text: "Use Azure AI Language semantic similarity scoring to compare the query against each product description and rank by similarity score"
+          - text: "Implement vector search by generating embeddings for all product descriptions using Azure OpenAI's text-embedding model, storing them in vector fields in the search index, and using hybrid search that combines vector similarity with keyword matching and traditional filters"
+          - text: "Enable semantic ranking on the existing keyword-based search index to improve relevance without any embedding generation"
+          - text: "Implement a custom recommendation engine using Azure Machine Learning collaborative filtering to match queries to products"
+        success_text: |
+          Correct. Vector search with embeddings provides the conceptual similarity
+          matching needed for natural language product discovery. Azure OpenAI's
+          text-embedding model converts product descriptions and search queries into
+          numerical vectors in the same embedding space, where semantically similar
+          concepts are represented as nearby vectors. "Beach wedding dress" and
+          "seaside celebration maxi dress" produce similar vectors even without shared
+          keywords. Hybrid search combines vector similarity (catching conceptual
+          matches) with keyword matching (catching exact term matches) and traditional
+          filters (price, size, availability), providing the best of all approaches.
+          Azure AI Search natively supports vector fields, vector search queries, and
+          hybrid search modes that combine vector and keyword scoring.
+        failure_texts:
+          0: |
+            Azure AI Language does not provide a semantic similarity scoring service
+            for comparing arbitrary query-document pairs at scale. Processing three
+            hundred thousand comparisons per query would be prohibitively slow and
+            expensive. Vector search with pre-computed embeddings stored in the index
+            enables efficient approximate nearest neighbor retrieval that scales to
+            millions of documents with millisecond query times.
+          2: |
+            Semantic ranking re-ranks BM25 results but cannot retrieve documents that
+            keyword search did not find. If the query "beach wedding dress" does not
+            keyword-match the document "seaside celebration maxi dress" in BM25
+            retrieval, semantic ranking never sees it. Vector search retrieves
+            documents based on conceptual similarity regardless of keyword overlap,
+            finding matches that keyword search cannot surface at all.
+          3: |
+            Collaborative filtering recommends products based on user behavior
+            patterns (users who bought X also bought Y), not query-document semantic
+            similarity. It cannot match a natural language query to relevant products
+            for a new user with no purchase history. Vector search provides the
+            content-based semantic matching that natural language product discovery
+            requires.
+
+  - id: document_intelligence_indexer_integration
+    domain: 6
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: Knowledge Mining - Document Intelligence Integration"
+    themes:
+      standard:
+        title: "DOCUMENT INTELLIGENCE IN SEARCH PIPELINES"
+        narrative: |
+          You are designing a knowledge mining pipeline for a real estate investment
+          firm. The firm receives thousands of property appraisal reports monthly.
+          Each report is a structured PDF containing property details, valuation
+          tables, comparable sales data, and appraiser notes in a consistent but
+          complex layout with nested tables and multi-column formatting.
+
+          The standard Azure AI Search blob indexer extracts raw text from these PDFs
+          but loses all structural information. Valuation tables become jumbled text
+          with numbers separated from their column headers. Comparable sales data
+          loses its tabular relationships, making it impossible to search for
+          properties within a specific valuation range or find comparables in a
+          particular neighborhood.
+
+          The firm needs to preserve the structured data from these reports so analysts
+          can search and filter by specific fields: property address, appraised value,
+          square footage, comparable sale prices, and appraiser certification level.
+          Which pipeline design extracts structured fields from these complex documents?
+        choices:
+          - text: "Use Azure Document Intelligence as a custom skill in the enrichment pipeline, calling the Layout or custom model API to extract structured fields from each appraisal PDF, and map the extracted structured fields to dedicated search index fields for precise filtering and faceting"
+          - text: "Configure the blob indexer with JSON parsing mode to extract structured data from the PDF documents natively"
+          - text: "Use the built-in OCR cognitive skill with table extraction to parse tabular data from the appraisal PDFs"
+          - text: "Convert all PDFs to Excel spreadsheets using a third-party tool before indexing, then use the Azure SQL indexer"
+        success_text: |
+          Correct. Azure Document Intelligence integrated as a custom skill provides
+          the most accurate structured extraction from complex PDF documents. The
+          Layout API extracts tables with row-column relationships, key-value pairs,
+          and document structure. A custom model trained on appraisal reports can
+          extract specific fields like property address, appraised value, and
+          comparable sale prices with high accuracy. The custom skill receives the
+          document from the enrichment pipeline, calls Document Intelligence, and
+          returns structured field values that are mapped to dedicated search index
+          fields. These fields support precise filtering (value between X and Y),
+          faceting (group by appraiser level), and structured search that raw text
+          extraction cannot provide.
+        failure_texts:
+          1: |
+            JSON parsing mode is designed for indexing JSON files, not PDFs. PDF
+            documents are not JSON format and cannot be parsed as JSON. The blob
+            indexer supports different parsing modes for different file formats, but
+            none provide the deep structural extraction that Document Intelligence
+            offers for complex document layouts with nested tables and multi-column
+            formatting.
+          2: |
+            The built-in OCR skill is designed for extracting text from images within
+            documents, not for parsing complex table structures. While it can extract
+            text content, it does not preserve table row-column relationships or
+            extract structured key-value pairs. Document Intelligence's Layout and
+            custom models are specifically designed for structured data extraction
+            from documents with complex layouts.
+          3: |
+            Converting PDFs to Excel using third-party tools is fragile and does not
+            scale for thousands of monthly documents. Third-party conversion often
+            loses formatting, misaligns table data, and requires manual verification.
+            Routing through SQL adds unnecessary complexity. Document Intelligence
+            within the enrichment pipeline provides automated, reliable structured
+            extraction directly from PDFs as part of the indexing workflow.
+
+  - id: index_projections_shaping
+    domain: 6
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: Knowledge Mining - Index Projections"
+    themes:
+      standard:
+        title: "INDEX PROJECTIONS FOR CHUNKED DOCUMENTS"
+        narrative: |
+          You are building a RAG (Retrieval Augmented Generation) solution using Azure
+          AI Search as the retrieval layer. The document corpus contains long technical
+          manuals averaging two hundred pages each. When users ask questions, the system
+          must retrieve the most relevant passages from these manuals and provide them
+          as context to an Azure OpenAI model for answer generation.
+
+          The challenge is that indexing each manual as a single document creates
+          search results that are too broad. When a user asks about a specific
+          configuration setting, the search returns the entire two-hundred-page manual
+          rather than the specific section containing the answer. This overwhelms the
+          LLM's context window and produces unfocused answers.
+
+          The team needs to split each manual into meaningful passages during indexing
+          so that search retrieves focused, relevant chunks. However, each chunk must
+          retain metadata about its parent document (manual title, version, author) for
+          citation purposes. Which Azure AI Search feature enables this document
+          chunking strategy?
+        choices:
+          - text: "Configure the blob indexer to use 'one-to-many' parsing mode that splits each blob into individual pages"
+          - text: "Implement a custom skill that splits documents into chunks and stores them as separate blobs, then index the chunked blobs"
+          - text: "Use Azure AI Search's built-in text splitting and use scoring profiles to boost matches in shorter documents"
+          - text: "Use index projections in the skillset to generate one search document per chunk from each parent document, with the text splitting skill creating the chunks and index projections mapping each chunk as a separate searchable document that retains parent document metadata"
+        success_text: |
+          Correct. Index projections are the Azure AI Search feature designed for
+          exactly this one-to-many mapping scenario. The text split skill in the
+          enrichment pipeline splits each long document into semantically meaningful
+          chunks. Index projections then create a separate search document for each
+          chunk in the index. Each projected document contains the chunk text as its
+          searchable content along with inherited parent metadata fields (manual
+          title, version, author) from the original document. This means a search
+          for a specific configuration setting retrieves only the relevant passage,
+          sized appropriately for the LLM context window, while still carrying the
+          parent document citation information. Index projections handle the one-to-
+          many relationship natively within the skillset configuration.
+        failure_texts:
+          0: |
+            One-to-many blob parsing mode splits a blob into multiple indexing units
+            based on predefined delimiters, but it does not support intelligent text
+            chunking with overlap, semantic boundaries, or parent metadata
+            inheritance. It is designed for blobs that contain multiple logical
+            documents (like a CSV with multiple records), not for splitting a single
+            document into passages. Index projections with text splitting provide
+            the intelligent chunking needed for RAG.
+          1: |
+            Creating separate blobs through a custom skill adds complexity and
+            breaks the single indexing pipeline into a multi-step process. The chunked
+            blobs lose their relationship to the parent document, making it difficult
+            to maintain parent metadata. Index projections handle chunking within the
+            enrichment pipeline itself, maintaining parent-child relationships
+            natively without requiring external blob manipulation.
+          2: |
+            Text splitting alone creates chunks but does not create separate search
+            documents for each chunk. Without index projections, the chunks would
+            need to be stored in a collection field within a single index document,
+            which search cannot query at the individual chunk level. Scoring profiles
+            do not solve the fundamental problem of returning entire documents instead
+            of specific passages. Index projections create separate searchable
+            documents per chunk.
+
+  - id: search_query_techniques
+    domain: 6
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: Knowledge Mining - Search Query Techniques"
+    themes:
+      standard:
+        title: "ADVANCED SEARCH QUERY PATTERNS"
+        narrative: |
+          You are a search developer at a job board platform. The search index contains
+          five million job postings with fields including title, description, company,
+          location, salary range, skills required, experience level, and posting date.
+          The product team wants to implement several advanced search features: faceted
+          navigation showing counts of jobs by experience level, location, and salary
+          range; filtered search where users can combine free-text queries with
+          specific constraints; geographic search for "jobs within 25 miles of Seattle";
+          and boosted relevance where exact title matches rank higher than description
+          matches.
+
+          The current implementation uses simple full-text search with no filtering,
+          faceting, or geographic capabilities. Users complain that they cannot narrow
+          results effectively and that job titles matching their query are buried below
+          less relevant results that happen to mention keywords in lengthy descriptions.
+
+          Which combination of Azure AI Search query features implements all four
+          requirements?
+        choices:
+          - text: "Use the simple query syntax with autocomplete suggestions and let users manually browse through results to find relevant postings"
+          - text: "Implement a custom ranking algorithm using Azure Functions that rescores and reorders search results based on field match location"
+          - text: "Use Lucene full query syntax with field-weighted boosting (title^5, description^1) for relevance tuning, OData filter expressions for constraint-based filtering on structured fields, facets for generating count aggregations by experience level and location and salary range, and geo.distance function with geographic point fields for proximity search"
+          - text: "Create separate search indexes for each facet category and merge results client-side with custom relevance scoring"
+        success_text: |
+          Correct. Azure AI Search provides native support for all four requirements
+          through its query capabilities. Lucene query syntax supports field boosting
+          (title^5) that weights title matches five times higher than description
+          matches, solving the relevance problem. OData filter expressions enable
+          precise constraints like "experience_level eq 'Senior' and salary_min ge
+          80000" that combine with the full-text query. Facets generate real-time
+          count aggregations that power the faceted navigation UI. The geo.distance
+          function calculates distance between geographic points, enabling "within 25
+          miles of Seattle" searches using the location field's geographic coordinates.
+          All these features work together in a single query request, providing the
+          comprehensive search experience the product team requires.
+        failure_texts:
+          0: |
+            Simple query syntax does not support field boosting, geographic queries,
+            or the complex query patterns needed for advanced search features.
+            Autocomplete helps users type queries faster but does not address the
+            fundamental need for filtering, faceting, and relevance tuning. Simple
+            syntax is suitable for basic search boxes but insufficient for the
+            advanced requirements described.
+          1: |
+            Custom ranking through Azure Functions adds latency to every search
+            request and creates maintenance burden. Azure AI Search already provides
+            native field boosting through scoring profiles and Lucene query syntax.
+            External rescoring also cannot generate facet counts, apply geographic
+            filtering, or integrate with the search engine's native capabilities.
+            Built-in features provide better performance and reliability than custom
+            external processing.
+          3: |
+            Separate indexes per facet category is an anti-pattern that fragments
+            the search data, makes cross-facet queries impossible, and requires
+            complex client-side merging logic. Azure AI Search supports facets,
+            filters, and geographic queries on a single unified index. A single index
+            with proper field definitions and query features provides all required
+            capabilities without the complexity and limitations of index
+            fragmentation.

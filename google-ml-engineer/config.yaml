@@ -1,0 +1,93 @@
+certification:
+  id: google-ml-engineer
+  name: "Google ML Engineer"
+  full_name: "Google Cloud Professional Machine Learning Engineer"
+  organization: "Google Cloud"
+
+domains:
+  count: 6
+  list:
+    - id: 1
+      name: "ML Problem Framing"
+      short_name: "Problem Framing"
+      themes:
+        standard:
+          title: "ML PROBLEM FRAMING"
+          subtitle: "Translate business problems into ML solutions"
+    - id: 2
+      name: "ML Solution Architecture"
+      short_name: "ML Architecture"
+      themes:
+        standard:
+          title: "ML SOLUTION ARCHITECTURE"
+          subtitle: "Design scalable and reliable ML systems on GCP"
+    - id: 3
+      name: "Data Preparation and Processing"
+      short_name: "Data Prep"
+      themes:
+        standard:
+          title: "DATA PREPARATION AND PROCESSING"
+          subtitle: "Build robust data pipelines for ML workloads"
+    - id: 4
+      name: "ML Model Development"
+      short_name: "Model Development"
+      themes:
+        standard:
+          title: "ML MODEL DEVELOPMENT"
+          subtitle: "Train, tune, and evaluate machine learning models"
+    - id: 5
+      name: "ML Pipeline Automation and Orchestration"
+      short_name: "ML Pipelines"
+      themes:
+        standard:
+          title: "ML PIPELINE AUTOMATION AND ORCHESTRATION"
+          subtitle: "Automate ML workflows with Vertex AI and Kubeflow"
+    - id: 6
+      name: "ML Solution Monitoring and Maintenance"
+      short_name: "ML Monitoring"
+      themes:
+        standard:
+          title: "ML SOLUTION MONITORING AND MAINTENANCE"
+          subtitle: "Monitor, troubleshoot, and maintain ML systems in production"
+
+presentation:
+  themes:
+    standard:
+      display_name: "Google ML Engineer Training"
+      game_title: "Professional ML Engineer Training"
+      subtitle: "Google Cloud ML Engineer Certification Preparation"
+      player_term: "Engineer"
+      domain_term: "Domain"
+      narrator: "ML ARCHITECT"
+      victory_message: |
+        Remarkable achievement, Engineer! You have demonstrated professional-level
+        mastery across all six domains of the Google Cloud Professional Machine
+        Learning Engineer certification. From problem framing and solution
+        architecture to data processing, model development, pipeline automation,
+        and production monitoring, you have proven your ability to design and
+        implement end-to-end ML solutions on Google Cloud. You are ready to lead
+        ML initiatives at the highest level!
+
+scoring:
+  scenarios_per_domain: 8
+  xp_per_correct: 50
+  hp_penalty_wrong: 20
+  max_hp: 100
+  starting_hp: 100
+  titles:
+    - threshold: 0
+      standard: "ML Intern"
+    - threshold: 50
+      standard: "ML Developer"
+    - threshold: 100
+      standard: "ML Engineer"
+    - threshold: 200
+      standard: "Senior ML Engineer"
+    - threshold: 300
+      standard: "ML Architect"
+    - threshold: 400
+      standard: "Professional ML Expert"
+
+performance:
+  excellent: 85
+  passing: 70

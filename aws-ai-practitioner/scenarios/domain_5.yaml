@@ -1,0 +1,705 @@
+domain: 5
+domain_name: "Security, Compliance, and Governance for AI"
+
+scenarios:
+  - id: shared_responsibility_model_ai
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: AI Governance - AWS Shared Responsibility Model for AI"
+    themes:
+      standard:
+        title: "WHO IS RESPONSIBLE FOR AI SECURITY"
+        narrative: |
+          A fintech startup has built a fraud detection application using Amazon SageMaker
+          for model training and Amazon Bedrock for generative AI features. The CISO is
+          reviewing the security posture of their AI workloads and needs to understand the
+          division of security responsibilities between AWS and the startup. She is familiar
+          with the AWS shared responsibility model for traditional cloud services but wants
+          to understand how it applies specifically to AI and ML services.
+
+          The security team debates where their responsibilities begin and end. One engineer
+          believes that because they are using fully managed services, AWS is responsible
+          for all security including data protection and access control. Another engineer
+          argues that the startup retains significant security responsibilities even with
+          managed services. The CISO needs clarity to allocate security resources correctly.
+
+          The team reviews AWS documentation and discovers that the shared responsibility
+          model applies to AI services with specific nuances related to training data,
+          model artifacts, and inference endpoints. They need to understand which
+          responsibilities fall on AWS versus the customer.
+
+          How does the AWS shared responsibility model apply to AI and ML services?
+        choices:
+          - text: "AWS is responsible for securing the underlying infrastructure, platform, and managed service components, while the customer is responsible for securing their data, managing access controls, configuring encryption, protecting model artifacts, and ensuring their AI applications comply with relevant regulations."
+          - text: "AWS assumes full responsibility for all aspects of AI security when customers use managed services like SageMaker and Bedrock, including data protection, access control, and regulatory compliance."
+          - text: "The customer is responsible for all security aspects because AI workloads are considered custom applications, and AWS only provides raw compute resources without any security guarantees."
+          - text: "Security responsibility depends on which pricing tier the customer selects. Enterprise tier customers receive full AWS security management, while standard tier customers must manage their own security."
+        success_text: |
+          Correct! The AWS shared responsibility model for AI services follows the same
+          fundamental principle as for other AWS services but with AI-specific
+          considerations. AWS is responsible for security "of" the cloud: the physical
+          infrastructure, hypervisor, managed service platforms, and the security of the
+          AI service itself. The customer is responsible for security "in" the cloud:
+          protecting their training data, configuring IAM policies for SageMaker and
+          Bedrock access, encrypting sensitive data, securing model artifacts, managing
+          network access through VPCs, and ensuring their AI applications comply with
+          applicable regulations. For AI specifically, customers must also consider data
+          governance for training data, model access controls, and responsible AI practices.
+          Understanding this shared model is critical for the AIF-C01 exam.
+        failure_texts:
+          1: |
+            That is incorrect. AWS does not assume full responsibility for AI security
+            even with managed services. While AWS secures the underlying infrastructure
+            and platform, customers retain critical responsibilities including protecting
+            their training data, configuring access controls with IAM, encrypting data,
+            securing model artifacts, managing network configurations, and ensuring
+            regulatory compliance. This division is fundamental to the shared
+            responsibility model.
+          2: |
+            That is incorrect. AWS provides significant security for its managed AI
+            services beyond raw compute. AWS secures the physical infrastructure, the
+            service platforms, and provides security features like encryption, IAM
+            integration, VPC support, and audit logging. The shared responsibility model
+            divides responsibilities between AWS and the customer, not placing everything
+            on the customer.
+          3: |
+            That is incorrect. The shared responsibility model is not tier-based. All
+            customers, regardless of pricing tier, share the same fundamental division
+            of security responsibilities. AWS secures the infrastructure and platform;
+            customers secure their data, access controls, configurations, and compliance.
+            This applies equally to all customers using AI services.
+
+  - id: data_encryption_ml
+    domain: 5
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: AI Governance - Data Encryption for ML"
+    themes:
+      standard:
+        title: "ENCRYPTING AI DATA ASSETS"
+        narrative: |
+          A healthcare organization is using Amazon SageMaker to develop predictive models
+          using patient health data. HIPAA regulations require that protected health
+          information be encrypted both at rest and in transit. The security architect needs
+          to implement a comprehensive encryption strategy covering all stages of the ML
+          lifecycle: data storage, model training, model artifacts, and inference requests.
+
+          The team identifies several data assets that require encryption: training datasets
+          stored in Amazon S3, data flowing between S3 and SageMaker training instances,
+          the trained model artifacts stored in S3, data transmitted to SageMaker inference
+          endpoints, notebook instances used by data scientists, and any temporary data
+          created during the training process.
+
+          The security architect wants to use AWS Key Management Service to manage
+          encryption keys and ensure that the organization has full control over key
+          rotation and access policies. She also wants to ensure that data scientists can
+          work efficiently without encryption creating unnecessary friction in their
+          workflow.
+
+          Which encryption strategy most comprehensively protects ML data assets throughout
+          the lifecycle?
+        choices:
+          - text: "Encrypt only the training data in S3 at rest, since this is the most sensitive data asset. The model artifacts and inference data do not require encryption because they have been processed and anonymized."
+          - text: "Use SSL/TLS for all data in transit between services but rely on physical security of AWS data centers for data at rest, since AWS infrastructure is already secure."
+          - text: "Encrypt model artifacts in S3 but leave training data unencrypted for performance, since encryption adds latency to the data loading process during model training."
+          - text: "Implement encryption at rest for all data assets using AWS KMS managed keys including S3 training data, model artifacts, SageMaker notebook volumes, and temporary training storage, combined with encryption in transit using TLS for all communications between services and endpoints."
+        success_text: |
+          Correct! A comprehensive encryption strategy for ML workloads must cover all data
+          assets at every stage. Encryption at rest using AWS KMS protects training data in
+          S3 with server-side encryption, model artifacts stored in S3 after training,
+          SageMaker notebook instance volumes where data scientists work, and temporary
+          storage on training instances. Encryption in transit using TLS protects data
+          flowing between S3 and training instances, requests and responses to inference
+          endpoints, communications between SageMaker components, and data transfer between
+          any AWS services. AWS KMS provides centralized key management with key rotation,
+          access policies, and audit trails through CloudTrail. SageMaker integrates
+          natively with KMS, allowing customers to specify their own KMS keys for
+          encryption. This end-to-end encryption satisfies HIPAA and other regulatory
+          requirements.
+        failure_texts:
+          0: |
+            That is incorrect. Model artifacts can contain learned representations of
+            training data and may be subject to model inversion attacks that extract
+            training information. Inference data includes the actual patient inputs being
+            processed. All data assets in the ML lifecycle require encryption, not just
+            training data. Processing and anonymization do not eliminate the need for
+            encryption; they are complementary protections.
+          1: |
+            That is incorrect. While TLS for data in transit is essential, physical
+            security alone does not satisfy HIPAA or most regulatory encryption
+            requirements for data at rest. Regulatory frameworks typically require
+            cryptographic encryption of sensitive data at rest, not just physical access
+            controls. AWS KMS-managed encryption at rest, combined with TLS in transit,
+            provides the comprehensive protection required for healthcare AI workloads.
+          2: |
+            That is incorrect. Leaving training data unencrypted violates the principle of
+            protecting the most sensitive data asset. Training data often contains the
+            actual patient records and is the primary target for data breaches. While
+            encryption may add minimal overhead, modern encryption implementations like
+            S3 server-side encryption with KMS have negligible performance impact.
+            Comprehensive encryption covering all data assets is required.
+
+  - id: iam_policies_ai_services
+    domain: 5
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: AI Governance - IAM Policies for SageMaker and Bedrock"
+    themes:
+      standard:
+        title: "CONTROLLING ACCESS TO AI SERVICES"
+        narrative: |
+          A large enterprise has multiple teams using AWS AI services. The data science team
+          uses Amazon SageMaker for model training and deployment. The application
+          development team uses Amazon Bedrock for integrating foundation models into
+          applications. The business analytics team uses Amazon Comprehend and Textract for
+          document processing. The security team needs to implement least-privilege access
+          controls so each team can only access the services and resources they need.
+
+          The current setup has a single broad IAM policy that grants all teams full access
+          to all AI services. The security architect recognizes this as a significant risk
+          because it violates the principle of least privilege. A data scientist could
+          accidentally or maliciously access production Bedrock deployments, and an
+          application developer could modify training jobs or production models in SageMaker.
+
+          The security team needs to design granular IAM policies that restrict each team's
+          access to only the specific AI service actions and resources they need. They want
+          to understand how IAM integrates with SageMaker and Bedrock to control access at
+          a fine-grained level.
+
+          Which IAM strategy best implements least-privilege access for multiple teams using
+          AWS AI services?
+        choices:
+          - text: "Create a single IAM policy with full access to all AWS AI services and attach it to all teams, then rely on training and guidelines to prevent unauthorized actions."
+          - text: "Create separate IAM roles for each team with policies scoped to specific AI service actions, resources, and conditions. For example, the data science team gets SageMaker permissions with resource-level restrictions, the app team gets Bedrock InvokeModel permissions limited to specific models, and conditions restrict access by environment tags."
+          - text: "Use AWS Organizations Service Control Policies to block all AI services by default, then require each team to submit a request form for temporary elevated access when they need to use any AI service."
+          - text: "Create separate AWS accounts for each team and grant full AI service access within each account, relying on account isolation for security."
+        success_text: |
+          Correct! Least-privilege access for AI services requires granular IAM policies
+          tailored to each team's actual needs. For the data science team, IAM policies
+          can restrict SageMaker actions to specific operations like CreateTrainingJob and
+          CreateEndpoint on specific resources identified by ARN. For the application team,
+          Bedrock permissions can be scoped to InvokeModel actions on specific foundation
+          model ARNs, preventing access to model customization features. Condition keys can
+          further restrict access based on tags, IP ranges, or time windows. Resource-level
+          permissions in both SageMaker and Bedrock allow fine-grained control over who can
+          access specific models, endpoints, and training jobs. This approach follows the
+          AWS Well-Architected principle of least privilege and is a key security concept
+          for the AIF-C01 exam.
+        failure_texts:
+          0: |
+            That is incorrect. A single broad policy with full access violates the
+            principle of least privilege and creates significant security risk. Relying on
+            training and guidelines rather than technical controls is insufficient for
+            enterprise security. IAM should enforce access restrictions technically so
+            that teams can only perform authorized actions on authorized resources.
+          2: |
+            That is incorrect. Blocking all AI services by default and requiring manual
+            requests for temporary access would create excessive operational friction and
+            slow down all AI development. The correct approach uses permanent, scoped IAM
+            roles for each team with permissions limited to the specific actions and
+            resources they need, allowing teams to work productively while maintaining
+            security.
+          3: |
+            That is incorrect. While separate accounts provide some isolation, granting
+            full AI service access within each account still violates least privilege.
+            Teams would have access to services and actions they do not need. Additionally,
+            account separation adds management overhead. Granular IAM policies within a
+            well-organized account structure provide better security with less complexity.
+
+  - id: vpc_endpoints_ai_services
+    domain: 5
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: AI Governance - VPC Endpoints for AI Services"
+    themes:
+      standard:
+        title: "SECURING AI NETWORK TRAFFIC"
+        narrative: |
+          A defense contractor is building an AI system that processes classified
+          intelligence documents using Amazon SageMaker and Amazon Bedrock. The company's
+          security requirements mandate that no data traffic related to AI workloads can
+          traverse the public internet. All communication between the company's application
+          infrastructure and AWS AI services must remain within the AWS network.
+
+          The current architecture uses standard API calls to SageMaker and Bedrock
+          endpoints, which route traffic over the internet even though it is encrypted with
+          TLS. The security team has flagged this as non-compliant because the traffic
+          paths cross public network infrastructure, which is unacceptable for classified
+          data regardless of encryption.
+
+          The network security architect needs to redesign the architecture so that all
+          traffic between the company's VPC and AWS AI services stays entirely within the
+          AWS network. She is evaluating AWS networking features that can create private
+          connections between VPCs and AWS services without using the public internet.
+
+          Which AWS networking feature enables private connectivity between a VPC and AWS
+          AI services without traffic traversing the public internet?
+        choices:
+          - text: "AWS Direct Connect, which provides a dedicated physical network connection from the company's on-premises data center to AWS, bypassing the public internet for all traffic."
+          - text: "AWS PrivateLink with NAT Gateway, which translates private IP addresses to public addresses but routes traffic through a dedicated AWS-managed path that avoids the general public internet."
+          - text: "VPC endpoints powered by AWS PrivateLink, which create private connections between the VPC and supported AWS services like SageMaker and Bedrock, keeping all traffic within the AWS network without requiring internet gateways, NAT devices, or public IP addresses."
+          - text: "Security groups and network ACLs configured to block all outbound internet traffic except to specific AWS service IP addresses, ensuring that only AI service traffic is allowed."
+        success_text: |
+          Correct! VPC endpoints powered by AWS PrivateLink create private connections
+          between your VPC and supported AWS services. Interface VPC endpoints create
+          elastic network interfaces within your VPC subnets with private IP addresses that
+          serve as entry points for traffic to AWS services. All traffic between your VPC
+          and the AI service stays entirely within the AWS network and never traverses the
+          public internet. Both Amazon SageMaker and Amazon Bedrock support VPC endpoints.
+          This eliminates the need for internet gateways, NAT devices, or public IP
+          addresses for AI service communication. VPC endpoint policies can further restrict
+          which specific API actions are allowed through the endpoint, adding another layer
+          of access control. For classified workloads, this is a critical security
+          requirement.
+        failure_texts:
+          0: |
+            That is incorrect. AWS Direct Connect provides a dedicated connection from
+            on-premises to AWS, which is useful but does not address the specific need for
+            private connectivity between a VPC and AWS AI services within the AWS network.
+            VPC endpoints provide the private, within-AWS connectivity to services like
+            SageMaker and Bedrock. Direct Connect and VPC endpoints can be used together
+            for end-to-end private connectivity from on-premises through to AWS services.
+          1: |
+            That is incorrect. NAT Gateways translate private IP addresses to public ones
+            for internet-bound traffic. Traffic through a NAT Gateway still traverses the
+            public internet, which violates the requirement. VPC endpoints powered by AWS
+            PrivateLink create truly private connections that keep all traffic within the
+            AWS network without any public internet exposure.
+          3: |
+            That is incorrect. Security groups and NACLs filter traffic but do not change
+            the network path. Even when filtering to specific AWS IP addresses, the traffic
+            still routes over the public internet. VPC endpoints fundamentally change the
+            network path by creating private connections within the AWS network, which is
+            the only way to ensure traffic never traverses the public internet.
+
+  - id: model_governance_versioning
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: AI Governance - Model Governance and Versioning"
+    themes:
+      standard:
+        title: "TRACKING MODEL LINEAGE"
+        narrative: |
+          A pharmaceutical company uses ML models for drug interaction prediction, and
+          regulatory agencies require that any model used in clinical decision support be
+          fully traceable. The company must be able to demonstrate exactly which data was
+          used to train each model version, what hyperparameters were used, what evaluation
+          results were achieved, who approved the model for deployment, and when each
+          version was deployed and retired.
+
+          Currently, the data science team manages models informally. Data scientists
+          train models on their notebooks, share model files through email or shared
+          drives, and deploy them manually. There is no systematic way to track which
+          model version is running in production or to roll back to a previous version
+          if issues are discovered. The company recently had an incident where a data
+          scientist accidentally deployed an experimental model to production, causing
+          incorrect drug interaction warnings for several hours.
+
+          The VP of Data Science has mandated the implementation of a formal model
+          governance framework using AWS services. The framework must ensure complete
+          model traceability, version control, approval workflows, and audit trails.
+
+          Which approach implements comprehensive model governance on AWS?
+        choices:
+          - text: "Use Amazon SageMaker Model Registry to catalog model versions with metadata including training data references, metrics, and approval status. Combine with SageMaker Pipelines for automated training workflows, Model Cards for documentation, and CloudTrail for audit logging, creating a complete governance chain from data to deployment."
+          - text: "Store all model files in an S3 bucket with versioning enabled and use folder naming conventions to track model versions, relying on S3 access logs for audit trails."
+          - text: "Use a Git repository to version control model code and configuration files, with pull request reviews serving as the approval workflow for model deployments."
+          - text: "Implement a manual spreadsheet tracking system where data scientists record model details, training parameters, and deployment dates, with managers reviewing entries weekly."
+        success_text: |
+          Correct! Amazon SageMaker Model Registry provides a centralized catalog for
+          managing model versions throughout their lifecycle. Each registered model version
+          captures metadata including the training job that produced it, evaluation metrics,
+          training data references, and approval status. Combined with SageMaker Pipelines
+          for automated, reproducible training workflows, Model Cards for standardized
+          documentation, and CloudTrail for comprehensive audit logging of all API
+          operations, this creates an end-to-end governance chain. The Model Registry
+          supports approval workflows where models must be explicitly approved before
+          deployment, preventing accidental production deployments. Version management
+          enables easy rollback if issues are discovered. This comprehensive approach
+          satisfies regulatory requirements for traceability and is a key governance
+          concept for the AIF-C01 exam.
+        failure_texts:
+          1: |
+            That is incorrect. While S3 versioning preserves file versions, it does not
+            provide the model-specific governance features needed. S3 alone cannot track
+            training metadata, evaluation metrics, approval workflows, or model lineage.
+            Amazon SageMaker Model Registry is purpose-built for ML governance, providing
+            version cataloging, metadata tracking, approval workflows, and integration
+            with the broader SageMaker ecosystem.
+          2: |
+            That is incorrect. While Git version control is valuable for model code, it
+            does not adequately handle model artifacts, which can be gigabytes in size.
+            Git also lacks model-specific metadata tracking, evaluation metric recording,
+            and deployment management. SageMaker Model Registry is designed specifically
+            for ML model governance, capturing the full model lifecycle from training
+            through deployment with proper metadata and approval workflows.
+          3: |
+            That is incorrect. Manual spreadsheet tracking is error-prone, not scalable,
+            and does not provide the automated audit trails and enforceable approval
+            workflows required for regulatory compliance. SageMaker Model Registry
+            provides automated, system-enforced governance with complete audit trails,
+            ensuring that models cannot bypass approval workflows and all actions are
+            automatically logged.
+
+  - id: compliance_frameworks_ai
+    domain: 5
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: AI Governance - Compliance Frameworks"
+    themes:
+      standard:
+        title: "MEETING COMPLIANCE REQUIREMENTS FOR AI"
+        narrative: |
+          A healthcare company building AI applications on AWS must comply with multiple
+          regulatory frameworks. Their AI systems process patient data subject to HIPAA,
+          their European operations fall under GDPR, and their financial processing
+          subsidiary must meet SOC 2 requirements. The compliance officer needs to
+          understand how AWS AI services support compliance with these frameworks and what
+          the company must do on their own.
+
+          The compliance team has received conflicting advice. One consultant claims that
+          using AWS automatically makes the company compliant with all frameworks. Another
+          consultant warns that AWS compliance certifications do not transfer to the
+          customer's applications. The compliance officer needs an accurate understanding
+          of how AWS compliance certifications relate to customer compliance obligations.
+
+          The team also needs to understand what additional compliance documentation and
+          evidence they need to maintain for their AI workloads specifically. AI-specific
+          compliance considerations include training data governance, model validation
+          documentation, and algorithmic impact assessments.
+
+          How do AWS compliance certifications relate to customer compliance for AI
+          workloads?
+        choices:
+          - text: "Using AWS services that are certified for HIPAA, SOC 2, and GDPR automatically makes the customer's AI applications compliant with those frameworks without any additional customer effort."
+          - text: "AWS compliance certifications cover the infrastructure and managed service layers, providing a compliant foundation. Customers must build their own compliance on top of this foundation by implementing proper data governance, access controls, encryption, audit trails, and AI-specific documentation such as model validation records and algorithmic impact assessments."
+          - text: "AWS compliance certifications are irrelevant to customer compliance. Customers must independently certify their entire stack including the AWS infrastructure layer for every compliance framework."
+          - text: "Compliance frameworks like HIPAA, SOC 2, and GDPR do not apply to AI workloads because AI was not contemplated when these regulations were created."
+        success_text: |
+          Correct! AWS compliance certifications establish a compliant foundation at the
+          infrastructure and managed service level, but customers must build their own
+          compliance on top. AWS maintains SOC 2 reports, HIPAA eligibility for covered
+          services, and GDPR compliance for its infrastructure. However, customers are
+          responsible for implementing compliant configurations, data governance, access
+          controls, and encryption in their workloads. For AI specifically, customers must
+          maintain additional documentation including training data provenance records,
+          model validation documentation, bias testing results, algorithmic impact
+          assessments, and data processing records for GDPR. AWS Artifact provides access
+          to AWS compliance reports, and services like CloudTrail, Config, and SageMaker
+          Model Cards support customer compliance evidence collection.
+        failure_texts:
+          0: |
+            That is incorrect. AWS compliance certifications do not automatically transfer
+            to customer applications. They establish a compliant infrastructure foundation,
+            but customers must implement their own compliance measures including proper
+            data governance, access controls, encryption, monitoring, and AI-specific
+            documentation. Simply using a certified AWS service does not make an
+            application compliant.
+          2: |
+            That is incorrect. AWS compliance certifications are highly relevant to
+            customer compliance. They cover the infrastructure layer, which customers can
+            inherit rather than having to certify independently. This inheritance model
+            reduces the customer's compliance scope significantly. Customers build on this
+            foundation rather than certifying the entire stack from scratch.
+          3: |
+            That is incorrect. Existing compliance frameworks absolutely apply to AI
+            workloads. HIPAA applies to any system processing protected health information,
+            including AI models trained on patient data. GDPR applies to AI systems
+            processing EU personal data, with specific provisions for automated
+            decision-making. SOC 2 security controls apply to any computing system
+            including AI platforms.
+
+  - id: data_privacy_ai_pipelines
+    domain: 5
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: AI Governance - Data Privacy in AI Pipelines"
+    themes:
+      standard:
+        title: "PROTECTING DATA THROUGH THE ML PIPELINE"
+        narrative: |
+          A retail bank is building an ML pipeline on AWS that processes customer financial
+          data through multiple stages: data collection from transaction systems, data
+          preprocessing and feature engineering, model training, model evaluation, and
+          model deployment for real-time inference. Each stage involves different data
+          transformations and different teams accessing the data.
+
+          The data privacy team has identified that customer personally identifiable
+          information flows through every stage of the pipeline. Raw transaction data
+          contains names, account numbers, and addresses. Feature engineering creates
+          derived attributes that, while not directly PII, could be used in combination
+          to re-identify individuals. Model training ingests this data and creates a model
+          that may memorize individual records. The deployed model receives real customer
+          data for inference.
+
+          The chief privacy officer mandates that data privacy protections must be applied
+          at every stage of the pipeline, not just at the data storage level. She wants a
+          privacy-by-design approach where data minimization, access restriction, and
+          privacy-preserving techniques are embedded throughout the entire ML lifecycle.
+
+          Which approach implements comprehensive data privacy across all stages of the ML
+          pipeline?
+        choices:
+          - text: "Encrypt all data in S3 and restrict S3 bucket access, since all pipeline data eventually resides in S3 and protecting it there covers the entire lifecycle."
+          - text: "Anonymize all customer data before it enters the pipeline by removing all PII, ensuring that no stage of the pipeline ever processes identifiable information."
+          - text: "Implement stage-specific privacy controls: data minimization during collection, pseudonymization during preprocessing, access controls scoped to each pipeline stage, differential privacy during training, PII detection in model outputs during inference, and comprehensive audit logging across all stages."
+          - text: "Process all pipeline stages in a single, locked-down SageMaker notebook instance that only the lead data scientist can access, preventing any unauthorized access to data throughout the pipeline."
+        success_text: |
+          Correct! Privacy-by-design for ML pipelines requires stage-specific controls that
+          address the unique privacy risks at each phase. Data minimization during
+          collection ensures only necessary data is ingested. Pseudonymization during
+          preprocessing replaces direct identifiers with tokens while preserving analytical
+          utility. Fine-grained access controls at each stage ensure team members only
+          access data relevant to their role. Differential privacy during training adds
+          mathematical noise to prevent the model from memorizing individual records. PII
+          detection during inference catches any personal information that might appear in
+          model outputs. Comprehensive audit logging across all stages provides a complete
+          trail for compliance verification. This layered approach protects privacy
+          throughout the entire ML lifecycle and satisfies regulatory requirements like
+          GDPR's data protection by design principle.
+        failure_texts:
+          0: |
+            That is incorrect. Encrypting data in S3 only protects data at rest in storage.
+            It does not address privacy during processing, where data is decrypted and
+            handled by various services and teams. Privacy must be protected throughout
+            the active pipeline including during preprocessing, training, and inference,
+            not just during storage. Stage-specific controls are needed at every phase.
+          1: |
+            That is incorrect. Complete anonymization before the pipeline sounds ideal but
+            is often impractical. Truly anonymizing data while preserving its analytical
+            utility is extremely difficult, especially for ML training where statistical
+            relationships must be preserved. Additionally, research has shown that
+            supposedly anonymized data can often be re-identified through combinations of
+            attributes. A more realistic approach uses stage-specific controls including
+            pseudonymization, access controls, and differential privacy.
+          3: |
+            That is incorrect. Restricting all processing to a single notebook instance
+            does not scale and creates a single point of failure. It also does not address
+            pipeline-specific privacy needs like data minimization, differential privacy
+            during training, or PII detection in model outputs. A comprehensive approach
+            requires stage-specific privacy controls embedded throughout the pipeline,
+            not just physical access restriction.
+
+  - id: model_monitoring_drift
+    domain: 5
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: AI Governance - Model Monitoring and Drift Detection"
+    themes:
+      standard:
+        title: "WHEN MODELS GO STALE"
+        narrative: |
+          An e-commerce company deployed a product recommendation model six months ago. At
+          launch, the model achieved a 12 percent click-through rate on recommendations,
+          significantly above the 8 percent baseline. However, the team has noticed that
+          recommendation performance has been declining steadily over the past two months.
+          The click-through rate has dropped to 9.5 percent and continues to fall.
+
+          The data science team investigates and discovers several factors that may have
+          contributed to the decline. Consumer preferences have shifted due to seasonal
+          changes and emerging trends. The product catalog has been updated with 5,000 new
+          items that the model has never seen. The demographic composition of the user base
+          has changed as the company expanded to new markets. And a competitor launched a
+          popular alternative that has changed shopping patterns.
+
+          The team realizes they had no monitoring in place to detect these changes as they
+          occurred. The declining performance was only noticed when business metrics
+          deteriorated enough to trigger manual investigation. The VP of Data Science
+          demands that the team implement proactive monitoring to detect model performance
+          issues before they significantly impact business outcomes.
+
+          What monitoring strategy should the team implement to detect and respond to model
+          performance degradation?
+        choices:
+          - text: "Monitor only the model's prediction latency and error rates, since technical metrics are the primary indicators of model health and business metrics are separate concerns."
+          - text: "Retrain the model on a fixed monthly schedule regardless of whether performance has degraded, which ensures the model always stays fresh without the complexity of monitoring."
+          - text: "Monitor the model's accuracy on the original test set weekly, since a decline in test set accuracy is the most reliable indicator that the model needs retraining."
+          - text: "Implement comprehensive monitoring including data drift detection to identify changes in input data distributions, model quality metrics tracking against real outcomes, prediction distribution monitoring to catch shifts in model behavior, and automated alerting with defined thresholds that trigger investigation or retraining workflows."
+        success_text: |
+          Correct! Comprehensive model monitoring requires tracking multiple dimensions.
+          Data drift detection identifies when the statistical distribution of input
+          features changes, which is an early warning signal that model assumptions may
+          no longer hold. Model quality metrics tracked against real outcomes measure
+          actual performance degradation. Prediction distribution monitoring catches shifts
+          in the model's output patterns that may indicate problems even before outcome
+          data is available. Automated alerting with defined thresholds enables proactive
+          response before significant business impact occurs. Amazon SageMaker Model
+          Monitor provides built-in capabilities for data drift detection, model quality
+          monitoring, bias drift monitoring, and feature attribution drift monitoring. The
+          AIF-C01 exam emphasizes that model monitoring is a critical component of the ML
+          lifecycle, not an optional add-on.
+        failure_texts:
+          0: |
+            That is incorrect. Technical metrics like latency and error rates measure
+            operational health but do not detect model quality degradation. A model can
+            have perfect latency and zero errors while producing increasingly irrelevant
+            recommendations. Comprehensive monitoring must include data drift detection,
+            model quality metrics against real outcomes, and prediction distribution
+            analysis to detect meaningful performance degradation.
+          1: |
+            That is incorrect. Fixed-schedule retraining is wasteful when the model is
+            still performing well and insufficient when rapid changes occur between
+            retraining cycles. Monitoring-driven retraining is more efficient because it
+            triggers retraining only when needed. Additionally, retraining without
+            understanding what changed can lead to repeated issues. Proper monitoring
+            identifies what is driving degradation.
+          2: |
+            That is incorrect. Monitoring accuracy on the original test set does not
+            detect real-world performance changes. The original test set represents
+            historical conditions, not current ones. If the test set does not reflect
+            current data distributions, it cannot detect drift. Effective monitoring
+            requires tracking performance against real incoming data and outcomes, not
+            static test sets.
+
+  - id: audit_logging_cloudtrail
+    domain: 5
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: AI Governance - Audit Logging (CloudTrail)"
+    themes:
+      standard:
+        title: "TRACKING AI OPERATIONS"
+        narrative: |
+          A financial services company has completed a regulatory audit of their AI systems
+          and received critical findings. The auditors noted that the company cannot answer
+          basic governance questions: who accessed the production SageMaker endpoint last
+          week, when was the current model version deployed, who invoked the Bedrock API to
+          generate customer communications, and whether any unauthorized users attempted to
+          access AI resources.
+
+          The audit findings require the company to implement comprehensive logging of all
+          AI-related operations within 90 days. The compliance team needs visibility into
+          every API call made to SageMaker and Bedrock, including who made the call, what
+          action was performed, what resources were affected, and when it occurred. This
+          audit trail must be tamper-proof and retained for at least seven years to satisfy
+          regulatory requirements.
+
+          The security architect is designing the logging architecture and evaluating AWS
+          services that can capture, store, and analyze audit trails for AI operations.
+          She needs a solution that automatically captures all API activity without requiring
+          changes to the AI applications themselves.
+
+          Which AWS service provides comprehensive audit logging for AI service operations?
+        choices:
+          - text: "AWS CloudTrail, which automatically records all API calls made to AWS services including SageMaker and Bedrock, capturing the identity of the caller, the action performed, the resources affected, the timestamp, and the source IP address. CloudTrail logs can be stored in S3 with integrity validation and retention policies."
+          - text: "Amazon CloudWatch Logs, which captures application-level logs from SageMaker training jobs and inference endpoints, providing detailed visibility into model behavior and prediction outputs."
+          - text: "AWS Config, which continuously monitors and records AWS resource configurations and changes, providing a timeline of how AI infrastructure has been modified over time."
+          - text: "Amazon S3 access logs, which record all requests made to S3 buckets containing training data and model artifacts, providing a complete audit trail of data access."
+        success_text: |
+          Correct! AWS CloudTrail is the primary service for API-level audit logging across
+          all AWS services, including SageMaker and Bedrock. CloudTrail automatically
+          records every API call with comprehensive metadata: the IAM identity that made
+          the call, the specific action performed, the affected resources, the timestamp,
+          the source IP address, and request parameters. For AI governance, this means you
+          can track who deployed models, who invoked inference endpoints, who accessed
+          Bedrock foundation models, and who modified any AI resources. CloudTrail logs
+          can be stored in S3 with log file integrity validation to ensure tamper-proof
+          audit trails. S3 lifecycle policies can enforce the seven-year retention
+          requirement. CloudTrail integrates with CloudWatch and Athena for alerting and
+          analysis. Understanding CloudTrail's role in AI governance is essential for the
+          AIF-C01 exam.
+        failure_texts:
+          1: |
+            That is incorrect. CloudWatch Logs captures application-level logs like
+            training job output and inference errors, but it does not provide the
+            comprehensive API-level audit trail required by regulators. CloudWatch Logs
+            does not automatically capture who made API calls or what actions were
+            performed. AWS CloudTrail is the service that provides complete API audit
+            logging including caller identity, actions, resources, and timestamps.
+          2: |
+            That is incorrect. AWS Config tracks resource configuration changes, which
+            is useful for understanding how infrastructure evolves but does not provide
+            API-level audit logging. Config can show that a SageMaker endpoint
+            configuration changed, but not who made the API call to change it or what
+            other API calls were made. CloudTrail provides the comprehensive API audit
+            trail needed for regulatory compliance.
+          3: |
+            That is incorrect. S3 access logs only cover requests to S3 buckets, not API
+            calls to SageMaker, Bedrock, or other AI services. The company needs audit
+            logging across all AI service operations including model deployment, endpoint
+            invocations, and Bedrock API calls. AWS CloudTrail provides this comprehensive
+            coverage automatically for all AWS services.
+
+  - id: securing_ai_endpoints
+    domain: 5
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 5: AI Governance - Securing AI Endpoints"
+    themes:
+      standard:
+        title: "PROTECTING PRODUCTION AI ENDPOINTS"
+        narrative: |
+          A SaaS company has deployed a customer-facing AI feature powered by Amazon
+          SageMaker real-time inference endpoints. The endpoints process sensitive customer
+          data and generate personalized recommendations. After a recent security assessment,
+          the team identified several vulnerabilities: the endpoints are publicly accessible
+          without authentication, there is no rate limiting to prevent abuse, the endpoints
+          accept any payload without input validation, and there is no monitoring for
+          adversarial inputs designed to manipulate model behavior.
+
+          The security team is concerned about multiple attack vectors. An attacker could
+          send malicious inputs designed to trigger unintended model behavior. High-volume
+          automated requests could overwhelm the endpoint, causing denial of service for
+          legitimate users. Without authentication, anyone with the endpoint URL could
+          access the service and extract proprietary model behavior through repeated
+          queries.
+
+          The VP of Engineering mandates that all production AI endpoints must be hardened
+          before any new customer-facing AI features are launched. The team needs a
+          comprehensive approach to securing their inference endpoints.
+
+          Which security strategy most comprehensively protects production AI inference
+          endpoints?
+        choices:
+          - text: "Deploy the endpoints behind a web application firewall (WAF) to filter malicious requests, which addresses all endpoint security concerns through traffic inspection."
+          - text: "Implement a defense-in-depth strategy including API authentication and authorization with IAM or API keys, rate limiting and throttling through API Gateway, input validation to reject malformed or suspicious payloads, VPC deployment to restrict network access, endpoint monitoring with CloudWatch alerts, and logging all requests through CloudTrail."
+          - text: "Rotate the endpoint URLs daily so that attackers cannot maintain persistent access, combined with obfuscating the API documentation to prevent unauthorized discovery."
+          - text: "Deploy the endpoints in a private subnet with no internet access, requiring all users to connect through a VPN, which prevents all unauthorized access."
+        success_text: |
+          Correct! Securing production AI endpoints requires a defense-in-depth strategy
+          with multiple layers of protection. API authentication using IAM, API keys, or
+          Cognito ensures only authorized clients can access the endpoint. Rate limiting
+          through Amazon API Gateway prevents abuse and denial of service. Input validation
+          rejects malformed payloads that could trigger unexpected model behavior. VPC
+          deployment restricts network-level access. CloudWatch monitoring with alerts
+          detects anomalous patterns like sudden traffic spikes or unusual query patterns.
+          CloudTrail logging provides a complete audit trail of all endpoint access. No
+          single measure is sufficient on its own. This layered approach protects against
+          unauthorized access, abuse, adversarial inputs, and enables rapid incident
+          detection and response. Endpoint security is a critical governance topic for
+          the AIF-C01 exam.
+        failure_texts:
+          0: |
+            That is incorrect. While a WAF is a valuable layer of defense for filtering
+            malicious web traffic, it does not address all endpoint security concerns by
+            itself. A WAF does not provide authentication, API-level rate limiting, input
+            validation specific to model inputs, or comprehensive audit logging. A
+            defense-in-depth strategy combining multiple security layers is required for
+            comprehensive endpoint protection.
+          2: |
+            That is incorrect. Security through obscurity, such as rotating URLs and
+            hiding documentation, is not a valid security strategy. Attackers can discover
+            endpoints through traffic analysis, error messages, or other means. Legitimate
+            security requires authentication, authorization, rate limiting, input
+            validation, network controls, monitoring, and logging. These measures provide
+            actual security regardless of whether the endpoint URL is known.
+          3: |
+            That is incorrect. While VPN access is a strong network-level control,
+            requiring all users to VPN in creates significant friction for customer-facing
+            applications and does not scale for SaaS products. Additionally, VPN access
+            alone does not provide API-level authentication, rate limiting, input
+            validation, or monitoring. A comprehensive strategy combines network controls
+            with application-level security measures.
+

@@ -1,0 +1,149 @@
+1:
+  standard:
+    narrator: "AI INSTRUCTOR"
+    introduction: |
+      Welcome, Candidate, to the Microsoft AI-900: Azure AI Fundamentals certification
+      training program. This foundational certification validates your understanding of
+      artificial intelligence and machine learning concepts, and how they are implemented
+      through Microsoft Azure services.
+
+      The AI-900 exam is designed for anyone interested in demonstrating knowledge of AI,
+      whether you are a technical professional, a business stakeholder, or a student
+      beginning your journey into artificial intelligence. There are no prerequisites for
+      this exam -- you do not need programming experience or prior Azure knowledge. This
+      makes it an excellent starting point for anyone looking to understand how AI can
+      transform organizations and industries.
+
+      After earning your AI-900 certification, you may choose to pursue more advanced
+      credentials such as the AI-102 Azure AI Engineer Associate, which focuses on
+      designing and implementing AI solutions using Azure AI services, or the DP-100
+      Azure Data Scientist Associate, which covers designing and creating machine learning
+      models on Azure. Both of these certifications build upon the foundational concepts
+      you will learn here.
+
+      We begin with Domain 1: AI Workloads and Considerations. In this domain, you will
+      explore the fundamental differences between artificial intelligence, machine learning,
+      and deep learning. You will examine common AI workloads including computer vision,
+      natural language processing, document intelligence, knowledge mining, and generative AI.
+      Critically, you will also study the six principles of responsible AI that Microsoft
+      champions: fairness, reliability and safety, privacy and security, inclusiveness,
+      transparency, and accountability. Understanding these principles is essential, as they
+      appear frequently on the exam and guide how AI should be developed and deployed in the
+      real world. Finally, you will gain an overview of the Azure AI services ecosystem and
+      how these services map to different AI workloads.
+
+      Let us begin your journey into the world of Azure AI.
+
+2:
+  standard:
+    narrator: "AI INSTRUCTOR"
+    introduction: |
+      Welcome to Domain 2: Machine Learning on Azure. Machine learning is at the heart
+      of most modern AI solutions, and this domain will build your understanding of how
+      ML models are created, trained, and deployed using Azure services.
+
+      You will start by learning the three fundamental approaches to machine learning:
+      supervised learning, where models learn from labeled data; unsupervised learning,
+      where models discover hidden patterns in unlabeled data; and reinforcement learning,
+      where agents learn through trial and error with rewards. Within supervised learning,
+      you will distinguish between regression tasks that predict numeric values and
+      classification tasks that predict categories. For unsupervised learning, you will
+      focus on clustering algorithms that group similar data points together.
+
+      You will also explore essential ML concepts such as features and labels, the
+      importance of splitting data into training, validation, and test sets, and how to
+      evaluate model performance using metrics like accuracy, precision, recall, F1 score,
+      mean absolute error, and root mean squared error.
+
+      On the Azure side, you will learn about the Azure Machine Learning workspace,
+      automated ML that simplifies model selection and hyperparameter tuning, and the
+      Azure ML designer that provides a visual drag-and-drop interface for building
+      ML pipelines. These tools make machine learning accessible to both data scientists
+      and citizen developers alike.
+
+      Prepare to think like a data scientist.
+
+3:
+  standard:
+    narrator: "AI INSTRUCTOR"
+    introduction: |
+      Welcome to Domain 3: Computer Vision on Azure. Computer vision enables machines
+      to interpret and understand the visual world, and Azure provides a rich set of
+      services to implement these capabilities without requiring deep expertise in
+      neural networks or image processing.
+
+      In this domain, you will explore the Azure AI Vision service, which offers
+      powerful image analysis capabilities including describing images, detecting objects,
+      reading text, and analyzing spatial relationships. You will learn about Custom Vision,
+      which allows you to build your own image classification and object detection models
+      tailored to specific use cases -- distinguishing between these two tasks is a key
+      exam topic.
+
+      You will also study facial analysis capabilities, including face detection, facial
+      recognition, and emotion detection, while understanding the ethical guidelines and
+      access restrictions Microsoft has put in place for these sensitive features. Optical
+      character recognition is another important topic, enabling you to extract printed
+      and handwritten text from images and documents.
+
+      Finally, you will learn about Azure AI Video Indexer, which can extract insights
+      from video content including spoken words, faces, topics, sentiments, and visual
+      scenes. Together, these services form a comprehensive toolkit for building
+      vision-powered applications on Azure.
+
+      Open your eyes to what AI can see.
+
+4:
+  standard:
+    narrator: "AI INSTRUCTOR"
+    introduction: |
+      Welcome to Domain 4: Natural Language Processing on Azure. NLP is the branch of
+      AI that enables machines to understand, interpret, and generate human language.
+      Azure offers a suite of services that make it possible to build powerful
+      language-aware applications.
+
+      You will begin with the Azure AI Language service, which provides capabilities
+      such as key phrase extraction, named entity recognition, sentiment analysis, and
+      language detection. These features allow applications to derive meaning and
+      context from unstructured text data at scale.
+
+      Conversational language understanding is a critical topic in this domain. You will
+      learn how to define intents, utterances, and entities to build models that
+      understand user requests and power conversational interfaces. The Azure AI
+      Translator service enables real-time text translation across dozens of languages,
+      while the Azure AI Speech service provides speech-to-text, text-to-speech, and
+      speech translation capabilities.
+
+      You will also explore the Azure Bot Service, which provides the framework for
+      building intelligent bots that can interact with users through multiple channels
+      including web chat, Microsoft Teams, and other messaging platforms. Understanding
+      how these NLP services work together to create end-to-end conversational AI
+      solutions is essential for the exam.
+
+      Let us teach machines to understand the words we speak.
+
+5:
+  standard:
+    narrator: "AI INSTRUCTOR"
+    introduction: |
+      Welcome to Domain 5: Generative AI on Azure. This is one of the most rapidly
+      evolving areas of artificial intelligence, and Microsoft has positioned Azure at
+      the forefront with the Azure OpenAI Service.
+
+      You will begin by understanding what large language models are and how they differ
+      from traditional ML models. The Azure OpenAI Service provides access to powerful
+      models including GPT for text generation and conversation, DALL-E for image
+      generation from text descriptions, and embedding models for converting text into
+      numerical representations that capture semantic meaning.
+
+      Prompt engineering is a crucial skill covered in this domain. You will learn how
+      to craft effective prompts using system messages, user messages, and assistant
+      messages. Techniques such as few-shot learning, adjusting temperature and top_p
+      parameters, and structuring conversations for optimal results will all be explored.
+
+      Responsible generative AI is equally important. You will study the content filtering
+      mechanisms built into Azure OpenAI Service, the concept of grounding AI responses
+      in factual data, and Retrieval-Augmented Generation which combines language models
+      with external knowledge sources. You will also learn about Microsoft Copilot
+      concepts and how generative AI is being integrated across the Microsoft ecosystem.
+
+      Step into the future of AI-powered creation and innovation.

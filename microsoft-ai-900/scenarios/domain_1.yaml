@@ -1,0 +1,813 @@
+domain: 1
+domain_name: "AI Workloads and Considerations"
+
+scenarios:
+  - id: ai_vs_ml_vs_deep_learning
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI Concepts - AI vs ML vs Deep Learning"
+    themes:
+      standard:
+        title: "UNDERSTANDING THE AI HIERARCHY"
+        narrative: |
+          You have just been hired as a technology consultant at a mid-sized manufacturing
+          company called Precision Parts Inc. The CTO has called a meeting with the executive
+          team to discuss modernizing their quality inspection process. Currently, human
+          inspectors visually check each component on the assembly line for defects, but the
+          company wants to explore automation.
+
+          During the meeting, the CTO says that they want to implement artificial intelligence
+          to detect product defects from camera images. The VP of Engineering asks whether they
+          need AI, machine learning, or deep learning for this task. Several executives seem
+          confused about the differences between these terms and are using them interchangeably.
+
+          The CTO turns to you and asks you to clarify the relationship between these three
+          concepts so the team can have a more productive conversation. She wants to know which
+          statement best describes how AI, machine learning, and deep learning relate to each
+          other.
+
+          Which of the following most accurately describes the relationship between artificial
+          intelligence, machine learning, and deep learning?
+        choices:
+          - text: "AI, ML, and deep learning are three separate and independent fields of computer science that do not overlap."
+          - text: "Deep learning is the broadest category, which contains machine learning, which in turn contains AI as a subset."
+          - text: "AI is the broadest concept encompassing all intelligent systems, ML is a subset of AI that learns from data, and deep learning is a subset of ML that uses neural networks with multiple layers."
+          - text: "Machine learning is the broadest field, AI is a marketing term for ML products, and deep learning refers to any ML model with high accuracy."
+        success_text: |
+          Excellent work! You correctly identified the hierarchical relationship between AI,
+          ML, and deep learning. Artificial intelligence is the broadest concept, referring to
+          any system that can perform tasks that typically require human intelligence. Machine
+          learning is a subset of AI where systems learn patterns from data rather than being
+          explicitly programmed. Deep learning is a further subset of ML that uses artificial
+          neural networks with multiple hidden layers to learn complex patterns.
+
+          For the AI-900 exam, understanding this hierarchy is foundational. Microsoft
+          frequently tests whether candidates can distinguish between these three levels. In
+          the case of Precision Parts Inc., their image-based defect detection system would
+          likely use deep learning, specifically convolutional neural networks, which excel at
+          analyzing visual data.
+        failure_texts:
+          0: |
+            That is incorrect. AI, ML, and deep learning are not separate, independent fields.
+            They have a clear hierarchical relationship where each is a subset of the one above
+            it. AI is the broadest concept, ML is a subset of AI, and deep learning is a subset
+            of ML. Understanding this nested relationship is critical for the AI-900 exam.
+          1: |
+            That is incorrect. You have the hierarchy inverted. AI is actually the broadest
+            category, not deep learning. Deep learning is the most specialized subset, focusing
+            on neural networks with multiple layers. The correct order from broadest to most
+            specific is: AI, then machine learning, then deep learning.
+          3: |
+            That is incorrect. Machine learning is not the broadest field, and AI is certainly
+            not just a marketing term. AI is the overarching discipline that encompasses all
+            approaches to creating intelligent systems. Machine learning is one approach within
+            AI, and deep learning is a specialized technique within ML using multi-layered
+            neural networks, not simply any model with high accuracy.
+
+  - id: common_ai_workload_computer_vision
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI Workloads - Computer Vision"
+    themes:
+      standard:
+        title: "IDENTIFYING THE RIGHT AI WORKLOAD"
+        narrative: |
+          You are an AI solutions architect at a consulting firm that specializes in helping
+          retail companies adopt Azure AI services. A large grocery chain called FreshMart has
+          approached your firm with a challenge. They want to reduce theft and improve inventory
+          management in their stores.
+
+          FreshMart's plan involves installing cameras throughout the store that can detect when
+          products are removed from shelves, identify which products are running low on stock,
+          and monitor customer traffic patterns throughout the day. The system should analyze
+          video feeds in real time and alert store managers when shelves need restocking or when
+          unusual activity is detected.
+
+          The project manager asks you to categorize this project according to the standard AI
+          workload types recognized in Azure AI. She needs to present this classification to the
+          stakeholders so they understand which Azure AI service categories will be involved.
+
+          Based on the requirements described, which primary AI workload category does this
+          project fall under?
+        choices:
+          - text: "Natural language processing, because the system needs to understand manager alerts and communicate in human language."
+          - text: "Computer vision, because the system needs to analyze visual data from cameras to detect objects, track inventory, and monitor activity."
+          - text: "Knowledge mining, because the system needs to extract insights from the large volumes of data collected by the cameras."
+          - text: "Generative AI, because the system needs to generate alerts and reports based on the visual data it processes."
+        success_text: |
+          Correct! This is fundamentally a computer vision workload. Computer vision is the AI
+          workload category that deals with interpreting and understanding visual information
+          from the world, including images and video streams. FreshMart's requirements involve
+          analyzing camera feeds to detect objects on shelves, recognize products, track
+          inventory levels, and monitor spatial movement patterns.
+
+          On the AI-900 exam, you need to be able to identify which AI workload category applies
+          to a given scenario. Computer vision workloads typically involve image classification,
+          object detection, spatial analysis, and video analysis. Azure services like Azure AI
+          Vision and Custom Vision are designed specifically for these tasks. While the system
+          may generate alerts, the core AI capability being leveraged is visual analysis.
+        failure_texts:
+          0: |
+            That is incorrect. While the system may send text-based alerts to managers, the
+            primary AI capability being used is not language processing. The core challenge is
+            analyzing visual data from cameras to detect products, monitor shelves, and track
+            movement. This makes it a computer vision workload, not an NLP workload. NLP would
+            be the primary category if the system were focused on understanding or generating
+            human language.
+          2: |
+            That is incorrect. Knowledge mining involves extracting insights from large volumes
+            of unstructured content such as documents, images, and other data sources. While the
+            system does collect data, its primary function is real-time visual analysis of camera
+            feeds to detect objects and monitor activity. This is a computer vision workload.
+            Knowledge mining would be more relevant for searching across document repositories.
+          3: |
+            That is incorrect. Generative AI refers to AI systems that create new content such
+            as text, images, or code. While the system generates alerts, the core AI workload
+            is analyzing visual data from cameras. The system is interpreting existing visual
+            information, not generating new content. This makes it a computer vision workload.
+
+  - id: responsible_ai_fairness
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Responsible AI - Fairness"
+    themes:
+      standard:
+        title: "THE FAIRNESS IMPERATIVE"
+        narrative: |
+          You are a data scientist at a large financial services company called Meridian Bank.
+          The bank has developed an AI-powered loan approval system that evaluates applications
+          and recommends whether to approve or deny each loan request. The system was trained
+          on ten years of historical loan decision data.
+
+          After deploying the system, an internal audit reveals a concerning pattern. The AI
+          model is consistently recommending denial for loan applications from certain zip codes
+          at a significantly higher rate than others, even when applicants have similar credit
+          scores and income levels. Further investigation reveals that the historical training
+          data reflected past human biases in lending decisions, and the model has learned and
+          is now perpetuating those biases.
+
+          Your manager asks you to identify which principle of Microsoft's responsible AI
+          framework is most directly being violated by this AI system's behavior, so the team
+          can take corrective action aligned with Microsoft's guidelines.
+
+          Which responsible AI principle is most directly at issue in this scenario?
+        choices:
+          - text: "Fairness, because the AI system is producing results that disproportionately impact certain groups based on geographic location, reflecting historical bias in the training data."
+          - text: "Transparency, because the bank did not disclose to applicants that an AI system was making recommendations about their loan applications."
+          - text: "Privacy and security, because the system is using personal financial data and zip code information to make decisions about loan applicants."
+          - text: "Accountability, because no human is reviewing the AI system's recommendations before final loan decisions are made."
+        success_text: |
+          Correct! Fairness is the responsible AI principle most directly at issue here. The
+          fairness principle states that AI systems should treat all people equitably and not
+          impact similarly situated groups of people in different ways. In this scenario, the
+          model is producing biased outcomes based on zip code, which often correlates with
+          demographic characteristics, even when applicants have comparable financial profiles.
+
+          For the AI-900 exam, fairness is one of the most frequently tested responsible AI
+          principles. Key concepts include recognizing that training data can contain historical
+          biases, that models can learn and amplify these biases, and that fairness requires
+          proactive testing across different groups. Tools like Fairlearn can help detect and
+          mitigate bias in ML models. While transparency and accountability may also be relevant,
+          the core issue described is the inequitable treatment of certain groups.
+        failure_texts:
+          1: |
+            That is incorrect. While transparency is indeed a responsible AI principle and
+            disclosing AI involvement in decisions is important, the scenario specifically
+            describes a system producing biased outcomes where certain zip codes are denied at
+            higher rates despite similar qualifications. This is a fairness issue. Transparency
+            would be the primary concern if the focus were on disclosing how decisions are made.
+          2: |
+            That is incorrect. Privacy and security concerns the protection of personal data from
+            unauthorized access or misuse. Using financial data and zip codes to evaluate loan
+            applications is a standard part of lending. The issue here is that the AI produces
+            biased outcomes against certain groups, which is a fairness problem, not a data
+            privacy violation.
+          3: |
+            That is incorrect. While accountability is important and human oversight of AI
+            decisions is a best practice, the core issue described is that the AI model itself
+            produces biased results based on zip code. Even if a human reviewed every
+            recommendation, the underlying fairness problem would persist if the model
+            consistently generates biased suggestions. Fairness is the most directly relevant
+            principle.
+
+  - id: responsible_ai_reliability_safety
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Responsible AI - Reliability and Safety"
+    themes:
+      standard:
+        title: "SAFETY IN CRITICAL SYSTEMS"
+        narrative: |
+          You are a senior engineer at MedTech Solutions, a company developing AI-powered
+          diagnostic tools for hospitals. Your team has built an AI system that analyzes medical
+          imaging scans to detect early signs of certain cancers. The system has shown impressive
+          accuracy rates in initial testing, correctly identifying cancerous tissue in 94 percent
+          of cases during controlled laboratory evaluations.
+
+          However, during a pilot deployment at a regional hospital, the system encounters
+          imaging scans taken with equipment from a manufacturer it was not trained on. The
+          image quality and formatting differ slightly from the training data. The system begins
+          producing inconsistent results, sometimes failing to detect tumors that are clearly
+          visible to radiologists, and other times flagging healthy tissue as potentially
+          cancerous.
+
+          The hospital's chief medical officer is concerned and wants to understand which
+          principle of responsible AI your team should prioritize to address this situation.
+          She needs to frame the remediation plan using Microsoft's responsible AI guidelines.
+
+          Which responsible AI principle most directly applies to ensuring the AI system works
+          correctly and safely across varying real-world conditions?
+        choices:
+          - text: "Inclusiveness, because the system should be designed to work with imaging equipment from all manufacturers to include all hospitals."
+          - text: "Transparency, because the system should clearly explain why it produces different results when processing scans from different equipment."
+          - text: "Fairness, because the system should produce equally accurate results regardless of which hospital or equipment is being used."
+          - text: "Reliability and safety, because the AI system must perform consistently and without causing harm across a range of real-world operating conditions."
+        success_text: |
+          Correct! Reliability and safety is the most directly applicable principle here. This
+          principle states that AI systems must perform reliably, safely, and consistently under
+          a range of conditions, including conditions that were not anticipated during development.
+          A medical diagnostic AI that produces inconsistent or incorrect results when encountering
+          slightly different input conditions poses a direct safety risk to patients.
+
+          For the AI-900 exam, reliability and safety focuses on ensuring that AI systems work
+          as intended across diverse situations, handle edge cases gracefully, and do not cause
+          harm. This includes rigorous testing across varied conditions, implementing fallback
+          mechanisms, and ensuring human oversight in safety-critical applications. While other
+          principles like transparency and inclusiveness may also be relevant, the primary concern
+          in a medical diagnosis context is that the system performs safely and reliably.
+        failure_texts:
+          0: |
+            That is incorrect. Inclusiveness refers to ensuring AI systems are accessible and
+            beneficial to people of all abilities and backgrounds. While supporting multiple
+            equipment manufacturers is important, the core concern here is that the system
+            produces unreliable and potentially dangerous results in real-world conditions. This
+            is a reliability and safety issue, as patient health is directly at risk.
+          1: |
+            That is incorrect. Transparency involves making AI systems understandable so users
+            can comprehend how decisions are made. While explaining the system's reasoning would
+            be valuable, the primary concern is that the system is producing incorrect and
+            potentially harmful diagnostic results. Ensuring the system works correctly and safely
+            across varying conditions is a reliability and safety issue.
+          2: |
+            That is incorrect. Fairness relates to equitable treatment of different groups of
+            people and avoiding discriminatory bias. The issue here is not about treating groups
+            unfairly, but about the system producing unreliable results when encountering
+            different equipment, which poses a direct safety risk. This is fundamentally a
+            reliability and safety concern.
+
+  - id: responsible_ai_transparency
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Responsible AI - Transparency"
+    themes:
+      standard:
+        title: "THE BLACK BOX PROBLEM"
+        narrative: |
+          You are a compliance officer at an insurance company called SecureLife. The company
+          recently deployed an AI system that automatically adjusts insurance premiums for
+          customers based on various risk factors. The system uses a complex deep learning model
+          that considers hundreds of variables to determine premium adjustments.
+
+          Several customers have contacted SecureLife to complain about unexpected increases
+          in their insurance premiums. When customer service representatives try to explain why
+          a particular customer's premium increased, they cannot provide a clear answer because
+          the AI model's decision-making process is opaque. The representatives can only say
+          that the AI system determined the new rate.
+
+          Regulators have also begun asking questions about how premium decisions are made,
+          requiring the company to demonstrate that its automated decision-making processes are
+          explainable and that customers can understand why specific decisions were reached.
+
+          Your executive team asks you to identify which responsible AI principle should guide
+          the remediation effort to address both the customer complaints and regulatory
+          requirements.
+
+          Which responsible AI principle is most relevant to resolving this situation?
+        choices:
+          - text: "Accountability, because someone at the company needs to take responsibility for the AI system's premium decisions."
+          - text: "Transparency, because AI systems should be understandable enough that users and stakeholders can comprehend how decisions are made."
+          - text: "Privacy and security, because the AI system is using personal customer data to calculate insurance premiums without adequate explanation."
+          - text: "Fairness, because the premium increases may be disproportionately affecting certain customer groups."
+        success_text: |
+          Correct! Transparency is the most relevant principle here. Microsoft's transparency
+          principle states that AI systems should be understandable so that people can comprehend
+          how they work, what their limitations are, and how decisions are made. In this scenario,
+          neither customers nor customer service representatives can explain why premiums were
+          adjusted, creating a classic "black box" problem.
+
+          For the AI-900 exam, transparency encompasses two key aspects: interpretability, which
+          is the ability to explain how a model works in human-understandable terms, and
+          explainability, which is the ability to explain why a specific decision was made.
+          Techniques like model interpretability tools, feature importance analysis, and
+          providing human-readable explanations of AI decisions all support transparency. This
+          principle is especially important in regulated industries where decisions must be
+          justifiable and auditable.
+        failure_texts:
+          0: |
+            That is incorrect. While accountability is a valid responsible AI principle and
+            someone should indeed be responsible for AI outcomes, the specific problem described
+            is that no one can explain how or why the AI made its decisions. This is a
+            transparency issue. Accountability focuses on who is responsible, while transparency
+            focuses on understanding how the system works and makes decisions.
+          2: |
+            That is incorrect. Privacy and security concerns the protection of personal data
+            from unauthorized access or breach. The issue here is not about data protection but
+            about the inability to explain the AI's decision-making process. Using customer
+            data to calculate premiums is standard practice in insurance. The problem is that
+            no one can explain the decisions, which is a transparency issue.
+          3: |
+            That is incorrect. While fairness could be a concern if the system were
+            disproportionately impacting certain groups, the scenario specifically describes a
+            situation where decisions cannot be explained to customers or regulators. This
+            inability to understand and communicate how decisions are made is a transparency
+            issue. A fairness investigation might follow, but the immediate problem is
+            transparency.
+
+  - id: responsible_ai_privacy_security
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Responsible AI - Privacy and Security"
+    themes:
+      standard:
+        title: "PROTECTING PATIENT DATA"
+        narrative: |
+          You are the IT security manager at a healthcare network called CareFirst Health
+          System. The organization has partnered with an AI startup to develop a predictive
+          analytics system that can identify patients at high risk of hospital readmission
+          within 30 days of discharge. The goal is to provide targeted follow-up care to
+          reduce readmission rates.
+
+          The AI startup requests access to the full electronic health records of all patients
+          treated in the last five years, including names, social security numbers, detailed
+          medical histories, genetic test results, and mental health records. They plan to
+          transmit this data to their cloud-based development environment for model training.
+          The startup assures you that their system is secure and that the data will improve
+          model accuracy.
+
+          Your chief privacy officer has raised significant concerns about this data sharing
+          arrangement and wants to ensure the project aligns with Microsoft's responsible AI
+          principles. She asks you to identify the principle most at risk so appropriate
+          safeguards can be designed.
+
+          Which responsible AI principle is most directly at risk in this scenario?
+        choices:
+          - text: "Inclusiveness, because the AI system should include data from all patient populations to produce equitable predictions."
+          - text: "Reliability and safety, because sharing sensitive data with a third party could compromise the safety of the AI system's predictions."
+          - text: "Privacy and security, because the arrangement involves sharing highly sensitive personal health data with an external party without adequate data protection safeguards."
+          - text: "Transparency, because patients have not been informed that their health records will be shared with an AI startup for model development."
+        success_text: |
+          Correct! Privacy and security is the most directly at risk principle. This principle
+          states that AI systems should be secure and respect privacy, ensuring that personal
+          data is protected throughout the AI lifecycle. The proposed arrangement involves
+          sharing highly sensitive protected health information with an external party, including
+          identifiers like names and social security numbers that are not necessary for model
+          training.
+
+          For the AI-900 exam, privacy and security encompasses data protection, secure data
+          handling, appropriate consent mechanisms, and compliance with regulations like HIPAA in
+          healthcare. Best practices include data anonymization, differential privacy techniques,
+          the principle of least privilege for data access, and using only the minimum necessary
+          data for model training. In this scenario, the data should be de-identified, access
+          should be restricted, and appropriate security controls must be implemented before any
+          data sharing occurs.
+        failure_texts:
+          0: |
+            That is incorrect. Inclusiveness focuses on ensuring AI systems work for people of
+            all abilities and backgrounds. While having representative training data is important,
+            the primary concern in this scenario is that highly sensitive personal health data is
+            being shared with a third party without adequate protection. This is a privacy and
+            security issue, not an inclusiveness issue.
+          1: |
+            That is incorrect. Reliability and safety concerns whether the AI system performs
+            consistently and without causing harm. While data integrity could affect model
+            reliability, the direct concern here is the exposure of sensitive personal health
+            information to an external party. The core risk is to patient privacy, making this
+            a privacy and security issue.
+          3: |
+            That is incorrect. While transparency about data usage is important and patients
+            should generally be informed about how their data is used, the most immediate and
+            direct risk is the transfer of highly sensitive health data to an external party
+            without adequate safeguards. This is fundamentally a privacy and security concern.
+            Transparency about the arrangement would be a related but secondary consideration.
+
+  - id: responsible_ai_inclusiveness
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Responsible AI - Inclusiveness"
+    themes:
+      standard:
+        title: "DESIGNING FOR EVERYONE"
+        narrative: |
+          You are a product manager at an educational technology company called LearnSphere.
+          Your team is developing an AI-powered tutoring platform that will be used by students
+          across a large public school district with diverse student populations. The platform
+          uses voice recognition to allow students to ask questions verbally and receive spoken
+          responses from an AI tutor.
+
+          During beta testing, feedback reveals several issues. Students who speak English as
+          a second language report that the voice recognition system frequently misunderstands
+          their questions. Students with speech impediments find the system almost impossible to
+          use. Visually impaired students cannot interact with the graphical progress dashboards.
+          Students in rural areas with limited internet bandwidth experience constant
+          disconnections that make the platform unusable.
+
+          The school district superintendent contacts your company expressing concern that the
+          platform seems to work well only for a narrow subset of students. She asks which
+          principle from Microsoft's responsible AI framework your team should use to guide
+          improvements that ensure the platform serves all students.
+
+          Which responsible AI principle most directly addresses these concerns about the
+          platform's accessibility and usability for diverse student populations?
+        choices:
+          - text: "Inclusiveness, because AI systems should be designed to engage and empower people of all abilities, linguistic backgrounds, and circumstances."
+          - text: "Fairness, because the platform is treating students with different characteristics unequally by providing a better experience to some than others."
+          - text: "Reliability and safety, because the platform is not performing consistently for all users across different conditions and environments."
+          - text: "Transparency, because students and the school district should be informed about the limitations of the AI tutoring system."
+        success_text: |
+          Correct! Inclusiveness is the responsible AI principle that most directly addresses
+          these concerns. Microsoft's inclusiveness principle states that AI systems should
+          empower everyone and engage people by considering the full range of human diversity,
+          including physical abilities, language backgrounds, and access constraints. The
+          platform's issues span accessibility for visually impaired students, accommodating
+          speech differences, supporting diverse language backgrounds, and working in
+          low-bandwidth environments.
+
+          For the AI-900 exam, inclusiveness is about proactively designing AI systems that work
+          for people with different abilities, languages, and circumstances. This includes
+          providing alternative input and output modalities, supporting diverse accents and
+          speech patterns, ensuring accessibility compliance, and considering infrastructure
+          constraints. While fairness deals with bias and equitable outcomes, inclusiveness
+          specifically focuses on ensuring AI is designed to be usable by and beneficial to
+          as broad a range of people as possible.
+        failure_texts:
+          1: |
+            That is incorrect. While fairness is related, it specifically addresses bias and
+            equitable treatment in AI outcomes, particularly regarding discriminatory patterns.
+            The issues described here are about the platform not being designed to accommodate
+            diverse abilities, languages, and circumstances. This is an inclusiveness concern,
+            which focuses on proactively designing AI to be accessible and beneficial to everyone.
+          2: |
+            That is incorrect. Reliability and safety focuses on whether an AI system performs
+            correctly and does not cause harm. While the connectivity issues could relate to
+            reliability, the broader set of problems, including inaccessibility for visually
+            impaired students, misunderstanding accented speech, and failing students with speech
+            impediments, point to an inclusiveness issue about designing for diverse human needs.
+          3: |
+            That is incorrect. Transparency involves making AI systems understandable and
+            communicating their capabilities and limitations. While informing users about
+            limitations is good practice, the core issue is that the platform was not designed
+            to serve the full diversity of student needs. This is an inclusiveness problem that
+            requires redesigning the system to be accessible and usable by all students.
+
+  - id: responsible_ai_accountability
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: Responsible AI - Accountability"
+    themes:
+      standard:
+        title: "WHO IS RESPONSIBLE?"
+        narrative: |
+          You are a governance analyst at a multinational logistics company called GlobalFreight.
+          The company recently deployed an AI-powered route optimization system that manages
+          delivery schedules for thousands of trucks across the country. The system automatically
+          adjusts routes based on traffic, weather, and delivery priority, significantly reducing
+          fuel costs and improving delivery times.
+
+          Last week, the AI system routed several trucks through a mountain pass during a severe
+          winter storm warning. The system had not been updated with the latest severe weather
+          integration and did not account for road closures. Three trucks were stranded, costing
+          the company significant recovery expenses and delayed deliveries to critical clients.
+
+          During the incident review, the operations team blames the AI system, the AI vendor
+          says the company should have configured weather integrations properly, and the IT team
+          says operations should have been monitoring the system. No one accepts responsibility
+          for the failure, and there is no established governance framework defining who is
+          responsible for AI system outcomes.
+
+          The CEO asks you to identify which responsible AI principle should guide the creation
+          of a governance framework to prevent this situation from recurring.
+
+          Which responsible AI principle is most relevant to establishing clear ownership and
+          oversight of AI system outcomes?
+        choices:
+          - text: "Reliability and safety, because the AI system failed to perform safely during adverse weather conditions."
+          - text: "Transparency, because the AI system's decision to route through the mountain pass should have been explainable to the operations team."
+          - text: "Fairness, because the AI system should have considered the safety of truck drivers equally alongside cost optimization goals."
+          - text: "Accountability, because people who design and deploy AI systems should be responsible for how those systems operate and must establish clear governance structures."
+        success_text: |
+          Correct! Accountability is the most relevant principle for this governance challenge.
+          Microsoft's accountability principle states that people who design and deploy AI systems
+          must be accountable for how those systems operate. This includes establishing clear
+          roles and responsibilities, governance frameworks, and oversight mechanisms to ensure
+          AI systems are monitored and managed properly throughout their lifecycle.
+
+          For the AI-900 exam, accountability encompasses establishing clear ownership of AI
+          outcomes, implementing audit trails, creating governance boards, defining escalation
+          procedures, and ensuring human oversight of AI systems. In this scenario, the lack
+          of a governance framework meant no one took ownership of monitoring the AI system's
+          decisions. While reliability and transparency are also relevant, the root cause was
+          the absence of accountability structures defining who is responsible for the AI
+          system's operation and outcomes.
+        failure_texts:
+          0: |
+            That is incorrect. While reliability and safety is relevant because the system did
+            fail to perform safely, the scenario emphasizes the governance gap where no one
+            accepts responsibility and no framework defines ownership of AI outcomes. The root
+            cause being addressed is the lack of accountability. Fixing the weather integration
+            addresses reliability, but without accountability structures, similar governance
+            failures will recur.
+          1: |
+            That is incorrect. Transparency would help the operations team understand the AI's
+            routing decisions, which is valuable. However, the core issue is that no governance
+            framework exists to define who is responsible for monitoring, maintaining, and
+            overseeing the AI system. This is an accountability problem. Even with full
+            transparency, without clear ownership, no one would act on the information.
+          2: |
+            That is incorrect. Fairness relates to equitable treatment of different groups and
+            avoiding bias. While driver safety is critically important, the scenario is about
+            the lack of governance structures and clear responsibility for AI system outcomes.
+            This is an accountability issue. The system did not discriminate against any group;
+            rather, there was no framework defining who was responsible for its operation.
+
+  - id: nlp_workload_identification
+    domain: 1
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI Workloads - Natural Language Processing"
+    themes:
+      standard:
+        title: "UNDERSTANDING CUSTOMER FEEDBACK"
+        narrative: |
+          You are a data analyst at a consumer electronics company called TechWave. The
+          company receives thousands of customer reviews, support tickets, and social media
+          mentions every day. The marketing director wants to implement an AI solution that
+          can automatically analyze this flood of text-based feedback to identify common
+          complaints, detect whether customers are expressing positive or negative sentiments,
+          and extract the specific product features that customers mention most frequently.
+
+          Currently, a team of ten analysts manually reads through a fraction of the feedback
+          each day and creates summary reports. The marketing director wants to automate this
+          process so the company can respond to trends in real time rather than days or weeks
+          after they emerge.
+
+          The IT team has been asked to determine which category of AI workload this project
+          belongs to so they can identify the appropriate Azure AI services to use. They have
+          narrowed it down to four possible workload types and want your recommendation.
+
+          Which AI workload category best describes the automated analysis of customer text
+          feedback for sentiment, key phrases, and entity extraction?
+        choices:
+          - text: "Knowledge mining, because the system needs to extract knowledge from large volumes of unstructured customer feedback data."
+          - text: "Generative AI, because the system needs to generate summary reports from the analyzed customer feedback."
+          - text: "Natural language processing, because the system needs to understand and extract meaning from human-written text including sentiment, key phrases, and entities."
+          - text: "Computer vision, because the system may need to analyze screenshots and images that customers include in their feedback."
+        success_text: |
+          Correct! This is a natural language processing workload. NLP is the AI workload
+          category focused on enabling machines to understand, interpret, and derive meaning
+          from human language. The specific tasks described, including sentiment analysis, key
+          phrase extraction, and entity recognition, are core NLP capabilities.
+
+          For the AI-900 exam, you should recognize that NLP workloads involve tasks like
+          sentiment analysis, key phrase extraction, named entity recognition, language
+          detection, and text classification. Azure AI Language service provides these
+          capabilities through pre-built APIs. While knowledge mining can also involve text
+          analysis, it typically refers to extracting structured information from large
+          document collections using Azure Cognitive Search. The primary workload here is NLP
+          because the focus is on understanding the meaning and context of text.
+        failure_texts:
+          0: |
+            That is incorrect. While knowledge mining does involve extracting insights from
+            unstructured data, it specifically refers to the process of using AI to index and
+            search large collections of documents, often using Azure Cognitive Search. The tasks
+            described here, sentiment analysis, key phrase extraction, and entity recognition,
+            are core natural language processing capabilities, not knowledge mining.
+          1: |
+            That is incorrect. Generative AI involves creating new content such as text, images,
+            or code. While the system might eventually produce summary reports, the core AI
+            workload is analyzing and understanding existing text to extract sentiments, key
+            phrases, and entities. This analysis of human language is natural language processing,
+            not generative AI.
+          3: |
+            That is incorrect. Computer vision deals with analyzing visual data such as images
+            and video. The scenario describes analyzing text-based customer feedback for
+            sentiment, key phrases, and entities. Even if some feedback includes images, the
+            primary task described is understanding human-written text, which is a natural
+            language processing workload.
+
+  - id: knowledge_mining_workload
+    domain: 1
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI Workloads - Knowledge Mining"
+    themes:
+      standard:
+        title: "UNLOCKING INSTITUTIONAL KNOWLEDGE"
+        narrative: |
+          You are a digital transformation consultant working with a large law firm called
+          Baxter and Associates. The firm has accumulated over 30 years of case files, legal
+          briefs, contracts, court transcripts, and internal memos across millions of documents.
+          These documents exist in various formats including scanned PDFs, Word documents,
+          emails, and handwritten notes that have been digitized.
+
+          The firm's partners want to implement an AI solution that can ingest all of these
+          documents, extract structured information from them, enrich them with additional
+          metadata such as key legal concepts, named parties, dates, and jurisdictions, and
+          make the entire corpus searchable through a unified search interface. Attorneys should
+          be able to search for precedents, find relevant case law, and discover connections
+          between cases that would be impossible to find manually.
+
+          You need to recommend the appropriate AI workload category for this project so the
+          firm can understand the type of Azure services required.
+
+          Which AI workload category best describes this solution for extracting, enriching,
+          and making searchable a large repository of diverse documents?
+        choices:
+          - text: "Natural language processing, because the system needs to understand the text content within legal documents."
+          - text: "Knowledge mining, because the system needs to extract information from large volumes of diverse documents, enrich them with metadata, and create a searchable knowledge store."
+          - text: "Document intelligence, because the system needs to process and extract data from documents in various formats."
+          - text: "Generative AI, because the system needs to generate summaries and insights from the legal document repository."
+        success_text: |
+          Correct! This is a knowledge mining workload. Knowledge mining uses AI to extract
+          information from large volumes of often unstructured data, enrich that data with
+          additional insights and metadata, and make it searchable and discoverable. The
+          scenario describes a classic knowledge mining use case: ingesting diverse document
+          types, extracting structured information, enriching with metadata, and creating a
+          searchable index.
+
+          For the AI-900 exam, knowledge mining is closely associated with Azure Cognitive
+          Search (now Azure AI Search), which provides AI-powered indexing and search
+          capabilities. The knowledge mining pipeline typically involves ingestion of diverse
+          data sources, enrichment using AI skills like OCR, entity recognition, and key phrase
+          extraction, and creation of a searchable knowledge store. While NLP and document
+          intelligence are components used within knowledge mining, the overall workload
+          category for this type of solution is knowledge mining.
+        failure_texts:
+          0: |
+            That is incorrect. While NLP is a component of this solution since the system will
+            analyze text, the overall workload is broader than just language understanding. The
+            project involves ingesting diverse document types, extracting and enriching data,
+            and creating a searchable knowledge store. This end-to-end process of making large
+            document repositories searchable and discoverable is knowledge mining.
+          2: |
+            That is incorrect. Document intelligence, associated with Azure AI Document
+            Intelligence, focuses on extracting structured data from specific document types
+            like forms, invoices, and receipts. While document processing is involved, the
+            broader goal of ingesting millions of diverse documents, enriching them with
+            metadata, and creating a unified searchable index is a knowledge mining workload.
+          3: |
+            That is incorrect. Generative AI focuses on creating new content. While the system
+            might help generate insights, the core workload is extracting information from
+            existing documents, enriching that information, and making it searchable. This
+            process of turning unstructured data into a searchable knowledge base is knowledge
+            mining, not generative AI.
+
+  - id: generative_ai_workload
+    domain: 1
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI Workloads - Generative AI"
+    themes:
+      standard:
+        title: "CREATING NEW CONTENT"
+        narrative: |
+          You are a product designer at a digital marketing agency called BrightSpark Creative.
+          The agency works with dozens of clients and needs to produce large volumes of marketing
+          content including blog posts, social media captions, email campaigns, product
+          descriptions, and visual assets. The creative director wants to explore AI tools that
+          can help the team produce initial drafts of written content, generate image concepts
+          for advertisements, and create variations of existing marketing copy tailored to
+          different audience segments.
+
+          The agency has been evaluating Azure AI services and wants to understand which AI
+          workload category best matches their need for AI-assisted content creation. The
+          technical lead has suggested several possibilities and the team needs to make a
+          decision before their next client presentation.
+
+          The goal is to use AI to produce new, original text and images based on prompts and
+          instructions from the creative team, with human review and refinement of all
+          AI-generated output before publishing.
+
+          Which AI workload category most accurately describes AI systems that create new
+          text, images, and other content based on prompts and instructions?
+        choices:
+          - text: "Generative AI, because the system creates new original content including text and images based on user prompts and instructions."
+          - text: "Natural language processing, because the system needs to understand language in order to produce written marketing content."
+          - text: "Computer vision, because the system needs to generate visual assets and understand image composition for advertisements."
+          - text: "Knowledge mining, because the system needs to extract insights from existing marketing materials to create new variations."
+        success_text: |
+          Correct! This is a generative AI workload. Generative AI refers to AI systems that
+          can create new, original content such as text, images, code, and audio based on
+          prompts and instructions. The scenario describes using AI to generate marketing copy,
+          image concepts, and content variations, all of which are core generative AI
+          capabilities.
+
+          For the AI-900 exam, generative AI workloads are associated with Azure OpenAI Service,
+          which provides access to models like GPT for text generation and DALL-E for image
+          generation. Key characteristics of generative AI include the ability to produce new
+          content rather than just analyzing existing content, responding to natural language
+          prompts, and creating contextually appropriate outputs. The emphasis on human review
+          before publishing also aligns with responsible generative AI practices that Microsoft
+          recommends.
+        failure_texts:
+          1: |
+            That is incorrect. While NLP involves understanding and processing language, the
+            primary workload here is about creating new content, not analyzing existing text.
+            NLP focuses on understanding, extracting, and interpreting human language. The
+            creation of original text and images based on prompts is a generative AI workload,
+            even though NLP capabilities are used internally by generative models.
+          2: |
+            That is incorrect. Computer vision focuses on analyzing and interpreting visual
+            data such as images and video. While the agency wants to generate visual assets,
+            the process of creating new images from text descriptions is a generative AI
+            capability, specifically associated with models like DALL-E. Computer vision would
+            be about understanding existing images, not creating new ones.
+          3: |
+            That is incorrect. Knowledge mining involves extracting structured information from
+            large repositories of existing data and making it searchable. The agency's goal is
+            to create new, original content, not to index and search existing materials. Using
+            AI to generate new text and images based on prompts is a generative AI workload.
+
+  - id: document_intelligence_workload
+    domain: 1
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 1: AI Workloads - Document Intelligence"
+    themes:
+      standard:
+        title: "AUTOMATING DOCUMENT PROCESSING"
+        narrative: |
+          You are an operations analyst at a large insurance company called SafeGuard Insurance.
+          The claims department processes over 5,000 insurance claims per week. Each claim
+          arrives with supporting documents including medical bills, repair estimates, police
+          reports, and handwritten claim forms. Currently, claims adjusters manually read each
+          document, extract relevant information such as dates, amounts, policy numbers, and
+          claimant details, and enter this data into the claims management system.
+
+          The VP of Claims wants to implement an AI solution that can automatically read these
+          incoming documents, identify the document type, extract structured data fields from
+          each document regardless of its layout, and populate the claims management system
+          with the extracted information. The documents come in various formats and layouts
+          from hundreds of different providers.
+
+          You need to classify this use case under the correct AI workload category to guide
+          the selection of appropriate Azure services for the proof of concept.
+
+          Which AI workload category best describes the automatic extraction of structured
+          data from diverse document types and formats?
+        choices:
+          - text: "Knowledge mining, because the system extracts information from a large volume of unstructured documents."
+          - text: "Computer vision, because the system needs to visually read and interpret the content of document images."
+          - text: "Natural language processing, because the system needs to understand the text content within the documents to extract relevant fields."
+          - text: "Document intelligence, because the system specifically focuses on extracting structured data fields from documents of varying types and layouts."
+        success_text: |
+          Correct! This is a document intelligence workload. Document intelligence, associated
+          with Azure AI Document Intelligence (formerly Form Recognizer), is specifically
+          designed to extract structured information from documents. It can identify document
+          types, extract key-value pairs, tables, and specific fields from forms, invoices,
+          receipts, and other document types, regardless of their layout.
+
+          For the AI-900 exam, document intelligence is recognized as a distinct AI workload
+          category. It differs from knowledge mining in that it focuses on extracting structured
+          data from individual documents rather than making large document repositories
+          searchable. It differs from general NLP in that it understands document layout and
+          structure, not just text content. Azure AI Document Intelligence provides pre-built
+          models for common document types and custom models for specific document formats.
+        failure_texts:
+          0: |
+            That is incorrect. Knowledge mining focuses on ingesting, enriching, and indexing
+            large collections of documents to create searchable knowledge stores. The scenario
+            describes extracting specific structured data fields from individual documents for
+            data entry, not building a searchable repository. This targeted document data
+            extraction is a document intelligence workload.
+          1: |
+            That is incorrect. While computer vision techniques are used internally by document
+            processing services, the AI workload category is document intelligence, not computer
+            vision. Computer vision broadly refers to image analysis, object detection, and
+            visual scene understanding. The specific task of extracting structured data fields
+            from documents is classified as document intelligence on the AI-900 exam.
+          2: |
+            That is incorrect. While NLP is involved in understanding text content, document
+            intelligence goes beyond text understanding to include layout analysis, field
+            extraction, and document type identification. The AI-900 exam recognizes document
+            intelligence as a distinct workload category specifically for extracting structured
+            data from documents, separate from general NLP text analysis tasks.

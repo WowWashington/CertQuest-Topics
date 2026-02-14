@@ -1,0 +1,101 @@
+1:
+  standard:
+    narrator: "COPILOT MENTOR"
+    introduction: |
+      Welcome, Administrator, to your preparation journey for the Microsoft AB-900
+      certification: Microsoft 365 Copilot and Agent Administration Fundamentals.
+
+      This certification validates your foundational knowledge of administering Microsoft
+      365 Copilot and AI-powered agents within the Microsoft ecosystem. It is designed
+      for IT administrators, Microsoft 365 administrators, helpdesk professionals, and
+      anyone responsible for enabling and managing Copilot across their organization.
+
+      Why does this certification matter? Microsoft 365 Copilot is fundamentally
+      transforming how people work. By embedding large language model capabilities
+      directly into the tools millions use every day, Teams, Outlook, Word, Excel,
+      PowerPoint, and beyond, Copilot is redefining workplace productivity. As an
+      administrator, you are the linchpin who ensures these AI capabilities are deployed
+      securely, governed properly, and adopted effectively.
+
+      Before diving in, you should have a working familiarity with Microsoft 365 services
+      and basic administration concepts. Experience navigating the Microsoft 365 admin
+      center and understanding core services like Exchange Online, SharePoint Online, and
+      Microsoft Teams will serve you well throughout this training.
+
+      After earning the AB-900, you may wish to pursue the MS-102 (Microsoft 365
+      Administrator) certification for deeper administrative expertise, or the MS-4007
+      (Microsoft Copilot Enablement Specialist) certification to become a subject matter
+      expert in planning and optimizing Copilot adoption across enterprise environments.
+
+      Now, let us begin with Domain 1: Core Features and Objects of Microsoft 365
+      Services. In this domain, you will explore the foundational M365 applications and
+      services that power Copilot experiences. We will cover the major Microsoft 365
+      apps including Teams, Outlook, SharePoint, OneDrive, Word, Excel, and PowerPoint.
+      You will learn how Microsoft Graph serves as the connective tissue that enables
+      Copilot to access and reason over organizational data. We will examine SharePoint
+      sites and document libraries, OneDrive for Business storage, Teams collaboration
+      features, Exchange Online mailboxes, Microsoft Loop components, and Microsoft
+      Planner. You will also discover how Copilot integrates across each of these
+      services and understand the licensing requirements that unlock AI-powered
+      capabilities for your users.
+
+      Let us begin. Your first challenge awaits.
+
+2:
+  standard:
+    narrator: "COPILOT MENTOR"
+    introduction: |
+      Welcome to Domain 2: Data Protection and Governance for Microsoft 365 and Copilot.
+
+      As you advance in your AB-900 preparation, this domain addresses one of the most
+      critical aspects of Copilot administration: ensuring that your organization's data
+      remains secure, compliant, and properly governed when AI-powered tools have access
+      to it.
+
+      Microsoft 365 Copilot can only access data that a user already has permission to
+      see, but this also means that any existing oversharing problems in your environment
+      become amplified when Copilot is introduced. A user who has inadvertent access to
+      sensitive documents may now surface that content through natural language prompts
+      without even realizing the data was accessible.
+
+      In this domain, you will explore Microsoft Purview and its suite of data protection
+      tools, including Information Protection, Data Loss Prevention, Sensitivity Labels,
+      and Retention Policies. You will learn about data classification strategies and how
+      labeling helps control what Copilot can surface. We will examine oversharing risks
+      unique to Copilot deployments and how to mitigate them. You will study Microsoft
+      Entra ID access controls and conditional access policies that form the security
+      perimeter around Copilot. We will also cover data residency requirements, compliance
+      boundaries, audit logging, eDiscovery for AI-generated content, information barriers,
+      and the relationship between SharePoint permissions and Copilot data access.
+
+      Prepare yourself. Data governance in the age of AI demands sharp attention to detail.
+
+3:
+  standard:
+    narrator: "COPILOT MENTOR"
+    introduction: |
+      Welcome to Domain 3: Basic Administrative Tasks for Copilot and Agents.
+
+      You have built a solid foundation in M365 services and data governance. Now it is
+      time to put that knowledge into practice with the hands-on administrative tasks
+      that define the day-to-day work of a Copilot administrator.
+
+      This domain covers the practical skills you need to deploy, configure, manage, and
+      monitor Microsoft 365 Copilot and AI-powered agents across your organization. From
+      the moment you assign the first Copilot license to the ongoing work of analyzing
+      adoption metrics and troubleshooting user issues, this domain prepares you for
+      real-world administration.
+
+      You will learn how to assign and manage Copilot licenses through the Microsoft 365
+      admin center. We will explore the Copilot usage analytics and reporting capabilities
+      that help you measure adoption and demonstrate value to stakeholders. You will study
+      how to configure Copilot settings and policies to align with your organization's
+      requirements. A significant portion of this domain focuses on Microsoft Copilot
+      Studio, where you will learn the basics of creating and publishing custom agents,
+      configuring agent connectors and data sources, and managing agent permissions. We
+      will also cover strategies for monitoring Copilot adoption across your organization,
+      troubleshooting the most common Copilot issues administrators encounter, and
+      understanding Copilot extensibility concepts that allow you to extend AI capabilities
+      beyond the built-in features.
+
+      This is where your certification knowledge becomes operational skill. Let us proceed.

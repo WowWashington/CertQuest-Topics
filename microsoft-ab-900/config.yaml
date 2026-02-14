@@ -1,0 +1,70 @@
+certification:
+  id: microsoft-ab-900
+  name: "Copilot & Agent Admin"
+  full_name: "Microsoft 365 Copilot & Agent Administration Fundamentals (AB-900)"
+  organization: "Microsoft"
+
+domains:
+  count: 3
+  list:
+    - id: 1
+      name: "Core Features and Objects of Microsoft 365 Services"
+      short_name: "M365 Core Features"
+      themes:
+        standard:
+          title: "CORE FEATURES AND OBJECTS OF MICROSOFT 365 SERVICES"
+          subtitle: "Understand M365 services that power Copilot experiences"
+    - id: 2
+      name: "Data Protection and Governance for Microsoft 365 and Copilot"
+      short_name: "Data Protection"
+      themes:
+        standard:
+          title: "DATA PROTECTION AND GOVERNANCE FOR M365 AND COPILOT"
+          subtitle: "Secure data and manage compliance for AI-powered tools"
+    - id: 3
+      name: "Basic Administrative Tasks for Copilot and Agents"
+      short_name: "Copilot Admin"
+      themes:
+        standard:
+          title: "BASIC ADMINISTRATIVE TASKS FOR COPILOT AND AGENTS"
+          subtitle: "Configure, manage, and monitor Copilot deployments"
+
+presentation:
+  themes:
+    standard:
+      display_name: "Copilot & Agent Admin Training"
+      game_title: "AB-900 Certification Training"
+      subtitle: "Microsoft 365 Copilot Administration Preparation"
+      player_term: "Administrator"
+      domain_term: "Domain"
+      narrator: "COPILOT MENTOR"
+      victory_message: |
+        Outstanding work, Administrator! You have demonstrated a strong command of
+        Microsoft 365 Copilot administration across all three domains. From understanding
+        core M365 services and data protection to managing Copilot deployments and agents,
+        you have proven your readiness to support AI-powered productivity across your
+        organization. Welcome to the future of intelligent workplace administration!
+
+scoring:
+  scenarios_per_domain: 13
+  xp_per_correct: 50
+  hp_penalty_wrong: 20
+  max_hp: 100
+  starting_hp: 100
+  titles:
+    - threshold: 0
+      standard: "Trainee Admin"
+    - threshold: 50
+      standard: "Junior Admin"
+    - threshold: 100
+      standard: "Copilot Administrator"
+    - threshold: 200
+      standard: "Copilot Specialist"
+    - threshold: 300
+      standard: "Copilot Expert"
+    - threshold: 400
+      standard: "AB-900 Master"
+
+performance:
+  excellent: 85
+  passing: 70

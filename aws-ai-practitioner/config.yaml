@@ -1,0 +1,85 @@
+certification:
+  id: aws-ai-practitioner
+  name: "AWS AI Practitioner"
+  full_name: "AWS Certified AI Practitioner (AIF-C01)"
+  organization: "Amazon Web Services"
+
+domains:
+  count: 5
+  list:
+    - id: 1
+      name: "Fundamentals of AI and ML"
+      short_name: "AI/ML Fundamentals"
+      themes:
+        standard:
+          title: "FUNDAMENTALS OF AI AND ML"
+          subtitle: "Core concepts of artificial intelligence and machine learning"
+    - id: 2
+      name: "Fundamentals of Generative AI"
+      short_name: "Gen AI Fundamentals"
+      themes:
+        standard:
+          title: "FUNDAMENTALS OF GENERATIVE AI"
+          subtitle: "Foundation models, LLMs, and generative AI concepts"
+    - id: 3
+      name: "Applications of Foundation Models"
+      short_name: "Foundation Models"
+      themes:
+        standard:
+          title: "APPLICATIONS OF FOUNDATION MODELS"
+          subtitle: "Practical use of foundation models and prompt engineering"
+    - id: 4
+      name: "Guidelines for Responsible AI"
+      short_name: "Responsible AI"
+      themes:
+        standard:
+          title: "GUIDELINES FOR RESPONSIBLE AI"
+          subtitle: "Ethics, fairness, transparency, and safety in AI systems"
+    - id: 5
+      name: "Security, Compliance, and Governance for AI"
+      short_name: "AI Governance"
+      themes:
+        standard:
+          title: "SECURITY, COMPLIANCE, AND GOVERNANCE FOR AI"
+          subtitle: "Secure and govern AI workloads on AWS"
+
+presentation:
+  themes:
+    standard:
+      display_name: "AWS AI Practitioner Training"
+      game_title: "AIF-C01 Certification Training"
+      subtitle: "AWS Certified AI Practitioner Exam Preparation"
+      player_term: "Practitioner"
+      domain_term: "Domain"
+      narrator: "AWS INSTRUCTOR"
+      victory_message: |
+        Congratulations, Practitioner! You have demonstrated comprehensive understanding
+        of AI and machine learning concepts across all five domains of the AWS Certified
+        AI Practitioner exam. From AI/ML fundamentals and generative AI to foundation
+        model applications, responsible AI, and governance, you are well prepared to
+        leverage AWS AI services effectively and responsibly. Continue your cloud AI
+        journey with confidence!
+
+scoring:
+  scenarios_per_domain: 10
+  xp_per_correct: 50
+  hp_penalty_wrong: 20
+  max_hp: 100
+  starting_hp: 100
+  titles:
+    - threshold: 0
+      standard: "Cloud Learner"
+    - threshold: 50
+      standard: "AI Apprentice"
+    - threshold: 100
+      standard: "AI Practitioner"
+    - threshold: 200
+      standard: "AI Specialist"
+    - threshold: 300
+      standard: "AI Professional"
+    - threshold: 400
+      standard: "AIF-C01 Expert"
+
+performance:
+  excellent: 85
+  passing: 70

@@ -1,0 +1,87 @@
+certification:
+  id: microsoft-ai-900
+  name: "Azure AI Fundamentals"
+  full_name: "Microsoft Azure AI Fundamentals (AI-900)"
+  organization: "Microsoft"
+
+domains:
+  count: 5
+  list:
+    - id: 1
+      name: "AI Workloads and Considerations"
+      short_name: "AI Workloads"
+      themes:
+        standard:
+          title: "AI WORKLOADS AND CONSIDERATIONS"
+          subtitle: "Understand AI concepts and responsible AI principles"
+    - id: 2
+      name: "Machine Learning on Azure"
+      short_name: "Machine Learning"
+      themes:
+        standard:
+          title: "MACHINE LEARNING ON AZURE"
+          subtitle: "Core ML concepts and Azure Machine Learning services"
+    - id: 3
+      name: "Computer Vision on Azure"
+      short_name: "Computer Vision"
+      themes:
+        standard:
+          title: "COMPUTER VISION ON AZURE"
+          subtitle: "Image analysis, object detection, and facial recognition"
+    - id: 4
+      name: "Natural Language Processing on Azure"
+      short_name: "NLP"
+      themes:
+        standard:
+          title: "NATURAL LANGUAGE PROCESSING ON AZURE"
+          subtitle: "Text analytics, language understanding, and speech services"
+    - id: 5
+      name: "Generative AI on Azure"
+      short_name: "Generative AI"
+      themes:
+        standard:
+          title: "GENERATIVE AI ON AZURE"
+          subtitle: "Azure OpenAI Service and generative AI concepts"
+
+presentation:
+  themes:
+    standard:
+      display_name: "Azure AI Fundamentals Training"
+      game_title: "AI-900 Certification Training"
+      subtitle: "Microsoft Azure AI Fundamentals Exam Preparation"
+      player_term: "Candidate"
+      domain_term: "Domain"
+      narrator: "AI INSTRUCTOR"
+      victory_message: |
+        Congratulations, Candidate! You have demonstrated a solid understanding of
+        artificial intelligence concepts across all five domains of the Microsoft
+        AI-900 exam. From AI workloads and responsible AI to machine learning,
+        computer vision, NLP, and generative AI on Azure, you have shown you are
+        ready to leverage AI technologies in the cloud. Go forward with confidence
+        and continue building your Azure AI expertise!
+
+scoring:
+  scenarios_per_domain: 12
+  xp_per_correct: 50
+  hp_penalty_wrong: 20
+  max_hp: 100
+  starting_hp: 100
+  titles:
+    - threshold: 0
+      standard: "AI Novice"
+    - threshold: 50
+      standard: "AI Explorer"
+    - threshold: 100
+      standard: "AI Student"
+    - threshold: 200
+      standard: "AI Practitioner"
+    - threshold: 300
+      standard: "AI Specialist"
+    - threshold: 400
+      standard: "AI Professional"
+    - threshold: 500
+      standard: "AI-900 Expert"
+
+performance:
+  excellent: 85
+  passing: 70

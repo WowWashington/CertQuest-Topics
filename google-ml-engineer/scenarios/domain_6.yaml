@@ -1,0 +1,506 @@
+domain: 6
+domain_name: "ML Solution Monitoring and Maintenance"
+
+scenarios:
+  - id: data_drift_concept_drift_monitoring
+    domain: 6
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: ML Solution Monitoring and Maintenance - Data Drift and Concept Drift"
+    themes:
+      standard:
+        title: "THE DRIFT DETECTIVE"
+        narrative: |
+          A ride-sharing company's dynamic pricing model has been in production for 14 months
+          and has shown two distinct periods of performance degradation. The first occurred
+          three months after deployment when a competitor launched a major promotion, changing
+          rider behavior patterns. The model's pricing accuracy dropped 8% over two weeks but
+          partially recovered when the competitor's promotion ended. The second degradation
+          started two months ago and has been gradually worsening with no sign of recovery.
+          Pricing accuracy is now 15% below the deployment baseline.
+
+          The ML team investigated both incidents after they were reported by the business
+          team based on revenue metrics. In each case, diagnosis took one to two weeks because
+          the team had to manually compare feature distributions and model behavior. They
+          discovered that the first incident was caused by the input features shifting
+          (riders changed when and where they requested rides), while the second was caused
+          by the relationship between features and the target changing (the same ride
+          conditions now produce different willingness-to-pay outcomes due to post-pandemic
+          commuting pattern changes).
+
+          The team needs a monitoring system that distinguishes between these types of drift
+          and alerts the team before business metrics are impacted.
+        choices:
+          - text: "Monitor model accuracy on a daily basis using a labeled holdout set, and alert the team when accuracy drops below a threshold, then investigate the root cause manually."
+          - text: "Monitor all input feature distributions using Population Stability Index (PSI) and trigger retraining automatically whenever any feature's PSI exceeds 0.2."
+          - text: "Monitor only the model's prediction distribution since any upstream data drift or concept drift will eventually manifest as a change in the output distribution."
+          - text: "Implement a comprehensive drift monitoring system with three layers: input feature distribution monitoring using statistical tests like PSI and KL-divergence to detect data drift, prediction distribution monitoring to detect changes in model behavior, and concept drift detection by monitoring the relationship between predictions and actual outcomes using a sliding window comparison, with distinct alerting thresholds and response playbooks for each drift type."
+        success_text: |
+          Comprehensive drift monitoring, Engineer. The three-layer approach enables rapid
+          diagnosis by distinguishing drift types. Input feature monitoring catches data drift
+          like the competitor promotion scenario where rider request patterns shifted. This
+          layer alerts first, before model outputs are affected, giving the team time to assess
+          whether the drift is transient or permanent. Prediction distribution monitoring
+          detects changes in model behavior even when individual features appear stable,
+          catching subtle multi-feature interactions. Concept drift detection through
+          prediction-outcome comparison identifies the second scenario where the feature-target
+          relationship changed due to evolving commuting patterns. Distinct playbooks for each
+          type are essential: transient data drift may not require retraining, while concept
+          drift almost always does. This system would have detected both incidents weeks before
+          the business team noticed revenue impacts.
+        failure_texts:
+          0: |
+            Daily accuracy monitoring on a holdout set is reactive, not proactive. It detects
+            degradation only after it has affected predictions, and a daily cadence means up
+            to 24 hours of degraded performance before detection. More importantly, it cannot
+            distinguish between data drift and concept drift. The labeled holdout set may also
+            become stale over time and not represent current conditions. Manual investigation
+            of root causes adds the same one-to-two-week diagnosis delay the team experienced
+            before.
+          1: |
+            Monitoring only input feature distributions detects data drift but completely
+            misses concept drift. In the second incident, the feature distributions may have
+            remained stable while the relationship between features and outcomes changed.
+            Automatic retraining on any feature PSI exceeding 0.2 is also too aggressive;
+            transient shifts like the competitor promotion would trigger unnecessary and
+            potentially harmful retraining. The system needs to distinguish between transient
+            and permanent drift before deciding on a response.
+          2: |
+            Monitoring only prediction distributions catches some drift but provides no
+            diagnostic information. When the prediction distribution changes, the team still
+            does not know whether the cause is input data shift, concept drift, or a serving
+            infrastructure issue. This approach also has a blind spot: concept drift can
+            change the prediction-outcome relationship while the prediction distribution
+            itself remains similar. Diagnostic specificity is essential for choosing the
+            correct response, whether it is retraining, feature engineering changes, or
+            data pipeline fixes.
+
+  - id: prediction_quality_monitoring
+    domain: 6
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: ML Solution Monitoring and Maintenance - Prediction Quality Monitoring"
+    themes:
+      standard:
+        title: "THE QUALITY SENTINEL"
+        narrative: |
+          An insurance company's claim severity prediction model estimates the dollar amount
+          of insurance claims to support reserve allocation and staffing decisions. The model
+          was deployed eight months ago with an MAE of $2,100 on the test set. The actuarial
+          team has noticed that recent reserves are consistently underallocated, suggesting
+          the model is systematically underestimating claim severity.
+
+          The monitoring dashboard shows that the model's prediction distribution has remained
+          stable and no input feature drift has been detected. However, ground truth labels
+          for claim severity are only available after claims are fully settled, which takes 3
+          to 18 months. This means the team cannot compute traditional accuracy metrics in
+          real-time. The most recent batch of settled claims from 6 months ago shows the MAE
+          has increased to $3,800, but this information is 6 months stale.
+
+          The team needs a monitoring strategy that provides earlier signals of prediction
+          quality degradation despite the delayed ground truth feedback loop. The actuarial
+          team requires monthly confidence in the model's accuracy to set quarterly reserves.
+        choices:
+          - text: "Implement proxy metric monitoring using early claim development data: track the ratio of initial adjuster estimates to model predictions as a leading indicator, monitor the distribution of prediction residuals for partially settled claims that have interim payment data, create cohort-based tracking that compares prediction accuracy for claims at similar development stages across time periods, and establish a Bayesian model that estimates current true MAE by combining the stale ground truth with the proxy metrics."
+          - text: "Wait for ground truth labels and compute accuracy metrics retroactively, presenting 6-month-old accuracy metrics to the actuarial team as the most reliable available measure."
+          - text: "Use prediction distribution monitoring as a surrogate for quality monitoring, since a shift in prediction distribution would indicate model degradation."
+          - text: "Deploy a secondary simpler model (linear regression) alongside the primary model and compare their predictions in real-time, flagging divergence as a sign of primary model degradation."
+        success_text: |
+          Innovative proxy monitoring strategy, Engineer. When ground truth has long delays,
+          proxy metrics provide crucial early signals. Initial adjuster estimates serve as
+          expert approximations of the claim severity, and tracking the ratio of these
+          estimates to model predictions reveals systematic bias before claims settle.
+          Partially settled claims with interim payments provide partial ground truth that
+          is more recent than fully settled claims. Cohort-based tracking compares apples to
+          apples by analyzing claims at similar development stages, isolating model performance
+          from natural claim maturation. The Bayesian model elegantly combines the reliable
+          but stale ground truth with the noisy but timely proxy metrics, producing a current
+          estimate of true MAE with uncertainty bounds. This gives the actuarial team the
+          monthly confidence interval they need for reserve setting.
+        failure_texts:
+          1: |
+            Waiting 6 months for ground truth labels means the model could systematically
+            underestimate claims for half a year before any degradation is detected. For
+            reserve allocation, 6-month-old accuracy metrics are dangerously stale. The
+            current underallocation problem would have been identified months earlier with
+            proxy metrics. The actuarial team cannot set quarterly reserves with confidence
+            using metrics that are two quarters old. This approach is the monitoring equivalent
+            of driving by looking only in the rearview mirror.
+          2: |
+            Prediction distribution monitoring cannot detect the described degradation. The
+            scenario explicitly states that the prediction distribution has remained stable,
+            yet the model is systematically underestimating. This happens when the true claim
+            severity distribution shifts upward while the model's predictions remain anchored
+            to the training distribution. Without ground truth or proxy metrics, prediction
+            distribution monitoring has a fundamental blind spot for accuracy degradation.
+          3: |
+            A secondary model comparison only detects when models diverge from each other,
+            not when both models are wrong. If the underlying relationship between claim
+            features and severity has shifted due to inflation, supply chain costs, or
+            changing medical costs, both models trained on the same historical data would
+            degrade similarly. Their agreement provides false confidence. This approach also
+            doubles the serving infrastructure cost and maintenance burden for a signal that
+            may be misleading.
+
+  - id: vertex_ai_model_monitoring
+    domain: 6
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: ML Solution Monitoring and Maintenance - Vertex AI Model Monitoring"
+    themes:
+      standard:
+        title: "THE MONITORING FRAMEWORK"
+        narrative: |
+          A retail bank is deploying a loan approval model on Vertex AI and needs to
+          implement comprehensive monitoring to meet regulatory requirements. The regulators
+          require continuous monitoring for model fairness across protected groups, detection
+          of input data quality issues within one hour, alerts when model performance
+          degrades beyond acceptable thresholds, and quarterly reports demonstrating model
+          stability.
+
+          The model processes 15,000 loan applications daily through a Vertex AI endpoint.
+          Features include applicant financial data, employment information, credit history,
+          and loan parameters. The model outputs an approval probability and a risk tier.
+          Ground truth for loan default is available with a 12-month lag.
+
+          The bank's IT team has limited ML engineering expertise and prefers managed
+          services over custom solutions. They need the monitoring system to require minimal
+          ongoing maintenance while providing the comprehensive oversight regulators demand.
+          The existing infrastructure is fully on Google Cloud with Vertex AI for model
+          serving.
+        choices:
+          - text: "Build a custom monitoring system using Cloud Functions that sample prediction requests, compute statistics, store results in BigQuery, and generate alerts through Cloud Monitoring when thresholds are breached."
+          - text: "Configure Vertex AI Model Monitoring on the endpoint with skew detection comparing serving data against the training baseline, drift detection comparing recent serving data against historical serving data, feature attribution monitoring to track which features drive predictions, custom alert policies in Cloud Monitoring for threshold breaches, and scheduled analysis jobs that generate the quarterly stability reports from the monitoring data stored in BigQuery."
+          - text: "Use Vertex AI Model Monitoring for basic drift detection and supplement with a third-party ML monitoring platform like Evidently AI or WhyLabs for the fairness and reporting requirements that Vertex AI does not cover."
+          - text: "Implement monitoring within the TFX pipeline using ModelCardGen and Evaluator components, running the pipeline weekly to evaluate model performance and generate fairness reports."
+        success_text: |
+          Well-integrated monitoring configuration, Engineer. Vertex AI Model Monitoring
+          provides the managed, low-maintenance solution the IT team needs. Skew detection
+          compares serving inputs against the training data baseline, catching when the
+          production data distribution diverges from what the model was trained on. Drift
+          detection compares recent serving data against historical serving data, identifying
+          gradual changes over time. Feature attribution monitoring tracks whether the model's
+          reliance on specific features shifts, which is critical for fairness monitoring
+          since increased reliance on features correlated with protected attributes may
+          indicate emerging bias. Cloud Monitoring alert policies provide the one-hour
+          detection requirement. BigQuery storage of monitoring data enables the quarterly
+          regulatory reports through standard SQL queries. This entire system runs as a
+          managed service requiring minimal ML engineering expertise.
+        failure_texts:
+          0: |
+            A custom monitoring system built on Cloud Functions requires significant
+            development and ongoing maintenance. The bank's IT team has limited ML engineering
+            expertise, making custom development risky. Cloud Functions for sampling and
+            statistics computation must handle 15,000 daily applications reliably, with proper
+            error handling, retry logic, and scaling. The team would need to implement drift
+            detection algorithms, fairness metrics, and feature attribution analysis from
+            scratch, recreating functionality that Vertex AI Model Monitoring provides as a
+            managed service.
+          2: |
+            Adding a third-party monitoring platform creates unnecessary complexity and cost.
+            Vertex AI Model Monitoring does provide feature attribution monitoring, which
+            serves as a proxy for fairness monitoring when features correlate with protected
+            attributes. Integrating a third-party platform with Vertex AI requires data
+            export pipelines, separate authentication, and additional vendor management. The
+            bank's preference for managed services and limited ML engineering expertise makes
+            a multi-platform approach harder to maintain than a single integrated solution.
+          3: |
+            TFX pipeline-based monitoring runs at pipeline execution intervals, not
+            continuously. Weekly pipeline runs cannot meet the one-hour detection requirement
+            for data quality issues. The pipeline approach is also disconnected from the
+            production serving endpoint, meaning it analyzes batched data rather than
+            monitoring live traffic. ModelCardGen generates documentation but does not provide
+            real-time alerting. This approach is complementary to production monitoring but
+            cannot serve as the primary monitoring system.
+
+  - id: feature_attribution_drift
+    domain: 6
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: ML Solution Monitoring and Maintenance - Feature Attribution Drift"
+    themes:
+      standard:
+        title: "THE ATTRIBUTION ANOMALY"
+        narrative: |
+          A health insurance company's claim prediction model uses 85 features to estimate
+          expected claim costs for policyholders. The model has been in production for 10
+          months. While the overall prediction accuracy remains acceptable with MAPE at 12%
+          versus the 11% baseline, Vertex AI Model Monitoring has detected significant
+          feature attribution drift: the model's reliance on the policyholder's zip code has
+          increased from 3% to 18% of total attribution, while the contribution of clinical
+          risk factors like BMI, pre-existing conditions, and age has decreased proportionally.
+
+          This attribution shift is concerning because zip code correlates strongly with
+          socioeconomic status and racial demographics. The initial model was carefully
+          designed to minimize the influence of sociodemographic proxies, with zip code
+          included only to capture regional healthcare cost variations. The overall accuracy
+          has not degraded significantly, which means the model may be maintaining accuracy
+          by relying on a different and potentially unfair mechanism.
+
+          The compliance team needs to understand why this attribution shift occurred and
+          what actions should be taken to address it while maintaining model accuracy.
+        choices:
+          - text: "Remove zip code from the model entirely since its increased attribution suggests it is now serving as a sociodemographic proxy, and retrain without it."
+          - text: "Accept the attribution shift since the overall model accuracy has not degraded, and the model is simply finding the most predictive features in the current data."
+          - text: "Investigate the root cause by analyzing whether the feature importance shift correlates with changes in the underlying data, examining whether regional healthcare cost patterns have changed in ways that legitimately increase zip code relevance, testing the model for disparate impact across protected groups with the current attributions, and if bias is confirmed, retrain with explicit fairness constraints that cap the maximum attribution weight for proxy features while using regularization to redistribute predictive capacity to clinical features."
+          - text: "Freeze the feature attribution weights to match the original model's attribution distribution, preventing any future attribution drift by constraining the model's internal feature weighting."
+        success_text: |
+          Thorough attribution investigation, Engineer. The root cause analysis is critical
+          because not all attribution drift is harmful. If regional healthcare costs have
+          genuinely shifted, for example due to new hospitals or changing insurance networks,
+          increased zip code reliance may be legitimate. However, if the shift is driven by
+          the model exploiting sociodemographic correlations as clinical feature distributions
+          change, it represents a fairness regression. Testing for disparate impact with the
+          current attributions provides the evidence needed to distinguish between these
+          scenarios. If bias is confirmed, fairness-constrained retraining is more
+          sophisticated than simply removing the feature, because it allows legitimate
+          regional cost capture while preventing excessive proxy reliance. Regularization
+          that redistributes predictive capacity to clinical features maintains accuracy
+          through clinically meaningful patterns rather than demographic shortcuts.
+        failure_texts:
+          0: |
+            Removing zip code entirely may degrade accuracy unnecessarily. Zip code captures
+            legitimate regional healthcare cost variations that are not available from other
+            features. Hospital pricing, specialist availability, and regional disease
+            prevalence vary by geography in ways that are clinically relevant, not
+            discriminatory. The correct approach is to constrain the feature's influence to
+            an appropriate level rather than eliminating potentially valid signal. Removal
+            without investigation misses the opportunity to understand why the attribution
+            shifted.
+          1: |
+            Accepting the attribution shift because accuracy is maintained is ethically and
+            legally dangerous. A model can maintain overall accuracy while becoming
+            discriminatory by performing better on majority groups and worse on minority
+            groups in ways that average out. The 18% attribution to zip code means the model
+            is now heavily relying on a feature that correlates with race and socioeconomic
+            status. In insurance pricing, this can violate anti-discrimination regulations
+            and cause real harm to protected groups, even if aggregate metrics look acceptable.
+          3: |
+            Freezing attribution weights to match the original distribution is technically
+            infeasible with standard ML training. Neural network and tree-based models learn
+            feature importances implicitly through training, and there is no direct mechanism
+            to freeze attribution weights while allowing the model to update. Attempting to
+            constrain internal model representations this rigidly would likely degrade accuracy
+            significantly. The correct approach uses explicit fairness constraints and
+            regularization during training, which achieve controlled feature influence through
+            principled optimization.
+
+  - id: retraining_strategies_triggers
+    domain: 6
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: ML Solution Monitoring and Maintenance - Retraining Strategies"
+    themes:
+      standard:
+        title: "THE RETRAINING CADENCE"
+        narrative: |
+          A digital advertising platform operates five ML models with different
+          characteristics and retraining needs. The click-through rate prediction model
+          serves 500 million predictions daily and performance degrades measurably within
+          48 hours as user interests shift. The conversion rate model is more stable,
+          degrading over 2 to 4 weeks. The ad creative quality model rarely degrades
+          because visual quality standards change slowly. The fraud detection model must
+          adapt quickly to new attack patterns that emerge unpredictably. The bid
+          optimization model's accuracy correlates with market conditions that shift during
+          major events and holidays.
+
+          The current approach retrains all five models on the same weekly schedule. This
+          is suboptimal: the CTR model is stale for 5 of every 7 days, the creative quality
+          model is retrained unnecessarily wasting compute, the fraud model may be vulnerable
+          for up to a week when new attack patterns emerge, and the bid model does not adapt
+          to market events between retraining cycles.
+
+          The team has a compute budget of $25,000 per month for retraining and needs to
+          allocate it optimally across the five models.
+        choices:
+          - text: "Retrain all models daily to ensure maximum freshness across the board, using preemptible VMs to reduce costs and accepting occasional training failures."
+          - text: "Implement model-specific retraining strategies: the CTR model uses continuous online learning with warm-start training every 6 hours on the latest data window, the conversion model retrains weekly with drift monitoring that can trigger earlier retraining, the creative quality model retrains monthly or when drift is detected, the fraud model retrains on-demand triggered by anomaly detection in attack pattern monitoring, and the bid model retrains triggered by both a weekly schedule and event-based triggers when market volatility exceeds a threshold."
+          - text: "Implement a unified retraining trigger based on model performance monitoring, retraining any model whenever its primary metric degrades below a threshold, regardless of the model type."
+          - text: "Retrain the CTR model daily since it degrades fastest, and keep all other models on the weekly schedule to simplify operations and stay within budget."
+        success_text: |
+          Optimally differentiated retraining strategy, Engineer. Each model gets a retraining
+          cadence matched to its degradation characteristics and business impact. The CTR
+          model's 6-hour warm-start training keeps it fresh for the 500 million daily
+          predictions where even small accuracy improvements have massive revenue impact.
+          Weekly retraining with drift triggers for the conversion model balances freshness
+          against compute cost. Monthly retraining for the creative quality model avoids
+          unnecessary compute on a stable model. On-demand fraud model retraining enables
+          rapid response to new attack patterns without wasteful scheduled retraining. Event-
+          based triggers for the bid model capture market shifts that do not follow a
+          predictable schedule. This strategy allocates the compute budget proportionally
+          to business impact and degradation speed, maximizing return on the $25,000
+          monthly budget.
+        failure_texts:
+          0: |
+            Daily retraining for all models wastes compute budget on models that do not
+            benefit. The creative quality model retrained daily would consume 30 times more
+            compute than necessary with no accuracy improvement. Daily retraining also does
+            not help the CTR model enough since it degrades within 48 hours, meaning daily
+            training still leaves it stale for half the day. The fraud model needs event-
+            driven retraining, not daily, because new attack patterns can emerge at any time
+            and daily schedules cannot respond quickly enough. Uniform scheduling ignores the
+            distinct characteristics of each model.
+          2: |
+            Reactive threshold-based retraining has two problems. First, it detects degradation
+            after it has already impacted predictions, meaning users experience worse
+            predictions during the detection and retraining period. For the CTR model serving
+            500 million predictions, even a few hours of degraded performance affects millions
+            of ad decisions. Second, some degradation is continuous and gradual, so the model
+            is always slightly stale between retraining triggers. Proactive scheduled
+            retraining for predictably degrading models avoids this constant catch-up cycle.
+          3: |
+            Daily CTR retraining helps one model but leaves four models on a suboptimal
+            schedule. The fraud model remains vulnerable for up to a week when new attacks
+            emerge. The bid model misses market events between weekly cycles. The conversion
+            model may be retrained more frequently than necessary. This approach simplifies
+            operations at the cost of business performance for four of five models and does
+            not address the core insight that different models need different retraining
+            strategies.
+
+  - id: model_degradation_detection
+    domain: 6
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: ML Solution Monitoring and Maintenance - Model Degradation Detection"
+    themes:
+      standard:
+        title: "THE DEGRADATION DIAGNOSIS"
+        narrative: |
+          A large e-commerce platform's product search ranking model has shown a gradual 4%
+          decline in click-through rate over the past 6 weeks. The decline is consistent
+          across all product categories and device types. The model was last retrained 8
+          weeks ago and has not been modified since deployment.
+
+          The ML team has gathered the following diagnostic information: input feature
+          distributions show no significant drift according to PSI analysis. The model's
+          prediction confidence distribution has shifted higher, with the model becoming
+          more confident in its rankings. A/B test data shows that users are clicking on
+          lower-ranked results more frequently than before. The product catalog has grown
+          by 15% in 6 weeks with new sellers onboarding, adding 800,000 new products.
+          Customer search queries have become longer and more specific, with average query
+          length increasing from 3.2 to 4.1 words.
+
+          The team needs to identify the most likely root cause of the degradation and
+          recommend an appropriate fix before the holiday shopping season when search
+          quality directly impacts revenue.
+        choices:
+          - text: "The degradation is caused by a distributional shift in the product catalog and query patterns that standard PSI analysis does not capture. The 800,000 new products lack historical interaction data, causing the model to rank them poorly despite being relevant. Longer and more specific queries represent emerging search intent patterns the model has not learned. The fix should include retraining with the expanded catalog data, adding new product features like seller quality signals and product description embeddings, and implementing an exploration mechanism that gives new products fair exposure to collect interaction data."
+          - text: "The degradation is caused by increased prediction confidence, which indicates the model is overfitting to historical patterns. The fix should add calibration techniques to reduce overconfidence and normalize the prediction distribution."
+          - text: "The degradation is caused by the model not being retrained for 8 weeks. A simple retraining on the latest 8 weeks of data will restore performance to baseline."
+          - text: "The degradation is caused by users changing their search behavior. Since the model cannot control user behavior, the team should accept the new baseline performance and update the monitoring thresholds."
+        success_text: |
+          Excellent root cause analysis, Engineer. The PSI analysis showing no feature drift
+          is misleading because it measures the distribution of existing features, not the
+          representativeness of the model's training data for new products and evolving query
+          patterns. The 800,000 new products represent 15% of the catalog with no historical
+          interaction data, meaning the model has no training signal for ranking them. This
+          creates a cold-start problem where relevant new products are consistently ranked
+          below older products with rich interaction histories. The increase in longer, more
+          specific queries represents a vocabulary and intent distribution shift that the
+          model's existing query understanding cannot capture. Retraining alone is necessary
+          but insufficient: new product features and an exploration mechanism address the
+          structural cold-start problem, while expanded training data captures the evolved
+          query patterns.
+        failure_texts:
+          1: |
+            Increased prediction confidence is a symptom, not the root cause. The model is
+            more confident because it ranks familiar products with rich interaction histories
+            highly while being uncertain about new products it ranks low. The confidence
+            distribution shifts higher as the model defaults to well-known products. Applying
+            calibration would change the confidence scores but not the ranking order, so users
+            would still see poorly ranked new products. The fix must address why the rankings
+            are wrong, not just adjust the confidence levels.
+          2: |
+            Simple retraining addresses the temporal staleness but does not solve the
+            structural problems. The new products added in the last 6 weeks have minimal
+            interaction data even in the latest training data, so retraining alone does not
+            provide the model with sufficient signal to rank them well. Without new features
+            for characterizing new products and an exploration mechanism to collect data,
+            the cold-start problem will persist even after retraining. The query length
+            evolution also requires feature engineering improvements, not just fresh data.
+          3: |
+            Accepting the degradation and updating thresholds is a failure to maintain the ML
+            system. The user behavior changes, specifically longer more specific queries, are
+            valuable signals that the model should learn from, not dismiss. Users are adapting
+            their search behavior because the model is not finding what they want with shorter
+            queries. A well-maintained search ranking model should adapt to evolving user
+            behavior, not declare it an unchangeable external factor.
+
+  - id: cost_monitoring_prediction_endpoints
+    domain: 6
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 6: ML Solution Monitoring and Maintenance - Cost Monitoring"
+    themes:
+      standard:
+        title: "THE COST SPIRAL"
+        narrative: |
+          A SaaS company's ML prediction serving costs have grown from $8,000 to $47,000
+          per month over nine months despite only a 40% increase in prediction traffic. The
+          company serves predictions from six models across three Vertex AI endpoints. Cost
+          analysis reveals that one endpoint running a large language model for text
+          summarization accounts for $28,000 per month on A100 GPUs. Another endpoint
+          serving three lightweight classification models uses n1-standard-8 machines at
+          $11,000 per month. The third endpoint runs a computer vision model at $8,000 per
+          month on T4 GPUs.
+
+          Deeper investigation shows: the text summarization endpoint maintains 4 replicas
+          24/7 but receives 90% of its traffic during business hours. The classification
+          endpoint auto-scales but has a minimum of 3 replicas to meet latency SLAs, even
+          though overnight traffic could be served by a single replica. The computer vision
+          model processes images at 640x640 resolution, but analysis shows that 85% of
+          inference requests are for simple category detection where 224x224 resolution
+          achieves equivalent accuracy. GPU utilization across all endpoints averages only
+          35% during peak hours.
+
+          The engineering team needs to reduce monthly prediction costs to under $20,000
+          without degrading response quality or violating latency SLAs.
+        choices:
+          - text: "Migrate all models to CPU-only instances to eliminate GPU costs entirely, accepting slightly higher latency in exchange for dramatically lower costs."
+          - text: "Consolidate all six models onto a single endpoint with a multi-model serving container to maximize GPU utilization and reduce the number of running instances."
+          - text: "Implement a comprehensive cost optimization plan: configure aggressive autoscaling for the text summarization endpoint with scale-to-1 during off-hours and burst scaling during business hours, reduce the classification endpoint minimum replicas to 1 overnight with request-based autoscaling, deploy a lightweight version of the vision model that uses 224x224 resolution for simple detection requests and routes only complex requests to the full model, and right-size GPU instances based on actual utilization profiles, considering T4 instead of A100 for the summarization model if latency permits with batched inference."
+          - text: "Switch to batch prediction for all models, processing requests in hourly batches instead of real-time, to eliminate always-on serving infrastructure costs."
+        success_text: |
+          Targeted cost optimization, Engineer. Each intervention addresses a specific source
+          of waste. The text summarization endpoint at $28,000 per month is the largest cost,
+          and its 90% business-hours traffic pattern means scale-to-1 during off-hours saves
+          approximately 40% of that cost. Reducing the classification endpoint overnight
+          replicas from 3 to 1 saves two-thirds of overnight costs. The vision model
+          optimization is particularly impactful: routing 85% of requests to a lightweight
+          224x224 model means the expensive full-resolution model handles only 15% of traffic,
+          potentially reducing vision costs by 70% or more. Right-sizing from A100 to T4 for
+          summarization may be viable with batched inference, as T4 costs are approximately
+          one-fifth of A100. Combined, these optimizations can reduce costs from $47,000 to
+          well under $20,000 while maintaining quality and SLAs.
+        failure_texts:
+          0: |
+            Moving all models to CPU eliminates GPU costs but dramatically increases latency
+            for models that require GPU acceleration. The text summarization language model
+            would be orders of magnitude slower on CPU, likely violating latency SLAs. The
+            computer vision model's convolutional operations are heavily optimized for GPU
+            execution. To maintain the same throughput on CPU, the company would need many
+            more CPU instances, potentially offsetting the GPU cost savings. This brute-force
+            approach sacrifices performance instead of optimizing resource utilization.
+          1: |
+            Consolidating all models onto a single endpoint creates operational and performance
+            risks. Different models have different scaling characteristics, framework
+            requirements, and update schedules. A single endpoint cannot independently scale
+            the text summarization model during business hours while keeping the classification
+            model at minimum capacity overnight. Model updates to any one model require
+            redeploying the entire multi-model container. GPU memory must accommodate all
+            models simultaneously, potentially requiring even larger and more expensive
+            instances.
+          3: |
+            Switching to batch prediction eliminates real-time serving capability, which is
+            unacceptable for a SaaS product. Users submitting text for summarization or images
+            for classification expect immediate responses, not hourly batches. Batch prediction
+            fundamentally changes the product experience and would likely cause customer churn
+            that far exceeds the infrastructure cost savings. The goal is to optimize real-time
+            serving costs, not to eliminate real-time serving.

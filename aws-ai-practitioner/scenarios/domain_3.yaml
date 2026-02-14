@@ -1,0 +1,714 @@
+domain: 3
+domain_name: "Applications of Foundation Models"
+
+scenarios:
+  - id: prompt_engineering_zero_shot
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Foundation Models - Prompt Engineering Zero-Shot"
+    themes:
+      standard:
+        title: "PROMPTING WITHOUT EXAMPLES"
+        narrative: |
+          A customer service team is implementing an AI-powered ticket classification system
+          using a foundation model through Amazon Bedrock. Incoming support tickets need to
+          be categorized into one of eight categories: billing, technical support, account
+          access, feature request, bug report, shipping, returns, and general inquiry. The
+          team has not yet assembled a labeled dataset of example tickets for each category.
+
+          The ML engineer on the team proposes using the foundation model's inherent
+          understanding of language to classify tickets by simply describing the task and
+          the available categories in the prompt, without providing any labeled examples.
+          She argues that modern foundation models have enough built-in knowledge to
+          understand classification tasks from instructions alone.
+
+          The product manager is skeptical because previous ML projects always required
+          extensive labeled training data. The ML engineer explains that foundation models
+          trained on diverse text data have developed an ability to follow instructions and
+          perform tasks they were not explicitly trained for, as long as the prompt clearly
+          describes the task.
+
+          Which prompt engineering technique is the ML engineer describing, where a model
+          performs a task based solely on instructions without any labeled examples in the
+          prompt?
+        choices:
+          - text: "Few-shot prompting, where the model is given a small number of examples to learn the task pattern before processing new inputs."
+          - text: "Chain-of-thought prompting, where the model is instructed to reason through each step of the classification process before arriving at a category."
+          - text: "Zero-shot prompting, where the model performs the task based solely on the task description and instructions in the prompt, without any demonstration examples."
+          - text: "Fine-tuning, where the model's parameters are updated using a small number of examples embedded directly in the prompt during inference."
+        success_text: |
+          Correct! Zero-shot prompting is the technique of asking a foundation model to
+          perform a task using only instructions and task descriptions, without providing
+          any demonstration examples. The term "zero-shot" means zero examples are given
+          in the prompt. This works because foundation models have developed broad
+          capabilities during pre-training that allow them to understand and follow
+          instructions for tasks they were not explicitly trained on. For ticket
+          classification, a zero-shot prompt might say: "Classify the following support
+          ticket into one of these categories: billing, technical support, account access,
+          feature request, bug report, shipping, returns, general inquiry. Ticket: [text]
+          Category:" Zero-shot prompting is the simplest prompt engineering approach and
+          is often the first technique tested when building applications with Amazon Bedrock.
+        failure_texts:
+          0: |
+            That is incorrect. Few-shot prompting specifically includes a small number of
+            demonstration examples in the prompt so the model can learn the task pattern
+            from those examples. The scenario describes an approach with no examples at
+            all, just task instructions. This distinction between zero examples (zero-shot)
+            and a few examples (few-shot) is a key concept in prompt engineering for the
+            AIF-C01 exam.
+          1: |
+            That is incorrect. Chain-of-thought prompting is a technique that instructs
+            the model to show its reasoning process step by step before arriving at an
+            answer. While chain-of-thought can be combined with zero-shot prompting, it
+            is a separate technique focused on reasoning transparency. The scenario
+            describes zero-shot prompting, which is defined by performing tasks without
+            any demonstration examples.
+          3: |
+            That is incorrect. Fine-tuning is a fundamentally different process from
+            prompt engineering. Fine-tuning updates the model's parameters through
+            additional training on a dataset, which happens before inference. Prompt
+            engineering, including zero-shot prompting, works at inference time by
+            crafting instructions within the prompt without modifying model parameters.
+            Examples in a prompt are not fine-tuning.
+
+  - id: prompt_engineering_few_shot
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Foundation Models - Prompt Engineering Few-Shot"
+    themes:
+      standard:
+        title: "LEARNING FROM EXAMPLES IN THE PROMPT"
+        narrative: |
+          After testing zero-shot prompting for their ticket classification system, the
+          customer service team finds that the model struggles with distinguishing between
+          some categories. For example, it frequently confuses "bug report" with "technical
+          support" and "feature request" with "general inquiry." The classification accuracy
+          is around 70 percent, which is below the team's target of 90 percent.
+
+          The ML engineer suggests improving accuracy by including a small number of
+          correctly classified example tickets directly in the prompt. For each of the eight
+          categories, she would include two or three real tickets that clearly represent
+          that category, followed by the new ticket to be classified. She explains that
+          seeing concrete examples helps the model understand the specific nuances and
+          boundaries between similar categories.
+
+          The product manager asks whether this approach requires retraining the model. The
+          ML engineer clarifies that the examples are included in the prompt text at
+          inference time, not used for model training. The model's parameters remain
+          unchanged. The examples simply provide context that helps the model understand
+          the specific classification scheme.
+
+          What prompt engineering technique is the ML engineer proposing to improve
+          classification accuracy?
+        choices:
+          - text: "Zero-shot prompting with more detailed category descriptions to help the model distinguish between similar categories without any examples."
+          - text: "Few-shot prompting, where a small number of labeled examples are included in the prompt to demonstrate the desired classification pattern, helping the model learn the task from these in-context demonstrations."
+          - text: "Retrieval Augmented Generation, where the model retrieves relevant examples from a database to inform its classification decisions."
+          - text: "Supervised fine-tuning, where the example tickets are used as training data to update the model's parameters and improve classification performance."
+        success_text: |
+          Correct! Few-shot prompting includes a small number of demonstration examples in
+          the prompt to help the model understand the desired task pattern. These examples
+          serve as in-context learning demonstrations that show the model exactly what kind
+          of input maps to what kind of output. The key characteristics of few-shot
+          prompting are: examples are provided in the prompt text at inference time, the
+          model's parameters are not modified, the examples establish a pattern the model
+          follows for new inputs, and typically 2-10 examples are used. Few-shot prompting
+          often significantly improves accuracy over zero-shot for tasks where category
+          boundaries are nuanced. The trade-off is that more examples consume more tokens,
+          increasing cost and latency. When building applications with Amazon Bedrock, few-shot
+          prompting is a powerful technique for improving output quality without model
+          customization.
+        failure_texts:
+          0: |
+            That is incorrect. While improving zero-shot descriptions can help, the
+            scenario specifically describes including labeled example tickets in the
+            prompt. This is few-shot prompting, not enhanced zero-shot. The defining
+            feature of few-shot prompting is the inclusion of demonstration examples that
+            show the model the desired input-output pattern, which goes beyond just
+            improving the task description.
+          2: |
+            That is incorrect. Retrieval Augmented Generation (RAG) involves dynamically
+            retrieving relevant information from an external knowledge base to include in
+            the prompt. While RAG could be used to select relevant examples, the core
+            technique described, including pre-selected labeled examples in the prompt, is
+            few-shot prompting. RAG is a broader architecture that addresses different
+            challenges like keeping information current.
+          3: |
+            That is incorrect. The ML engineer explicitly states that the model's
+            parameters remain unchanged and that examples are included in the prompt at
+            inference time. Fine-tuning would update the model's parameters through a
+            separate training process. Few-shot prompting achieves improved performance
+            through in-context learning without any parameter updates, making it faster
+            and simpler to implement than fine-tuning.
+
+  - id: chain_of_thought_prompting
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Foundation Models - Chain-of-Thought Prompting"
+    themes:
+      standard:
+        title: "REASONING STEP BY STEP"
+        narrative: |
+          A financial services company is using a foundation model through Amazon Bedrock to
+          analyze complex loan applications. The model needs to evaluate multiple factors
+          including credit score ranges, debt-to-income ratios, employment history length,
+          collateral value, and loan-to-value ratios to determine whether an application
+          meets the approval criteria.
+
+          When the team uses simple prompting to ask the model for a recommendation, it
+          often provides the correct final answer but cannot explain its reasoning. This is
+          problematic because financial regulators require that lending decisions be
+          explainable. Additionally, on complex applications with conflicting factors, the
+          model sometimes makes errors that would be caught if it worked through the
+          analysis methodically.
+
+          A senior data scientist proposes modifying the prompting strategy to explicitly
+          instruct the model to work through each evaluation criterion step by step,
+          showing its analysis of each factor before reaching a final recommendation. She
+          demonstrates that when the model articulates its intermediate reasoning steps,
+          both accuracy and explainability improve significantly.
+
+          Which prompt engineering technique involves instructing the model to articulate
+          its reasoning process step by step before arriving at a final answer?
+        choices:
+          - text: "Chain-of-thought prompting, which instructs the model to break down complex problems into intermediate reasoning steps, showing its work before reaching a conclusion, thereby improving both accuracy and explainability."
+          - text: "Zero-shot prompting, which relies on the model's inherent ability to reason through complex problems without any additional instructions about the reasoning process."
+          - text: "Prompt chaining, which breaks the original prompt into multiple separate API calls where each call handles one step of the analysis independently."
+          - text: "Temperature tuning, which adjusts the model's randomness parameter to make it produce more deterministic and logical outputs for complex reasoning tasks."
+        success_text: |
+          Correct! Chain-of-thought (CoT) prompting instructs the model to articulate its
+          reasoning process step by step before arriving at a final answer. By explicitly
+          asking the model to "think step by step" or providing examples that demonstrate
+          intermediate reasoning, you guide the model through a structured analysis process.
+          This technique offers two major benefits: improved accuracy on complex reasoning
+          tasks because the model is less likely to skip important considerations, and
+          improved explainability because stakeholders can examine the reasoning chain. For
+          the loan analysis use case, the model would evaluate each criterion separately,
+          note whether it meets the threshold, and then synthesize its findings into a
+          recommendation. CoT prompting is especially valuable in regulated industries
+          where decision transparency is required.
+        failure_texts:
+          1: |
+            That is incorrect. Zero-shot prompting refers to performing tasks without
+            demonstration examples, not to structured reasoning. While a model might
+            naturally include some reasoning in a zero-shot response, chain-of-thought
+            prompting explicitly instructs the model to show step-by-step reasoning, which
+            produces more structured, accurate, and explainable outputs for complex
+            analytical tasks.
+          2: |
+            That is incorrect. Prompt chaining involves breaking a complex task into
+            multiple separate API calls, where the output of one call becomes input for
+            the next. While this can achieve step-by-step processing, it is architecturally
+            different from chain-of-thought prompting, which instructs the model to show
+            all reasoning steps within a single prompt and response. Chain-of-thought is a
+            prompting technique; prompt chaining is an application architecture pattern.
+          3: |
+            That is incorrect. Temperature is a model parameter that controls the randomness
+            of output generation. Lower temperatures produce more deterministic outputs, but
+            this does not instruct the model to show its reasoning process. Chain-of-thought
+            prompting specifically instructs the model to articulate intermediate reasoning
+            steps, which is a prompting strategy independent of temperature settings.
+
+  - id: rag_architecture
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Foundation Models - RAG"
+    themes:
+      standard:
+        title: "GROUNDING AI WITH ORGANIZATIONAL KNOWLEDGE"
+        narrative: |
+          An insurance company wants to build an AI assistant that helps claims adjusters
+          quickly find relevant policy details, coverage rules, and claims processing
+          procedures. The company has thousands of internal documents including policy
+          manuals, claims guidelines, regulatory bulletins, and training materials stored
+          in Amazon S3. These documents are updated quarterly and contain proprietary
+          information that was never part of any foundation model's training data.
+
+          When the team tests a foundation model directly, it provides general insurance
+          knowledge but cannot answer questions about the company's specific policies,
+          coverage limits, or internal procedures. The model also occasionally generates
+          plausible but incorrect policy information, which could lead to costly claims
+          processing errors.
+
+          The solutions architect proposes an architecture where the AI assistant first
+          searches the company's document repository to find relevant passages, then
+          includes those passages as context in the prompt to the foundation model. This
+          way, the model generates answers grounded in the company's actual documents
+          rather than relying solely on its pre-trained knowledge.
+
+          What is this architecture called, and how does it address the company's
+          challenges?
+        choices:
+          - text: "Fine-tuning, which retrains the foundation model on the insurance documents so the model internalizes the company's specific policy knowledge into its parameters."
+          - text: "Prompt caching, which stores frequently used prompt templates with pre-loaded document contexts to reduce latency when claims adjusters ask common questions."
+          - text: "Knowledge distillation, which transfers knowledge from the insurance documents into a smaller, specialized model that runs faster and costs less than the foundation model."
+          - text: "Retrieval Augmented Generation (RAG), which retrieves relevant document passages from a knowledge base at query time and includes them as context in the prompt, grounding the model's responses in the company's actual documents and reducing hallucination."
+        success_text: |
+          Correct! Retrieval Augmented Generation (RAG) is an architecture pattern that
+          combines information retrieval with foundation model generation. The process
+          works in three steps: first, the user's query is used to search a knowledge base
+          of documents, typically using embedding-based semantic search, to find the most
+          relevant passages; second, those retrieved passages are included as context in the
+          prompt alongside the user's question; third, the foundation model generates an
+          answer grounded in the provided context. RAG addresses multiple challenges: it
+          enables access to proprietary information not in the model's training data, it
+          reduces hallucination by grounding responses in actual documents, and it allows
+          knowledge to be updated by simply updating the document repository without
+          retraining the model. Amazon Bedrock provides built-in knowledge base features
+          that implement RAG architecture.
+        failure_texts:
+          0: |
+            That is incorrect. Fine-tuning would update the model's parameters, but it has
+            limitations for this use case: it requires retraining whenever documents change,
+            the model might still hallucinate about specifics, and it cannot cite specific
+            source documents. RAG retrieves actual document passages at query time and
+            includes them in the prompt, providing up-to-date, citable, and grounded
+            responses without model retraining.
+          1: |
+            That is incorrect. Prompt caching is a performance optimization technique, not
+            an architecture for grounding AI responses in organizational knowledge. The
+            solution described involves dynamically searching documents at query time to
+            find relevant passages and including them as context. This is Retrieval
+            Augmented Generation (RAG), which combines retrieval and generation to produce
+            grounded, accurate responses.
+          2: |
+            That is incorrect. Knowledge distillation is a model compression technique
+            where a smaller "student" model learns to mimic a larger "teacher" model. It
+            does not involve retrieving document passages at query time. The architecture
+            described, where relevant documents are retrieved and included as context for
+            the foundation model, is Retrieval Augmented Generation (RAG).
+
+  - id: bedrock_knowledge_bases
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Foundation Models - Amazon Bedrock Knowledge Bases"
+    themes:
+      standard:
+        title: "BUILDING A RAG PIPELINE ON AWS"
+        narrative: |
+          After deciding to implement RAG for their claims assistant, the insurance company's
+          architecture team needs to select the right AWS services to build the pipeline.
+          They need a solution that automatically ingests documents from S3, splits them into
+          appropriate chunks, generates vector embeddings, stores them in a vector database,
+          and orchestrates the retrieval and generation process when claims adjusters ask
+          questions.
+
+          The team evaluates several options. One engineer suggests building a custom
+          pipeline using AWS Lambda, Amazon OpenSearch, and direct Bedrock API calls.
+          Another engineer suggests a simpler approach using a managed feature within Amazon
+          Bedrock that handles the entire RAG pipeline with minimal custom code. This
+          managed feature would handle document ingestion, chunking, embedding generation,
+          vector storage, and retrieval orchestration automatically.
+
+          The solutions architect favors the managed approach because it reduces operational
+          overhead and development time. She explains that Amazon Bedrock provides a
+          specific feature designed to create fully managed RAG implementations that connect
+          foundation models with organizational data sources.
+
+          Which Amazon Bedrock feature provides a managed RAG implementation that
+          automatically handles document ingestion, embedding, storage, and retrieval?
+        choices:
+          - text: "Amazon Bedrock Agents, which create autonomous AI assistants that can execute multi-step tasks by connecting to external data sources and APIs."
+          - text: "Amazon Bedrock Model Playground, which provides an interactive interface for testing foundation models with uploaded documents to see how they respond to questions."
+          - text: "Amazon Bedrock Knowledge Bases, which provide a fully managed RAG pipeline that automatically ingests documents, generates embeddings, stores them in a vector database, and retrieves relevant context when queried."
+          - text: "Amazon Bedrock Custom Models, which fine-tune foundation models on uploaded documents so the model internalizes the knowledge directly into its parameters."
+        success_text: |
+          Correct! Amazon Bedrock Knowledge Bases provide a fully managed implementation of
+          the RAG architecture. The feature handles the entire pipeline: it ingests
+          documents from data sources like Amazon S3, automatically splits them into
+          appropriate chunks, generates vector embeddings using an embedding model, stores
+          the embeddings in a supported vector database such as Amazon OpenSearch Serverless
+          or Pinecone, and orchestrates the retrieval process when users submit queries.
+          When a query arrives, the Knowledge Base automatically generates an embedding for
+          the query, searches for relevant document chunks using semantic similarity, and
+          provides the retrieved context to the foundation model for response generation.
+          This managed approach significantly reduces the development effort compared to
+          building a custom RAG pipeline.
+        failure_texts:
+          0: |
+            That is incorrect. Amazon Bedrock Agents are designed for creating autonomous
+            AI assistants that can execute multi-step tasks, make API calls, and interact
+            with external systems. While Agents can use Knowledge Bases as a data source,
+            they are a broader feature for task automation, not the specific managed RAG
+            pipeline feature. Knowledge Bases is the feature specifically designed for
+            managed document ingestion, embedding, and retrieval.
+          1: |
+            That is incorrect. The Amazon Bedrock Model Playground is an interactive
+            testing interface where developers can experiment with different foundation
+            models and prompt configurations. It is not a managed RAG pipeline for
+            production deployments. Amazon Bedrock Knowledge Bases is the feature that
+            provides the automated document ingestion, embedding, storage, and retrieval
+            pipeline described in the scenario.
+          3: |
+            That is incorrect. Amazon Bedrock Custom Models involve fine-tuning or
+            continued pre-training of foundation models, which updates the model's
+            parameters. This is fundamentally different from RAG, which retrieves
+            information at query time without modifying the model. Amazon Bedrock
+            Knowledge Bases is the feature that implements managed RAG by handling
+            document ingestion, embedding, and retrieval automatically.
+
+  - id: amazon_q_business
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Foundation Models - Amazon Q for Business"
+    themes:
+      standard:
+        title: "AI ASSISTANT FOR THE ENTERPRISE"
+        narrative: |
+          A large enterprise with 10,000 employees wants to deploy an AI-powered assistant
+          that helps employees find information across their organization's various data
+          sources. The company uses a combination of Confluence wikis, SharePoint sites,
+          Salesforce CRM, ServiceNow ticketing, Slack messages, and Amazon S3 document
+          repositories. Employees currently waste hours searching across these different
+          systems to find the information they need.
+
+          The IT department needs a solution that can connect to all these enterprise data
+          sources, understand employee questions in natural language, and provide accurate
+          answers with citations back to the source documents. The solution must also
+          respect existing access controls so employees only see information they are
+          authorized to access. The company does not have a dedicated AI or ML team and
+          needs a fully managed solution.
+
+          The CIO evaluates several options. Building a custom RAG solution with Bedrock
+          Knowledge Bases is one possibility, but the IT team is concerned about the
+          development effort required to build connectors for all their data sources and
+          implement access control integration. A team member suggests an AWS service
+          designed specifically for enterprise generative AI assistants.
+
+          Which AWS service is specifically designed for deploying enterprise AI assistants
+          with built-in data source connectors and access control integration?
+        choices:
+          - text: "Amazon Q Business, which is a fully managed generative AI assistant designed for enterprises that provides built-in connectors to popular enterprise data sources, respects existing access controls, and delivers answers with source citations."
+          - text: "Amazon Bedrock Agents, which create custom autonomous AI workflows that can be configured to search across enterprise data sources through custom API integrations."
+          - text: "Amazon Kendra, which is an enterprise search service that uses machine learning to index and search documents but requires separate integration with a generative AI model for conversational answers."
+          - text: "Amazon Lex, which builds conversational interfaces with natural language understanding and can be connected to enterprise knowledge bases for question answering."
+        success_text: |
+          Correct! Amazon Q Business is a fully managed generative AI assistant designed
+          specifically for enterprise use. It provides over 40 built-in connectors to
+          popular enterprise data sources including Confluence, SharePoint, Salesforce,
+          ServiceNow, Slack, Amazon S3, and many more. A key differentiator is its
+          integration with existing access control systems, ensuring that employees only
+          receive answers based on documents they are authorized to access. Amazon Q Business
+          generates natural language responses with citations to source documents, allowing
+          users to verify information. It requires no ML expertise to deploy, making it
+          ideal for organizations without dedicated AI teams. The service handles document
+          ingestion, indexing, retrieval, and response generation as a fully managed
+          solution.
+        failure_texts:
+          1: |
+            That is incorrect. Amazon Bedrock Agents provide a framework for building
+            autonomous AI workflows, but they require significant custom development to
+            build connectors for each enterprise data source and implement access control
+            integration. Amazon Q Business is the purpose-built service that provides
+            pre-built connectors to over 40 enterprise data sources and automatically
+            integrates with existing access control systems.
+          2: |
+            That is incorrect. While Amazon Kendra is an intelligent enterprise search
+            service, it focuses on search and ranking rather than generative AI
+            conversations. It would need to be combined with a separate generative AI
+            model for conversational responses. Amazon Q Business provides an integrated,
+            fully managed generative AI assistant with built-in data connectors and
+            access control, requiring no additional integration work.
+          3: |
+            That is incorrect. Amazon Lex is designed for building conversational chatbots
+            and voice interfaces, primarily for customer-facing applications. It is not
+            designed as an enterprise knowledge assistant with built-in connectors to
+            corporate data sources. Amazon Q Business is the service purpose-built for
+            enterprise AI assistants with pre-built data source connectors and access
+            control integration.
+
+  - id: text_generation_use_cases
+    domain: 3
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Foundation Models - Text Generation"
+    themes:
+      standard:
+        title: "AUTOMATING CONTENT CREATION"
+        narrative: |
+          A media company publishes a daily technology news digest that summarizes the top
+          stories from dozens of technology publications. Currently, a team of four editors
+          reads through approximately 200 articles each morning, selects the most important
+          stories, and writes brief summaries for the digest. The process takes four hours
+          and delays publication until noon.
+
+          The editorial director wants to use generative AI to accelerate this workflow. She
+          envisions a system where a foundation model reads the source articles, identifies
+          the most newsworthy stories, and generates draft summaries that editors can quickly
+          review and refine. The goal is to reduce the process to one hour while maintaining
+          editorial quality.
+
+          The engineering team is designing the system using Amazon Bedrock. They need to
+          understand which text generation capability is most critical for this specific use
+          case. The editorial director emphasizes that the model must condense long articles
+          into concise, accurate summaries that capture the essential information without
+          introducing information not present in the source material.
+
+          Which foundation model capability is the primary requirement for this news digest
+          workflow?
+        choices:
+          - text: "Text classification, which would automatically categorize articles by topic and importance level so editors know which articles to summarize first."
+          - text: "Sentiment analysis, which would determine the tone of each article to help editors select stories that provide a balanced perspective in the digest."
+          - text: "Named entity recognition, which would extract key names, companies, and technologies from articles so editors can quickly scan for relevant stories."
+          - text: "Text summarization, which condenses long articles into shorter versions that preserve the key information, enabling the model to generate draft summaries that editors can review and refine."
+        success_text: |
+          Correct! Text summarization is the primary foundation model capability needed for
+          this news digest workflow. Summarization is a core generative AI task where the
+          model reads a source text and produces a shorter version that captures the
+          essential information. Foundation models excel at both extractive summarization,
+          which selects and combines key sentences from the source, and abstractive
+          summarization, which generates new sentences that convey the meaning of the
+          original text. For the media company, abstractive summarization is particularly
+          valuable because it produces more natural, concise summaries. Amazon Bedrock
+          foundation models can be prompted to control summary length, focus on specific
+          aspects, and maintain fidelity to the source material. This capability directly
+          addresses the editorial team's need to condense 200 articles into brief,
+          accurate summaries efficiently.
+        failure_texts:
+          0: |
+            That is incorrect. While text classification could help prioritize articles,
+            it is not the primary capability needed. The core requirement is generating
+            concise summaries of articles, which is text summarization. Classification
+            might be a useful supporting feature, but the editorial director's main need
+            is for the model to condense long articles into brief, accurate summaries that
+            capture essential information.
+          1: |
+            That is incorrect. Sentiment analysis determines the emotional tone of text
+            but does not generate summaries. While understanding article tone might have
+            some editorial value, the primary requirement is condensing long articles into
+            shorter versions that preserve key information. Text summarization is the
+            critical capability for this workflow, not sentiment analysis.
+          2: |
+            That is incorrect. Named entity recognition (NER) extracts specific entities
+            like names and organizations from text, but it does not generate summaries.
+            The editorial director needs draft summaries of entire articles, not just
+            extracted entities. Text summarization is the foundation model capability
+            that condenses articles into shorter versions while preserving essential
+            information.
+
+  - id: code_generation_capabilities
+    domain: 3
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Foundation Models - Code Generation"
+    themes:
+      standard:
+        title: "AI-ASSISTED SOFTWARE DEVELOPMENT"
+        narrative: |
+          A software development company is evaluating how foundation models can accelerate
+          their engineering team's productivity. The VP of Engineering has observed that
+          developers spend significant time on repetitive coding tasks like writing
+          boilerplate code, creating unit tests, documenting functions, and translating code
+          between programming languages. She wants to understand how foundation models can
+          assist with these tasks.
+
+          The team runs a pilot using Amazon Bedrock to assist with a project that involves
+          migrating a legacy Python application to Node.js. During the pilot, developers
+          use the model for several code-related tasks: generating Node.js equivalents of
+          Python functions, writing unit tests for the converted code, generating
+          documentation for new functions, and debugging issues in the translated code.
+
+          After the two-week pilot, the team reports a 35 percent reduction in migration
+          time. The VP of Engineering wants to understand what makes foundation models
+          effective for code-related tasks and what limitations the team should be aware of
+          when relying on AI-generated code.
+
+          Which statement best describes the code generation capabilities and limitations
+          of foundation models?
+        choices:
+          - text: "Foundation models can only generate code in the specific programming languages they were fine-tuned for and cannot handle general-purpose coding tasks across multiple languages."
+          - text: "Foundation models can generate, translate, explain, debug, and test code across many programming languages because they learned code patterns during pre-training, but generated code must be reviewed and tested because it may contain bugs, security vulnerabilities, or logical errors."
+          - text: "Foundation models generate production-ready code that is guaranteed to be correct, secure, and optimized, eliminating the need for human code review for AI-generated code."
+          - text: "Foundation models can only assist with simple code snippets and templates but cannot handle complex programming tasks like code translation, debugging, or test generation."
+        success_text: |
+          Correct! Foundation models trained on code repositories develop strong code
+          generation capabilities across multiple programming languages. They can generate
+          new code from natural language descriptions, translate between languages, explain
+          existing code, suggest bug fixes, and create unit tests. However, a critical
+          limitation is that generated code is not guaranteed to be correct, secure, or
+          optimal. Like text generation, code generation is based on statistical patterns,
+          not formal program verification. Generated code may contain subtle bugs, security
+          vulnerabilities, or inefficient patterns. Human review and testing remain essential.
+          Best practices include using AI-generated code as a starting point, running all
+          generated code through test suites and security scanners, and having experienced
+          developers review AI outputs before merging into production codebases.
+        failure_texts:
+          0: |
+            That is incorrect. Large foundation models trained on diverse code corpora can
+            handle many programming languages, not just those they were specifically
+            fine-tuned for. Their pre-training data includes code from open-source
+            repositories in dozens of languages, giving them broad code generation
+            capabilities. They can generate, translate, and debug code across many
+            languages, though proficiency varies by language based on training data
+            representation.
+          2: |
+            That is incorrect and dangerously misleading. Foundation models do not generate
+            guaranteed correct or secure code. Like all AI-generated content, code output
+            is based on statistical patterns and may contain bugs, security vulnerabilities,
+            logic errors, or inefficient patterns. Human review, testing, and security
+            scanning are essential for all AI-generated code. Skipping code review for
+            AI output would introduce significant risk.
+          3: |
+            That is incorrect. Modern foundation models are capable of handling complex
+            programming tasks including multi-file code translation, sophisticated debugging
+            by analyzing error traces, comprehensive test generation, and complex algorithm
+            implementation. The scenario itself demonstrates successful code translation
+            from Python to Node.js. However, all generated code requires human review
+            because it may contain errors.
+
+  - id: embedding_models_semantic_search
+    domain: 3
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Foundation Models - Embedding Models and Semantic Search"
+    themes:
+      standard:
+        title: "BEYOND KEYWORD SEARCH"
+        narrative: |
+          An internal knowledge management platform at a consulting firm uses traditional
+          keyword-based search to help consultants find relevant case studies, methodologies,
+          and client deliverables. The search frequently fails to return relevant results
+          because consultants use different terminology than the document authors. For
+          example, a search for "customer churn prediction" misses a highly relevant case
+          study titled "Client Retention Forecasting Using ML" because none of the search
+          keywords appear in the document.
+
+          The platform team wants to implement semantic search that understands the meaning
+          behind queries rather than just matching keywords. A data engineer explains that
+          this requires converting both documents and queries into numerical representations
+          that capture their semantic meaning, so that conceptually similar content can be
+          found even when different words are used.
+
+          The team learns that foundation models can create these numerical representations,
+          called embeddings, that map text to points in a high-dimensional vector space
+          where semantically similar texts are positioned close together. This enables
+          similarity-based retrieval that understands meaning.
+
+          What are embedding models, and how do they enable semantic search?
+        choices:
+          - text: "Embedding models convert text into dense numerical vectors in a high-dimensional space where semantically similar texts are positioned close together, enabling search based on meaning rather than exact keyword matching by comparing vector distances."
+          - text: "Embedding models compress documents into smaller file sizes for efficient storage, enabling faster search by reducing the amount of data that needs to be scanned during each query."
+          - text: "Embedding models translate text into multiple languages simultaneously, enabling cross-language search by matching queries against documents in any language through translation."
+          - text: "Embedding models create keyword indexes by extracting the most important terms from each document, enabling more efficient traditional search through better indexing."
+        success_text: |
+          Correct! Embedding models transform text into dense numerical vectors, typically
+          with hundreds or thousands of dimensions, that encode the semantic meaning of
+          the text. In this vector space, texts with similar meanings are positioned close
+          together, even if they use completely different words. For example, "customer
+          churn prediction" and "client retention forecasting" would have similar embeddings
+          because they represent related concepts. Semantic search works by embedding the
+          query, then finding document embeddings with the smallest vector distance,
+          typically using cosine similarity or dot product. Amazon Bedrock provides access
+          to embedding models like Amazon Titan Embeddings and Cohere Embed. Embedding
+          models are also the foundation of RAG systems, where they enable the retrieval
+          step by matching query embeddings against document chunk embeddings stored in
+          vector databases.
+        failure_texts:
+          1: |
+            That is incorrect. Embedding models do not compress documents for storage
+            efficiency. They convert text into numerical vector representations that
+            capture semantic meaning. These vectors are typically hundreds of dimensions
+            and are used for measuring semantic similarity between texts, not for data
+            compression. The vectors enable search based on meaning by positioning
+            semantically similar texts close together in vector space.
+          2: |
+            That is incorrect. Embedding models do not perform translation. They convert
+            text into numerical vectors that represent semantic meaning in a language-
+            agnostic vector space. While multilingual embedding models can map text from
+            different languages to similar vectors if the meaning is similar, this is a
+            byproduct of semantic representation, not translation. The primary function is
+            enabling meaning-based search through vector similarity.
+          3: |
+            That is incorrect. Embedding models do not create keyword indexes. Keyword
+            indexing is a traditional search technique. Embedding models create dense
+            numerical vectors that capture the overall semantic meaning of text, enabling
+            search based on conceptual similarity rather than keyword overlap. This is
+            fundamentally different from keyword indexing because semantically similar
+            texts with no shared keywords will still have similar embeddings.
+
+  - id: model_customization_approaches
+    domain: 3
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 3: Foundation Models - Model Customization"
+    themes:
+      standard:
+        title: "TAILORING MODELS TO YOUR NEEDS"
+        narrative: |
+          A pharmaceutical company is building multiple AI applications using Amazon Bedrock.
+          Each application has different requirements for model customization. The first
+          application is a drug interaction checker that needs deep pharmaceutical knowledge
+          and uses highly specialized terminology. The second is a patient-facing FAQ
+          chatbot that should use simple, empathetic language and follow strict formatting
+          guidelines. The third is a research paper analyzer that needs to understand
+          scientific nomenclature.
+
+          The ML team is evaluating the spectrum of customization approaches available
+          through Amazon Bedrock. They need to understand when to use each approach,
+          considering factors like the degree of customization needed, the amount of
+          training data available, the cost, and the time required. The team lead creates
+          a decision framework for choosing between prompt engineering, RAG, fine-tuning,
+          and continued pre-training.
+
+          The product manager asks the team to rank these customization approaches from
+          lightest-weight to heaviest-weight in terms of effort, data requirements, and
+          impact on the base model. She wants to understand the trade-offs so the team can
+          select the most appropriate approach for each application.
+
+          Which ordering correctly ranks model customization approaches from lightest to
+          heaviest in terms of effort and model modification?
+        choices:
+          - text: "Fine-tuning requires the least effort, followed by RAG, then prompt engineering, and finally continued pre-training requires the most effort."
+          - text: "RAG requires the least effort, followed by prompt engineering, then continued pre-training, and finally fine-tuning requires the most effort."
+          - text: "Prompt engineering requires the least effort with no model changes, followed by RAG which adds external knowledge without modifying the model, then fine-tuning which adjusts model parameters for specific tasks, and finally continued pre-training which extensively updates the model on new domain knowledge."
+          - text: "All customization approaches require equivalent effort and produce identical results, so the choice between them is arbitrary and depends only on team preference."
+        success_text: |
+          Correct! The customization spectrum moves from lightest to heaviest as follows.
+          Prompt engineering is the lightest approach: it requires no model modification,
+          no training data, and can be iterated instantly by changing the prompt text. RAG
+          is next: it adds external knowledge without modifying the model, requiring a
+          document repository and embedding pipeline but no model training. Fine-tuning is
+          heavier: it adjusts the model's parameters using task-specific labeled data,
+          requiring moderate data and compute. Continued pre-training is the heaviest: it
+          extensively updates the model on large volumes of unlabeled domain data, similar
+          to the original pre-training process. For the pharmaceutical company, prompt
+          engineering could handle the FAQ chatbot's formatting needs, RAG could power the
+          drug interaction checker with up-to-date information, and fine-tuning or continued
+          pre-training could deeply specialize the research analyzer.
+        failure_texts:
+          0: |
+            That is incorrect. Fine-tuning does not require the least effort. It requires
+            labeled training data and model training compute, which is significantly more
+            effort than prompt engineering, which only requires crafting effective prompt
+            text. The correct ordering from lightest to heaviest is prompt engineering,
+            RAG, fine-tuning, and continued pre-training.
+          1: |
+            That is incorrect. RAG requires more setup effort than prompt engineering
+            because it involves building a document ingestion pipeline, generating
+            embeddings, and configuring a vector database. Prompt engineering requires
+            only crafting the prompt text, making it the lightest approach. The correct
+            ordering is prompt engineering, RAG, fine-tuning, and continued pre-training.
+          3: |
+            That is incorrect. These approaches differ significantly in effort, data
+            requirements, and outcomes. Prompt engineering is immediate and requires no
+            data; RAG requires a document repository; fine-tuning requires labeled task
+            data and compute; continued pre-training requires large domain corpora and
+            significant compute. Each is suited to different customization needs, and the
+            choice depends on the specific requirements.
+

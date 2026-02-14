@@ -1,0 +1,700 @@
+domain: 2
+domain_name: "Fundamentals of Generative AI"
+
+scenarios:
+  - id: foundation_model_pretraining
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Gen AI Fundamentals - Foundation Models and Pre-training"
+    themes:
+      standard:
+        title: "THE POWER OF PRE-TRAINING"
+        narrative: |
+          A technology startup is evaluating different approaches for building an AI-powered
+          content creation platform. The CTO is comparing two strategies: training a custom
+          model from scratch on their specific content dataset versus leveraging a pre-trained
+          foundation model and adapting it to their needs. The startup has a relatively small
+          dataset of 50,000 articles but needs the model to understand a wide range of topics
+          including technology, finance, healthcare, and entertainment.
+
+          The engineering team has estimated that training a large language model from scratch
+          would require hundreds of GPUs running for several weeks, costing over one million
+          dollars in compute alone. A senior ML engineer suggests that foundation models have
+          already been pre-trained on massive datasets and possess broad knowledge that can
+          be leveraged, dramatically reducing the cost and time to deployment.
+
+          The CTO wants to understand the fundamental concept behind foundation models and
+          why pre-training makes them so valuable. She asks the team to explain the core
+          principle that distinguishes foundation models from traditional task-specific
+          models.
+
+          What best describes the core concept of foundation models and their pre-training
+          approach?
+        choices:
+          - text: "Foundation models are large neural networks pre-trained on massive, diverse datasets using self-supervised learning, developing broad capabilities and knowledge that can be adapted to many downstream tasks without training from scratch."
+          - text: "Foundation models are pre-built databases of factual knowledge that look up answers from their stored information, similar to a search engine with AI-generated responses."
+          - text: "Foundation models are collections of specialized smaller models, each trained on a specific task, that are combined into a single API to give the appearance of a general-purpose system."
+          - text: "Foundation models are traditional machine learning models that have been trained for a very long time on a single specific task until they achieve near-perfect accuracy on that task."
+        success_text: |
+          Correct! Foundation models represent a paradigm shift in AI development. They are
+          large neural networks, often with billions of parameters, that are pre-trained on
+          massive and diverse datasets using self-supervised learning techniques. During
+          pre-training, the model learns broad patterns, language understanding, and general
+          knowledge by predicting patterns in the data, such as predicting the next word in
+          a sentence. This pre-training creates a versatile base model that can then be
+          adapted or fine-tuned for specific downstream tasks at a fraction of the cost of
+          training from scratch. The key insight is that the knowledge and capabilities
+          developed during pre-training transfer effectively across many different
+          applications. Amazon Bedrock provides access to multiple foundation models from
+          various providers through a unified API.
+        failure_texts:
+          1: |
+            That is incorrect. Foundation models are not databases that look up stored
+            facts. They are neural networks that have learned patterns and representations
+            from training data. When they generate responses, they produce output by
+            predicting sequences based on learned patterns, not by retrieving stored
+            information. This is why they can generate novel content but can also produce
+            inaccurate information, known as hallucination.
+          2: |
+            That is incorrect. Foundation models are single, unified large models, not
+            collections of smaller specialized models combined behind an API. Their power
+            comes from being trained as one large network on diverse data, enabling them
+            to develop emergent capabilities that arise from scale. The unified architecture
+            allows knowledge transfer across tasks, which is a key advantage over
+            collections of specialized models.
+          3: |
+            That is incorrect. Foundation models are not traditional models trained
+            extensively on a single task. The "foundation" concept specifically refers
+            to broad, general-purpose pre-training across diverse data and tasks. This
+            breadth is what enables them to be adapted to many downstream tasks. A model
+            trained exclusively on one task would be a specialist, not a foundation model.
+
+  - id: llm_concepts
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Gen AI Fundamentals - Large Language Models"
+    themes:
+      standard:
+        title: "UNDERSTANDING LARGE LANGUAGE MODELS"
+        narrative: |
+          A consulting firm is advising a government agency on adopting large language model
+          technology for automating document processing. The agency processes millions of
+          pages of regulatory filings, citizen correspondence, and policy documents each
+          year. Before proceeding, the agency director requires a clear explanation of what
+          large language models are and how they work at a fundamental level.
+
+          The consulting team prepares a briefing that covers the essential characteristics
+          of LLMs. They need to explain how LLMs differ from traditional NLP approaches
+          that relied on hand-crafted rules and small statistical models. The director is
+          particularly interested in understanding what makes these models "large" and how
+          their size relates to their capabilities.
+
+          Several consultants offer different explanations. One describes LLMs as simple
+          pattern-matching systems. Another characterizes them as traditional databases with
+          natural language interfaces. A third explains them as large neural networks
+          trained on text data. The director needs the most accurate technical description.
+
+          Which statement most accurately describes large language models?
+        choices:
+          - text: "LLMs are advanced keyword search engines that match input text to pre-stored responses using sophisticated string-matching algorithms optimized for natural language."
+          - text: "LLMs are expert systems that encode human knowledge about language into a comprehensive set of grammatical rules and dictionaries for text generation."
+          - text: "LLMs are small, efficient models that achieve language understanding by memorizing and retrieving exact passages from their training data on demand."
+          - text: "LLMs are neural networks with billions of parameters trained on vast text corpora that learn statistical patterns in language, enabling them to generate coherent text, answer questions, summarize documents, and perform diverse language tasks."
+        success_text: |
+          Correct! Large language models are neural networks characterized by their massive
+          scale, typically containing billions of trainable parameters. They are trained on
+          enormous text corpora drawn from books, websites, academic papers, and other
+          sources. Through this training, they learn statistical patterns and relationships
+          in language at multiple levels, from basic grammar to complex reasoning patterns.
+          The "large" in LLM refers to both the model size in terms of parameters and the
+          training data volume. This scale enables emergent capabilities, meaning abilities
+          that arise from size that smaller models do not possess, such as few-shot learning,
+          chain-of-thought reasoning, and cross-lingual transfer. LLMs form the backbone of
+          many generative AI applications accessible through services like Amazon Bedrock.
+        failure_texts:
+          0: |
+            That is incorrect. LLMs are not keyword search engines or string-matching
+            systems. They are neural networks that learn deep statistical representations
+            of language through training on massive text corpora. Unlike search engines
+            that retrieve stored content, LLMs generate new text by predicting the most
+            probable next tokens based on learned patterns. This generative capability is
+            fundamentally different from pattern matching or retrieval.
+          1: |
+            That is incorrect. LLMs are not expert systems with hand-crafted rules. Expert
+            systems were an earlier AI approach that required human experts to manually
+            encode knowledge as rules. LLMs learn their capabilities automatically from
+            data through training, without explicit programming of linguistic rules. This
+            data-driven approach is what enables them to handle the enormous complexity and
+            ambiguity of natural language far beyond what rule-based systems can achieve.
+          2: |
+            That is incorrect. LLMs are not small models, and they do not simply memorize
+            and retrieve training passages. They are large neural networks with billions
+            of parameters that learn compressed statistical representations of language
+            patterns. While they can sometimes reproduce training data, their primary
+            capability is generating new, contextually appropriate text based on learned
+            patterns, not exact retrieval from memory.
+
+  - id: transformer_architecture
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Gen AI Fundamentals - Transformers Architecture"
+    themes:
+      standard:
+        title: "THE ARCHITECTURE BEHIND MODERN AI"
+        narrative: |
+          Your team is preparing for the AWS Certified AI Practitioner exam, and you are
+          leading a study session on the transformer architecture that underlies most modern
+          large language models. A colleague who comes from a software engineering background
+          but is new to machine learning asks you to explain the key innovation of the
+          transformer architecture at a high level, without diving into mathematical details.
+
+          You explain that before transformers, most language models used recurrent neural
+          networks (RNNs) and long short-term memory (LSTM) networks, which processed text
+          sequentially, one word at a time. This sequential processing created bottlenecks
+          for training on large datasets and made it difficult for models to capture
+          relationships between words that were far apart in a sentence.
+
+          Your colleague wants to understand the specific architectural innovation that
+          made transformers superior to these earlier approaches and enabled the creation
+          of modern large language models. She asks what fundamental mechanism makes the
+          transformer architecture so effective for processing language.
+
+          What is the key architectural innovation of the transformer model that enabled
+          modern large language models?
+        choices:
+          - text: "Transformers use a convolutional architecture borrowed from image processing that applies filters to sliding windows of text, detecting local patterns like n-grams."
+          - text: "Transformers use a recurrent architecture that processes text faster by using multiple parallel recurrent loops instead of a single sequential loop."
+          - text: "Transformers use a self-attention mechanism that allows the model to weigh the relevance of all words in a sequence simultaneously, enabling parallel processing and capturing long-range dependencies without sequential processing."
+          - text: "Transformers use a rule-based parsing system that breaks sentences into grammatical components and processes each component through specialized sub-networks."
+        success_text: |
+          Correct! The self-attention mechanism is the key innovation that made the
+          transformer architecture revolutionary. Unlike recurrent models that process
+          tokens sequentially, self-attention allows the model to examine all tokens in a
+          sequence simultaneously and compute relevance scores between every pair of tokens.
+          This means the model can capture relationships between words regardless of their
+          distance in the text. For example, in a long paragraph, self-attention can connect
+          a pronoun to a noun mentioned many sentences earlier. Additionally, because
+          self-attention processes all positions in parallel rather than sequentially, it
+          enables efficient training on massive datasets using GPU parallelism. This
+          combination of better context modeling and training efficiency made it possible
+          to scale language models to billions of parameters, leading to the modern LLMs
+          available through Amazon Bedrock.
+        failure_texts:
+          0: |
+            That is incorrect. Convolutional neural networks (CNNs) are primarily used
+            for image processing, and while some researchers have applied them to text,
+            they are not the architecture behind transformers. The key innovation of
+            transformers is the self-attention mechanism, which allows the model to weigh
+            relationships between all positions in a sequence simultaneously, enabling
+            parallel processing and capturing long-range dependencies that CNNs and RNNs
+            struggle with.
+          1: |
+            That is incorrect. Transformers are not an enhancement of recurrent
+            architecture. They actually replace recurrence entirely with a fundamentally
+            different mechanism called self-attention. While RNNs process tokens one at a
+            time in sequence, transformers process all tokens simultaneously through
+            self-attention, computing relevance scores between every pair of tokens. This
+            elimination of sequential processing is what enables efficient parallel
+            training at massive scale.
+          3: |
+            That is incorrect. Transformers are not rule-based systems. They are neural
+            networks that learn patterns from data, not from hand-crafted grammatical rules.
+            The transformer's key innovation is the self-attention mechanism, a learned
+            mathematical operation that computes relevance scores between all token pairs
+            in a sequence simultaneously, enabling parallel processing and effective
+            modeling of long-range relationships in text.
+
+  - id: tokens_and_tokenization
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Gen AI Fundamentals - Tokens and Tokenization"
+    themes:
+      standard:
+        title: "COUNTING THE COST OF TOKENS"
+        narrative: |
+          A product manager at a software company is planning the budget for integrating
+          a large language model into their customer support application. The application
+          will use Amazon Bedrock to process customer inquiries and generate responses.
+          After reviewing the Bedrock pricing documentation, the product manager notices
+          that costs are calculated based on the number of input and output tokens rather
+          than the number of words or characters.
+
+          The product manager asks the engineering team to explain what tokens are and why
+          they matter for both functionality and cost. The team needs to clarify the concept
+          of tokenization, how text is broken down for processing by LLMs, and how this
+          impacts their budget projections. The product manager is also confused about why
+          the same sentence might result in different token counts depending on the model
+          being used.
+
+          The engineering lead prepares an explanation that covers the fundamental concept
+          of tokenization and its practical implications for their Bedrock deployment. The
+          product manager wants to understand this concept well enough to estimate costs
+          accurately.
+
+          Which explanation most accurately describes tokens and tokenization in the context
+          of large language models?
+        choices:
+          - text: "Tokens are individual characters in the text. Tokenization splits every letter, number, and punctuation mark into a separate token, so a 100-character sentence always produces exactly 100 tokens regardless of the model."
+          - text: "Tokens are the basic units of text that an LLM processes, typically representing words, subwords, or characters depending on the tokenizer. Tokenization is the process of splitting input text into these units, and different models may tokenize the same text differently, resulting in varying token counts."
+          - text: "Tokens are complete sentences that the model processes one at a time. Tokenization splits a document into its component sentences, and each sentence counts as one token for billing purposes."
+          - text: "Tokens are API request units. Each API call to the model counts as one token regardless of the length of the input text, making cost calculation straightforward."
+        success_text: |
+          Correct! Tokens are the fundamental units of text that LLMs process. Tokenization
+          is the process of breaking text into these units before the model can process
+          them. Depending on the tokenizer used, tokens can represent whole words, subwords,
+          or individual characters. For example, common words might be single tokens while
+          rare or complex words get split into multiple subword tokens. The word
+          "tokenization" itself might be split into "token" and "ization" as two separate
+          tokens. Different models use different tokenizers, so the same text can produce
+          different token counts. This matters for cost because Amazon Bedrock charges per
+          input and output token. A rough estimate is that one token equals approximately
+          four characters or three-quarters of a word in English, though this varies. Token
+          limits also determine the maximum context window a model can handle.
+        failure_texts:
+          0: |
+            That is incorrect. Tokens are not individual characters. While some tokenizers
+            can produce character-level tokens, most modern LLM tokenizers work at the
+            word or subword level. A common word like "the" is typically one token, not
+            three character tokens. Tokenization strategies vary by model, using approaches
+            like Byte Pair Encoding (BPE) that create a vocabulary of common subwords.
+            Different models tokenize the same text differently.
+          2: |
+            That is incorrect. Tokens are not complete sentences. Tokens are much smaller
+            units, typically representing words, subwords, or characters. A single sentence
+            might consist of 10 to 50 or more tokens depending on its length and the
+            tokenizer used. Understanding this granularity is important for cost estimation
+            with Amazon Bedrock, which charges per token, not per sentence.
+          3: |
+            That is incorrect. Tokens are not API request units. A single API call to
+            Amazon Bedrock processes many tokens. Both the input text and the generated
+            output text are measured in tokens, and pricing is based on the total number
+            of tokens processed. A longer input or output means more tokens and higher
+            cost. Understanding token counts is essential for accurate cost estimation
+            when using foundation models through Bedrock.
+
+  - id: fine_tuning_concepts
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Gen AI Fundamentals - Fine-tuning"
+    themes:
+      standard:
+        title: "CUSTOMIZING A FOUNDATION MODEL"
+        narrative: |
+          A legal technology company wants to adapt a foundation model to understand and
+          generate legal documents specific to intellectual property law. While the base
+          foundation model available through Amazon Bedrock has strong general language
+          capabilities, it struggles with the specialized terminology, citation formats,
+          and reasoning patterns unique to IP law. The model sometimes generates plausible
+          but legally inaccurate language that could be problematic if used in actual
+          filings.
+
+          The company has assembled a curated dataset of 10,000 high-quality IP law
+          documents, court filings, patent applications, and legal analyses written by
+          their senior attorneys. They want to use this data to improve the model's
+          performance on legal tasks without losing its general language capabilities.
+
+          The CTO is considering several approaches. One option is to train a completely
+          new model from scratch on just the legal data. Another is to modify the existing
+          model using their domain-specific data. The machine learning team needs to
+          recommend the most efficient approach that leverages the foundation model's
+          existing knowledge while adding legal domain expertise.
+
+          What is the most appropriate approach for adapting the foundation model to
+          specialized legal tasks?
+        choices:
+          - text: "Fine-tuning the foundation model on the legal dataset, which updates the model's parameters using domain-specific data to specialize its behavior while retaining the broad capabilities learned during pre-training."
+          - text: "Training a completely new model from scratch on only the 10,000 legal documents, discarding the foundation model entirely since it was not designed for legal work."
+          - text: "Manually editing the model's internal parameters to encode legal rules, replacing the learned weights with expert-defined values for legal terminology."
+          - text: "Simply increasing the model's context window size so it can process longer legal documents, which will automatically improve its legal reasoning accuracy."
+        success_text: |
+          Correct! Fine-tuning is the process of continuing to train a pre-trained
+          foundation model on a smaller, task-specific or domain-specific dataset. This
+          approach updates the model's parameters to specialize its behavior for the target
+          domain while retaining the broad language understanding and capabilities developed
+          during pre-training. Fine-tuning is far more efficient than training from scratch
+          because it starts from a knowledgeable base model. For the legal use case, the
+          10,000 documents would teach the model legal terminology, citation patterns, and
+          reasoning styles while preserving its general language fluency. Amazon Bedrock
+          supports model customization including fine-tuning for several foundation models,
+          allowing you to create specialized versions tailored to your domain.
+        failure_texts:
+          1: |
+            That is incorrect. Training from scratch on only 10,000 documents would
+            produce a vastly inferior model. Foundation models are pre-trained on billions
+            of data points and 10,000 documents is far too few to develop strong language
+            understanding from nothing. Fine-tuning leverages the foundation model's
+            existing knowledge and adds domain-specific expertise on top, which is
+            dramatically more efficient and effective.
+          2: |
+            That is incorrect. You cannot manually edit individual parameters in a neural
+            network with billions of weights. The parameters are learned mathematical
+            values that collectively encode the model's understanding, not individually
+            interpretable rules. Fine-tuning automatically adjusts these parameters through
+            continued training on domain-specific data, which is the correct approach for
+            specializing a foundation model.
+          3: |
+            That is incorrect. Increasing the context window size only allows the model
+            to process more text at once. It does not improve the model's understanding of
+            legal domain concepts, terminology, or reasoning patterns. To specialize a
+            foundation model for legal work, you need fine-tuning, which updates the
+            model's parameters using domain-specific training data to improve performance
+            on legal tasks.
+
+  - id: transfer_learning
+    domain: 2
+    correct_index: 3
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Gen AI Fundamentals - Transfer Learning"
+    themes:
+      standard:
+        title: "LEVERAGING LEARNED KNOWLEDGE"
+        narrative: |
+          A healthcare analytics company is building an AI system to analyze radiology
+          reports written in specialized medical language. They have a limited dataset of
+          only 2,000 labeled radiology reports because expert radiologist annotation is
+          extremely expensive and time-consuming. Training a model from scratch on such a
+          small dataset would likely result in poor generalization.
+
+          The machine learning team proposes using a strategy where they start with a model
+          that has already learned general language understanding from millions of documents
+          and then adapt it to the radiology domain using their smaller specialized dataset.
+          This approach would allow the model to bring its existing knowledge of language
+          structure, grammar, and general medical terminology to the radiology task.
+
+          The team lead explains to stakeholders that this strategy is widely used in modern
+          AI because it dramatically reduces the amount of domain-specific data needed while
+          achieving strong performance. The approach is related to but broader than
+          fine-tuning and is a fundamental concept behind why foundation models are so
+          valuable.
+
+          Which concept best describes the strategy of applying knowledge learned from one
+          task or domain to a different but related task?
+        choices:
+          - text: "Data augmentation, which creates additional training examples by applying transformations to existing radiology reports, such as paraphrasing or adding noise."
+          - text: "Ensemble learning, which combines predictions from multiple independently trained models to achieve better accuracy than any single model."
+          - text: "Active learning, which selects the most informative unlabeled examples for expert radiologists to annotate, maximizing the value of each labeled sample."
+          - text: "Transfer learning, which applies knowledge gained from pre-training on one task or domain, such as general language understanding, to improve performance on a different but related target task, such as radiology report analysis."
+        success_text: |
+          Correct! Transfer learning is the strategy of applying knowledge learned from one
+          task or domain to improve performance on a different but related task. In this
+          scenario, the general language understanding gained from pre-training on millions
+          of documents transfers to the radiology domain, even though radiology was not part
+          of the original training objective. Transfer learning is the foundational concept
+          that makes foundation models so valuable: the knowledge they develop during
+          pre-training on massive datasets can be transferred and adapted to countless
+          downstream tasks with relatively small amounts of domain-specific data. Fine-tuning
+          is one specific technique for implementing transfer learning. This concept is
+          critical for the AIF-C01 exam because it explains why organizations can leverage
+          foundation models through Amazon Bedrock without needing massive domain-specific
+          datasets.
+        failure_texts:
+          0: |
+            That is incorrect. Data augmentation is a technique for artificially expanding
+            a training dataset by creating modified versions of existing examples. While
+            useful for small datasets, it does not involve applying knowledge from a
+            different domain or task. Transfer learning is the correct concept, where a
+            model pre-trained on general language brings its learned knowledge to the
+            radiology domain.
+          1: |
+            That is incorrect. Ensemble learning combines predictions from multiple models
+            to improve accuracy but does not involve transferring knowledge from one domain
+            to another. The strategy described in the scenario, where a model trained on
+            general text is adapted for radiology, is transfer learning, which leverages
+            knowledge gained in one context to improve performance in a related context.
+          2: |
+            That is incorrect. Active learning is a technique for efficiently selecting
+            which examples to label for training, but it does not involve transferring
+            knowledge from one domain to another. The core concept described, starting
+            with general language knowledge and applying it to a specialized radiology
+            task, is transfer learning, which enables effective use of pre-trained
+            foundation models for domain-specific applications.
+
+  - id: amazon_bedrock_overview
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Gen AI Fundamentals - Amazon Bedrock"
+    themes:
+      standard:
+        title: "CHOOSING THE RIGHT AWS SERVICE FOR GENERATIVE AI"
+        narrative: |
+          A mid-size enterprise is starting its generative AI journey and wants to build
+          applications powered by foundation models. The company's requirements include
+          access to multiple foundation models from different providers so they can evaluate
+          and compare them, a fully managed serverless experience that does not require
+          infrastructure management, the ability to customize models with their own data,
+          and integration with their existing AWS security and governance infrastructure.
+
+          The IT director has asked the cloud architecture team to evaluate AWS services for
+          this initiative. The team needs to identify the AWS service specifically designed
+          to provide managed access to foundation models for building generative AI
+          applications. The service should enable the enterprise to experiment with models
+          from multiple providers, customize them for business use cases, and deploy them
+          securely within their AWS environment.
+
+          Several team members suggest different approaches. One recommends building
+          infrastructure with Amazon EC2 instances and hosting open-source models directly.
+          Another suggests using the general-purpose ML platform. A third recommends a
+          service purpose-built for foundation model access. The team needs to select the
+          most appropriate service.
+
+          Which AWS service best meets the enterprise's requirements for building generative
+          AI applications with foundation models?
+        choices:
+          - text: "Amazon SageMaker, because it is the comprehensive machine learning platform that provides all tools needed for training and deploying any type of model, including foundation models."
+          - text: "Amazon Bedrock, because it is a fully managed serverless service that provides API access to foundation models from multiple providers, supports model customization, and integrates with AWS security and governance features."
+          - text: "Amazon EC2 with GPU instances, because it provides the most flexibility to download, configure, and host any open-source foundation model with complete control over the infrastructure."
+          - text: "Amazon Comprehend, because it provides pre-built foundation model capabilities for text analysis including generation, summarization, and question answering."
+        success_text: |
+          Correct! Amazon Bedrock is the purpose-built AWS service for building generative
+          AI applications with foundation models. Bedrock provides several key capabilities
+          that match the enterprise requirements: access to foundation models from multiple
+          leading providers including Anthropic, AI21 Labs, Cohere, Meta, Stability AI, and
+          Amazon through a single API; a fully managed serverless experience requiring no
+          infrastructure management; model customization through fine-tuning and continued
+          pre-training with your own data; and deep integration with AWS security features
+          including IAM, VPC, and CloudTrail. Bedrock allows organizations to experiment
+          with different models, build applications using APIs, and maintain enterprise-grade
+          security and governance throughout their generative AI initiatives.
+        failure_texts:
+          0: |
+            That is incorrect. While Amazon SageMaker is a powerful ML platform that can
+            host foundation models, it requires more ML expertise and infrastructure
+            management than Bedrock. The enterprise specifically wants a fully managed
+            serverless experience with access to multiple foundation model providers.
+            Amazon Bedrock is purpose-built for this use case, providing serverless access
+            to multiple foundation models through a unified API with built-in customization
+            capabilities.
+          2: |
+            That is incorrect. Running foundation models on EC2 instances requires
+            significant infrastructure management including GPU provisioning, model
+            deployment, scaling, and security configuration. The enterprise specifically
+            wants a fully managed serverless experience. Amazon Bedrock provides this by
+            handling all infrastructure while offering API access to multiple foundation
+            models, model customization, and AWS security integration.
+          3: |
+            That is incorrect. Amazon Comprehend is a natural language processing service
+            for text analysis tasks like sentiment analysis and entity recognition. It is
+            not a foundation model platform and does not provide generative AI capabilities
+            like text generation or model customization. Amazon Bedrock is the correct
+            service for accessing and building applications with foundation models.
+
+  - id: model_selection_criteria
+    domain: 2
+    correct_index: 2
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Gen AI Fundamentals - Model Selection Criteria"
+    themes:
+      standard:
+        title: "SELECTING THE RIGHT FOUNDATION MODEL"
+        narrative: |
+          A startup is building a customer-facing chatbot for an e-commerce platform using
+          Amazon Bedrock. The chatbot needs to handle customer inquiries about products,
+          process returns, and provide recommendations. The team is evaluating multiple
+          foundation models available through Bedrock and needs to establish clear selection
+          criteria. Budget constraints are significant since the startup is pre-revenue.
+
+          The lead engineer has compiled test results from four different foundation models.
+          She presents the results to the product team, noting that the largest and most
+          expensive model produces the highest quality responses but costs ten times more
+          per token than the smallest model. The smallest model is fast and cheap but
+          sometimes produces inaccurate product information. A mid-tier model balances
+          quality and cost effectively.
+
+          The product manager asks what factors the team should prioritize when selecting a
+          foundation model for production deployment. The team needs a systematic approach
+          to model selection that considers multiple dimensions beyond just response quality.
+
+          Which set of criteria represents the most comprehensive approach to selecting a
+          foundation model for a production application?
+        choices:
+          - text: "Select the model with the highest benchmark scores on public leaderboards, as this guarantees the best performance for any specific application regardless of use case."
+          - text: "Select the cheapest model available to minimize costs, then compensate for any quality issues through extensive prompt engineering and post-processing logic."
+          - text: "Evaluate models across multiple criteria including task-specific performance on your actual use cases, inference latency requirements, cost per token for your expected volume, context window size, customization options, and alignment with your content safety requirements."
+          - text: "Select the largest and most parameter-rich model available because more parameters always mean better performance, and scale down later if cost becomes an issue."
+        success_text: |
+          Correct! Selecting a foundation model for production requires a multi-dimensional
+          evaluation approach. Task-specific performance matters more than generic benchmark
+          scores because models that excel on general benchmarks may not perform best on
+          your specific use case. Latency is critical for real-time applications like
+          chatbots. Cost per token directly impacts operational expenses, especially at
+          scale. Context window size determines how much information you can include in
+          each request. Customization options like fine-tuning support future specialization.
+          Content safety alignment ensures the model meets your application's requirements.
+          Amazon Bedrock facilitates this evaluation by providing access to multiple models
+          through a consistent API, allowing you to test and compare models on your actual
+          data and use cases before committing to production deployment.
+        failure_texts:
+          0: |
+            That is incorrect. Public benchmark scores do not guarantee the best
+            performance for a specific application. Models are benchmarked on standardized
+            tasks that may not reflect your use case. A model excelling at code generation
+            benchmarks might underperform on customer service conversations. You need to
+            evaluate models on your actual use cases, considering factors like latency,
+            cost, context window, customization options, and safety alignment alongside
+            quality.
+          1: |
+            That is incorrect. Selecting purely on cost and attempting to compensate with
+            engineering is a risky strategy. If the cheapest model produces inaccurate
+            product information, no amount of prompt engineering can reliably fix
+            fundamental capability gaps. The correct approach evaluates multiple criteria
+            including task performance, latency, cost, context window, customization, and
+            safety requirements to find the best overall fit for your specific needs.
+          3: |
+            That is incorrect. Larger models do not always mean better performance for
+            every task, and they come with significantly higher costs and latency. A
+            smaller model might outperform a larger one on specific tasks while being
+            faster and cheaper. The correct approach evaluates models across multiple
+            criteria relevant to your application rather than assuming bigger is always
+            better.
+
+  - id: diffusion_models_image_generation
+    domain: 2
+    correct_index: 0
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Gen AI Fundamentals - Diffusion Models"
+    themes:
+      standard:
+        title: "GENERATING IMAGES FROM TEXT"
+        narrative: |
+          A digital marketing agency wants to use generative AI to create custom images for
+          their clients' advertising campaigns. Instead of hiring photographers and graphic
+          designers for every project, they want to generate high-quality images from text
+          descriptions. For example, a client selling outdoor gear might need an image of
+          "a hiker standing on a mountain summit at sunrise with dramatic clouds."
+
+          The agency's technical director is evaluating the generative AI models available
+          through Amazon Bedrock for image generation. She wants to understand the
+          underlying technology that powers text-to-image generation so she can set
+          realistic expectations with clients about what the technology can and cannot do.
+          She has heard the term "diffusion model" mentioned frequently in discussions about
+          image generation.
+
+          The marketing team asks the technical director to explain how diffusion models
+          generate images. They want a high-level understanding of the process without deep
+          mathematical details so they can explain the technology to clients confidently.
+
+          Which description best explains how diffusion models generate images from text
+          prompts?
+        choices:
+          - text: "Diffusion models work by starting with random noise and gradually removing that noise through a learned reverse process, guided by the text prompt, to produce a coherent image. The model learns this denoising process during training by observing how noise is incrementally added to real images."
+          - text: "Diffusion models work by searching a database of existing photographs, finding the closest match to the text description, and then digitally modifying that photograph to better align with the requested prompt."
+          - text: "Diffusion models work by assembling images from a library of pre-made visual elements like textures, shapes, and objects, arranging them according to the text description like a digital collage."
+          - text: "Diffusion models work by converting the text prompt into a mathematical equation that directly calculates the RGB pixel values of the output image in a single computational step."
+        success_text: |
+          Correct! Diffusion models generate images through a learned denoising process.
+          During training, the model observes how noise is gradually added to real images
+          in a forward diffusion process until the image becomes pure random noise. The
+          model then learns to reverse this process, starting from noise and gradually
+          removing it to produce a coherent image. When generating a new image, the model
+          starts with random noise and iteratively refines it, guided by the text prompt
+          embedding, to create an image matching the description. This iterative refinement
+          process is what gives diffusion models their ability to produce high-quality,
+          detailed images. Amazon Bedrock provides access to image generation models like
+          Stability AI's Stable Diffusion and Amazon's Titan Image Generator.
+        failure_texts:
+          1: |
+            That is incorrect. Diffusion models do not retrieve or modify existing
+            photographs from a database. They generate entirely new images from random
+            noise through a learned denoising process. The model has learned patterns about
+            how images are structured during training, but it creates novel pixel
+            arrangements rather than searching for and modifying stored images. This is
+            a key distinction between generative models and retrieval systems.
+          2: |
+            That is incorrect. Diffusion models do not assemble images from pre-made
+            visual components. They generate images at the pixel level through a gradual
+            denoising process, starting from random noise and iteratively refining it into
+            a coherent image guided by the text prompt. The model learns the statistical
+            structure of images during training and uses this knowledge to generate
+            entirely new compositions.
+          3: |
+            That is incorrect. Diffusion models do not calculate pixel values in a single
+            step from a mathematical equation. The generation process is iterative, taking
+            many steps (often 20-50 or more) to progressively denoise the image from
+            random noise to a coherent result. Each step refines the image slightly,
+            guided by the text prompt, which is what makes the process computationally
+            intensive but capable of producing high-quality images.
+
+  - id: hallucination_causes
+    domain: 2
+    correct_index: 1
+    xp_reward: 50
+    hp_penalty: 20
+    domain_reference: "Domain 2: Gen AI Fundamentals - Hallucination"
+    themes:
+      standard:
+        title: "WHEN AI GENERATES FICTION AS FACT"
+        narrative: |
+          A law firm has been experimenting with using a large language model through Amazon
+          Bedrock to draft legal research memos. An associate attorney used the model to
+          research case precedents for a contract dispute. The model generated a well-written
+          memo citing six court cases with specific case numbers, judges, and rulings. When
+          the supervising partner verified the citations, she discovered that three of the
+          six cases did not exist. The model had generated entirely fabricated case names,
+          docket numbers, and judicial opinions that appeared completely realistic.
+
+          The managing partner is alarmed and wants to understand why this happened before
+          allowing any further use of AI tools. The technology team needs to explain the
+          phenomenon of AI hallucination, its causes, and why it is an inherent challenge
+          with large language models rather than a simple bug that can be fixed with a
+          software update.
+
+          The managing partner asks the technology team a direct question: "Why does this
+          model generate information that looks completely real but is entirely fabricated?"
+
+          Which explanation most accurately describes why large language models hallucinate?
+        choices:
+          - text: "Hallucinations occur because the model's training data contained factual errors, and the model simply reproduces those specific errors when generating text. Curating the training data to remove all errors would eliminate hallucinations."
+          - text: "Hallucinations occur because LLMs generate text by predicting statistically probable next tokens based on learned patterns, not by retrieving verified facts from a database. The model produces plausible-sounding text that follows linguistic patterns without verifying factual accuracy, which is inherent to how these models fundamentally work."
+          - text: "Hallucinations occur because the model intentionally generates false information to test user critical thinking skills, as part of a built-in safety feature designed to prevent over-reliance on AI outputs."
+          - text: "Hallucinations occur only when the model encounters topics outside its training data. If a topic was covered in training, the model will always generate accurate information about it without any risk of fabrication."
+        success_text: |
+          Correct! Hallucination is a fundamental characteristic of how LLMs operate, not
+          a simple bug. LLMs generate text by predicting the most statistically probable
+          next tokens based on patterns learned during training. They are language pattern
+          machines, not fact databases. When generating text about legal cases, the model
+          produces content that follows the statistical patterns of legal writing, including
+          realistic-sounding case names and citations, without any mechanism to verify
+          whether those specific cases actually exist. This is inherent to the architecture.
+          Mitigation strategies include Retrieval Augmented Generation (RAG) to ground
+          responses in verified data, human review of AI outputs, confidence thresholds,
+          and prompt engineering that instructs the model to indicate uncertainty. These
+          reduce but cannot completely eliminate hallucinations.
+        failure_texts:
+          0: |
+            That is incorrect. While training data quality does affect model outputs,
+            hallucinations are not simply reproductions of training errors. Models
+            generate novel fabrications that were never in the training data. The law
+            firm's fake case citations were not copied from erroneous training data; they
+            were entirely novel fabrications created by the model's pattern prediction
+            process. Hallucination is inherent to how LLMs generate text by predicting
+            statistically probable tokens.
+          2: |
+            That is incorrect. LLMs do not intentionally generate false information as a
+            safety feature. Hallucination is an unintended consequence of how these models
+            fundamentally work. They generate text by predicting statistically probable
+            next tokens, not by retrieving verified facts. The model has no concept of
+            truth or intention; it produces text that follows learned linguistic patterns
+            regardless of factual accuracy.
+          3: |
+            That is incorrect. LLMs can hallucinate about topics that were well-represented
+            in their training data. Even for well-known topics, the model generates text
+            by predicting probable tokens, not by retrieving verified facts. The legal
+            cases it fabricated were in a domain (law) that is well-covered in training
+            data, yet the model still generated fictitious citations because its generation
+            process does not include factual verification.
+
